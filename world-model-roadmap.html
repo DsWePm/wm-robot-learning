@@ -1,0 +1,2444 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="墨尔本大学 AI 硕士的世界模型与机器人算法实习准备：21 天、114 小时、逐小时验收与面试训练。">
+<title>世界模型 · 21 天实习准备计划</title>
+<style>
+:root{--ink:#142c2e;--muted:#607273;--paper:#f4f5ef;--white:#fff;--line:#dce2da;--teal:#0d625a;--mint:#d9efe4;--orange:#ce542c;--wm:#0d625a;--vla:#4365a3;--algo:#bb5527;--eval:#776298;--interview:#9a751c;--career:#527151}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.65}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:4px}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}a{color:var(--teal);text-underline-offset:3px}a:hover{color:var(--orange)}button{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;color:var(--ink)}button:hover{border-color:var(--teal)}button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e9a956}input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink)}textarea{width:100%;resize:vertical;min-height:70px}h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(27px,3vw,40px);letter-spacing:-1.1px;line-height:1.3}h2{font-size:22px;line-height:1.4}h3{font-size:17px}p+p{margin-top:10px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.muted{color:var(--muted)}.small{font-size:12px}.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--ink);color:#e4f0e8;padding:30px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow:auto}.brand{display:flex;gap:12px;align-items:center;font-weight:800;font-size:16px;line-height:1.3}.brand-mark{border:1px solid #77a393;padding:7px;border-radius:11px;font-size:23px;color:#bcf1d8}.side-caption{margin:26px 0 10px;color:#a5b9b3}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#c2d1cd;border-color:transparent;text-align:left;padding:12px;display:flex;gap:10px;align-items:center}.nav button[aria-selected=true]{background:#294846;color:#fff}.nav span:first-child{color:#a4d3b9;font-family:monospace}.sidebar .profile{margin-top:auto;padding-top:28px;font-size:12px;color:#b1c4bd}.profile strong{display:block;color:#eaf4ed;font-size:14px}.main{padding:30px 42px 48px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:27px}.topbar .pill{background:#e2e9df;font-size:12px;padding:4px 11px;border-radius:20px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:28px;margin-bottom:24px}.hero .eyebrow{color:var(--teal);margin-bottom:9px}.hero p{max-width:760px;margin-top:13px;color:var(--muted)}.hero-note{border-left:3px solid var(--orange);padding:5px 0 5px 18px;align-self:center}.hero-note strong{font-size:16px;display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}.stat{padding:17px 20px;background:white;border:1px solid var(--line);border-radius:12px}.stat .value{font-size:28px;font-weight:750;line-height:1.35}.stat .value small{font-size:13px;font-weight:400}.stat .label{font-size:12px;color:var(--muted)}.progress-track{background:#e5ebe3;border-radius:8px;height:5px;margin:8px 0}.progress-track>span{display:block;background:var(--teal);height:100%;border-radius:8px}.notice{padding:13px 17px;background:#e7eee2;border:1px solid #d4decd;border-radius:10px;margin-bottom:22px}.section{display:none}.section.active{display:block}.section-intro{display:flex;justify-content:space-between;gap:18px;align-items:start;margin-bottom:20px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{border:1px solid var(--line);background:white;border-radius:12px;padding:22px;margin-bottom:18px}.card .eyebrow{color:var(--teal);margin-bottom:8px}.card p{margin-top:9px}.card ul,.card ol{padding-left:22px;margin:12px 0 0}.card li{margin:6px 0}.week-tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}.week-tabs button.active{background:var(--ink);color:white;border-color:var(--ink)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin-bottom:22px}.day{padding:12px 10px;display:block;text-align:left;position:relative;min-height:106px;border-radius:11px}.day.active{background:var(--teal);color:#fff;border-color:var(--teal)}.day .day-number{font-size:11px;opacity:.7}.day strong{font-size:19px;display:block}.day .day-topic{font-size:11px;line-height:1.45;margin-top:5px}.day.active .progress-track{background:#397c70}.day.active .progress-track>span{background:#cdf2d9}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 20px}.toolbar input[type=search]{flex:1;min-width:175px}.toolbar label{display:flex;gap:5px;align-items:center;font-size:12px}.day-heading{display:flex;gap:14px;justify-content:space-between;align-items:start;margin:8px 0 16px}.day-heading .muted{margin-top:5px}.tasks{display:grid;gap:10px}.task{background:white;border:1px solid var(--line);border-radius:11px;display:grid;grid-template-columns:82px minmax(0,1fr) 66px;padding:16px 16px 16px 18px;gap:14px;align-items:start}.task.done{background:#ebf3ea}.task.blocked{border-color:#df9d71}.time{font-size:13px;font-variant-numeric:tabular-nums;font-weight:700;padding-top:3px}.time small{display:block;font-weight:400;color:var(--muted)}.task summary{cursor:pointer;list-style:none}.task summary::-webkit-details-marker{display:none}.task summary h3{display:inline;font-size:15px;font-weight:650}.task summary::after{content:'＋';float:right;color:var(--muted)}.task details[open] summary::after{content:'−'}.tag{display:inline-block;font-size:10px;letter-spacing:.3px;font-weight:700;border-radius:5px;padding:2px 6px;margin-bottom:5px;background:color-mix(in srgb,var(--tag-color) 11%,white);color:var(--tag-color)}.task-content{padding-top:13px}.task-content p{margin-bottom:8px}.task-content .accept{background:#f4f6f0;border-radius:7px;padding:9px 11px;border-left:2px solid var(--teal)}.task-content .resources{font-size:12px;margin:10px 0;display:flex;gap:12px;flex-wrap:wrap}.task-content label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}.task-actions{text-align:right}.done-btn{padding:6px 9px;white-space:nowrap;font-size:12px}.done-btn[aria-pressed=true]{background:var(--teal);color:#fff}.status-select{max-width:100%;font-size:11px;margin-top:9px;padding:5px;width:63px}.week-goal{font-size:12px;padding:11px 14px;border:1px dashed #b9c8b5;border-radius:9px;margin-top:18px}.distribution{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:17px 0}.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.flow>div{background:#eff4ed;border:1px solid var(--line);padding:13px;border-radius:8px;font-size:12px}.flow b{display:block;margin-bottom:5px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;background:#eef3eb;color:var(--muted);font-weight:600}td,th{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}td input{min-width:82px;width:100%;font-size:12px;padding:5px}td .small{margin-top:5px}table a{font-weight:600}.flag{display:inline-block;font-size:11px;border-radius:5px;background:#f1e8d3;color:#74591c;padding:2px 6px;margin-bottom:5px}.flag.ok{background:var(--mint);color:var(--teal)}.flag.danger{background:#f8e4df;color:#a24830}.source-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.source{background:white;border:1px solid var(--line);padding:16px;border-radius:9px;font-size:12px}.source .type{font-size:10px;letter-spacing:1px;color:var(--muted);margin-bottom:5px}.source p{margin-top:6px}.actions{display:flex;gap:8px;flex-wrap:wrap}.codeblock{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Consolas,monospace;background:#172e2d;color:#deeee7;padding:16px;border-radius:8px;font-size:12px;line-height:1.8}.checklist{display:grid;gap:8px;margin-top:12px}.checklist label{display:flex;gap:8px;padding:9px;background:#f5f7f1;border-radius:7px}.empty{text-align:center;padding:35px;color:var(--muted)}.note-row{margin-top:14px}.note-row label{display:block;margin-bottom:5px}.footer{margin-top:28px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:10px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 18px;border-radius:9px;z-index:20;box-shadow:0 4px 20px #0002;max-width:90vw}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.question{padding:14px;background:#f5f7f1;border-radius:9px;margin:9px 0}.question summary{font-weight:650;cursor:pointer}.question p{margin-top:10px}.mobile-head{display:none}.print-only{display:none}
+@media(min-width:1450px){.main{padding:38px 55px}}@media(max-width:1100px){.main{padding:25px}.hero{grid-template-columns:1fr}.hero-note{display:none}.days{gap:5px}.day{padding:10px 7px}.flow{grid-template-columns:1fr 1fr}}@media(max-width:820px){.app{grid-template-columns:1fr}.sidebar{position:static;height:auto;padding:15px 18px;display:block}.brand{font-size:14px}.brand-mark{font-size:18px}.side-caption,.profile{display:none}.nav{display:flex;overflow:auto;gap:3px;margin-top:12px}.nav button{white-space:nowrap;padding:8px;font-size:12px}.nav span:first-child{display:none}.main{padding:22px 16px}.topbar{margin-bottom:20px}.hero{margin-bottom:20px}.hero p{font-size:13px}.stats{grid-template-columns:1fr 1fr}.stat{padding:13px}.grid2,.source-list{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,1fr)}.day{min-height:96px}.task{grid-template-columns:62px minmax(0,1fr) 56px;gap:8px;padding:12px 10px}.time{font-size:11px}.card{padding:18px}.task summary h3{font-size:14px}.done-btn{padding:5px 7px}.footer{display:block}.section-intro{display:block}.section-intro .actions{margin-top:10px}}@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s,background .15s}.section.active{animation:reveal .16s ease-out}@keyframes reveal{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:none}}}@media print{.sidebar,.topbar,.toolbar,.week-tabs,.days,.task-actions,.actions,.toast,.date-controls{display:none!important}.app{display:block}.main{max-width:none;padding:0}.section{display:none}.section.active{display:block}.task,.card{break-inside:avoid;box-shadow:none}.task{grid-template-columns:65px 1fr}.task details{display:block}.task-content{display:block!important}.stats{grid-template-columns:repeat(4,1fr)}body{background:white;font-size:11px}.print-only{display:block}.footer{margin-top:12px}}
+.main,.card,.grid2>*{min-width:0}.table-wrap{width:100%;max-width:100%}@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+
+.task-meta{display:block;color:var(--muted);font-size:11px;margin-top:6px}.contract-block{margin:13px 0;padding-top:11px;border-top:1px solid var(--line)}.contract-block h4{font-size:12px;color:var(--teal);margin-bottom:7px}.contract-block ul,.contract-block ol{margin:5px 0;padding-left:22px}.contract-block li{margin:6px 0;overflow-wrap:anywhere}.contract-exit{background:#fff4e8;border-left:3px solid #ca8646;border-radius:7px;padding:11px 13px;margin:14px 0;font-size:12px}.task-content .goal{font-size:13px}.dependency-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.dependency-links button{padding:3px 7px;font-size:11px}.contract-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}.environment-banner{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#e4f1e8;border:1px solid #c3d9c8;border-radius:11px;padding:15px 18px;margin-bottom:20px}.environment-banner strong{display:block}.environment-banner p{margin-top:4px}.task-content code{overflow-wrap:anywhere}.task-id{font-family:Consolas,monospace;font-size:11px}.evidence-summary{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.evidence-summary>div{padding:12px;background:#f1f6ef;border-radius:8px}.evidence-summary b{display:block}.contract-block p{overflow-wrap:anywhere}@media(max-width:820px){.environment-banner{align-items:start;flex-direction:column}.evidence-summary{grid-template-columns:1fr}} 
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div>Embodied Lab<br><span style="font-size:11px;font-weight:400;color:#a5b9b3">WORLD MODEL / INTERNSHIP</span></div></div>
+ <div class="side-caption eyebrow">你的执行工作台</div>
+ <nav class="nav" role="tablist" aria-label="计划页面">
+  <button role="tab" aria-selected="true" aria-controls="schedule" id="tab-schedule" data-view="schedule"><span>01</span><span>逐小时计划</span></button>
+  <button role="tab" aria-selected="false" aria-controls="project" id="tab-project" data-view="project"><span>02</span><span>项目与验收</span></button>
+  <button role="tab" aria-selected="false" aria-controls="interview" id="tab-interview" data-view="interview"><span>03</span><span>刷题与面试</span></button>
+  <button role="tab" aria-selected="false" aria-controls="roles" id="tab-roles" data-view="roles"><span>04</span><span>岗位匹配</span></button>
+  <button role="tab" aria-selected="false" aria-controls="sources" id="tab-sources" data-view="sources"><span>05</span><span>证据与资源</span></button>
+ </nav>
+ <div class="profile"><strong>墨尔本大学 · AI 硕士</strong>授课型 / 国内 2028 届<br>预计 2027 年底毕业<br>RTX 2080 8GB · 32GB RAM<br>已有 PPO / MPC / 连续控制经验<br>WM 优先 · 日常实习积累经验<br><br>12—3 月全职线下，城市不限<br>可持续远程参与至 6 个月<br><span style="color:#89a99a">混合办公安排待团队确认</span></div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="eyebrow muted">RESEARCH TO REPRODUCIBLE EVIDENCE</div><span class="pill">调研核验：2026.10.12</span></div>
+ <header class="hero"><div><div class="eyebrow">21 DAYS · ONE RESEARCH QUESTION</div><h1>把世界模型，<br>做成能讲清的机器人实验。</h1><p>动作条件预测能否改善策略选择？用一个轻量项目回答它，并补齐算法编码与面试表达。三周交付可复现实验；后续继续完善研究深度。</p></div><div class="hero-note"><strong>世界模型岗位优先</strong><span class="small muted">机器人公司 / 高校研究团队<br>小型潜变量模型为主线<br>大规模视频模型只读关键结构</span></div></header>
+ <div class="stats" id="stats"></div>
+ <div class="notice small">已按你的经历调整：复用 PPO/MPC，不再安排新 DRL 项目；MHA/Transformer 做复习；零刷题从 16 道基础题开始。可接受远程 6 个月已纳入岗位筛选，远程是否可行须逐岗核实。</div>
+
+ <section id="schedule" class="section active" role="tabpanel" aria-labelledby="tab-schedule">
+  <div class="environment-banner"><div><strong>✓ 环境配置已完成 · 2026.10.12 实机验证</strong><p class="small">D1 的训练环境与 LIBERO smoke 已勾选。GPU：RTX 2080；仿真：CPU EGL / llvmpipe。真实数据训练、数据划分和完整评测仍待执行。</p></div><button id="view-environment">查看验证与启动方式</button></div>
+  <div class="section-intro"><div><h2>今天推进哪一步</h2><p class="muted small">114 张工单：输入依赖 → 分钟级步骤 → 文件产物 → 可检查验收 → 退出路线。每格为 1 小时人工投入；后台运行单列预算。默认 09—12、13—16，三个周日各 2 小时。</p></div><div class="actions"><button id="go-today">定位今天</button><button id="next-task">下一个未完成</button></div></div>
+  <div class="date-controls small"><label for="start-date">开始日期</label> <input id="start-date" type="date" value="2026-10-13"> <span class="muted">时段按你的当地时间；改日期会整体平移，轻量复盘日保留原相对位置。</span></div>
+  <div class="week-tabs" id="weeks"></div><div class="days" id="days"></div>
+  <div id="day-heading" class="day-heading"></div>
+  <div class="toolbar"><input type="search" id="search" aria-label="搜索当天任务" placeholder="搜索当天任务、产出…"><select id="category" aria-label="筛选任务方向"><option value="all">全部方向</option></select><label><input type="checkbox" id="unfinished">只看未完成</label><button id="expand">收起任务详情</button></div>
+  <p class="small muted" style="margin-bottom:12px">工单路径均相对 E:\Research\Job\wm-robot-lab。验收达到后标记“完成”；超时、数据缺失或训练未结束时记录“进行/阻塞”，不能用耗满 60 分钟替代验收。前置依赖可点击跳转。</p><div id="tasks" class="tasks"></div><div id="week-goal" class="week-goal"></div>
+  <div class="note-row"><label for="day-note" class="small muted">当日实验记录 / 阻塞原因 / 调整</label><textarea id="day-note" placeholder="记录实际显存、训练时间、失败原因和下一步。不要填写预想的成功率。"></textarea></div>
+  <div class="card" style="margin-top:24px"><h3>备份你的进度</h3><p class="small muted" id="storage-label">完成状态、备注与实验结果只保存在当前浏览器。离线文件与线上页面各自保存，请用 JSON 迁移；导出前检查私人内容。</p><div class="actions" style="margin-top:13px"><button id="export-json">导出进度 JSON</button><button id="import-json">导入进度</button><button id="export-csv">导出全部任务 CSV</button><button id="export-ics">导出日历 ICS</button><button id="download-html">下载离线 HTML</button><button id="print">打印当前页</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></div>
+ </section>
+
+ <section id="project" class="section" role="tabpanel" aria-labelledby="tab-project">
+  <div class="section-intro"><div><h2>一个主项目，三条证据链</h2><p class="muted">Action-Conditioned Latent World Model for Robot Policy Replanning</p></div><span class="flag ok">WM 为主体，语言策略为基线</span></div>
+  <div class="card"><div class="eyebrow">SCOPE & CLAIMS</div><h3>这个项目匹配 WM 的实验研发工作，但覆盖不了所有 WM 岗。</h3><p>能展示数据管线、动作条件建模、多步预测、闭环评测和失败分析。对视频生成／大规模基础世界模型岗，还需读懂视频 tokenizer、时空 attention、Diffusion/Flow Matching、训练规模与分布式策略。小型 MLP/GRU 的实验不能写成 DreamerV3 或通用世界模型复现。</p><p class="small muted">这是基于<a href="https://www.shlab.org.cn/joinus/detail/7684165090257799460?mode=campus" target="_blank" rel="noopener">上海 AI Lab WM 官方 JD</a>与<a href="https://air.tsinghua.edu.cn/info/1030/2541.htm" target="_blank" rel="noopener">清华 AIR 官方 JD</a>的匹配判断，不是录用概率预测。</p></div>
+  <div class="grid2"><div class="card"><div class="eyebrow">01 / DATA → POLICY</div><h3>两项语言任务 + 小型动作策略</h3><p>主选 LIBERO 的两个短程任务，优先选择场景重叠、目标随指令改变的任务。D2 固定任务 ID、数据 revision 与相机。冻结小型视觉/文本编码器，缓存特征；动作头输入视觉、机器人状态和语言，输出 5 步 action chunk。先跑单步 BC，再加入 chunk。</p><ul class="small"><li>训练 / 验证 / 测试按 episode 划分，禁止按随机帧混合。</li><li>标准化只用训练集；采样窗口不跨 episode，记录动作坐标系、量纲与夹爪方向。</li><li>无语言 / 正确语言 / 错误语言 + 相同起始状态对照。不同场景泄露任务 ID 时，结果只能说明任务条件化。</li><li>ACT 只保留 200-step 工程验证；完整 ACT、SmolVLA 微调均属额外算力扩展。</li></ul></div><div class="card"><div class="eyebrow">02 / ACTION → FUTURE</div><h3>动作条件潜变量动力学</h3><p>固定编码器，令 z = E(image)。主模型用残差 MLP 预测 z′ 与机器人状态；一份 GRU 对照处理短历史和部分可观测。先训练一步预测，再检验 1/5/10 步递推。</p><ul class="small"><li>基准：复制当前特征、线性动作模型、无动作 MLP。</li><li>参考损失：训练集尺度归一化 latent MSE + state MSE；权重在验证集确定。</li><li>动作打乱 / 置零与等预算对照，检查“只是记住静态背景”。</li><li>固定编码器避免联合训练中的表征坍塌；同时检查特征方差和目标状态变化敏感性。</li><li>误差按步长、成功/失败、接触阶段分别报告；低 latent MSE 不是控制成功证据。</li></ul></div></div>
+  <div class="card"><div class="eyebrow">03 / PREDICTION → DECISION</div><h3>短时预测辅助重规划：一个待检验假设</h3><div class="flow"><div><b>1 · 策略提案</b>原策略动作 + 3 个小扰动候选，动作范围保持一致</div><div><b>2 · WM 展开</b>预测 5 步未来状态，单环境运行，检查异常</div><div><b>3 · 学习评分</b>用训练分区真实 rollout 标签训练任务条件状态评分 V 与直接动作评分 Q</div><div><b>4 · 短步执行</b>只执行首步，再观测；异常时退回原策略</div></div><p class="small">不能只用全是成功的示教训练成功分类器。D8 收集基线和小扰动策略的成功/失败轨迹，按 episode 划分；逐步记录环境 success，与 done/truncated 分开；V 使用当前 success，Q 使用 H 步后的 success；越界或H前终止窗口mask，恰在H处成功的终止观测保留。reset/每步/terminal均保留真实观测与同索引success。缺少可用正负样本时停止训练评分与规划。推理时使用预测特征和学习评分，不读取测试环境的真实未来状态或隐藏 reward。Oracle 只能作为明确标注的诊断上限。</p><p class="small">直接评分对照 Q(z₀,s₀,语言,候选chunk) 预测 H 步后的成功；WM 对照用 V(预测z_H,预测s_H,语言) 判别未来状态成功。V 的当前成功标签、Q 的 H 步后标签都来自真实训练 rollout，按 episode 切分并对齐索引；两头使用相同训练步数预算并记录参数量。这是两种决策方案对比，不是完全相同评分头的因果隔离。仅用当前状态 V 给所有候选打分会同分，不能称为有效动作排序。候选数、裁剪、K/H、只执行首步与评测起点保持一致。主评测配对相同起始状态，WM 改善必须体现在真实仿真成功率与成本上。评分头失败时，交付预测与误差分析，保留规划失败结论。</p></div>
+  <div class="card"><h3>核心消融矩阵 · 结果由你实际填写</h3><p class="small muted">这是计划表，空白表示未评测。主比较四个核心臂分别做两任务 × 10 固定测试初态，共80 episodes；先各5个则共40。评测周新增闭环上限160 episodes，后台单环境累计最多16小时；按核心→时域/候选→OOD/语言→seed/诊断顺序。到预算上限停止扩展，按实际完成数报告。小样本报告区间和原始分子/分母；不与完整 LIBERO 榜单直接比较。</p><div class="table-wrap"><table id="experiments"><thead><tr><th>实验 / 控制变量</th><th>成功 / 总数</th><th>1 / 5 / 10 步误差</th><th>延迟 p50 / p95 [ms]</th><th>记录 / 文件</th></tr></thead><tbody></tbody></table></div><p class="small muted">延迟用 warm-up 后同样设备、含预处理和候选展开计时；CUDA 计时需同步。重复训练 seed 与 episode 数分别记录。置信区间对成功率用 Wilson，对策略差异优先配对 bootstrap。</p></div>
+  <div class="grid2"><div class="card"><h3>三道硬门槛</h3><ol class="small"><li><b>D6 / 10.18：</b>环境可 reset/step/render、完整 action→env 链路可用；BC 能拟合小样本，测试集独立。失败就收缩到一个任务；语言能力结论暂缓。</li><li><b>D13 / 10.25：</b>WM 误差可复现，动作消融成立；V/Q 训练与独立验证都有真实正负标签，候选排序可检查；只有离线指标不足以声称控制收益。没有通过时停止增加模型，保留离线 WM 研究，规划只作为失败分析。</li><li><b>D21 / 11.02：</b>一条命令重现、两种失败视频、至少一个对照、真实指标与限制、5 分钟讲解。正向结果不是毕业条件。</li></ol></div><div class="card"><h3>8GB 显存门控与退出路线</h3><ul class="small"><li>默认单环境、128–224 图像、batch 1–4、冻结编码器、CPU 缓存特征。先测显存再扩 batch。</li><li>留约 1GB 显存余量是本计划工程建议，不是厂商保证。GPU 空闲可后台训练，人工工时仍按任务计。</li><li>LIBERO 渲染修复最多 2 小时：先 EGL，再 OSMesa。仍失败切 Meta-World 两任务；要重新审计语言是否有因果作用。</li><li>如果仿真仍不可用，保留离线预测，报告明确“未验证闭环成功率”，不要用离线损失顶替。</li><li>SmolVLA 只在主线过门槛后尝试单样本推理，最多 1 小时；不默认 LoRA 足够省显存。</li><li>Isaac Sim 5.1 官方最低 16GB 显存；既有 Isaac Lab 环境作为履历材料，不作为本项目依赖。</li></ul></div></div>
+  <div class="card" id="environment-proof"><h3>✓ 独立环境已安装与验证 · 启动卡</h3><p class="small">2026-10-12 已在 RTX 2080 上完成验证；2026-10-13 核对原始报告。代码、数据与缓存位于 <code>E:\Research\Job\wm-robot-lab</code>，Python 虚拟环境在 WSL2 Ubuntu-24.04 的 Linux 文件系统中。现有 Isaac Lab 未改动。</p>
+<div class="evidence-summary"><div><b>训练工具链 · 已通过</b><span class="small">Python 3.12.15 / uv 0.13.0<br>PyTorch 2.10.0+cu128 / torchvision 0.25.0<br>LeRobot 0.6.1 / TorchCodec 0.10.0<br>CUDA FP16 反向传播、精简 ACT 10 步合成优化、7维推理、checkpoint重载输出一致；训练/评测 CLI 正常。</span></div><div><b>LIBERO 仿真 · 已通过</b><span class="small">hf-libero 0.1.4 / robosuite 1.4.0 / MuJoCo 3.8.1<br>LIBERO-Spatial reset、30步控制、两相机128×128图像、MP4编码与30帧解码、LeRobot接口及官方初始状态均通过。场景资源586文件已下载。</span></div></div>
+<p class="small"><b>资源边界：</b>训练用 GPU，当前 EGL 渲染器为 <code>llvmpipe (LLVM 20.1.2, 256 bits)</code>，即 CPU 离屏渲染。RTX 2080 不支持原生 BF16；起步用 FP32，FP16 混合精度单独检查有限梯度。该验证不是默认规模 ACT 的显存测量，也不是策略任务成功率。</p>
+<p class="small">在 <b>PowerShell</b> 中进入学习环境：</p><pre class="codeblock" id="setup-code">cd E:\Research\Job
+.\start-wm-lab.ps1</pre><button id="copy-setup">复制启动命令</button>
+<p class="small">需要重新验证时，在 PowerShell 执行以下命令（正常学习无需每次重跑）：</p><pre class="codeblock">cd E:\Research\Job
+.\start-wm-lab.ps1 bash scripts/verify.sh</pre>
+<p class="small">报告：<code>outputs/smoke/training_check.json</code>、<code>outputs/smoke/libero_check.json</code>；图像/视频同目录；依赖锁为 <code>uv.lock</code>，资源 revision 在 <code>.cache/libero/assets_revision.json</code>。安装说明位于 <code>E:\Research\Job\README.md</code>。</p>
+<p class="small"><b>仍待完成：</b>D2 的真实示教下载/审计与切分，D5 的真实数据 200-step ACT 工程实验，以及闭环策略评测。昨晚的随机数据检查不能替代这些任务。</p></div>
+  <div class="card"><h3>交付清单</h3><div class="checklist" id="deliverables"></div></div>
+ </section>
+
+ <section id="interview" class="section" role="tabpanel" aria-labelledby="tab-interview">
+  <div class="section-intro"><div><h2>从零刷题，保留研究主线</h2><p class="muted small">18 小时算法编码：16 道新题 + 两场模拟；每次带旧题复刷。面经是个体样本，不代表统一考纲。</p></div><span class="flag">Transformer 已手撕，复习即可</span></div>
+  <div class="grid2"><div class="card"><h3>每天 09:00 的 60 分钟</h3><ol class="small"><li>10 分钟：复刷 1—3 天前的题，写思路和复杂度。</li><li>20 分钟：新题独立尝试，先说暴力解再优化。</li><li>20 分钟：若卡住读官方题解，关掉页面重写；看懂不算独立完成。</li><li>10 分钟：空输入、重复值、边界索引测试，登记错误类型。</li></ol><p class="small">每题安排 D+1、D+3、D+7 的复刷队列；当天 10 分钟装不下时优先错题，其余记入 11 月。验收为从空白写出正确解并解释时间/空间复杂度。16 道题只是入门，继续投递时每周至少 6 小时。</p></div><div class="card"><h3>MHA / PyTorch 复习范围</h3><p class="small">D4、D5、D21 共 3 小时：QKV 形状、head 分拆/合并、scaled dot product、causal/padding mask、稳定 softmax、dropout、残差与 LayerNorm；与你以前写的实现对照。</p><p class="small">验收：CPU 上与 PyTorch SDPA 对齐输出和梯度；分别覆盖无 mask 与 causal mask，dropout=0。注意 SDPA 与 MHA padding mask 的布尔语义差异。加一个长度变化、一个不同 batch 的例子。</p><p class="small">D16 另留 1 小时训练循环：Dataset/DataLoader、梯度清零、AMP、checkpoint 恢复、train/eval、no_grad、显存峰值。实现真实可运行的小训练循环，不背伪代码。</p><p class="small"><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention" target="_blank" rel="noopener">PyTorch 官方 SDPA 语义</a></p></div></div>
+  <div class="card"><h3>16 道基础题 · 8 Easy / 8 Medium</h3><div class="table-wrap"><table id="problem-table"><thead><tr><th>安排</th><th>主题 / 题目</th><th>要会解释什么</th><th>掌握状态</th></tr></thead><tbody></tbody></table></div><p class="small muted">D19 / D21 模拟各 1 小时：从已学题挑一道、限时 30 分钟，剩余时间做复杂度、边界与追问。未独立完成的题继续复刷，不用题数掩盖熟练度。</p></div>
+  <div class="card"><h3>WM 岗优先回答这些问题</h3><div id="questions"></div></div>
+  <div class="card"><h3>11 月 3 日以后 · 继续投递与补深度</h3><p>每周建议 24 小时：WM 项目 12h、算法复刷 6h、论文/模型原理 3h、岗位与面试 3h。根据授课负担调整。先补训练 seed / 测试 episode 和短历史对照，再考虑小规模随机潜变量或 uncertainty；远程 GPU 训练只在明确课题和预算后加入。</p><p class="small">11 月上旬开始系统投递；D13 先发首批项目导向申请以获取反馈。不等 SmolVLA 微调。基础模型研究团队的补充材料应包含 1 页论文拆解 + 一个与你实验相关的可证伪改进假设，避免泛泛罗列模型。</p></div>
+ </section>
+
+ <section id="roles" class="section" role="tabpanel" aria-labelledby="tab-roles">
+  <div class="section-intro"><div><h2>以岗位要求为标准，准备可检查的证据</h2><p class="muted small">WM 为学习主线；日常实习以积累经验为目的，兼投 VLA、仿真、控制与部署评测。研究标杆用于补齐能力。</p></div><span class="flag ok">国内 2028 届 / 日常实习优先</span></div>
+  <div class="card"><h3>你的定位</h3><p>墨尔本大学 AI 授课型硕士的在读身份可对应要求在读硕士的样本；已有 PPO/MPC 和连续控制经验可作为机器人方向基础。新增 WM 项目重点证明独立实现、数据处理、规范对照和误差分析。缺少论文、真机经验或大规模训练记录时，优先实验研发 / 模型评测实习，同时尝试课题型 RA；不要把学校名替代研究证据。</p><div class="grid2" style="margin-top:14px"><div><h4>方案 A · 线下 3–4 个月</h4><p class="small muted">2026 年 12 月至 2027 年 3 月底，全职线下，城市不限。核实实际到岗日期；明确 ≥6 月纯线下岗位不满足。</p></div><div><h4>方案 B · 连续 6 个月</h4><p class="small muted">可提出 12—3 月线下 + 4—5 月远程，或全程远程研究。需确认远程许可、后两月每周投入、学校授课安排、任务和导师指导。公开 JD 没写远程，就只能标“待确认”。</p></div></div></div>
+  <div class="card"><h3>你的能力证据 · 自评后再对照 JD</h3><p class="small muted">在读 AI 硕士、PPO/MPC 经历与可线下安排由你提供；代码熟练度、论文、真机和分布式经验尚未逐项验收。下列标准是学习计划的产出要求，状态由你自评；计数不代表招聘方确认满足。</p><details class="question"><summary>展开 11 项能力验收和准备状态</summary><div id="capabilities" class="checklist"></div></details><p class="small muted">毕业日期按预计 2027 年底核对，国内通常按 2028 届；日常实习与转正/校招批次分别判断。远程面试不等于远程办公，≥6 月优先也不等于硬性最低 6 月。</p></div>
+  <div class="card"><h3>投递与学习参照分开筛选</h3><p class="small muted">默认显示实习候选与待询问团队。展开“校招/历史参照”查看高要求 WM/VLA 标准；正式岗、已下线 JD 和仅有入口的机构均有标签。职责、明确要求与加分项分开；公开条件不完整时保留待确认。</p><div class="toolbar"><input id="role-search" type="search" aria-label="搜索岗位与要求" placeholder="搜索公司、C++、世界模型、ROS2…"><select id="role-type" aria-label="机构筛选"><option value="all">全部机构</option><option value="research">高校 / 研究团队</option><option value="company">公司</option></select><select id="role-match" aria-label="岗位方向筛选"><option value="all">全部方向</option><option value="wm">WM / 动作条件预测</option><option value="vla">VLA / 操作策略</option><option value="robot">RL / 规划 / 控制</option><option value="deploy">仿真 / 部署 / 评测</option></select><select id="role-use" aria-label="岗位用途筛选"><option value="intern">实习候选 / 待询问</option><option value="standard">校招 / 历史能力参照</option><option value="all">全部用途</option></select></div><div id="role-count" class="small muted" role="status"></div><div class="table-wrap"><table id="role-table"><thead><tr><th>岗位 / 来源性质</th><th>明确要求 / 加分项</th><th>资格 / 时间 / 远程</th><th>满足要求的证据</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="card"><h3>高要求 JD 如何改变学习安排</h3><div class="grid2"><div><h4>三周 · 必须交付的基础证据</h4><p class="small">现有 114 小时继续以 WM 为主：D2 数据与时序审计，D4—10 动作条件预测与多步对照，D11—16 评分与闭环，D15—18 OOD/消融，D19—21 可复现材料。Python/PyTorch、独立排障和真实报告是日常模型实验、仿真、评测岗的重要证据。</p><p class="small">D11 的 Flow Matching 和 D14 的视频模型结构阅读只是入门。D16 的 PyTorch 循环和 MHA 三小时复习必须实际跑通。已有 PPO/MPC 实验整理成独立证据，三周不从零重做。</p></div><div><h4>11 月 · 对照研究标杆继续补</h4><p class="small">W1：用小数据实现条件 Flow Matching 动作生成，检验梯度、条件和采样。W2：增加短时序 Transformer 动力学，与 GRU 等预算对照。W3：按目标补 C++/ROS2 数据到控制接口，或在可用多 GPU 上实际做 DDP/checkpoint 恢复。W4：提交一页研究提案与增量消融。</p><p class="small">基础阅读不能写成大模型训练经验；单 GPU不能写分布式训练经历。真机/遥操能力需要真实平台机会，论文或高影响力开源要求也不会因三周小项目自动满足。每周仍按 24h：项目12、算法6、论文3、投递3，选择一条目标补齐，不同时加全部分支。</p></div></div></div>
+  <div class="grid2"><div class="card"><h3>教授背景初创怎么选</h3><p class="small">团队背景作为候选筛选项，最终看实际课题与机器人平台。优先能让你负责动作条件预测、模型训练或闭环评测的团队。只做接口对接的岗位也可作为工程实习，但需要明确与 WM 目标的距离。</p><ul class="small"><li>机构官方介绍与高校教师页交叉核对创始/团队关系；教授顾问不等于导师每天带教。</li><li>了解当前具身课题、数据与真机资源、可用 GPU、直属指导者和可公开的成果形式。</li><li>确认每周指导、研究/工程职责比例、署名和开源许可、线下与远程安排。</li><li>优先具体项目与带教证据；“知名”不做没有数据的分数排名。</li></ul></div><div class="card"><h3>两版材料，共用一套真实证据</h3><p class="small"><b>WM 版：</b>动作条件潜变量预测 → 1/5/10 步误差 → 候选动作排序 → 配对闭环对照 → model exploitation 与失败案例。</p><p class="small"><b>机器人/VLA 版：</b>数据与动作接口 → 语言消融 → chunk 策略 → 推理延迟 → 用既有 PPO/MPC 解释控制与重规划。</p><p class="small"><b>邮箱/申请表可写：</b>“2027 年底毕业；预计 2026 年 12 月至 2027 年 3 月底可国内全职线下，亦可协商连续 6 个月的远程/混合科研实习。已具备 PPO/MPC 连续控制经验，正在完成动作条件 WM 可复现实验。”</p><p class="small muted">此页只规划和记录，不自动发送申请。无论文、无真机经历按事实写；成功率、训练步数和显存全部实测后补。</p></div></div>
+  <div class="card"><h3>投递跟踪 · 优先积累完整项目经历</h3><p class="small muted">以日常实习为主，寒假项目按实际接收条件考虑；不把转正机会作为必选。先问直属带教、可负责模块、数据/算力/真机、评测标准，再确认周期与远程。工程/评测岗位是否竞争较小没有可靠统计，优先级按职责和你的证据匹配。</p><textarea id="application-note" placeholder="岗位 | 必须满足的条件 | 已有证据 / 缺口 | 日常还是转正批次 | 周期 / 远程 | 带教和负责模块 | 状态 / 下一步"></textarea></div>
+ </section>
+
+ <section id="sources" class="section" role="tabpanel" aria-labelledby="tab-sources">
+  <div class="section-intro"><div><h2>证据有来源，结论有边界</h2><p class="muted small">查阅于 2026-10-12。岗位与框架文档会变化；面经无年份时明确标注。资源链接直接指向原页面。</p></div></div>
+  <div class="card"><h3>本次对原计划的修正</h3><ul class="small"><li>优先级已从 VLA 为主改为 WM 为主；实际分配按逐小时任务计算，包含刷题、面试和投递。</li><li>Push-T 可做视觉模仿学习练习，缺少原生语言与机械臂任务，主线改用 LIBERO；Meta-World 为门控替代。</li><li>ACT 官方参考约 2–6GB；SmolVLA 约 10–16GB（batch 8 / AdamW）。这是粗估，不能保证 RTX 2080 的实际峰值。DP 不再占主线工时。</li><li>LeRobot 0.6.1 + torch 2.10 / cu128 已于2026-10-12实机验证；使用现有 uv.lock，不重装、不盲升版本。真实数据训练与完整评测另行验收。</li><li>自建小型语言策略属于 language-conditioned policy 原型，不能凭两任务宣称完成通用预训练 VLA。</li><li>三周能产生求职证据，不能承诺达到论文型研究岗门槛；已加入 11 月继续迭代安排。</li></ul><div id="distribution" class="distribution"></div><div id="legend" class="legend"></div></div>
+  <div class="source-list" id="source-list"></div>
+ </section>
+ <footer class="footer"><span>计划版本 1.2 · 工单执行版 · 国内 2028 届 · 114 小时为人工投入预算，训练耗时以本机记录为准</span><span id="save-status" role="status">当前浏览器保存</span></footer>
+</main>
+</div><div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const CATS={wm:{name:'世界模型',color:'#0d625a'},vla:{name:'策略 / VLA',color:'#4365a3'},algo:{name:'算法编码',color:'#bb5527'},eval:{name:'实验评测',color:'#776298'},interview:{name:'面试复习',color:'#9a751c'},career:{name:'求职材料',color:'#527151'}};
+const REF={libero:['LIBERO 官方指南','https://huggingface.co/docs/lerobot/libero'],install:['LeRobot 安装','https://huggingface.co/docs/lerobot/installation'],act:['ACT 官方实现','https://huggingface.co/docs/lerobot/act'],hw:['训练硬件粗估','https://huggingface.co/docs/lerobot/main/hardware_guide'],planet:['PlaNet 论文','https://arxiv.org/abs/1811.04551'],dreamer:['DreamerV3 论文','https://arxiv.org/abs/2301.04104'],jepa:['V-JEPA 2 论文','https://arxiv.org/abs/2506.09985'],genie:['Genie 论文','https://arxiv.org/abs/2402.15391'],smol:['SmolVLA 论文','https://arxiv.org/abs/2506.01844'],sdpa:['PyTorch SDPA','https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention'],meta:['Meta-World 官方指南','https://huggingface.co/docs/lerobot/metaworld']};
+const P=[
+ [1,1,'两数之和','two-sum','哈希','Easy','一次遍历为何不重复使用同一位置'],[2,20,'有效的括号','valid-parentheses','栈','Easy','匹配次序、空栈和剩余括号'],[3,206,'反转链表','reverse-linked-list','链表','Easy','指针更新顺序、空链表与单节点'],[4,704,'二分查找','binary-search','二分','Easy','闭区间不变式和终止条件'],[5,21,'合并两个有序链表','merge-two-sorted-lists','链表','Easy','哨兵、剩余尾链表与空间复杂度'],[7,121,'买卖股票的最佳时机','best-time-to-buy-and-sell-stock','数组','Easy','扫描时维护的最小值与最优收益'],[8,3,'无重复字符的最长子串','longest-substring-without-repeating-characters','滑窗','Medium','窗口边界只前进、重复字符处理'],[9,15,'三数之和','3sum','双指针','Medium','排序后去重规则与 O(n²)'],[10,102,'二叉树的层序遍历','binary-tree-level-order-traversal','BFS','Medium','一层节点数与队列空间'],[11,104,'二叉树的最大深度','maximum-depth-of-binary-tree','DFS','Easy','递归终止与退化树空间'],[12,200,'岛屿数量','number-of-islands','图搜索','Medium','访问标记、防重复和越界'],[14,215,'数组中的第K个最大元素','kth-largest-element-in-an-array','堆 / Top-K','Medium','小根堆大小、重复值与复杂度'],[15,56,'合并区间','merge-intervals','排序','Medium','按左端点排序和闭区间相交'],[16,46,'全排列','permutations','回溯','Medium','选择/撤销、结果深拷贝'],[17,70,'爬楼梯','climbing-stairs','DP','Easy','状态与递推、边界 n=1/2'],[18,198,'打家劫舍','house-robber','DP','Medium','选/不选状态与空间优化']
+];
+function T(c,title,work,accept,refs=[]){return {c,title,work,accept,refs}}
+function A(day){const p=P.find(p=>p[0]===day);return T('algo',p?`LeetCode ${p[1]} · ${p[2]}`:`限时模拟 ${day===19?'①':'②'} + 错题复盘`,p?`按 10/20/20/10 分钟执行。主题：${p[4]}；复刷到期旧题。新题卡住 20 分钟后读题解并关页重写。`:`从已学题抽取一道，30 分钟无资料编码；再讲复杂度、边界与改进。优先 ${day===19?'三数之和 / 岛屿数量':'滑窗 / Top-K'}。`,'能从空白写出、运行边界样例、解释时间和空间复杂度；看题解完成登记为“辅助完成”。',[])}
+const DAYS=[
+ {title:'资源门控与研究问题',tasks:[A(1),T('career','对照 5 份 JD，确定 WM 岗画像','读岗位页，登记毕业时间、实习期限、远程、课题、论文要求和职责。','岗位表至少 5 行；每条要求可回链，远程未知明确标记。'),T('vla','建立独立 WSL2 / uv 环境','按启动卡安装；不修改 Isaac Lab。检查 CUDA 矩阵运算、视频解码和 CLI。','版本清单、CUDA 输出、解码成功样例；安装超时进入故障记录。',['install']),T('eval','LIBERO 环境 smoke test','一个环境 reset/step/render；记录机器人动作维度、图像与控制步长。','现有报告确认30步、7维动作、双相机和视频解码；记录实际CPU渲染器与总耗时，不把CUDA训练显存当渲染显存。',['libero']),T('wm','写可证伪研究假设','定义动作条件 WM 是否提升候选排序；先定义对照和失败判据。','一页问题：输入、输出、假设、指标、最小对照、算力上限。'),T('eval','固定数据、版本和评测协议','选数据 repo/revision，冻结测试起始条件；建 configs、src、scripts、reports。','配置含 seed、revision、相机和环境版本；测试数据不可用于调参。',['libero'])]},
+ {title:'数据与表征准备',tasks:[A(2),T('vla','审计一条完整示教 episode','检查图像、时间戳、state/action、语言、done；画动作曲线。','数据样本页 + 动作坐标系与夹爪含义，图像动作对齐。',['libero']),T('vla','选择两项语言可辨任务','优先场景重叠且指令改变目标；映射任务ID和数据episode，列最少成功示教。','任务卡两张 + 场景/语言混杂风险；最多 50 条/任务起步。',['libero']),T('eval','实现 episode 级数据切分','固定训练/验证/测试清单；训练集统计归一化。','清单无交集，窗口不跨 episode；测试任务标记与训练任务区分。'),T('wm','冻结编码器并缓存特征','用一个小型预训练视觉编码器；语言单独缓存，统一图像处理。','特征与episode/frame索引对应；缓存不含跨分区统计。'),T('wm','实现两个简单预测参考','复制当前 z 与线性动作条件回归；统一一步 MSE 计算。','独立验证集误差表，包含 latent 和机器人 state；单步索引核对。')]},
+ {title:'小型策略基线',tasks:[A(3),T('vla','实现 BC 单步动作头','视觉、state → 小 MLP，先不加复杂 action head；动作按训练集统计输出。','训练循环可保存/恢复；预测维度与环境一致。'),T('vla','小样本拟合与接口核对','先拟合 1–2 条episode；确认梯度、反归一化、动作裁剪。','loss可下降，动作波形对齐；不把训练集拟合当成功率。'),T('vla','训练基线，记录资源','短训练跑通验证与checkpoint；根据吞吐安排后台训练。','记录 steps、wall time、显存、样本数和配置；checkpoint可加载。'),T('wm','写残差 MLP 动力学模块','输入 z、state、a，预测 Δz、Δstate；先单步不加 GRU。','张量形状、有限值、前向/反向可运行；固定 encoder。'),T('wm','检查转移数据对齐','取 t 的动作与 t+1 观测，处理末帧、action hold 和 padding。','可视化 5 组转移，独立确认动作引起的方向变化。')]},
+ {title:'WM 一步预测与复习',tasks:[A(4),T('vla','跑 BC 的真实闭环验证','单环境 10 条固定起始条件，保存成功/失败视频。','成功分子/分母 + 每条轨迹，失败类别至少两项。'),T('eval','排查最常见控制接口问题','核对 delta/absolute、夹爪正负、时间步、相机处理与归一化。','一份输入输出契约；修复前后相同seed对照。'),T('wm','搭建误差统计工具','按 episode、预测步长与状态变化分层统计，而非只看均值。','验证表包含静态/运动阶段；复制基准可重现。'),T('wm','训练动作条件 MLP 第一版','归一化 latent/state 损失，记录验证误差和资源。','未跨分区；保存预测曲线与checkpoint。'),T('interview','MHA 复习① · 张量与 mask','用旧实现复习 QKV/head，重写核心 attention、causal/padding mask。','无 mask 和 causal 两个样例形状正确，解释 O(T²d)。',['sdpa'])]},
+ {title:'WM 验证与 ACT smoke',tasks:[A(5),T('wm','检查残差预测与损失尺度','比较直接预测/残差，检查不同量纲；只在验证集调整权重。','写明选型与权重，预测不被单一高方差维度支配。'),T('wm','训练与验证一步模型','完成可负担训练，保留 best/last 与随机种子。','验证误差相对复制和线性基准报告；无预设改善幅度。'),T('wm','无动作消融预检','相同参数预算训练无动作模型，或同预算输入置零。','区分重训消融和仅推理置零诊断；保持其余条件一致。'),T('vla','ACT 200-step 工程验证','用选定的数据子集运行 ACT 短训练；检查loss、保存加载与输出。','记录参数/显存；超出预算停止，ACT完整训练不为主线条件。',['act','hw']),T('interview','MHA 复习② · 与 SDPA 对齐','dropout=0，对齐前向与输入梯度；复习残差和LayerNorm。','CPU数值比较通过，能说清SDPA布尔mask语义。',['sdpa'])]},
+ {title:'第一轮门槛复盘',tasks:[T('eval','Gate 1 · 数据与闭环是否站住','检查环境、基线、切分和动作接口；给每条失败写证据。','通过继续两任务；未通过收缩一个任务，语言结论暂缓。'),T('interview','复习既有 PPO/MPC，只补与 WM 的连接','复述 PPO loss / GAE 与 MPC；说明模型误差如何损害规划。','10分钟录音解释自己的既有实验与本项目差别。')]},
+ {title:'语言策略与多步预测',tasks:[A(7),T('vla','语言 + action chunk 动作头','加冻结文本特征；动作头输出 5 步 chunk，基线只执行首步。','语言/action horizon 配置可控；padding不参与loss。'),T('vla','短训练语言条件策略','不增加大模型；以验证集选checkpoint，单环境真实rollout。','两任务可运行；记录语言字段和场景混杂限制。'),T('wm','实现 1/5/10 步递推评测','用真实未来动作作为输入，递推使用预测 z/state。','teacher-forced 与 open-loop 明确分开，步长误差曲线。'),T('wm','检查递推漂移和接触阶段','对失败episode绘真实/预测状态曲线；找失真开始点。','至少两个有解释的失败案例；不把latent误差等同物理精度。'),T('wm','读 PlaNet 的规划与潜变量机制','只精读 latent dynamics、planning、multi-step 部分。','画出结构，解释自身MLP省略了哪些机制。',['planet'])]},
+ {title:'失败数据与动作消融',tasks:[A(8),T('vla','语言有效性预检','相同场景分别正确/空/错误指令；不要让task ID绕过语言。','轨迹差异 + 成功统计；无影响时诚实标为未证明语言依赖。'),T('eval','收集小扰动策略 rollout','用基线和小扰动动作收集成功/失败；记录真实环境标签。','起步约 20–40 条/任务，数量按耗时收缩；测试起始状态排除。'),T('wm','混合示教与策略轨迹','为WM和评分头建episode分区；失败比例和标签分布登记。','训练/验证有正负标签；不将episode末尾自动当成功。'),T('wm','在混合数据上更新 MLP','比较示教-only 与混合数据验证表现，保存两份配置。','误差按成功/失败拆开，数据预算与来源清楚。'),T('wm','动作置零/打乱诊断','验证集保持obs相同改变动作输入，检查敏感性和误差变化。','报告动作条件是否有效；验证策略轨迹覆盖不足的问题。')]},
+ {title:'时间记忆与局部可观测',tasks:[A(9),T('wm','实现短历史 GRU 对照','用最近3–5步特征/state/action；总参数和训练预算记录。','隐藏状态在episode边界清零，未来观测不进输入。'),T('wm','等预算训练 GRU 与 MLP','固定数据、encoder和优化预算；先一seed探索。','可比较记录，新增计算成本单独写。'),T('wm','比较多步 rollout 误差','用相同验证episode测1/5/10步，检查接触及遮挡。','模型间相同起点与动作序列；图表按seed/任务分组。'),T('wm','排查表征与静态捷径','测特征方差、变化敏感性和机器人state误差。','解释是否只是背景预测；encoder选择不足给出证据。'),T('interview','RSSM / posterior vs prior','复习随机潜变量、重构/KL、序列记忆与partial observability。','画RSSM数据流，能解释项目没有实现完整RSSM。',['planet','dreamer'])]},
+ {title:'多步目标与前沿阅读',tasks:[A(10),T('wm','加入短多步损失','主线只加5步预测目标；检查mask和梯度路径。','单步/多步objective写明，不让测试指标参与调参。'),T('wm','验证多步训练收益与代价','保留单步基准，比较递推误差、训练时间和显存。','改善或退化均记录；根据验证集锁主模型。'),T('wm','读 V-JEPA 2-AC 的训练与规划','关注冻结表征、动作条件预测、目标特征与控制连接。','一页论文卡：输入/目标/数据/规划/局限。',['jepa']),T('wm','把论文主张转为自己的可测问题','区分目标latent距离、学习评分和特权状态；选一个成本函数。','明确推理可用信息，禁止读取真实未来状态。'),T('eval','冻结后续实验配置','根据训练耗时裁剪扩展，确定主对照与停止规则。','至少：无WM、WM、无动作、无动态评分；参数锁定。')]},
+ {title:'预测如何变成评分',tasks:[A(11),T('wm','实现状态评分 V 与动作评分 Q','用真实逐步 success 训练 V，给 Q 加候选动作 chunk；相同 episode 池与更新预算。','评分目标和负样本来源明确；不只用成功示教。'),T('wm','处理标签失衡与终止语义','V 用当前 success，Q 用 H 步后 success；核对终止 mask，不用终局回填或 done 替代。','标签说明页、分布图；训练与验证episode不重叠。'),T('wm','验证评分校准与泛化','看排序准确性、正负预测分布和任务分层。','基线常数评分对照；没有可信评分则推迟规划。'),T('wm','离线候选排序验证','与真实短rollout回报/成功核对排序，oracle只作诊断。','排序相关性与失效样本；不能替代闭环成功率。'),T('interview','Flow Matching / Diffusion 基础','解释噪声到动作的路径、向量场训练目标与采样成本。','写出flow matching基本目标；区分与回归action head。',['smol'])]},
+ {title:'短时规划与投递材料',tasks:[A(12),T('wm','实现候选动作重规划','原策略+3小扰动候选，WM展开5步，评分后只执行首步。','K/H可配，动作裁剪一致，基线候选必保留。'),T('wm','模型异常与分布外回退','NaN/异常预测回退原策略；避免大幅搜索出数据支持范围。','故障注入能回退，记录回退次数和原因。'),T('eval','测端到端 latency 与显存','warm-up、CUDA同步，包含编码/候选/评分；单环境。','p50/p95、峰值、每控制步时间；允许慢但必须报告。'),T('vla','SmolVLA 工程阅读 / 门控推理','读preprocessor、action expert、chunk与async；主线通过才试batch1推理。','一页结构/接口卡；下载/显存超预算则结束，不启动LoRA。',['smol','hw']),T('career','写 WM 简历首稿和1页摘要','用已完成数据与图，不写预测成功率；准备时长/远程询问。','项目条目包含自己的实现、实测证据与限制。')]},
+ {title:'第二轮门槛与首批申请',tasks:[T('eval','Gate 2 · 预测和评分是否可用','检查对照、动作依赖、递推误差和正负样本；决定规划继续或收缩。','门槛结论与失败原因；扩展不挤占评测。'),T('career','准备首批 3–5 个定向申请','挑机器人WM/模型实验或高校团队；核实6月远程，附真实图表。','材料和候选清单完成；由本人投递，记录日期及回复。')]},
+ {title:'闭环联合与诊断',tasks:[A(14),T('wm','把 planner 接入闭环','短步执行再观测，统一reset/seed；记录候选和模型轨迹。','无WM/WM同一入口，轨迹能复现。'),T('eval','跑配对 pilot 评测','两任务各5个相同验证起始条件；pilot 不读取最终测试池，修改后再冻结最终配置。','分子/分母与视频；需要调参则改用单独验证起始条件。'),T('wm','定位 model exploitation','比预测评分与真实结果；观察候选是否脱离训练动作范围。','至少一份预测-真实偏差分析；分类为模型/评分/策略问题。'),T('wm','落实失败后的最小交付','评分坏则保留预测实验和失败规划；基线坏先修接口。','最终研究范围写清，不通过追加大模型掩盖失败。'),T('interview','视频世界模型架构补课','读Genie tokenizer/latent action/动力学，区分生成视频与规划latent。','10分钟比较三种WM；不宣称大规模训练经历。',['genie','jepa'])]},
+ {title:'核心消融评测',tasks:[A(15),T('eval','评测无 WM 策略基线','固定主测试初始条件，两任务各10条，四臂共80；先各5条为40，预算不足报告实际数量。','原始episode CSV，成功定义和终止条件冻结。'),T('eval','评测 WM 重规划','使用同一组初始条件、相同行为预算与最大步数。','成功数/分母、每episode时间、候选记录。'),T('eval','评测无动作 WM','重训或已保留的无动作模型，其余pipeline一致。','明确动作条件贡献及训练预算。'),T('eval','评测直接动作评分 Q（无动态展开）','同候选与动作执行预算比较直接 Q 和 WM+V，报告标签目标、参数与计算量差异。','同seed paired记录，评分与动态贡献分开。'),T('wm','复查最严重的预测失效','整理接触、遮挡、分布漂移与长递推失败。','两个失败视频 + 预测状态曲线 + 具体原因。')]},
+ {title:'预算与时域消融',tasks:[A(16),T('eval','H=1 / H=5 预测时域对照','相同候选数，记录成功与延迟；只做窄对照。','时域拉长是否误差放大有数据。'),T('eval','K=1 / K=4 候选预算对照','不改变数据、评分和任务，分析性能/时间。','增加计算是否实际带来收益，原始记录完整。'),T('wm','补充主模型 seed 稳定性','资源允许再训练seed2/3；若超时只报单seed限制。','训练seed与评测episode数分开，不把重复rollout冒充重训。'),T('wm','不确定性扩展或稳定性复核','只在核心通过时试两个bootstrap MLP；否则分析已有误差分布。','ensemble成本单独报；与真实误差相关性，不凭方差当安全保证。'),T('interview','PyTorch 训练循环手写复习','从空白写DataLoader、优化、AMP、checkpoint与恢复。','小数据真实训练/恢复；梯度、train/eval与no_grad解释清楚。')]},
+ {title:'受控 OOD 与语言测试',tasks:[A(17),T('eval','起始状态变化 OOD','仅在环境支持范围选未用于训练的合法起始条件。','OOD定义与ID差别明确；不随意改物理使任务无解。'),T('eval','语言指令变化测试','原句/改写/错误目标分别测，同场景保持对象一致。','同义改写与未见任务分开，不能混称泛化。'),T('eval','语言打乱 / 去除消融','相同起始状态、同参数策略；记录语言改动方式。','若无差异，缩小VLA表述；解释场景捷径。'),T('eval','统一资源指标与运行日志','导出steps、VRAM、延迟、回退率和总时间。','每项配置能定位，含硬件、软件和数据revision。'),T('career','更新第二批定向材料','将实测中期结果附到研究团队/教授背景机器人公司申请。','至少3份按课题定制的一页摘要，无泛泛投递文案。')]},
+ {title:'统计与研究结论',tasks:[A(18),T('wm','预测误差与成功率关系','检查误差低是否带来更好排序/控制；按失败类型分组。','相关性与因果对照分开，报告反例。'),T('eval','计算区间与配对差异','成功率Wilson区间；同起点策略差异配对bootstrap。','脚本输出原始分子/分母与区间；样本小不过度解释。'),T('eval','填完整消融与资源表','主结果、OOD、语言、预算和资源分开。','无缺失值伪装成0；未运行项明确标记。'),T('wm','写正/负结果讨论','分析model bias、评分失败、数据覆盖和短期规划边界。','能说清什么被证实、什么未知，下一步可证伪。'),T('career','完成技术报告初稿','问题→方法→数据→协议→结果→失败→限制。','4–6页等效Markdown报告，数据和配置有链接。')]},
+ {title:'可复现与项目模拟面试',tasks:[A(19),T('eval','从新终端重跑最小复现','用锁定环境加载checkpoint、跑一个eval，核对日志。','无需手工改变量的一条命令；缺失文件能明确报错。'),T('eval','整理公开产物和两段视频','移除tokens/私密路径/缓存；数据版权与出处按事实写。','目录可导航，训练/评测命令和资源记录完整。'),T('career','简历 WM 版与机器人版定稿','实测数字附来源；区分独立写的模块与调用框架。','60秒介绍 + 3条真实贡献，学历与可实习时间准确。'),T('interview','模拟项目深挖','连续追问数据切分、no-action、评分标签、误差、时延和失败。','录音15分钟，标出三处含糊表达并改写。'),T('wm','论文比较与改进提案','把MLP/GRU与PlaNet/Dreamer/V-JEPA结构对照，提出一个小假设。','1页图 + 独立实验提案，清楚区别于完整复现。',['planet','dreamer','jepa'])]},
+ {title:'轻量复盘与研究表达',tasks:[T('career','整理申请与远程确认反馈','更新机构/导师、期限、带教、算力和下次跟进。','每条申请有下一步；至少6个月岗位远程状态准确。'),T('interview','五分钟研究讲解彩排','面向WM导师，讲问题、实验、失败与下一步，避免模型名堆砌。','5分钟无稿讲完，能回答为何不用真实视频生成器。')]},
+ {title:'最终验收与持续投递',tasks:[A(21),T('career','完成下一批定向投递材料','优先机器人WM、相关高校团队和教授背景初创；逐岗核对条件。','3–5份材料ready；本人申请后记录实际提交。'),T('career','准备 WM 导师沟通材料','1页研究摘要、5分钟视频、代码链接、远程6个月安排。','可直接用于邮件/面试的完整资料，不虚写远程已被接受。'),T('eval','Gate 3 · 按交付清单验收','配置、锁定环境、结果、失败视频、限制、复现命令逐项检查。','已运行/未运行边界完整；不足形成11月优先事项。'),T('interview','MHA 复习③ · 限时回忆','30分钟复写核心，再检验形状、mask、梯度与LayerNorm位置。','与SDPA对齐，能说明自己的实现假设。',['sdpa']),T('wm','制定11月最小研究迭代','优先补seed/episode与短历史，再讨论随机潜变量和不确定性。','四周计划每周一个可评估假设，不先承诺成绩。')]}
+];
+const TIMES=[9,10,11,13,14,15];
+DAYS.forEach((d,i)=>d.tasks.forEach((t,j)=>{t.id=`d${i+1}-h${j+1}`;t.hour=TIMES[j];t.day=i+1}));
+const CONTRACTS = {
+ "d1-h1": {
+  "depends": "无；已有Python基础。",
+  "steps": [
+   "10min：写函数签名与边界契约：整数数组长度2–10⁴；恰有一组解；返回两个不同索引，手算两个样例。",
+   "20min：不看资料实现；连续卡住20min即查题解，记录具体卡点。",
+   "20min：关闭题解从空白重写并运行边界：[2,7,11,15]→[0,1]、[3,3]→[0,1]及负数。",
+   "10min：口述哈希一次遍历O(n)时间/O(n)空间，先查再存避免复用；复刷一个到期旧题或补失败样例。"
+  ],
+  "outputs": [
+   "interview/leetcode/001_two_sum.py：实现和可运行边界样例。",
+   "reports/interview-log.md：独立/辅助完成、耗时、错误原因与次日复刷日期。"
+  ],
+  "checks": [
+   "给定边界样例全部通过；能从空白说明核心状态，不以提交次数验收。",
+   "哈希一次遍历O(n)时间/O(n)空间，先查再存避免复用。",
+   "查过题解必须登记辅助完成，下一次无资料重写后才能改为独立。"
+  ],
+  "exit": "60min硬停止；通过则进入当天主项目；未通过保留一个最小失败样例和次日10min复刷，不挤占项目时间。"
+ },
+ "d2-h1": {
+  "depends": "d1-h1 的编码记录；不要求上一题独立通过。",
+  "steps": [
+   "10min：写函数签名与边界契约：只含()[]{}，长度0–10⁴；空串约定有效，手算两个样例。",
+   "20min：不看资料实现；连续卡住20min即查题解，记录具体卡点。",
+   "20min：关闭题解从空白重写并运行边界：空串、()[]{}、([)]、]及未闭合(。",
+   "10min：口述栈O(n)时间/O(n)空间，说明遇到闭括号的匹配契约；复刷一个到期旧题或补失败样例。"
+  ],
+  "outputs": [
+   "interview/leetcode/020_valid_parentheses.py：实现和可运行边界样例。",
+   "reports/interview-log.md：独立/辅助完成、耗时、错误原因与次日复刷日期。"
+  ],
+  "checks": [
+   "给定边界样例全部通过；能从空白说明核心状态，不以提交次数验收。",
+   "栈O(n)时间/O(n)空间，说明遇到闭括号的匹配契约。",
+   "查过题解必须登记辅助完成，下一次无资料重写后才能改为独立。"
+  ],
+  "exit": "60min硬停止；通过则进入当天主项目；未通过保留一个最小失败样例和次日10min复刷，不挤占项目时间。"
+ },
+ "d3-h1": {
+  "depends": "d2-h1 的编码记录；不要求上一题独立通过。",
+  "steps": [
+   "10min：写函数签名与边界契约：单链表0–5000节点；原地改next，返回新头，手算两个样例。",
+   "20min：不看资料实现；连续卡住20min即查题解，记录具体卡点。",
+   "20min：关闭题解从空白重写并运行边界：空表、单节点、1→2→3；检查逆序后无环。",
+   "10min：口述迭代O(n)时间/O(1)额外空间，解释保存next再改指针；复刷一个到期旧题或补失败样例。"
+  ],
+  "outputs": [
+   "interview/leetcode/206_reverse_linked_list.py：实现和可运行边界样例。",
+   "reports/interview-log.md：独立/辅助完成、耗时、错误原因与次日复刷日期。"
+  ],
+  "checks": [
+   "给定边界样例全部通过；能从空白说明核心状态，不以提交次数验收。",
+   "迭代O(n)时间/O(1)额外空间，解释保存next再改指针。",
+   "查过题解必须登记辅助完成，下一次无资料重写后才能改为独立。"
+  ],
+  "exit": "60min硬停止；通过则进入当天主项目；未通过保留一个最小失败样例和次日10min复刷，不挤占项目时间。"
+ },
+ "d4-h1": {
+  "depends": "d3-h1 的编码记录；不要求上一题独立通过。",
+  "steps": [
+   "10min：写函数签名与边界契约：升序唯一整数数组0–10⁴项；不存在返回-1，手算两个样例。",
+   "20min：不看资料实现；连续卡住20min即查题解，记录具体卡点。",
+   "20min：关闭题解从空白重写并运行边界：空数组、单元素、首尾命中、区间外目标。",
+   "10min：口述闭区间二分O(log n)时间/O(1)空间；写出循环不变式；复刷一个到期旧题或补失败样例。"
+  ],
+  "outputs": [
+   "interview/leetcode/704_binary_search.py：实现和可运行边界样例。",
+   "reports/interview-log.md：独立/辅助完成、耗时、错误原因与次日复刷日期。"
+  ],
+  "checks": [
+   "给定边界样例全部通过；能从空白说明核心状态，不以提交次数验收。",
+   "闭区间二分O(log n)时间/O(1)空间；写出循环不变式。",
+   "查过题解必须登记辅助完成，下一次无资料重写后才能改为独立。"
+  ],
+  "exit": "60min硬停止；通过则进入当天主项目；未通过保留一个最小失败样例和次日10min复刷，不挤占项目时间。"
+ },
+ "d5-h1": {
+  "depends": "d4-h1 的编码记录；不要求上一题独立通过。",
+  "steps": [
+   "10min：写函数签名与边界契约：两个非降序链表各0–50节点；允许重复；复用节点，手算两个样例。",
+   "20min：不看资料实现；连续卡住20min即查题解，记录具体卡点。",
+   "20min：关闭题解从空白重写并运行边界：双空、单空、相等值和交错序列。",
+   "10min：口述O(m+n)时间/O(1)额外空间，解释dummy节点及尾部拼接；复刷一个到期旧题或补失败样例。"
+  ],
+  "outputs": [
+   "interview/leetcode/021_merge_sorted_lists.py：实现和可运行边界样例。",
+   "reports/interview-log.md：独立/辅助完成、耗时、错误原因与次日复刷日期。"
+  ],
+  "checks": [
+   "给定边界样例全部通过；能从空白说明核心状态，不以提交次数验收。",
+   "O(m+n)时间/O(1)额外空间，解释dummy节点及尾部拼接。",
+   "查过题解必须登记辅助完成，下一次无资料重写后才能改为独立。"
+  ],
+  "exit": "60min硬停止；通过则进入当天主项目；未通过保留一个最小失败样例和次日10min复刷，不挤占项目时间。"
+ },
+ "d7-h1": {
+  "depends": "d5-h1 的编码记录；不要求上一题独立通过。",
+  "steps": [
+   "10min：写函数签名与边界契约：价格数组长度1–10⁵，价格非负；只允许先买后卖一次，手算两个样例。",
+   "20min：不看资料实现；连续卡住20min即查题解，记录具体卡点。",
+   "20min：关闭题解从空白重写并运行边界：单日、持续下降、[7,1,5,3,6,4]→5。",
+   "10min：口述O(n)时间/O(1)空间；维护当前最小价格和历史最大利润；复刷一个到期旧题或补失败样例。"
+  ],
+  "outputs": [
+   "interview/leetcode/121_best_time_stock.py：实现和可运行边界样例。",
+   "reports/interview-log.md：独立/辅助完成、耗时、错误原因与次日复刷日期。"
+  ],
+  "checks": [
+   "给定边界样例全部通过；能从空白说明核心状态，不以提交次数验收。",
+   "O(n)时间/O(1)空间；维护当前最小价格和历史最大利润。",
+   "查过题解必须登记辅助完成，下一次无资料重写后才能改为独立。"
+  ],
+  "exit": "60min硬停止；通过则进入当天主项目；未通过保留一个最小失败样例和次日10min复刷，不挤占项目时间。"
+ },
+ "d1-h2": {
+  "depends": "岗位页中已收集的招聘原文及个人实习条件；不依赖环境。",
+  "steps": [
+   "10min：从岗位表选择5条：机器人WM2条、VLA/算法工程2条、高校或研究团队1条。",
+   "25min：逐条提取职责、Python/PyTorch、数据/仿真、研究及实习时长要求，保留出处和查看日期。",
+   "15min：给每条要求映射本计划任务ID与可展示证据，区分硬条件与偏好。",
+   "10min：核对2028届、12月—3月线下及6个月远程条件，未知项记待确认。"
+  ],
+  "outputs": [
+   "reports/job-fit.csv：5行岗位及要求、来源、硬条件、证据任务ID、可实习时长状态。"
+  ],
+  "checks": [
+   "至少5条有原文出处和查看日期；已过期岗位仅标技能参考。",
+   "远程未知不能填可远程；毕业届别及实习时长冲突有标记。",
+   "至少3项共同能力映射具体产物，不能只写学习某模型。"
+  ],
+  "exit": "5行完成即退出；网页失效时用已有岗位摘录并标待核实，60min不扩展新公司搜索。"
+ },
+ "d1-h3": {
+  "depends": "已完成安装：WSL Ubuntu24.04与项目uv.lock；项目入口E:/Research/Job/start-wm-lab.ps1。",
+  "steps": [
+   "10min：阅读README与已保存安装验证报告，定位WSL虚拟环境及E盘项目。",
+   "15min：归档已保存的新终端启动/CUDA报告，核对RTX2080及Torch2.10cu128；仅发现证据缺失时重跑对应检查。",
+   "20min：核对已记录FP16、精简ACT10步优化及checkpoint保存/加载证据；必要时仅重跑失败项。",
+   "15min：核对已归档CLI、锁文件与解码报告，阅读已生成reports/environment-acceptance.md；该任务已完成，无需在D1重新耗一小时安装。"
+  ],
+  "outputs": [
+   "reports/environment-acceptance.md：已生成的版本、入口、检查范围与证据索引；实际报告 outputs/smoke/training_check.json。",
+   "uv.lock、scripts/job-env.sh、scripts/run.sh、scripts/verify.sh：已存在的锁定环境与启动/验证入口。"
+  ],
+  "checks": [
+   "CUDA可用且有限值反向传播通过；FP16结果有记录。",
+   "ACT随机数据优化与加载通过；明确实际数据200-step仍待d5-h5。",
+   "训练工具CLI和视频解码可运行；IsaacLab未修改。"
+  ],
+  "exit": "此环境验收已完成，可凭已有记录勾选；若新终端复现失败，只排查入口/路径最多20min，保留报错，暂停依赖训练任务。"
+ },
+ "d1-h4": {
+  "depends": "d1-h3 的可用入口；已完成LIBERO30步双相机、视频与LeRobot wrapper验证。",
+  "steps": [
+   "10min：查看现有LIBERO验证报告，核对任务、seed、7维动作及EGL llvmpipe CPU渲染。",
+   "20min：归档现有reset/30步日志与双相机帧，核对动作、seed和图像；仅证据缺失时重跑最窄检查。",
+   "15min：核对保存帧、视频可解码和现有报告总耗时35.1秒；这不是稳态每步时延，不延长到10秒视频作为门槛。",
+   "15min：核对已生成reports/libero-interface.md；控制频率是配置、35.1秒是含初始化的总耗时，稳态每步时延留D12单独测。该验收已完成。"
+  ],
+  "outputs": [
+   "reports/libero-interface.md：已生成的接口、渲染器、检查范围及证据索引。",
+   "outputs/smoke/libero_check.json、libero_agentview.png、libero_wrist.png、libero_preview.mp4：已生成的30步验证产物。"
+  ],
+  "checks": [
+   "reset和30次step完成，状态/动作无NaN；双相机非全黑。",
+   "视频能由TorchCodec读取；记录实际帧数，不预设10秒。",
+   "明确CPU渲染、GPU训练；仅在实测存在时记录GPU峰值，不虚构占用。"
+  ],
+  "exit": "已有验证满足本任务，可勾选；若重跑渲染失败，20min后停止排查并附完整错误，沿用已验证CPU离屏配置，禁止安装WSL原生NVIDIA驱动。"
+ },
+ "d1-h5": {
+  "depends": "d1-h2 能力要求；d1-h4 控制与观察契约。",
+  "steps": [
+   "15min：写研究输入z/state/action及输出未来z/state，区分预测与闭环决策。",
+   "20min：列无WM、动作条件WM、无动作WM、仅评分四种对照，固定共同预算。",
+   "15min：定义预测误差、配对成功数、延迟指标及负结果判据。",
+   "10min：限定两任务、小模型、单环境；标出评分无效时停止规划的路径。"
+  ],
+  "outputs": [
+   "reports/research-question.md：一页假设、对照、指标、推理可用信息与预算。"
+  ],
+  "checks": [
+   "假设可被“误差下降但闭环不提高”否定，未预写成功率。",
+   "评分标签与候选排序为待验证部分；不假定WM自动具备评分能力。",
+   "显存软上限约6GB及单任务回退路径写明，精简模型可运行。"
+  ],
+  "exit": "一页能解释研究问题和否证证据即退出；60min仍未定评分目标先标待Gate2，不阻塞预测主线。"
+ },
+ "d1-h6": {
+  "depends": "d1-h4 接口、d1-h5 研究范围；官方LIBERO/LeRobot数据文档。",
+  "steps": [
+   "20min：选一个官方示教数据来源，记录repo、不可变revision、格式和下载估算，不默认任意LIBERO格式可直接读。",
+   "15min：建立configs/src/scripts/reports目录及数据来源清单；先拉元数据或一条episode。",
+   "15min：定义episode切分与独立仿真验证/测试初始池；D14 pilot仅用验证池，测试池固定两任务各10个init（预算紧时先5个）。",
+   "10min：写seed、单env128px、最大步数；最终核心4臂×2任务×10测试init=80 episode，先5个为40；最终评测周新增闭环cap160。"
+  ],
+  "outputs": [
+   "configs/protocol.yaml：软件/数据revision、seed、观察与动作字段、终止规则。",
+   "reports/data-source.md：来源、格式、许可及数据/缓存位置。"
+  ],
+  "checks": [
+   "repo与revision可定位，缺少字段明确待补。",
+   "验证与最终测试初始条件清单分开；示教episode测试分区不等同闭环测试。",
+   "下载/适配预计超时有一episode回退，禁止随意拼接来源。",
+   "核心4臂优先，optional超时标未运行；验证pilot池与测试init池无交集；全评测周闭环cap160。"
+  ],
+  "exit": "协议草案及一条可访问episode元数据完成即退出；下载20min无进展停止大下载，下一任务仅审计官方样例并记录真实数据未就绪。"
+ },
+ "d2-h2": {
+  "depends": "d1-h6 选定示教数据及schema；d1-h4 动作契约。",
+  "steps": [
+   "15min：读取一条完整episode，打印逐字段shape/dtype及时间/索引范围。",
+   "20min：抽首/中/末帧与对应动作，绘7维动作/state时间曲线。",
+   "15min：核对t动作对应t→t+1、夹爪符号、delta/absolute与终止字段。",
+   "10min：输出审计卡，未知控制语义回查封装代码并标未确认。"
+  ],
+  "outputs": [
+   "scripts/audit_episode.py：单episode字段、对齐及有限值检查。",
+   "reports/data-audit.md与outputs/data-audit/：样本表、3帧和动作曲线。"
+  ],
+  "checks": [
+   "图像与动作索引对应；帧数差异/最后动作去向有明确处理。",
+   "shape、时间间隔与7维动作含义逐项写清，无法确认不推测。",
+   "无NaN且夹爪/连续控制统计分开。"
+  ],
+  "exit": "一条episode全字段审计完成即退出；格式适配超过30min只做读取+schema记录，暂停下游窗口训练而非用随机数据代替。"
+ },
+ "d2-h3": {
+  "depends": "d2-h2 数据字段及任务语言；d1-h5 双任务范围。",
+  "steps": [
+   "15min：筛选两项场景尽量重叠但语言改变目标的任务，核对实际对象与指令。",
+   "20min：建立任务ID→BDDL→语言→episode清单映射，初始最多50条/任务。",
+   "15min：统计成功示教数量和场景差异，列task ID/背景泄漏风险。",
+   "10min：定义不足时收缩一个任务的门槛，语言结论相应取消。"
+  ],
+  "outputs": [
+   "configs/tasks.yaml：两任务映射和采样上限。",
+   "reports/task-cards.md：任务成功定义、语言区别、示教数量与混杂风险。"
+  ],
+  "checks": [
+   "任务文件及episode真实存在；语言来自原始字段或明确手工映射。",
+   "不同任务不能仅靠不同背景声称语言控制；task ID不进入策略输入。",
+   "每任务至少能读3条示教供小样本闭环，数量不足有单任务方案。"
+  ],
+  "exit": "两张任务卡完成即退出；60min内找不到场景可比较任务则仍做两任务但标语言证据不足，禁止宣称语言泛化。"
+ },
+ "d2-h4": {
+  "depends": "d2-h3 episode清单；d2-h2 t→t+1规则。",
+  "steps": [
+   "15min：按episode ID固定划分，初始70/15/15且每任务至少1验证/测试episode；不足10条时用明确小样本计数。",
+   "20min：输出分区清单并实现不跨episode的单步/5步窗口索引。",
+   "15min：仅训练分区计算state/action均值标准差，零方差维度加eps。",
+   "10min：运行交集、边界及统计来源断言。"
+  ],
+  "outputs": [
+   "data/manifests/splits.json：任务分层episode ID与分区。",
+   "src/data_windows.py及data/manifests/train_stats.json：窗口规则、训练统计。"
+  ],
+  "checks": [
+   "train/val/test episode交集为空；窗口末端无越界，无跨episode。",
+   "动作和state统计只来自train，常量维度归一化有限。",
+   "随机seed与具体分区ID固定；测试分区不用于选择模型。"
+  ],
+  "exit": "断言通过即退出；小样本不足保留至少1验证episode并注明无独立示教测试，不伪造三分区，下游主评测仍用冻结仿真测试。"
+ },
+ "d2-h5": {
+  "depends": "d2-h4 split与索引；d1-h3 GPU工具链。",
+  "steps": [
+   "15min：选冻结ResNet18视觉特征和冻结小型文本编码器，固定weights/revision及图像变换。",
+   "20min：先缓存2条train+1条val episode，单相机128/224输入按编码器要求；文本按唯一指令缓存。",
+   "15min：核对eval/no_grad、视觉维度及frame索引；记录秒/帧与磁盘预算。",
+   "10min：扩展缓存后台命令并写元数据，超过6GB显存改batch1。"
+  ],
+  "outputs": [
+   "src/encode_features.py：冻结视觉/语言编码和缓存命令。",
+   "data/features/与configs/encoder.yaml：分区episode-frame索引、权重revision与预处理。"
+  ],
+  "checks": [
+   "同一帧重复编码误差在浮点容差内；encoder参数不进入优化器。",
+   "特征数量对应原始frame索引，无跨分区统计；文本来自语言不是task ID。",
+   "首次验证仅用小子集，数据可追加且不覆盖索引。"
+  ],
+  "exit": "小子集缓存可复读即退出；模型下载20min无进展先完成视觉缓存并将文本阶段记阻塞，不用随机文本声称VLA。"
+ },
+ "d2-h6": {
+  "depends": "d2-h5 缓存特征；d2-h4 单步转移索引。",
+  "steps": [
+   "15min：实现复制z_t/state_t的一步预测，计算逐维和平均MSE。",
+   "20min：以训练数据拟合带正则的线性[z,state,a]→[Δz,Δstate]，标准化只用train。",
+   "15min：在相同val转移比较两种预测，latent/state分列。",
+   "10min：手算两条转移误差并核对t+1目标，保存CSV。"
+  ],
+  "outputs": [
+   "src/prediction_baselines.py：复制与线性残差回归。",
+   "reports/one-step-baselines.csv：相同val清单、计数、latent/state指标及训练预算。"
+  ],
+  "checks": [
+   "两基准相同样本/单位，训练统计只来自train。",
+   "复制基准与手算结果一致；零动作和重复状态有限值。",
+   "线性不优于复制也照实报告，不为改善更换验证集。"
+  ],
+  "exit": "两基准跑通并产出误差表即退出；高维闭式求逆超时改小维投影或SGD线性层并登记，不占后续训练时间。"
+ },
+ "d3-h2": {
+  "depends": "d2-h5 visual缓存、d2-h4 state/action统计及窗口。",
+  "steps": [
+   "15min：定义concat(z,state)→两层MLP→7维标准化单步动作，限制hidden≤256。",
+   "20min：实现DataLoader、MSE/夹爪分项loss、train/eval和checkpoint字段。",
+   "15min：用真实单batch前向/反向；统计参数与峰值显存。",
+   "10min：保存配置和最小重载命令，seed固定。"
+  ],
+  "outputs": [
+   "src/bc_policy.py及src/train_bc.py：单步策略与训练循环。",
+   "configs/bc.yaml：输入维度、hidden、优化器、seed与归一化路径。"
+  ],
+  "checks": [
+   "batch输出[B,7]，loss/梯度有限；动作统计和encoder冻结。",
+   "checkpoint包含权重、优化器、step、配置与统计索引。",
+   "加载前后同样输入预测在容差内一致。"
+  ],
+  "exit": "真实单batch更新+重载通过即退出；shape/字段错误30min未解决停在最小失败batch，次任务先修接口，不启动后台训练。"
+ },
+ "d3-h3": {
+  "depends": "d3-h2 可更新BC；d2-h2 审计过的1–2条真实episode。",
+  "steps": [
+   "10min：挑1–2条train episode，关闭随机增广并固定顺序。",
+   "25min：进行最多200个更新，记录初末loss和梯度范数；必要时10batch过拟合定位。",
+   "15min：画预测/真实动作并核对反归一化、7维夹爪和裁剪。",
+   "10min：写训练拟合与闭环成功率的区别，保留失败证据。"
+  ],
+  "outputs": [
+   "outputs/bc-overfit/：loss.csv、checkpoint和动作曲线。",
+   "reports/bc-overfit.md：样本ID、步数、动作单位/裁剪及诊断。"
+  ],
+  "checks": [
+   "loss有限并能下降或给出明确可复现不下降原因。",
+   "反归一化满足inverse(normalize(a))≈a，夹爪不错误按关节角解释。",
+   "训练集拟合不登记为任务成功，未使用val调参结果冒充overfit。"
+  ],
+  "exit": "曲线和接口核对完成即退出；loss50步不动先查target/梯度，累计30min仍不通停止训练并带失败batch进入Gate1。"
+ },
+ "d3-h4": {
+  "depends": "d3-h3 BC overfit无接口阻塞；d2-h4 split。",
+  "steps": [
+   "10min：设短训练上限500更新或20min，固定val频率和seed。",
+   "25min：运行训练/验证；仅按val选best，另存last，记录实际吞吐/显存。",
+   "15min：重载best，对一个真实val batch输出动作。",
+   "10min：依据测得吞吐安排后台预算，标注人工与墙钟耗时。"
+  ],
+  "outputs": [
+   "outputs/bc-baseline/：best/last checkpoint、train/val.csv、resolved-config.yaml。",
+   "reports/resource-log.csv：实际步数、样本数、wall time、峰值显存与秒/更新。"
+  ],
+  "checks": [
+   "训练与val样本分开，best选择依据明确。",
+   "两个checkpoint可加载，有限预测且归一化一致。",
+   "累计占用不超过软上限6GB，超限降batch后记录最终配置。"
+  ],
+  "exit": "短训练+重载验证完成即退出；训练时间20min到即保存last，效果差不延时，保持d4-h2闭环诊断预算。"
+ },
+ "d3-h5": {
+  "depends": "d2-h6 误差基准；d2-h5 冻结z；d2-h4 转移索引。",
+  "steps": [
+   "15min：定义MLP([z,state,a])→Δz/Δstate，两层hidden256且不训练encoder。",
+   "20min：实现残差加回、训练统计归一化、分项MSE和checkpoint接口。",
+   "15min：用真实转移batch前向/反向，核对所有shape与梯度有限。",
+   "10min：写模型公式与推理输入，输出反归一化单独核对。"
+  ],
+  "outputs": [
+   "src/latent_dynamics.py：轻量残差MLP。",
+   "configs/wm-mlp.yaml：维度、损失权重、归一化与seed。"
+  ],
+  "checks": [
+   "预测z/state与target维度一致，action来自t而非t+1。",
+   "梯度到动力学参数且encoder不变；全部值有限。",
+   "零残差还原当前状态；残差和直接预测接口可比。"
+  ],
+  "exit": "真实batch一步优化通过即退出；维度太大超限缩hidden或batch，不引入GRU/视频decoder解决工程问题。"
+ },
+ "d3-h6": {
+  "depends": "d3-h5 模型；d2-h2 动作时间语义；d2-h4 窗口。",
+  "steps": [
+   "15min：随机固定取5组(t,action_t,t+1)转移，绘图像/state/action对应关系。",
+   "20min：核查最后帧、done、重复帧和padding；末帧无next时丢弃。",
+   "15min：对2段非静态转移比较state方向和控制语义，接触段允许响应非线性。",
+   "10min：添加独立索引断言并冻结对齐说明。"
+  ],
+  "outputs": [
+   "scripts/check_transitions.py：5转移索引与边界校验。",
+   "reports/transition-alignment.md及outputs/transition-audit/：可视化、异常处理与控制依据。"
+  ],
+  "checks": [
+   "最后帧不越界；done后不形成转移；5样例可追溯episode/frame。",
+   "动作hold或采样间隔来自实际数据而非猜测。",
+   "不能直接观察视觉变化时标未确认，不以方向相关性证明因果。"
+  ],
+  "exit": "边界断言和5样例完成即退出；20min仍无法确定时间对齐则暂停WM训练，保留t/t+1两方案的诊断而不选择更低val误差来猜语义。"
+ },
+ "d4-h2": {
+  "depends": "d3-h4 BC checkpoint；d1-h4 LIBERO接口；d1-h6独立验证起始条件。",
+  "steps": [
+   "10min：加载单环境与BC，设最大100–200步pilot及不超过30min仿真预算。",
+   "30min：尝试10条固定验证起始条件闭环，记录实际条数、成功、步数、耗时。",
+   "10min：保存至少1个成功或失败视频；CPU渲染慢时仅固定频率采样视频。",
+   "10min：分类目标未达/动作异常/超时等失败，不更改最终测试条件。"
+  ],
+  "outputs": [
+   "src/rollout_bc.py：固定起始条件闭环入口。",
+   "outputs/bc-pilot/episodes.csv及视频：init ID、任务、success、steps和wall time。"
+  ],
+  "checks": [
+   "每条结果有真实环境成功字段，分子/分母基于实际完成数量。",
+   "与训练动作同单位/预处理；超时和异常区分，失败照实。",
+   "10条为目标，CPU耗时不足时至少2条并明确pilot小样本限制。"
+  ],
+  "exit": "30min仿真预算到即退出并报实际n；若第1条动作异常立刻停止，进入d4-h3接口检查，不靠继续rollout消耗时间。"
+ },
+ "d4-h3": {
+  "depends": "d4-h2 轨迹/报错；d2-h2 数据动作语义。",
+  "steps": [
+   "15min：列delta/absolute、夹爪符号、动作缩放、时间步、相机处理及统计契约。",
+   "20min：取一个失败验证init，打印策略输入和反归一化输出范围，对照示教。",
+   "15min：只修最有证据的一项，用相同init重跑短轨迹。",
+   "10min：保存修复前后配置差异，无证据不随意翻转符号。"
+  ],
+  "outputs": [
+   "reports/control-contract.md：六项输入输出契约与来源。",
+   "outputs/interface-debug/：同init修复前后短轨迹与变更记录。"
+  ],
+  "checks": [
+   "动作裁剪每维符合env接口，夹爪离散/连续语义写清。",
+   "预处理训练/推理一致，没用未来state或task ID。",
+   "有修改则同init比较；无修改则说明排除哪项，不能宣称提升成功率。"
+  ],
+  "exit": "完成契约及一项可证伪诊断退出；30min无证据不继续盲调，Gate1可收缩为单任务/预测项目。"
+ },
+ "d4-h4": {
+  "depends": "d2-h6 两基准误差；d3-h6 转移对齐。",
+  "steps": [
+   "15min：定义逐episode、latent/state分项MSE和运动幅度分层，阈值只由train确定。",
+   "20min：实现同一val清单评估复制/线性/MLP通用入口。",
+   "15min：导出静态/运动层计数与均值，中位数可选；检查空层不是0。",
+   "10min：对2转移手算并复核CSV，记录归一化或原单位。"
+  ],
+  "outputs": [
+   "src/evaluate_predictions.py：统一指标与分层。",
+   "reports/prediction-schema.md及outputs/wm-metrics/baselines.csv：指标单位、计数和静态/运动分层。"
+  ],
+  "checks": [
+   "复制基准重现d2-h6；所有模型相同样本ID。",
+   "空分层标NA，分项误差不混合不同单位。",
+   "阈值不来自测试；错误样本能定位到episode/frame。"
+  ],
+  "exit": "可重复误差表完成即退出；复杂图表超过15min只保留CSV与一张必要曲线，优先正确计数。"
+ },
+ "d4-h5": {
+  "depends": "d3-h5 可更新MLP；d3-h6 已确认对齐；d4-h4 指标。",
+  "steps": [
+   "10min：锁定latent/state标准化和损失初始权重，设500更新或20min训练上限。",
+   "25min：训练并按val选best，记录loss分项、吞吐及显存。",
+   "15min：用统一val清单与复制/线性比较；保存5条真实/预测state曲线。",
+   "10min：重载checkpoint，检查单步输出和配置。"
+  ],
+  "outputs": [
+   "outputs/wm-mlp-v1/：best/last、训练日志、预测曲线和resolved-config.yaml。",
+   "reports/wm-v1.csv：对照基准及资源计数。"
+  ],
+  "checks": [
+   "未更新encoder、未泄漏分区；标准化/反归一化一致。",
+   "独立val latent/state指标及复制基准同表，不要求必胜。",
+   "checkpoint重载输出一致；显存和实际更新数有记录。"
+  ],
+  "exit": "20min训练到即保存last并评估退出；NaN立刻停止留首个失败batch，优先归一化/loss排查，不加模型规模。"
+ },
+ "d4-h6": {
+  "depends": "此前手写MHA实现；现有PyTorch安装。",
+  "steps": [
+   "10min：复画[B,T,D]→[B,H,T,D/H]的Q/K/V与输出路径。",
+   "20min：从空白复写scaled dot-product、head拆分/合并，dropout=0。",
+   "20min：构造B2/T4/D16/H4，验证无mask、causal和padding；手算一个被屏蔽位置。",
+   "10min：口述O(T²D)时间/注意力矩阵O(BHT²)空间及全遮蔽行处理约定。"
+  ],
+  "outputs": [
+   "interview/mha_review.py：核心MHA与三种mask样例。",
+   "reports/interview-log.md：张量图、误区及复杂度。"
+  ],
+  "checks": [
+   "输出[B,T,D]，D不能整除H时明确报错。",
+   "causal不关注未来；padding方向及广播形状正确。",
+   "全遮蔽行不产生未解释NaN，定义处理或明确不支持。"
+  ],
+  "exit": "三样例与形状契约通过即退出；实现卡20min回看旧实现后关页重写，登记辅助复习，数值对齐留d5-h6。"
+ },
+ "d5-h2": {
+  "depends": "d4-h5 WM日志；d4-h4 分项指标。",
+  "steps": [
+   "15min：检查latent/state标准差、损失与梯度量级，定位主导维度。",
+   "20min：固定数据用相同结构分别预测y和Δy，各最多100更新或10min。",
+   "15min：同val误差与数值稳定性对照，选择残差或直接预测。",
+   "10min：记录最终loss权重及依据，不扫描大量组合。"
+  ],
+  "outputs": [
+   "reports/wm-objective-decision.md：量纲、两个目标的短对照及选择原因。",
+   "outputs/wm-objective-probe/：配置、分项loss和val表。"
+  ],
+  "checks": [
+   "两方案同样本/编码器/更新预算，区别明确。",
+   "高方差维度标准化明确；总loss能追溯各分项。",
+   "只用val选择，结果差也保留，不能因未改善删除实验。"
+  ],
+  "exit": "一个选型决策完成即退出；探针累计20min到停止，若结果不清楚保持残差基线并注明预算有限。"
+ },
+ "d5-h3": {
+  "depends": "d5-h2 锁定objective；d4-h5 初版checkpoint。",
+  "steps": [
+   "10min：固定训练预算，后台可500–2000更新但人工监控只20min。",
+   "25min：启动/续训并看初末日志，保留best/last，资源超6GB降batch并记录。",
+   "15min：评估当前best同val清单，复制/线性/MLP同表。",
+   "10min：核对加载和seed，后台未结束则记录PID、停止命令与预计时长。"
+  ],
+  "outputs": [
+   "outputs/wm-mlp-main/：best/last、seed与固定预算日志。",
+   "reports/wm-main.csv：基准差异、实际训练步数、参数与资源。"
+  ],
+  "checks": [
+   "val指标和真实样本数量完整，不强制改善百分比。",
+   "后台训练有上限/停止命令，未完成不勾选训练完成。",
+   "加载checkpoint能重现同样本预测，seed与训练/评测数量分开。"
+  ],
+  "exit": "已获得可加载checkpoint及评测表即退出；后台超过锁定预算停止保存last，下一任务不等待理想精度。"
+ },
+ "d5-h4": {
+  "depends": "d5-h3 动作条件模型；d2-h4 同split。",
+  "steps": [
+   "10min：确定无动作重训为相同架构action恒0，保证参数预算不变。",
+   "25min：相同seed/data/update预算启动短训练；必须标真实完成步数。",
+   "15min：同val评估动作模型与无动作模型；另做推理置零仅作敏感性诊断。",
+   "10min：记录两者含义及不公平预算项，留后续正式消融。"
+  ],
+  "outputs": [
+   "outputs/wm-no-action/：checkpoint、训练配置及日志。",
+   "reports/no-action-precheck.csv：重训消融与推理置零分表。"
+  ],
+  "checks": [
+   "无动作输入不经任何task/action派生字段泄漏。",
+   "重训与推理扰动标记分开；相同split、encoder和参数量。",
+   "预算不齐时结果标探索性，不能宣称动作贡献已证实。"
+  ],
+  "exit": "一份无动作短训练及对照表退出；训练时间不足保存last并标预检，正式公平对照留后续，不拉长本小时。"
+ },
+ "d5-h5": {
+  "depends": "d1-h3 仅随机ACT smoke通过；d2-h4真实示教split和action chunk窗口。",
+  "steps": [
+   "15min：配置单相机、batch1、chunk5/低维ACT及训练字段，关闭额外大模型加载。",
+   "25min：用真实train episode尝试200更新，资源软限6GB/训练20min硬限；记录实际步数。",
+   "10min：保存/重载checkpoint，val batch预测[B,5,7]及select_action[B,7]。",
+   "10min：写工程验证日志，明确与安装时随机10步不同，不报告仿真成功率。"
+  ],
+  "outputs": [
+   "configs/act-smoke.yaml：真实数据路径、精简结构与资源上限。",
+   "outputs/act-real-smoke/：实际更新日志、checkpoint、加载及动作shape记录。"
+  ],
+  "checks": [
+   "真实示教参与训练，padding mask使末尾补齐不计loss。",
+   "loss/梯度/预测有限，保存加载前后同输入一致。",
+   "达到200步才标200-step完成，超时则记录n/200并执行BC主线回退。"
+  ],
+  "exit": "200更新及保存加载通过退出；OOM一次降batch/分辨率再试，累计20min训练或二次OOM即停，ACT扩展失败不阻塞WM。"
+ },
+ "d5-h6": {
+  "depends": "d4-h6 自写MHA；PyTorch SDPA已安装。",
+  "steps": [
+   "10min：核对SDPA当前版本bool mask True表示可参与注意力，统一dropout0和scale。",
+   "20min：用相同QKV投影比较无mask及causal前向。",
+   "20min：固定随机上游梯度，比较输入/QKV梯度，排查transpose与广播。",
+   "10min：解释pre/post LayerNorm与残差路径，记录误差容差。"
+  ],
+  "outputs": [
+   "interview/mha_sdpa_compare.py：前向及梯度对照。",
+   "reports/mha-review.md：mask语义、fp32容差与LayerNorm差异。"
+  ],
+  "checks": [
+   "CPU fp32前向/梯度allclose(atol1e-5,rtol1e-4)或说明数值范围后合理容差。",
+   "同scale/mask/dropout，未把True语义误用为屏蔽。",
+   "无mask和causal至少两种比较通过，padding额外样例复用d4-h6。"
+  ],
+  "exit": "对照通过退出；20min误差定位失败保留最小QKV例，停止复杂实现优化，次日复盘只修一个根因。"
+ },
+ "d6-h1": {
+  "depends": "d1环境证据、d2split与审计、d3/4BC闭环、d5WM/ACT日志。",
+  "steps": [
+   "15min：按环境、数据、动作接口、BC闭环、WM单步五项列证据文件。",
+   "20min：运行最窄失败项；核对split交集、动作有限、checkpoint重载。",
+   "15min：决定两任务继续或单任务收缩；语言缺证据时只称视觉动作策略。",
+   "10min：登记Gate1结论、待修项和不超过下一周2小时的修复预算。"
+  ],
+  "outputs": [
+   "reports/gate1.md：各项通过/未通过、证据、范围决定及负责人（本人）。"
+  ],
+  "checks": [
+   "环境与数据/动作硬门槛都通过才进入闭环扩展。",
+   "BC成功率低允许继续预测研究，但接口错误必须先修。",
+   "实际未完成项不填完成，200步ACT不作为WM硬门槛。"
+  ],
+  "exit": "决策明确即退出；硬门槛仍失败缩为单任务、先修读取/控制，禁止靠大模型扩展掩盖基础问题。"
+ },
+ "d6-h2": {
+  "depends": "此前PPO/MPC实验材料；d1-h5 WM研究问题。",
+  "steps": [
+   "15min：无资料写PPO clipped loss、value/entropy项及GAE递推。",
+   "15min：画MPC候选动作→模型展开→成本→执行首步循环。",
+   "20min：录10min讲解旧实验与本项目差异，举模型误差导致错误排序的例子。",
+   "10min：回听标2处含糊表述并改写，注明本项目没有复现Dreamer。"
+  ],
+  "outputs": [
+   "interview/ppo_mpc_review.md：公式、规划图与个人实验事实。",
+   "reports/interview-log.md：录音文件索引或逐字要点与2个修正。"
+  ],
+  "checks": [
+   "能说明on-policy、动作缩放、GAE终止mask，公式符号一致。",
+   "MPC模型误差/评分误差区分，说明每步再规划原因。",
+   "复述既有经验不启动新RL训练。"
+  ],
+  "exit": "10min讲解及2修正完成退出；公式忘记可查旧笔记10min后关页重述，记录待复习，不加新PPO项目。"
+ },
+ "d7-h2": {
+  "depends": "Gate1无数据/接口硬阻塞；d2-h5文本缓存、d3-h2 BC模块。",
+  "steps": [
+   "15min：在BC concat输入加冻结文本特征，输出[B,5,7]；chunk只执行第0步。",
+   "20min：实现5步窗口padding mask，loss仅对有效动作，配置horizon可切1/5。",
+   "15min：真实batch训练一次并测试空/正确文本输入字段，不传task ID。",
+   "10min：保存结构/参数量及与单步BC差异说明。"
+  ],
+  "outputs": [
+   "src/language_chunk_policy.py及configs/language-chunk.yaml：文本、chunk和mask。"
+  ],
+  "checks": [
+   "输出[B,5,7]，全padding窗口剔除；边界窗口不跨episode。",
+   "文本编码器冻结，推理重观察后仅执行首步。",
+   "语言可替换但不据此宣称语言有效，保留视觉BC基线。"
+  ],
+  "exit": "真实batch更新及mask断言通过退出；文本下载/缓存阻塞时完成chunk视觉版并标语言未实现，不把task ID作为替代语言。"
+ },
+ "d7-h3": {
+  "depends": "d7-h2 可训练语言chunk；d4-h2 固定验证init与rollout入口。",
+  "steps": [
+   "10min：设最多300–500更新/15min短训练，用val选择best。",
+   "20min：运行训练、重载checkpoint，记录两个任务实际样本和指令。",
+   "20min：每任务至少1条验证init真实rollout，CPU渲染不足时总共2条。",
+   "10min：记录成功/失败与背景混杂，不做语言有效性结论。"
+  ],
+  "outputs": [
+   "outputs/language-policy-pilot/：checkpoint、loss、2任务episode.csv和指令记录。"
+  ],
+  "checks": [
+   "按val而非测试选模型，两个任务能完成reset→action→step。",
+   "每条rollout携带实际语言字符串和任务init ID。",
+   "成功分子分母按实际数量，短训练成绩仅pilot。"
+  ],
+  "exit": "短训练+两任务各1条试跑退出；总仿真20min到停止并报实际条数，任一接口故障转修复不追加训练。"
+ },
+ "d7-h4": {
+  "depends": "d5-h3 WMcheckpoint；d2-h4至少10步连续窗口。",
+  "steps": [
+   "15min：实现1/5/10步open-loop递推，未来a从真实轨迹给定，z/state只用预测。",
+   "20min：实现teacher-forced对照，每步重新输入真实z/state并明确命名。",
+   "15min：相同val起点生成步长误差曲线及有效窗口计数。",
+   "10min：检查末尾mask，不混入未来观测到递推模型输入。"
+  ],
+  "outputs": [
+   "src/evaluate_multistep.py：两种评估模式。",
+   "outputs/wm-multistep/：1/5/10误差CSV、曲线和样本ID。"
+  ],
+  "checks": [
+   "open-loop从t后不读取真实z/state作为输入，动作序列明确为oracle未来动作诊断。",
+   "两模式相同起点/动作且有足够窗口，1步结果与单步指标一致。",
+   "步长不足只报告可用项并计数，不能padding零目标降低误差。"
+  ],
+  "exit": "三时域指标/曲线完成退出；无10步窗口缩至1/5并注明数据限制，本任务不收集新大规模轨迹。"
+ },
+ "d7-h5": {
+  "depends": "d7-h4 多步误差及轨迹；d2-h2 state语义。",
+  "steps": [
+   "15min：选误差最大的2条不同episode，标漂移首次超过训练state变化尺度的位置。",
+   "20min：绘真实/预测state与动作曲线，查看对应相机帧。",
+   "15min：区分接触响应、遮挡、表征变化不敏感、误差累积假设，不读取特权未来作为策略输入。",
+   "10min：给每案例写一个后续可验证的小诊断。"
+  ],
+  "outputs": [
+   "reports/wm-drift-cases.md及outputs/wm-drift/：2案例、首个漂移帧、曲线和诊断。"
+  ],
+  "checks": [
+   "每个结论关联episode/frame和误差曲线，至少2案例。",
+   "latent低误差不等同物理预测正确，state单位与归一化注明。",
+   "接触未知标疑似，不从图像单独断言物理接触真值。"
+  ],
+  "exit": "2案例完成退出；缺少失败样例可用最大误差样例并注明未必失败，不人为制造结论或重新训练。"
+ },
+ "d7-h6": {
+  "depends": "d1-h5 研究假设；d7-h4 自己的递推模块；计划内PlaNet原文。",
+  "steps": [
+   "10min：定位论文latent dynamics、planning与multi-step目标段落，跳过非核心实验细节。",
+   "20min：画观测编码→latent dynamics→候选展开→奖励/目标→执行首步数据流。",
+   "20min：对比本项目MLP，列随机潜变量、序列记忆、重构/奖励模型及规划机制差异。",
+   "10min：写3个面试问答，至少一个“为何低预测误差不能保证控制提升”。"
+  ],
+  "outputs": [
+   "reports/papers/planet-card.md：结构图、段落/页码、与本项目差异和3问答。"
+  ],
+  "checks": [
+   "论文机制与自身实现明确分列，不宣称完整复现。",
+   "能指出自己使用未来真实动作做离线预测评估而规划时只能候选动作。",
+   "每个关键论文主张附页码/段落或原文链接，不捏造性能数字。"
+  ],
+  "exit": "一页结构卡和3问答完成退出；原文20min不可访问先完成自身结构图并标阅读未完成，不卡住后续实验。"
+ },
+ "d8-h1": {
+  "depends": "d7-h1 算法复刷记录；Python 解释器。",
+  "steps": [
+   "0–10min：LC3 定义左闭右闭窗口与字符最后出现位置；复刷到期旧题。",
+   "10–30min：闭卷实现，遇重复将 left 更新为 max(left,last+1)。",
+   "30–50min：测试空串、单字符、全重复、abba、dvdf 与空格字符；卡住读题解后关页重写。",
+   "50–60min：解释左右边界只前进、O(n) 时间与 O(min(n,字符集)) 空间。"
+  ],
+  "outputs": [
+   "interview/leetcode/0003_longest_substring.py：实现与断言。",
+   "interview/leetcode/0003_notes.md：窗口不变式、复杂度与是否辅助。"
+  ],
+  "checks": [
+   "abba 输出 2，dvdf 输出 3，空串输出 0。",
+   "left 不回退；不要反复切片或每轮扫描全窗口而误报 O(n)。"
+  ],
+  "exit": "60min 到点存代码与失败样例；20min 卡住看题解后闭卷重写，登记辅助完成、隔日复刷。"
+ },
+ "d8-h2": {
+  "depends": "d7-h3 的语言策略 checkpoint；d2-h3 的任务卡；独立验证起始状态。",
+  "steps": [
+   "0–10min：选 2 个任务各 2 个验证起点，冻结正确/空/错误语言的对照表。",
+   "10–35min：相同观测与策略权重生成三种动作，排除 task ID 输入，并运行单环境短轨迹；长 rollout 后台另计。",
+   "35–60min：对比动作差异、实际成功标签和场景混杂；整理缺失记录。"
+  ],
+  "outputs": [
+   "configs/language_precheck.yaml：起点、指令替换、checkpoint 和步数上限。",
+   "reports/language_precheck.md：动作差异、实际完成轨迹数、成功定义与混杂风险。"
+  ],
+  "checks": [
+   "每组仅语言改变；不得把不同场景差异归因语言。",
+   "动作差异和环境成功分别记录；不以动作变了认定听懂指令。",
+   "缺失轨迹标为未运行，非 0 成功。"
+  ],
+  "exit": "成功：产物与检查齐全方可完成；60 分钟到点保存日志与剩余问题，不等待后台训练。超时先保留离线动作差异；若语言无作用，缩小为任务条件策略，暂停 VLA 成果表述。"
+ },
+ "d8-h3": {
+  "depends": "d7-h3 或 d3-h4 的基线可执行 checkpoint；d2-h4 数据分区；d1-h6 留出的测试起点。",
+  "steps": [
+   "0–10min：冻结采集配置，起步 2 条/任务试运行，禁止使用最终测试起点。",
+   "10–30min：实现采集器：reset后存obs_0与success_0，step后存obs_(t+1)、action_t及对应success_(t+1)，同时记录seed、done与原因；保留最后一次成功/终止观测。",
+   "30–45min：比较原策略与有界小扰动，确认夹爪和动作裁剪。",
+   "45–60min：启动单环境后台采集，按 CPU 实测速度设总时限与磁盘预算，先目标 4–8 条/任务。"
+  ],
+  "outputs": [
+   "scripts/collect_rollouts.py：可恢复的单环境采集入口。",
+   "configs/collect_rollouts.yaml：扰动、时限、步数与起点。",
+   "data/rollouts/manifest.jsonl：episode 级路径、实际成功及失败原因。"
+  ],
+  "checks": [
+   "至少 1 条完整轨迹通过时序与有限值检查。",
+   "success索引必须与同一观测对应；原始LIBERO用check_success，LeRobot封装用step info.is_success；终止观测不能丢弃，done/timeout不替代成功。",
+   "单环境、128px；达到预算停止，20–40 条/任务仅为后续可选目标。"
+  ],
+  "exit": "成功：至少一完整episode含reset、所有step与terminal观测，有限值及时序检查通过，后台队列有硬上限。60min到停止人工排障，后台最多2h或每任务8条先到者，完整episode才入manifest；若全负，保留事实，可在独立训练起点真实回放成功示教补正（仍需环境核实），不能直接给demo终局造标签。"
+ },
+ "d8-h4": {
+  "depends": "d2-h4 episode 切分；d8-h3 已采集完整轨迹。",
+  "steps": [
+   "0–15min：按 demo/rollout、任务与正负终局标签统计完整 episode。",
+   "15–35min：按 episode 分区建立 WM train/valid、V/Q train/valid；候选排序起点另留，整组候选归同分区。",
+   "35–50min：只从训练分区算尺度与采样比例，核查轨迹末尾和 padding。",
+   "50–60min：运行 ID 交集与缺失标签断言，写数据覆盖说明。"
+  ],
+  "outputs": [
+   "data/splits/wm_mixed.json：独立 episode 清单及用途。",
+   "data/splits/score_mixed.json：评分训练/验证/排序留出清单。",
+   "reports/mixed_data_audit.md：正负分布、来源、尺度与缺口。"
+  ],
+  "checks": [
+   "各用途禁止同 episode 跨训练与验证；同一起点候选组保持同分区。",
+   "逐步 success 标签真实可溯源；V标签=success_t，Q标签=success_t+H，不用终局回填或末尾位置推断。",
+   "训练统计与测试起点隔离；不跨 episode 建窗口。"
+  ],
+  "exit": "60min 到点保存清单及统计；V/Q train/valid 没有有效正负则评分 blocked，保留 WM 预测研究，不补假标签。"
+ },
+ "d8-h5": {
+  "depends": "d8-h4 混合切分与训练尺度；d5-h3 单步模型基准。",
+  "steps": [
+   "0–10min：保留D5 demo-only checkpoint；固定mixed train/valid、encoder、尺度、seed、loss与优化步数，配置动作MLP和同结构无动作MLP两个版本。",
+   "10–30min：两个版本各20-step smoke并检查有限梯度/重载；无动作版本独立重训，不能把推理置零当重训。",
+   "30–45min：两个版本串行后台各≤1000更新、各≤20min，先到停止；记录实际步数，核心对照使用相同完成更新数。",
+   "45–60min：输出同mixed验证集分层误差；demo-only对比标注数据覆盖差异，未完成值为空并保存下一检查点。"
+  ],
+  "outputs": [
+   "configs/wm_demo.yaml、configs/wm_mixed.yaml、configs/wm_mixed_no_action.yaml：demo来源与mixed成对训练预算。",
+   "outputs/wm_mixed/run_manifest.json：数据 hash、encoder、训练与资源记录。",
+   "reports/wm_mixed_comparison.csv：已完成模型的分层误差，未完成值为空。"
+  ],
+  "checks": [
+   "20-step 无 NaN、梯度有限、checkpoint 可加载。",
+   "比较使用同一独立验证清单和尺度。",
+   "核心mixed动作/无动作模型同episode池、encoder、归一化、结构hidden和优化更新数；仅动作输入变，记录参数量。demo-only与mixed差异不能仅归因失败数据。"
+  ],
+  "exit": "成功：产物与检查齐全方可完成；60 分钟到点保存日志与剩余问题，不等待后台训练。后台完成前任务保持进行；混合数据有错回到 demo-only，记录覆盖不足而不追加大模型。"
+ },
+ "d8-h6": {
+  "depends": "d8-h5 可加载 WM；d8-h4 固定验证切分。",
+  "steps": [
+   "0–10min：选不跨 episode 的验证转移，缓存原始预测误差。",
+   "10–30min：固定 obs/state，分别输入原动作、零动作、同任务乱序动作。",
+   "30–45min：按任务及接触/非接触阶段统计 latent/state 误差与预测差异。",
+   "45–60min：写动作依赖诊断及离线干预局限。"
+  ],
+  "outputs": [
+   "scripts/diagnose_action_conditioning.py：固定数据的动作输入干预。",
+   "reports/action_conditioning.csv：各组误差、样本数、预测差异。",
+   "reports/action_conditioning.md：结论与异常样本。"
+  ],
+  "checks": [
+   "输入 obs/state 与真实下一帧不变，仅 action 改变。",
+   "同时报告模型输出变化与误差；乱序不代表真实环境干预。",
+   "输出相同或更好也保留，不设必须提升的验收。"
+  ],
+  "exit": "成功：产物与检查齐全方可完成；60 分钟到点保存日志与剩余问题，不等待后台训练。若无动作依赖先核查时序/接口；确认后记负结果，Gate 2 不通过规划门槛。"
+ },
+ "d9-h1": {
+  "depends": "d8-h2 算法记录；准备 Python 最小断言。",
+  "steps": [
+   "0–10min：LC15 描述排序双指针不变式，并复刷一题到期旧题。",
+   "10–30min：空白写 three_sum，固定 i 后移动左右指针。",
+   "30–50min：卡住可读题解后关页重写；运行空数组、少于 3 个、全 0、重复解、全正/负样例。",
+   "50–60min：写为何按 i/l/r 去重及 O(n²) 时间；登记排序复制/原地空间差别。"
+  ],
+  "outputs": [
+   "interview/leetcode/0015_three_sum.py：实现与边界断言。",
+   "interview/leetcode/0015_notes.md：去重、不变式、复杂度与辅助状态。"
+  ],
+  "checks": [
+   "[-1,0,1,2,-1,-4] 返回两种唯一三元组；[0,0,0,0] 仅一组。",
+   "不重复使用同一索引；重复三元组被消除。",
+   "说明 Python 排序成本与输出空间，不机械称整体 O(1) 空间。"
+  ],
+  "exit": "成功：产物与检查齐全方可完成；60 分钟到点保存日志与剩余问题，不等待后台训练。20min 无进展读题解；登记辅助完成并安排隔日闭卷复刷。"
+ },
+ "d9-h2": {
+  "depends": "d8-h4 混合数据窗口；固定 encoder；d3-h5 MLP 接口。",
+  "steps": [
+   "0–10min：确定 GRU 输入 [z_t,s_t,a_t] 和 3–5 步上下文，输出下一步增量。",
+   "10–35min：实现 padding mask、episode reset 与训练窗口；历史动作 a_t 对应 s_t→s_t+1。",
+   "35–50min：构造两条 episode 测 hidden 清零与 batch 重排；自回归 rollout 从预测 z/state 更新。",
+   "50–60min：记录参数量、输入形状和未来信息泄漏检查。"
+  ],
+  "outputs": [
+   "src/models/gru_dynamics.py：GRU 一步接口与 hidden 管理。",
+   "scripts/check_gru_boundaries.py：reset/时序/未来泄漏检查。",
+   "reports/gru_contract.md：输入时序、参数与限制。"
+  ],
+  "checks": [
+   "新 episode hidden 为零，padding 不参与 loss。",
+   "未来 obs 不进入输入；递推阶段不偷偷 teacher forcing。",
+   "接口与 MLP 的动作维度及输出尺度相同。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。reset 或时序未通过禁止长训练，保留 MLP 主线。"
+ },
+ "d9-h3": {
+  "depends": "d9-h2 检查通过；d8-h5 MLP mixed 配置。",
+  "steps": [
+   "0–10min：锁定相同数据、encoder、优化更新数和 batch，另报 GRU 序列算量。",
+   "10–25min：20-step smoke，记录 loss/梯度/显存。",
+   "25–45min：安排 MLP/GRU 单卡串行训练及独立验证，设置后台总时限与停止条件。",
+   "45–60min：整理 run manifest 和评测命令；已有结果生成资源对照表。"
+  ],
+  "outputs": [
+   "configs/wm_gru.yaml：历史长、mask、训练预算。",
+   "outputs/wm_gru/run_manifest.json：配置、训练步数、时间与显存。",
+   "reports/gru_mlp_budget.csv：两模型参数量、更新数与实际计算成本。"
+  ],
+  "checks": [
+   "同数据与同更新预算，不将参数量或耗时相同作为未实测承诺。",
+   "每个 run 有 seed、checkpoint 和已完成状态。",
+   "OOM 时先减 batch/历史，预算变化同时更新两组或标不等预算。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。后台未结束保持进行；GRU 超时撤出必做对照，保留单 seed MLP 并写局限。"
+ },
+ "d9-h4": {
+  "depends": "d9-h3 至少两个可用 checkpoint；冻结验证窗口。",
+  "steps": [
+   "0–10min：选相同起点与真实动作序列，H=1/5/10 窗口越界丢弃或 mask。",
+   "10–30min：仅初始观测编码，MLP/GRU 从预测状态递推；GRU 可用初始时刻以前历史。",
+   "30–45min：按任务、阶段与终局成功分层汇总 latent/state 误差。",
+   "45–60min：画误差–步长图并记录有效样本数与耗时。"
+  ],
+  "outputs": [
+   "scripts/eval_dynamics_rollout.py：相同输入的无未来观测递推。",
+   "reports/dynamics_horizons.csv：模型/任务/H/样本数/误差。",
+   "reports/dynamics_horizons.png：多步误差与分层。"
+  ],
+  "checks": [
+   "模型 H>1 输入不读取真实未来 z/state；真实值仅作误差标签。",
+   "H=1/5/10 均记录样本数与尺度。",
+   "无 GRU 成品时明确未运行，不用复制 MLP 结果补齐。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。递推接口错误先修 H=1 与 H=5；H=10 可删，禁止据离线误差宣称规划提升。"
+ },
+ "d9-h5": {
+  "depends": "d9-h4 误差与 cached features；d2-h5 encoder 清单。",
+  "steps": [
+   "0–15min：统计训练/验证 z 各维方差及跨帧变化；检查归一化零方差处理。",
+   "15–35min：挑 2 个运动/接触片段，对比复制 z 基线与 WM 的 latent/state 误差。",
+   "35–50min：检查目标移动时 z 是否响应，以及静态背景占比。",
+   "50–60min：写潜在捷径与一项可证伪改进。"
+  ],
+  "outputs": [
+   "scripts/audit_representation.py：特征方差与变化诊断。",
+   "reports/representation_audit.md：图、片段 ID、复制基线与结论。"
+  ],
+  "checks": [
+   "包含 state 误差，不能凭平均 latent MSE 认定学会物理。",
+   "至少给 1 个具体轨迹反例或确认例，不只报全局均值。",
+   "encoder 权重保持冻结；换 encoder 必须版本化并重算缓存。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。若表征不敏感，先保留 state 预测结果与局限；换 encoder 为预算允许的单一扩展，避免重启全项目。"
+ },
+ "d9-h6": {
+  "depends": "d9-h2 GRU 接口；REF PlaNet/Dreamer。",
+  "steps": [
+   "0–15min：复习 deterministic hidden、stochastic latent、posterior 与 prior 的信息来源。",
+   "15–35min：画 RSSM 训练/想象两条数据流，标注 obs 何时可用。",
+   "35–50min：写 reconstruction、KL 的作用及 posterior collapse 风险。",
+   "50–60min：用自己的 MLP/GRU 说明缺少哪些模块，闭卷讲 3 分钟。"
+  ],
+  "outputs": [
+   "reports/reading/rssm.md：数据流、目标及项目差距。"
+  ],
+  "checks": [
+   "训练 posterior 能见 obs，想象 prior 不能读取未来真实 obs。",
+   "说明 GRU 并不等于完整 RSSM/Dreamer；不写复现经验。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。读不完压缩为一张图和 3 个未解问题，不扩展实现。"
+ },
+ "d10-h1": {
+  "depends": "LC102 题目；已完成栈/队列基础。",
+  "steps": [
+   "0–10min：定义 BFS 队列不变式，复刷到期旧题。",
+   "10–30min：用 deque 实现每层先固定 len(queue)，不把下一层混入当前层。",
+   "30–50min：测试空树、单节点、链状树与完整树；卡住读题解后关闭重写。",
+   "50–60min：说明 O(n) 时间、O(w) 队列空间与 O(n) 输出空间。"
+  ],
+  "outputs": [
+   "interview/leetcode/0102_level_order.py：树构造与层序实现。",
+   "interview/leetcode/0102_notes.md：层界与复杂度。"
+  ],
+  "checks": [
+   "空树返回 []；三层完整树分 3 层输出。",
+   "不使用 list.pop(0) 同时误报线性总复杂度。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。20min 卡住用辅助路线并登记，不额外挤占 WM 时段。"
+ },
+ "d10-h2": {
+  "depends": "d9-h4 自回归评测；d8-h5 MLP；train-only 尺度。",
+  "steps": [
+   "0–10min：定义 H=5 多步目标和 horizon mask，真实 action 序列仅作为控制输入。",
+   "10–30min：加入递推 latent/state loss，检查未来 target 不参与状态输入。",
+   "30–45min：在小窗口跑梯度与 mask smoke，保存单步与多步配置。",
+   "45–60min：启动串行后台训练，记录 horizon 权重与训练资源上限。"
+  ],
+  "outputs": [
+   "src/training/multistep_loss.py：带有效窗口 mask 的 5 步目标。",
+   "configs/wm_multistep.yaml：权重、H、尺度及预算。",
+   "outputs/wm_multistep/smoke.json：梯度、有限值、资源。"
+  ],
+  "checks": [
+   "loss 含单步与 5 步权重，权重仅验证集选择。",
+   "padding/episode 边界不贡献 loss，完整窗口长度检查通过。",
+   "预测递推保留梯度，不意外 detach 全部未来步。",
+   "核心固定MLP；若采用5步objective，动作/无动作两个版本都用相同mask、loss权重与更新预算。GRU作为另列扩展，不与MLP无动作臂混称单因素。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。smoke 未通过回到单步；显存压力减 batch/H 为 3 并明确修改，不要求 1h 训练完。"
+ },
+ "d10-h3": {
+  "depends": "d10-h2 多步 checkpoint 与 d8-h5 单步 checkpoint；共同验证集。",
+  "steps": [
+   "0–10min：固定 1/5/10 步评测脚本与分层指标。",
+   "10–35min：跑单步目标/多步目标两模型，记录训练更新数、耗时与显存。",
+   "35–50min：写收益、退化和时间代价，检查两者预算是否可比。",
+   "50–60min：基于独立验证结果锁主模型及 hash；后台没结束登记待定。"
+  ],
+  "outputs": [
+   "reports/single_vs_multistep.csv：相同验证集对照与资源。",
+   "configs/selected_wm.yaml：主模型 hash 与选择依据。"
+  ],
+  "checks": [
+   "不读取测试结果选模型；正负结果都能通过报告验收。",
+   "训练预算不一致时明确，不能声称目标的纯因果贡献。",
+   "checkpoint 未完成不得虚选并勾完成。"
+  ],
+  "exit": "成功：单步/多步误差与资源表真实可复查，主MLP及同objective无动作版本已经成对完成；选模型只看validation。60min到停止扩展；5步无动作模型缺失则保留已匹配的单步MLP对，或明确该臂blocked，不混用数据/结构/训练预算。"
+ },
+ "d10-h4": {
+  "depends": "REF V-JEPA 2；自己的冻结 encoder 与动作条件接口。",
+  "steps": [
+   "0–15min：阅读动作条件训练的数据、输入和预测目标。",
+   "15–35min：标出 frozen representation、action-conditioned predictor 与 planning 的关系。",
+   "35–50min：提取目标特征来源及控制时可见信息，列与自己项目差异。",
+   "50–60min：整理 1 页论文卡与 2 个可验证问题。"
+  ],
+  "outputs": [
+   "reports/reading/vjepa2_ac.md：输入/目标/数据/规划/局限/页码引用。"
+  ],
+  "checks": [
+   "预测模型学习与控制评测证据分开。",
+   "不得把读论文写成模型训练经验；清楚自己的小模型差距。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。只读相关段落，不下载大权重或重做视频预训练。"
+ },
+ "d10-h5": {
+  "depends": "d10-h4 论文卡；d8-h4 评分数据分区。",
+  "steps": [
+   "0–15min：列在线可用 obs/state/语言/action chunk 与禁止使用的未来真值。",
+   "15–35min：定义 V(z_t,s_t,lang) 的标签为当前 env.check_success()；Q(z_t,s_t,lang,a_t:t+H−1) 的标签为真实轨迹 H步后 success。",
+   "35–50min：Q仅屏蔽t+H超出已记录观测或H之前终止的窗口；恰好t+H为成功终止观测应保留，不能把所有正样本mask掉；V/Q同train/valid episode池，各≤1000更新，loss有限值smoke各20步。",
+   "50–60min：写 WM臂=V(预测z_H,s_H)，无动态臂=Q(当前状态,同候选chunk)；目标/index差异明示。"
+  ],
+  "outputs": [
+   "reports/scoring_spec.md：评分语义、数据标签、可见信息和风险。",
+   "configs/scoring.yaml：输入、标签、分区与验证指标。"
+  ],
+  "checks": [
+   "在线不读真实未来 success/state；未来标签仅训练监督与离线诊断。",
+   "V/Q 是两个轻量评分分支，当前状态V不能独自区分同起点候选。",
+   "Q仅屏蔽t+H超出已记录观测或H之前终止的窗口；恰好t+H为成功终止观测应保留，不能把所有正样本mask掉；label来自真实轨迹，valid缺类别则阻塞规划。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。标签或推理目标不明确时阻塞 planner，只做动作条件预测报告。"
+ },
+ "d10-h6": {
+  "depends": "d9/d10 训练与资源日志；d10-h5 评分规格。",
+  "steps": [
+   "0–15min：汇总已完成 checkpoint、耗时及有效数据，核对任务依赖。",
+   "15–35min：锁定原策略、动作MLP+V、匹配无动作MLP+V、无动态Q四臂；核心MLP保持统一训练数据/objective/encoder，GRU另列扩展。",
+   "35–50min：固定 K=4/H=5、控制步和 fallback；核心4臂×2任务×10最终test初态=80（先5=40），validation池独立。",
+   "50–60min：写单环境128px、后台总16h与W3评测cap160，锁OOM/超时收缩顺序和未完成清单。"
+  ],
+  "outputs": [
+   "configs/experiment_matrix.yaml：组别、唯一变化项与共同预算。",
+   "reports/week2_budget_gate.md：已运行/未运行与收缩决定。"
+  ],
+  "checks": [
+   "四臂：原策略、动作WM+V、无动作WM+V、无动态Q；Q直接学习H步success，说明与V目标/index/参数不同，非纯因果隔离。",
+   "测试集仍封存；最少无 WM/WM 配对定义可运行。",
+   "同硬件单卡串行训练，CPU 单环境采集。"
+  ],
+  "exit": "60min 到点保存产物与阻塞记录；完成检查才勾选。预算不足删 GRU/SmolVLA 扩展；评分未可信时保留 offline 对照，闭环标阻塞。"
+ },
+ "d11-h1": {
+  "depends": "LC104；Python 树节点结构。",
+  "steps": [
+   "0–10min：写空树深度 0，节点深度=1+左右最大值；复刷到期旧题。",
+   "10–30min：闭卷实现递归 DFS。",
+   "30–50min：测试空树、单节点、左右链与不平衡树；讨论深链递归限制并写迭代备选。",
+   "50–60min：说明 O(n) 时间、O(h) 栈空间、最坏 O(n)；登记独立/辅助。"
+  ],
+  "outputs": [
+   "interview/leetcode/0104_max_depth.py：DFS、边界断言与迭代备选。",
+   "interview/leetcode/0104_notes.md：栈深、复杂度和卡点。"
+  ],
+  "checks": [
+   "空树=0；单节点=1；四节点链=4。",
+   "不把最坏退化树空间说成 O(log n)。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。20min 卡住读题解后关闭重写；深链栈溢出记录而非盲加递归上限。"
+ },
+ "d11-h2": {
+  "depends": "d10-h5 scoring spec；d8-h4 score train/valid 正负完整 episode。",
+  "steps": [
+   "0–10min：核对每步check_success与done分离；V监督success_t，Q监督success_t+H。",
+   "10–30min：复用循环实现V/Q两个小MLP；Q接同H动作chunk，屏蔽越界/提前终止窗口，保留恰好H处的terminal正样本。",
+   "30–45min：各20-step smoke，统计train/valid真实正负；两侧足够才启动各≤1000steps串行后台训练。",
+   "45–60min：保存两配置/参数量/更新预算与标签index，记录类失衡，不补假正负。"
+  ],
+  "outputs": [
+   "src/models/task_score.py：V与Q两个小MLP共用训练接口。",
+   "configs/task_score_v.yaml、configs/task_score_q.yaml：相同episode池及optimizer-step预算。",
+   "outputs/task_score/run_manifest.json：真实标签数量、参数和资源。"
+  ],
+  "checks": [
+   "V是当前成功判别，Q是给定真实动作chunk的H步后成功预测；终止不等成功。",
+   "train/valid必须有真实正负；V包括合法terminal观测的当前success，Q只用当前状态+动作且不读未来obs；恰好t+H的terminal成功标签合法。",
+   "相同episode池/训练更新预算并报参数数；V/Q不是相同目标的完全因果消融。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。标签缺失/单类时不训练伪分类器；保留预测实验，planner blocked。"
+ },
+ "d11-h3": {
+  "depends": "d11-h2 评分数据和标签代码。",
+  "steps": [
+   "0–15min：逐查每步success、失败、timeout、异常接口；核对V索引t与Q索引t+H。",
+   "15–35min：画任务×分区×V/Q正负窗口数，核对reset/step/terminal的success索引；人工查一条H恰在terminal的正例和一条越界被mask的反例。",
+   "35–50min：写label来源、采样权重和异常排除规则，正负不齐阻塞。",
+   "50–60min：实现时序index/episode交集/mask断言，禁止终局标签传播替代当前或H步标签。"
+  ],
+  "outputs": [
+   "reports/score_labels.md：V/Q时序语义、分布图、mask与偏差。",
+   "scripts/check_score_labels.py：success 来源、异常与 split 检查。"
+  ],
+  "checks": [
+   "V_t=真实success_t，Q_t=真实success_t+H；终局回填不用于这两个目标，done不能替换success。",
+   "校准评测保留验证原始比例，不能均衡重采样后称自然分布概率。",
+   "无负样本不能用随机乱序特征冒充真实失败。",
+   "terminal observation保留；成功在t+H时不能被一律done mask移除，t+H超出真实记录则不可凭空填未来state。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。发现标签混淆修复并使旧 checkpoint 失效；缺类别则保留 blocked。"
+ },
+ "d11-h4": {
+  "depends": "d11-h2 已完成 checkpoint；d11-h3 审计通过；score 独立 valid。",
+  "steps": [
+   "0–10min：固定V/Q共同独立valid episode池，各用train正率作为常数基线。",
+   "10–30min：V/Q分别按任务计算AUROC（双类时）、Brier、可靠性分箱和正负分布，label语义分开。",
+   "30–45min：以 episode 为统计单位或聚合 state score，避免帧数冒充独立样本。",
+   "45–60min：登记过拟合、类缺失、校准误差及 Gate 2 证据。"
+  ],
+  "outputs": [
+   "scripts/eval_task_score.py：分类、校准与常数基线。",
+   "reports/score_validation.json：分任务指标、分母和缺失原因。"
+  ],
+  "checks": [
+   "评估使用与训练独立的 episode；校准器若拟合另留校准集，不在同集宣称泛化。",
+   "单类 AUROC 记不可计算，非 0 或 1。",
+   "允许不胜常数基线；不设必须正向结果。",
+   "V/Q指标分开汇总，不拿不同预测目标的分数直接宣称模型优劣；正负缺失即停止规划gate。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。无可信区分或过拟合记录负结果，暂停 planner；增加数据属后续预算任务。"
+ },
+ "d11-h5": {
+  "depends": "d11-h4 score gate 候选；d10-h3 WM；独立 ranking validation 起点。",
+  "steps": [
+   "0–10min：冻结每起点原策略+3有界扰动候选、H=5 和 ties 规则。",
+   "10–30min：WM从同一真实当前观测展开，V评分预测H步状态；Q用当前真实状态+同候选chunk；不读真未来。",
+   "30–45min：在validation起点同候选真实执行最多H步；恰在H成功的标签保留，H前成功早停记录步数并单列非满H组，异常/超时不可造未来真值。单环境缩减预算。",
+   "45–60min：写排行一致率/相关性（非退化组）和 top-1 命中率，保存反例。"
+  ],
+  "outputs": [
+   "scripts/eval_candidate_ranking.py：模型预测与真实短 rollout 对照。",
+   "reports/candidate_ranking.jsonl：起点、候选、预测分数、真实标签与耗时。",
+   "reports/candidate_ranking.md：样本数、ties、退化与失败分析。"
+  ],
+  "checks": [
+   "ranking 验证不与评分训练 episode 或核心测试池混用。",
+   "真实H步成功稀疏时报告ties/不可计算；不足正负停止规划，不能换终局回填假标签。",
+   "oracle 仅诊断，不进入在线候选选择。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。后台 16h 总预算内、单环境；候选不足先 2 起点×2候选，证据不足记 blocked 而非规划有效。"
+ },
+ "d11-h6": {
+  "depends": "REF SmolVLA；已有回归动作头。",
+  "steps": [
+   "0–15min：画条件动作生成的噪声端点、数据端点与时间 t。",
+   "15–35min：写 flow matching 向量场 MSE 和扩散噪声/score 学习的差别。",
+   "35–50min：说明迭代采样次数与延迟，比较自己单次回归 head。",
+   "50–60min：闭卷讲 3 分钟并列两个待确认细节。"
+  ],
+  "outputs": [
+   "reports/reading/flow_diffusion_actions.md：目标公式、采样图和项目差距。"
+  ],
+  "checks": [
+   "说明训练目标与推理采样分开；不混淆动作噪声与环境随机性。",
+   "阅读验收不写成已实现 flow matching/VLA 微调。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。不启动额外模型训练；公式未理解登记问题保留复习。"
+ },
+ "d12-h1": {
+  "depends": "LC200；DFS/BFS 基础。",
+  "steps": [
+   "0–10min：明确四邻域连通、visited 与扫描计数；复刷到期旧题。",
+   "10–30min：用迭代栈/队列实现遍历，入队即标记。",
+   "30–50min：测试空网格、全水、全陆、对角岛、单行与多次入队风险。",
+   "50–60min：说明 O(mn) 时间、O(mn) 最坏辅助空间；区分修改输入与单独 visited。"
+  ],
+  "outputs": [
+   "interview/leetcode/0200_num_islands.py：迭代搜索与断言。",
+   "interview/leetcode/0200_notes.md：连通/标记/复杂度。"
+  ],
+  "checks": [
+   "对角两个陆地返回 2；全陆返回 1；空网格返回 0。",
+   "四邻域越界安全；不无限重复入队。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。20min 卡住走辅助重写，不能以递归爆栈为环境问题拖延。"
+ },
+ "d12-h2": {
+  "depends": "d11-h5 独立排行证据；d10-h6 冻结候选/预算；策略接口。",
+  "steps": [
+   "0–10min：冻结 K=4/H=5，候选 0 为原策略；扰动按训练动作尺度设界。",
+   "10–35min：实现WM预测H步→V评分及无动态Q当前状态+同候选chunk两接口，当前观测唯一真实输入。",
+   "35–50min：只执行赢家首步，重新观测后再计划；固定动作裁剪与 ties 优先原策略。",
+   "50–60min：小输入烟测，保存 chosen index、预测轨迹与原候选日志。"
+  ],
+  "outputs": [
+   "src/planning/candidate_planner.py：候选、递推、首步执行接口。",
+   "configs/planner.yaml：K/H/扰动/裁剪/ties。",
+   "outputs/planner_smoke/trace.json：选择和预测记录。"
+  ],
+  "checks": [
+   "原策略候选永远存在；H>1 无真实未来观测。",
+   "输出 action 与基线同 shape/range，GRU hidden 更新/episode reset 一致。",
+   "V当前状态给所有候选同分不能称排序；无动态臂用Q候选条件评分，与V目标差异记入报告。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。评分 gate 未通过只完成离线接口 smoke，闭环 blocked；不能利用 oracle 绕过。"
+ },
+ "d12-h3": {
+  "depends": "d12-h2 planner；d2 动作训练分布。",
+  "steps": [
+   "0–10min：定义 NaN/Inf、形状异常、预测越界与评分失效规则。",
+   "10–35min：加入原策略 fallback 和可审计原因码，不读取未来结果触发回退。",
+   "35–50min：注入坏 latent、无效分数、极端候选与正常样例。",
+   "50–60min：统计 fallback 和动作支持范围；写保守边界的局限。"
+  ],
+  "outputs": [
+   "src/planning/fallback.py：异常与回退规则。",
+   "scripts/check_planner_fallback.py：故障注入断言。",
+   "reports/planner_fallback.md：原因、范围与测试结果。"
+  ],
+  "checks": [
+   "异常时返回合法原策略动作，无静默随机控制。",
+   "控制正常候选与异常候选互不污染；日志保留原原因。",
+   "支持范围由 train 定义，不能称安全保证。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。回退失败阻塞闭环；评分坏则整组回到无 WM，标 planner 未完成。"
+ },
+ "d12-h4": {
+  "depends": "d12-h2/3 正常接口；单环境128px；可执行 GPU。",
+  "steps": [
+   "0–10min：warm-up 10 次，确定 timing 包含编码/候选/递推/评分与回退。",
+   "10–30min：CUDA 同步前后计时，采样至少 30 控制调用；记录 GPU 峰值和 CPU render/reset 独立耗时。",
+   "30–45min：输出 p50/p95、分母、batch/K/H 与硬件软件信息。",
+   "45–60min：比较基线延迟，按冻结规则确定是否缩减 K/H，修改需回到验证确认。"
+  ],
+  "outputs": [
+   "scripts/profile_planner.py：同步计时与资源采样。",
+   "reports/planner_resources.json：延迟、峰值、组件时间和配置。"
+  ],
+  "checks": [
+   "不把异步 GPU 发射时间当完整推理时间。",
+   "渲染 CPU llvmpipe 与 GPU 模型耗时区分，端到端单步另报。",
+   "不足 30 次标实际数量，长尾和 fallback 次数均记录。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。OOM 先减 K/batch，CPU 太慢缩 rollout 数；不得通过删除渲染时间伪装实时。"
+ },
+ "d12-h5": {
+  "depends": "d10-h6 主线预算；REF SmolVLA；LeRobot 已安装。",
+  "steps": [
+   "0–15min：阅读 processor、视觉语言输入、action expert 与 chunk 输出。",
+   "15–35min：画接口卡，列数据字段与自己的回归策略差异。",
+   "35–45min：只在主线 gate 通过且剩余预算足够时，检查下载体积、显存与 batch1 推理可行性。",
+   "45–60min：可选启动独立短推理 smoke；预设 15min/可用显存上限，到点/OOM 停止。"
+  ],
+  "outputs": [
+   "reports/reading/smolvla_interfaces.md：结构、字段、版本与资源 gate。",
+   "reports/smolvla_optional_gate.json：尝试/未尝试原因和实测资源。"
+  ],
+  "checks": [
+   "阅读卡足以完成必做任务；推理可选不启动 LoRA。",
+   "RTX2080 不默认 BF16 可用，不以模型加载成功代表任务有效。",
+   "主线欠账时明确未运行，禁止挤占评测预算。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。下载/显存/版本失败即停并存日志，以阅读交付；无需强行 8GB 微调。"
+ },
+ "d12-h6": {
+  "depends": "截至 D12 已实测结果和岗位清单；用户实习条件。",
+  "steps": [
+   "0–15min：筛选 3 条真实贡献，数字逐项关联 raw logs，区分 WM 与 VLA 证据。",
+   "15–35min：写 WM 简历条目与一页摘要（问题/方法/结果/失败/下一步）。",
+   "35–50min：列 2028 届、12月至3月底线下与可协商6个月远程，准备期限问句。",
+   "50–60min：标未完成研究项，检查无预写成功率和无真机夸大。"
+  ],
+  "outputs": [
+   "career/resume_wm_draft.md：证据链接和事实边界。",
+   "career/research_summary_draft.md：一页摘要与时长条件。"
+  ],
+  "checks": [
+   "每个数有来源，未完成项不当成果。",
+   "远程写可协商而非公司已接受；不虚写完整大模型复现。"
+  ],
+  "exit": "60min 到点保存产物和阻塞原因；检查通过才标完成。结果缺失用阶段方法与失败证据，不编提升；材料 ready 不等于已申请。"
+ },
+ "d13-h1": {
+  "depends": "D8–12 数据、模型、V/Q 验证和候选排行产物。",
+  "steps": [
+   "0–15min：逐项核对文件存在、数据分区、动作敏感性和1/5步递推。",
+   "15–35min：核对 V/Q train/valid 双类、常数基线与排行证据；不能以训练 loss 降低替代。",
+   "35–50min：按预注册门槛选择继续闭环或收缩 offline；整理剩余预算。",
+   "50–60min：写 Gate 2 决策、blocked 项和 D14 可执行清单。"
+  ],
+  "outputs": [
+   "reports/gate2.md：逐项原始n、V/Q Brier及常数值、非tie组数、top1/原候选命中、pass/blocked/unknown与证据链接。",
+   "configs/gate2_decision.json：闭环授权条件、主模型、V/Q及预算。"
+  ],
+  "checks": [
+   "V 当前 success、Q H步后 success，label 来自真实训练轨迹，非 episode终局标签或 done。",
+   "探索性planner gate：每任务V/Q独立valid各≥2正/≥2负窗口且来自至少2episode，Brier不劣于训练正率常数基线；排行至少2个非全tie候选组且top-1不劣原策略候选。未满足则offline/blocked，不自动增样追求通过。门槛不代表统计显著收益。",
+   "核心最终测试 4臂×2任务×10起点=80，先5=40；W3 cap160；单env/128px/后台总预算16h。"
+  ],
+  "exit": "60min 到点保存产物与阻塞；完成检查才勾选。产物未完成保持 blocked，不虚勾闭环；删可选 GRU/SmolVLA，保留可复现预测与评分失败解释。"
+ },
+ "d13-h2": {
+  "depends": "d12-h6 真实材料；站点岗位清单。",
+  "steps": [
+   "0–15min：筛选 3–5 个机器人 WM/模型实验/高校团队候选，复核职位来源和期限未知项。",
+   "15–35min：各写 1 段课题关联、真实证据与6个月远程/混合询问。",
+   "35–50min：整理简历、摘要、代码/图表链接与附件清单。",
+   "50–60min：建立申请记录，全部标准备完毕/待本人发送；由本人申请后补日期。"
+  ],
+  "outputs": [
+   "career/applications/first_batch.csv：岗位、要求、来源、材料和状态。",
+   "career/applications/first_batch_drafts.md：3–5份定向草稿及期限问句。"
+  ],
+  "checks": [
+   "材料不包含未运行结果；不声称远程已获认可。",
+   "准备材料与实际发送分开；此任务不通过工具自动发信。"
+  ],
+  "exit": "60min 到点保存产物与阻塞；完成检查才勾选。来源/资格不明标待核实；材料不足缩至3份高质量草稿，不假记已投递。"
+ },
+ "d14-h1": {
+  "depends": "LC215；Python heapq。",
+  "steps": [
+   "0–10min：定义大小 k 的小根堆与第 k 大（重复值计数），复刷到期题。",
+   "10–30min：闭卷实现，先处理1≤k≤n合同。",
+   "30–50min：测试 k=1/k=n、重复、负数、单元素；卡住题解后关闭重写。",
+   "50–60min：说明 O(n log k) 时间/O(k) 空间，解释 heap 根而非排序全数组。"
+  ],
+  "outputs": [
+   "interview/leetcode/0215_kth_largest.py：实现与断言。",
+   "interview/leetcode/0215_notes.md：堆不变式与复杂度。"
+  ],
+  "checks": [
+   "[3,2,1,5,6,4],k=2 返回5；含重复的第k大按位置计数。",
+   "不访问不存在堆顶；k非法明确合同或抛异常。"
+  ],
+  "exit": "60min 到点保存产物与阻塞；完成检查才勾选。20min 卡住登记辅助；不要求本小时同时掌握 quickselect。"
+ },
+ "d14-h2": {
+  "depends": "d13-h1 Gate 2 通过；d12-h2/3 planner；独立 validation 起点池。",
+  "steps": [
+   "0–10min：统一四臂 reset/seed/action scaling/max_steps 与 success 语义。",
+   "10–35min：接入无WM、WM+V、无动作WM+V、无动态Q；每步先观测再候选、执行首步。",
+   "35–50min：在2个validation起点 smoke，保存候选chunk、预测分数、action与fallback。",
+   "50–60min：核对 reset 清 hidden、策略chunk队列和计时，写统一入口。"
+  ],
+  "outputs": [
+   "scripts/eval_closed_loop.py：统一组别评测入口。",
+   "configs/eval_validation.yaml：独立validation初态与四臂配置。",
+   "outputs/closed_loop_smoke/episodes.jsonl：可追溯轨迹日志。"
+  ],
+  "checks": [
+   "全部使用相同动作边界与步数；done 不等于 success。",
+   "模型想象不读真实未来；GRU reset 与策略队列在 episode 边界清零。",
+   "无动态Q训练目标/参数与V不同，注明direct-scoring学习基线而非纯head隔离。"
+  ],
+  "exit": "60min 到点保存产物与阻塞；完成检查才勾选。Gate 2 失败不启动闭环，交付可加载接口与明确 blocked；基线接口错先修最小入口。"
+ },
+ "d14-h3": {
+  "depends": "d14-h2 smoke；独立validation起点池，核心test池仍封存。",
+  "steps": [
+   "0–10min：冻结pilot起点，两任务各5个validation初态；记录四臂运行矩阵。",
+   "10–25min：启动单环境串行pilot，后台总16h预算内，每episode最大步/耗时限冻结。",
+   "25–45min：检查完整日志并保存视频，汇总实际成功数/完成分母/超时数。",
+   "45–60min：记录诊断发现与需要修的接口；任何改动仍只在validation确认。"
+  ],
+  "outputs": [
+   "configs/pilot_validation.yaml：10个validation初态与运行预算。",
+   "outputs/pilot_validation/episodes.csv：成功、终止、步骤、耗时、fallback。",
+   "reports/pilot_validation.md：诊断结果、实际分母与视频链接。"
+  ],
+  "checks": [
+   "pilot绝不用最终核心test池调参。",
+   "不同臂相同起点；未完成格为空或未运行，不能计失败补分母。",
+   "只称pilot诊断，不夸大显著性。"
+  ],
+  "exit": "60min 到点保存产物与阻塞；完成检查才勾选。CPU过慢先每任务2起点，声明缩减；预算不足留后台/blocked，不扩增测试次数。"
+ },
+ "d14-h4": {
+  "depends": "d14-h3 实际轨迹及候选预测；train动作范围与评分验证。",
+  "steps": [
+   "0–15min：选择预测高评分但真实失败、或模型改善失败的一条轨迹。",
+   "15–35min：对照预测z/state、真实下一状态、V/Q分数和动作分布支持范围。",
+   "35–50min：定位动力学偏差、评分误差、策略候选覆盖或接口错误，不混成单一原因。",
+   "50–60min：写至少一份偏差案例与可验证修复，保留原始记录。"
+  ],
+  "outputs": [
+   "reports/model_exploitation_case.md：episode/step、图表、原因与假设。",
+   "reports/model_exploitation_trace.csv：预测–真实与候选动作信息。"
+  ],
+  "checks": [
+   "高latent精度不直接证明评分/控制好；区分 WM 与V/Q错误。",
+   "失败案例缺失时报告现有覆盖和尚未知，不能杜撰案例。",
+   "修复后不据核心测试反复选配置。"
+  ],
+  "exit": "60min 到点保存产物与阻塞；完成检查才勾选。没有完整轨迹则用离线 ranking 失效案例并标证据范围；不通过大扰动搜索追求高模型分。"
+ },
+ "d14-h5": {
+  "depends": "d13 Gate 2；pilot诊断与当前资源。",
+  "steps": [
+   "0–15min：列模型、评分、基线接口三类阻塞及已验证产物。",
+   "15–35min：评分失败保留offline预测和V/Q负结果；基线失败优先动作/时序接口。",
+   "35–50min：冻结剩余最小交付和W3必做组别，取消低价值扩展。",
+   "50–60min：更新报告范围、已运行矩阵与后续问题，不改变原始结果。"
+  ],
+  "outputs": [
+   "reports/minimum_delivery_scope.md：实际研究范围、失败原因与剩余任务。",
+   "configs/final_experiment_scope.yaml：可运行组、blocked项、核心80/先40及cap160。"
+  ],
+  "checks": [
+   "闭环失败不写完成；offline最小交付有可复现数据/误差/对照。",
+   "删减有原因与实际预算，不用未完成大模型掩盖结果。"
+  ],
+  "exit": "60min 到点保存产物与阻塞；完成检查才勾选。无闭环可用则W3转离线消融、失败与复现，不伪造成功率；Gate3明确范围。"
+ },
+ "d14-h6": {
+  "depends": "REF Genie/V-JEPA；RSSM卡与当前轻量模型。",
+  "steps": [
+   "0–15min：读视频tokenizer、latent action与时序动力学关系。",
+   "15–35min：画 Genie、V-JEPA、自己MLP/GRU三列输入/目标/规划差异。",
+   "35–50min：列像素视频生成与latent预测各自评测证据，说明机器人action坐标差异。",
+   "50–60min：录5分钟比较并写2个面试问答，不下载模型。"
+  ],
+  "outputs": [
+   "reports/reading/video_world_models.md：结构比较、页码引用和能力边界。",
+   "interview/wm_comparison_questions.md：两题与自己的回答。"
+  ],
+  "checks": [
+   "latent action不自动等于机器人7维控制；论文规模与本项目区别明确。",
+   "阅读与训练经历区分；不宣称视频生成器或完整Dreamer复现。"
+  ],
+  "exit": "60min 到点保存产物与阻塞；完成检查才勾选。不扩展训练；读不完交付比较图与未知清单，后续复习。"
+ },
+ "d15-h1": {
+  "depends": "D9 三数之和/去重笔记；题目 #56 合并区间；已有算法题目录。",
+  "steps": [
+   "10min：复刷一题到期错题并写 #56 的排序及区间不变式。",
+   "20min：独立实现；卡住20min立即读题解，记录辅助完成。",
+   "20min：关掉题解重写，跑空数组、嵌套、相接、互不相交、重复区间。",
+   "10min：口述复杂度并登记独立/辅助状态。"
+  ],
+  "outputs": [
+   "interview/leetcode/0056_merge_intervals.py",
+   "interview/leetcode/review_log.md：来源、完成方式、下次复刷日期"
+  ],
+  "checks": [
+   "至少5组边界样例通过；明确本题闭区间相接应合并。",
+   "解释排序 O(n log n)、扫描 O(n)；分别说明排序空间与输出 O(n)，不笼统写 O(1)。"
+  ],
+  "exit": "成功：可从空白重写并解释边界；辅助完成可退出但不得标独立掌握。60min到停止，保留最小反例与次日15min复刷项。"
+ },
+ "d15-h2": {
+  "depends": "d10-h6 冻结配置、d14-h3 pilot结论；测试初态清单、成功判据、checkpoint及评测入口可用。",
+  "steps": [
+   "15min：编写全周预算：核心4臂×两任务各10初态=80 episodes；先跑各5初态得到40。所有D15–19新增闭环总cap160、总后台rollout≤16h。",
+   "20min：锁定baseline配置、初态文件哈希，horizon=min(冻结任务协议300步,任务本来上限)，成功即早停；每episode10min统一watchdog，单环境128px顺序运行。",
+   "15min：启动baseline队列；每臂最多2h后台，保存日志、PID与下一次检查时间，禁止同时渲染多环境。",
+   "10min：检查首条episode CSV，确认成功来自环境判定；10min为计算排障阈值，超时truncated/崩溃与真实任务失败分别计数。"
+  ],
+  "outputs": [
+   "configs/eval/week3_budget.yaml：core80,H10,K10,OOD20,language20,seed10,reserve10",
+   "configs/eval/core_baseline.yaml 与 data/splits/test_initial_states.json",
+   "outputs/eval/core/baseline/episodes.csv、run.json、run.log"
+  ],
+  "checks": [
+   "20个初态ID不在训练/调参清单；pilot只用validation池，最终test不调参；保留清单哈希及task_id、init_state_id、episode_rng_seed。",
+   "每条记录含success/termination/steps/wall_sec/config_hash；缺测为missing或error，不写0成功率；实际completed分母、truncated和crash各自显示。",
+   "脚本拒绝超出全周160次attempt及16h墙钟额度；重试亦计入attempt；各arm相同horizon/成功早停/watchdog规则。"
+  ],
+  "exit": "成功：队列已运行、首条数据合规且有下个检查点，可跨小时后台继续。60min未跑通则停止启动新任务，登记接口阻塞；只能用预留10次诊断额度排查，不能改测试初态调参。"
+ },
+ "d15-h3": {
+  "depends": "d15-h2预算/初态清单；d14-h2同一闭环入口；冻结动作条件WM、评分头及语言策略checkpoint。",
+  "steps": [
+   "15min：复核WM arm仅新增模型预测与候选选择，K=4/H=5、执行首步；基线候选始终保留。",
+   "20min：生成与baseline完全相同的task/init_state/episode RNG列表；检查checkpoint哈希与控制步数一致。",
+   "15min：追加WM顺序队列，后台≤2h；保存候选评分、被选动作、回退原因及每控制步时延。",
+   "10min：比对一组配对记录，记录下一检查时间，不因结果不好修改参数。"
+  ],
+  "outputs": [
+   "configs/eval/core_wm.yaml",
+   "outputs/eval/core/wm/episodes.csv、candidates.jsonl、run.json"
+  ],
+  "checks": [
+   "两臂episode键相同；相同初态文件和最大步数；物理交互预算一致，WM计算成本另报。",
+   "NaN/越界候选可回退，回退次数可追踪；推理不读取环境真实未来状态。",
+   "训练checkpoint与数据revision可回链；结果未完成不填估计值。"
+  ],
+  "exit": "成功：首条WM记录可与baseline配对且队列检查点明确。超时/模型异常则暂停WM队列保留错误，不换测试配置重跑；返回验证初态修复并声明测试协议发生变更。"
+ },
+ "d15-h4": {
+  "depends": "d8-h5成对mixed动作/无动作MLP及d10-h3最终objective匹配记录；d15-h2预算与d15-h3配置；无动作checkpoint和训练日志。",
+  "steps": [
+   "15min：确认无动作模型为独立重训，数据/encoder/优化step一致，并记录参数差异；推理置零仅作诊断不能冒充重训消融。",
+   "20min：替换WM checkpoint，保持评分头、候选、H/K、执行频率和测试初态一致。",
+   "15min：追加顺序队列≤2h后台，验证首条模型预测及CSV字段。",
+   "10min：更新ablation manifest和下一检查点。"
+  ],
+  "outputs": [
+   "configs/eval/core_no_action.yaml",
+   "reports/ablation_manifest.csv：模型ID、训练预算、输入差异",
+   "outputs/eval/core/no_action/episodes.csv、run.json"
+  ],
+  "checks": [
+   "无动作arm仍展开相同预测长度，唯一预期变化为动作条件模型。",
+   "20个初态键与主对照一致；无动作训练预算来源具体可查。"
+  ],
+  "exit": "成功：合规重训模型进入队列。若模型缺失或训练预算不可核对，本小时直接标该臂blocked；仅可输出已标注的推理置零诊断，不临时新训大模型挤占核心评测。"
+ },
+ "d15-h5": {
+  "depends": "d10-h5评分方案、d11-h5离线排序实现；d15-h2预算及统一候选生成；评分-only对照定义。",
+  "steps": [
+   "15min：核对无动态arm为Q(z0,s0,lang,candidate_chunk)，以真实H步后success为监督；WM arm为V(z_H,s_H,lang)，不能用对候选同分的V(z0,s0,lang)冒充候选排序。",
+   "20min：核对Q/V使用相同train/validation episode和optimizer steps，记录参数与标签索引差异；冻结同一K=4/H=5候选、裁剪、首步执行，移除WM递推。",
+   "15min：追加≤2h后台队列，保存每候选Q评分；验证首条记录。",
+   "10min：检查核心4臂配对覆盖率和下一检查时间，报告直接Q与WM+V是系统对照而非完全隔离同一个head。"
+  ],
+  "outputs": [
+   "configs/eval/core_score_only.yaml",
+   "reports/score_only_contract.md：评分公式/可用输入/退化行为",
+   "outputs/eval/core/score_only/episodes.csv、candidates.jsonl"
+  ],
+  "checks": [
+   "Q只读当前观测/语言/候选chunk，不读取真实未来观测或环境success来选动作；测试未来GT仅作事后日志。",
+   "同候选K/H、物理步数、初态及训练episode/optimizer steps；记录Q/V参数量、标签定义、索引与计算量差异。",
+   "至少1个多候选样例验证Q输入随candidate变化；不能声称这是仅移除动态而其余head完全相同的单因子因果隔离。"
+  ],
+  "exit": "成功：直接Q对照定义与训练来源可审核，队列可跑。Q缺失/正负标签不够或60min无法得到合法评分则标未运行；不能用状态V当前同分替代，也不以真实未来oracle作实用arm。"
+ },
+ "d15-h6": {
+  "depends": "d14-h4 model exploitation诊断及D15已有真实轨迹、预测序列；至少一个真实失败episode。",
+  "steps": [
+   "15min：按预测评分最高但真实失败、接触漂移、遮挡挑最多2个可解释case。",
+   "25min：对齐真实与预测state曲线、动作幅值、评分、首个失真时刻；复用已保存帧输出视频不重新rollout。",
+   "20min：标注观察/假设/待验证原因；定位到模块与episode ID，写最小诊断实验。"
+  ],
+  "outputs": [
+   "reports/failures/case01.md、case02.md",
+   "outputs/figures/failure_state_error.png 与 outputs/videos/failure_01.mp4、failure_02.mp4"
+  ],
+  "checks": [
+   "每case含task/init_state/model/config_hash与真实时间步；预测和观测不是混用。",
+   "至少定位1个失真起点与具体状态量；不能凭视频断言物理机制已证实。"
+  ],
+  "exit": "成功：已有2个可追踪失败案例；若只存在1个则交1个并明确缺项。60min到停止，优先保留原始轨迹和对齐图，不为凑视频触发额外测试。"
+ },
+ "d16-h1": {
+  "depends": "回溯题 #46 全排列、D15算法复刷记录；只考虑题目不同整数输入约束。",
+  "steps": [
+   "10min：复刷到期题并写选择/撤销/终止三要素。",
+   "20min：实现path与used数组；卡20min读题解后标辅助。",
+   "20min：关页重写并测单元素、两元素、三个元素，验证结果不共享可变path。",
+   "10min：解释递归树、输出规模与辅助空间，登记复刷。"
+  ],
+  "outputs": [
+   "interview/leetcode/0046_permutations.py",
+   "interview/leetcode/review_log.md"
+  ],
+  "checks": [
+   "n=3产生6个互异排列；每项元素集合与输入一致，结果对象互不影响。",
+   "时间 O(n·n!)含复制输出；辅助空间 O(n)，输出空间另计 O(n·n!)。"
+  ],
+  "exit": "成功：可解释撤销顺序并独立重写。60min停止，保留失败样例；辅助解不标独立，次日复刷。"
+ },
+ "d16-h2": {
+  "depends": "核心4臂至少各5初态/任务完成且无接口阻塞；d15-h2全周预算；H=5/K=4主配置。",
+  "steps": [
+   "15min：查看剩余wall budget；只在核心满足后启用可选H对照，从核心20初态预先固定5个/任务。",
+   "20min：复制主配置仅改H=1，K=4与执行首步不变，标出评分短时域意义。",
+   "15min：追加10episodes顺序后台队列≤1h；复用H=5对应记录为配对参照。",
+   "10min：输出配对ID表及下一检查点。"
+  ],
+  "outputs": [
+   "configs/eval/optional_h1.yaml",
+   "outputs/eval/optional/h1/episodes.csv",
+   "reports/horizon_pairs.csv"
+  ],
+  "checks": [
+   "只新增10episodes；配对起始条件来自事前清单，未按成功/失败挑选。",
+   "H差异之外模型/候选/评分/物理步数相同；success与latency同时报告。"
+  ],
+  "exit": "成功：队列合法启动或完成。核心未完成/预算不足则此项退出为未运行，改用已有1/5/10步离线误差分析，不占新rollout额度。"
+ },
+ "d16-h3": {
+  "depends": "d16-h2同一可选子集、剩余预算；主K=4/H=5配置与原策略候选定义。",
+  "steps": [
+   "15min：写K=1必须只保留原策略候选；此时选择器退化为原策略，说明它不是独立证明WM贡献。",
+   "20min：配置K=1/H=5，其余一致；选择同5初态/任务。",
+   "15min：如需实际测计算开销，追加10episodes后台≤1h；若动作/执行入口完全相同可复用baseline并明确未新增测量。",
+   "10min：更新预算表、配对列表及计算成本解释。"
+  ],
+  "outputs": [
+   "configs/eval/optional_k1.yaml",
+   "outputs/eval/optional/k1/episodes.csv 或 reports/k1_reuse.md",
+   "reports/candidate_budget.md"
+  ],
+  "checks": [
+   "不把复用baseline数据说成独立新测；实际rollout最多10新增。",
+   "K=1原策略候选与K=4候选0一致，固定输入下选中动作与baseline allclose(atol=1e-6,rtol=1e-5)；单候选WM评分不能制造动作变化。",
+   "报告动作等价但WM额外计算开销的性质；若rollout不同定位RNG/控制入口而不归为模型收益。"
+  ],
+  "exit": "成功：退化定义和数据来源清楚。核心/时间不足则复用baseline作结构诊断，不补跑；若K=1仍改变动作则停下查接口，不能当候选数量消融。"
+ },
+ "d16-h4": {
+  "depends": "冻结主模型训练配置、d9-h3原seed训练日志和d15-h2资源余量；主评测不能被新训练抢显存。",
+  "steps": [
+   "15min：确认rollout核心完成或已暂停；选一个新training_seed，固定数据切分和优化step，最多只补1个seed。",
+   "20min：编写训练seed2配置与后台deadline≤2h、显存上限约6.5GiB，登记样本数/step。",
+   "15min：启动单GPU训练并约定下个检查点；只有训练完且仍有额度才用5初态/任务追加10episode评测。",
+   "10min：把训练seed与init_state/episode_rng_seed写成三列，说明单seed/双seed结论范围。"
+  ],
+  "outputs": [
+   "configs/train/wm_seed2.yaml",
+   "outputs/train/wm_seed2/run.json、train.log、checkpoint（完成后才存在）",
+   "reports/seed_stability.md"
+  ],
+  "checks": [
+   "新训练确实从独立初始化开始；加载原checkpoint不算独立seed。",
+   "相同数据/step，训练耗时单列；新增评测≤10且总160 cap有效。",
+   "未完成训练或评测保持pending，不用重复episode冒充重训稳定性。"
+  ],
+  "exit": "成功：训练队列与下个检查点就绪；数据可晚到。2h训练deadline、显存超限或核心受阻即止损，保留单seed限制；不承诺本周补3seed。"
+ },
+ "d16-h5": {
+  "depends": "d15-h6失败样本、主模型验证预测、d16-h4资源状态；不确定性为可选扩展。",
+  "steps": [
+   "15min：先确认核心4臂完成；若未完成直接选择误差分布复核路径。",
+   "25min：主路径统计按task/接触阶段/成功失败的验证误差分位数；可选路径仅复用已有两独立bootstrap模型，不临时开启新训练。",
+   "20min：若有ensemble则按episode bootstrap抽样来源写清，计算预测分歧与真实误差Spearman并展示至少一个低方差高误差反例。"
+  ],
+  "outputs": [
+   "reports/error_strata.md",
+   "outputs/figures/error_quantiles.png",
+   "reports/uncertainty_optional.md：已做或未运行及原因"
+  ],
+  "checks": [
+   "使用独立验证episode，静态/运动样本数量显示；分位数不是置信保证。",
+   "模型分歧与真实误差分开；无两模型明确不报告ensemble结果。"
+  ],
+  "exit": "成功：分层误差分析完成即足够；ensemble不要求完成。60min到终止扩展，不新增rollout；禁止将方差解释为安全保证或校准概率。"
+ },
+ "d16-h6": {
+  "depends": "D3已有PyTorch训练实现；锁定CUDA环境；小型合成回归/分类数据即可，不使用测试机器人数据。",
+  "steps": [
+   "20min：从空白写Dataset/DataLoader、模型、optimizer、train/eval及no_grad；先FP32可跑。",
+   "15min：加入FP16 autocast和GradScaler，RTX2080不假定原生BF16；记录loss与finite梯度。",
+   "15min：保存model/optimizer/scaler/RNG/global_step；加载checkpoint继续1step，并与不中断对照。",
+   "10min：解释zero_grad、梯度累积、mask及AMP失败回退FP32。"
+  ],
+  "outputs": [
+   "interview/pytorch/train_resume.py",
+   "outputs/interview/train_resume.json 与 resume_checkpoint.pt"
+  ],
+  "checks": [
+   "FP32恢复前下一步loss/参数与不中断对照在固定seed下allclose（atol=1e-6,rtol=1e-5）；记录实际误差。",
+   "FP16路径finite并能step；保存/恢复包含优化器状态而不只是权重。",
+   "eval时无梯度，dropout/batchnorm模式可解释；AMP不支持则显式记录FP32替代。"
+  ],
+  "exit": "成功：真实运行和恢复对照通过。60min未对齐则交最小失败输出，优先保证FP32恢复；AMP记待补，不能仅用伪代码通过。"
+ },
+ "d17-h1": {
+  "depends": "题目 #70 爬楼梯、D16到期复刷；DP零基础先使用题目n≥1约束。",
+  "steps": [
+   "10min：复刷一道到期题，写f(n)=f(n−1)+f(n−2)及n=1/2边界。",
+   "20min：先实现DP数组再改两个滚动变量；卡20min读题解标辅助。",
+   "20min：关页重写，测n=1、2、3、5，比较数组版与滚动版。",
+   "10min：解释为什么状态只依赖前两项，登记复刷日期。"
+  ],
+  "outputs": [
+   "interview/leetcode/0070_climbing_stairs.py",
+   "interview/leetcode/review_log.md"
+  ],
+  "checks": [
+   "4个边界/小值样例通过，滚动更新未覆盖仍需使用的旧值。",
+   "时间 O(n)、滚动辅助空间 O(1)；题目外n=0策略需写明而不隐式混入。"
+  ],
+  "exit": "成功：可独立复写递推。60min停止；辅助完成登记后次日复刷，不额外学习高级DP挤占主线。"
+ },
+ "d17-h2": {
+  "depends": "核心评测至少最低配对数完成；合法未见初态文件与d15-h2预算；d1-h6成功定义及数据分区。",
+  "steps": [
+   "15min：定义仅起始状态的OOD，选两任务各5个未见合法init_state；若与训练分布无可证差别，应命名held-out ID而非OOD。",
+   "20min：冻结OOD清单及差异字段；不改物理参数、不按结果挑状态。",
+   "15min：baseline/WM各10episodes，共新增20，顺序后台≤2h；复用同一初态配对。",
+   "10min：检查一组reset合法性与数据字段，更新next checkpoint。"
+  ],
+  "outputs": [
+   "data/splits/ood_initial_states.json",
+   "configs/eval/ood_start.yaml",
+   "outputs/eval/ood/episodes.csv 与 reports/ood_definition.md"
+  ],
+  "checks": [
+   "列出初态是否仅unseen或真正分布改变，训练/验证无交集；差异可由文件验证。",
+   "两个arm各相同10个初态，最多20新增episodes；reset异常标invalid，不删后替换有利样本。"
+  ],
+  "exit": "成功：合法定义与配对队列就绪。不支持合法状态变化则退出为未运行，改写held-out初态限制；不得用改坏物理或无解任务凑OOD。"
+ },
+ "d17-h3": {
+  "depends": "d7-h2语言条件策略、d8-h2同场景语言预检；测试任务指令、冻结策略、语言20episode共享预算。",
+  "steps": [
+   "15min：确定两任务各2个测试初态共4；原句沿用核心策略结果，每任务1条人工审核同义改写和1条错误目标指令。",
+   "20min：冻结language manifest，注明错指令是否对应合法替代目标；保持场景图像/task ID接口不绕过语言。",
+   "15min：改写/错误两条件×4初态=8新增episodes，使用同一冻结策略顺序后台≤1h。",
+   "10min：核对语言token/cache key变化和首条输入日志。"
+  ],
+  "outputs": [
+   "configs/eval/language_manifest.json：text、variant、task、init_state",
+   "outputs/eval/language/paraphrase_wrong.csv",
+   "reports/language_protocol.md"
+  ],
+  "checks": [
+   "4个初态固定而非成功样本筛选；原句数据复用明示；实际新增8≤语言总20。",
+   "同义改写、错指令、未见任务分开统计；若错误目标不可由环境判据衡量，仅记录行为诊断。"
+  ],
+  "exit": "成功：指令审核与队列成立。不能证明场景/目标可辨则收缩为语言敏感性诊断，不声称语言理解/任务泛化；60min到停止扩展。"
+ },
+ "d17-h4": {
+  "depends": "d17-h3同4初态、语言manifest；正确语言核心记录；剩余语言额度至少8且核心已完成。",
+  "steps": [
+   "15min：建立空语言和交换两任务指令两种条件，核对task ID不被动作头额外读取。",
+   "20min：两个条件×4初态=8新增episodes；保持checkpoint、候选预算和环境其余输入不变。",
+   "15min：追加顺序后台≤1h；比对语言条件前后动作L2、夹爪事件与真实success。",
+   "10min：若无效果，将项目表述收缩为小型语言条件原型，写场景捷径候选解释。"
+  ],
+  "outputs": [
+   "configs/eval/language_ablation.yaml",
+   "outputs/eval/language/empty_shuffle.csv",
+   "reports/language_effect.md"
+  ],
+  "checks": [
+   "含d17-h3共16新增语言episodes，剩余4仅用于已登记异常诊断；不重复挑初态。",
+   "推理改语言为敏感性诊断，不冒充无语言模型重训消融；有限样本无差异不等于证明无作用。"
+  ],
+  "exit": "成功：定义、结果或队列记录清楚；没有收益也可完成。核心/额度不足则标未运行，引用D8验证诊断且注明非测试结论，不虚填成功率。"
+ },
+ "d17-h5": {
+  "depends": "D15–17已生成run.json/episodes.csv/控制步时延；d12-h4已warmup与CUDA同步测时；实际硬件版本。",
+  "steps": [
+   "15min：聚合配置哈希、模型哈希、数据revision、硬件、renderer与软件版本。",
+   "25min：按arm汇总成功/异常/缺失、步数、episode wall、p50/p95控制时延、峰值VRAM、回退率。",
+   "20min：核对包括CPU渲染/图像处理/编码/候选/评分的端到端时延；输出剩余预算，不把CUDA核计时称端到端。"
+  ],
+  "outputs": [
+   "scripts/aggregate_resources.py",
+   "reports/resource_table.csv",
+   "reports/week3_run_manifest.json"
+  ],
+  "checks": [
+   "每行可回到原始日志；CPU llvmpipe/EGL 128px/单环境写明。",
+   "未采样时延/显存字段标NA，分母及采样口径可查；GPU计时有同步依据。",
+   "总attempt≤160且rollout wall≤16h，重复/异常attempt均计入。"
+  ],
+  "exit": "成功：资源表与清单可重建。60min到停止补测，缺失测量写NA与待补，不占新episodes伪装完整。"
+ },
+ "d17-h6": {
+  "depends": "d12-h6简历摘要、岗位证据表、D15–17实测中期结果；用户2028届及12月至3月底线下/可远程6月安排。",
+  "steps": [
+   "15min：选3个已有官方要求的目标：机器人WM、研究团队、具身算法工程；每个摘3条硬要求与差距。",
+   "25min：分别写1页摘要，突出自己的模块、实测图和限制；工程岗突出数据/接口/性能。",
+   "20min：校对毕业窗口、实习周期、城市、6月远程未知状态与链接，生成ready清单。"
+  ],
+  "outputs": [
+   "career/targeted/target01.md、target02.md、target03.md",
+   "career/application_tracker.csv"
+  ],
+  "checks": [
+   "至少3份差异化摘要，每条项目数字链接原始记录；没有数据则写未评测。",
+   "2028届、毕业日期范围、现场时间及远程需公司同意写准确；不把意愿当已获批准。"
+  ],
+  "exit": "成功：材料ready供本人审核/投递；不要求实际发出，也不自动发送。60min不足先完成1份精确摘要，余项列待补，不套模板虚称3份完成。"
+ },
+ "d18-h1": {
+  "depends": "题目 #198 打家劫舍及d17-h1 DP递推复习；到期错题记录。",
+  "steps": [
+   "10min：复刷爬楼梯，写当前房子选/不选递推。",
+   "20min：实现DP数组与滚动变量；卡20min读题解标辅助。",
+   "20min：关页重写，测[0]、[2]、[2,1]、[2,7,9,3,1]及重复值。",
+   "10min：解释状态定义、不能相邻约束和复杂度。"
+  ],
+  "outputs": [
+   "interview/leetcode/0198_house_robber.py",
+   "interview/leetcode/review_log.md"
+  ],
+  "checks": [
+   "至少5组样例通过；不是贪心选局部最大值，能给贪心反例。",
+   "时间 O(n)、滚动辅助空间 O(1)；状态在更新前保存正确。"
+  ],
+  "exit": "成功：可独立写递推并解释。60min停止，辅助完成次日复刷；不延伸环形/树形抢占WM分析工时。"
+ },
+ "d18-h2": {
+  "depends": "冻结主WM验证误差、D15真实控制轨迹和d15-h6失败分类；至少有可匹配的误差与真实结果。",
+  "steps": [
+   "15min：建立episode ID联表，区分执行动作的真实未来预测误差与未执行候选无真实结果的记录。",
+   "25min：按task/接触阶段画误差-成功/评分偏差关系；样本不足仅画散点和个案，不硬算相关系数。",
+   "20min：写1个低误差仍失败及1个较高误差但控制可用反例（缺失则标未观察），区分关联与主arm干预证据。"
+  ],
+  "outputs": [
+   "scripts/analyze_prediction_control.py",
+   "outputs/figures/error_vs_control.png",
+   "reports/prediction_control.md"
+  ],
+  "checks": [
+   "每个点来源ID与误差时域明确；未执行候选不借用oracle当真实部署观测。",
+   "报告样本数和分层；不以相关性或低latent MSE证明WM改善控制。"
+  ],
+  "exit": "成功：有可追踪分析及未知项。没有可匹配记录则退出为数据不足，改交对齐契约与一个验证案例；不追加测试数据追求显著性。"
+ },
+ "d18-h3": {
+  "depends": "d17-h5规范化episodes表、同task/init_state/episode_rng配对键；成功判据与异常策略已冻结。",
+  "steps": [
+   "15min：按arm核验success分子/有效完成分母，同时单列attempt、invalid、crash、timeout与缺测，禁止静默删除。",
+   "25min：实现单arm95% Wilson区间；对WM−baseline成功差按task内初态配对重采样10000次，固定bootstrap_seed。",
+   "20min：用手算边界0/n、n/n和完全相同arm差0核对；输出paired n与失配列表，写小样本/单训练seed限制。"
+  ],
+  "outputs": [
+   "scripts/compute_statistics.py",
+   "reports/statistics.json",
+   "reports/paired_difference.csv"
+  ],
+  "checks": [
+   "同一初态若重复episode按初态cluster处理，不当独立样本；两任务分层后按预先固定权重汇总。",
+   "Wilson和bootstrap均显示方法、95%、seed、n与原始分子/分母；CI不等于训练seed稳定性。",
+   "失配记录不进入paired差且数量单列；不能用bootstrap弥补20初态和单seed的研究局限。"
+  ],
+  "exit": "成功：统计可复现，正/负/跨0区间均合格。核心不齐则只给当前完整pairs及描述统计并标探索性；60min到不增加episodes追求显著。"
+ },
+ "d18-h4": {
+  "depends": "d18-h3统计结果、d17-h5资源表及ablation manifest；实际完成和缺失清单。",
+  "steps": [
+   "15min：核查每个arm是否实际运行、多少初态/seed、为何未跑；主结果与可选分别标识。",
+   "25min：合并核心、H/K、语言/OOD表；每格附原始文件ID，成功率用k/n而非孤立小数。",
+   "20min：加入latency/VRAM/训练wall与负结果，核对表格与脚本原始输出。"
+  ],
+  "outputs": [
+   "reports/results_core.csv",
+   "reports/results_optional.csv",
+   "reports/ablation_summary.md"
+  ],
+  "checks": [
+   "未运行=not_run、缺测=NA而非0；单训练seed明示，重复episode不计seed。",
+   "主4臂优先且paired数量显示；改动多于一项的实验注明无法单因子归因。"
+  ],
+  "exit": "成功：完整表达实际进度而非所有实验都跑完。60min到冻结当前表，缺项转11月todo；不得抄预设成功率填表。"
+ },
+ "d18-h5": {
+  "depends": "d18-h2误差控制分析、d18-h4真实消融、d15-h6失败证据；冻结研究假设。",
+  "steps": [
+   "15min：将原假设拆为动作依赖、预测有效、评分可靠、控制改善四项，逐项找支持/反例/未知。",
+   "25min：写模型偏差、评分错配、策略覆盖、短时域及CPU仿真预算各自的观察依据。",
+   "20min：提出最多2个下一实验，写输入改动、对照、成本与失败停止条件，不补做本周实验。"
+  ],
+  "outputs": [
+   "reports/discussion.md",
+   "reports/claims_evidence.csv"
+  ],
+  "checks": [
+   "每个结论带数据/图ID及适用范围；无提升和未证明均可作为真实结论。",
+   "不称通用VLA、完整Dreamer、真实机器人验证或论文级显著成果；下一实验可证伪且成本明示。"
+  ],
+  "exit": "成功：证据边界与下一步具体。60min不足优先完成4项claims矩阵；未定位原因记假设而非确定归因。"
+ },
+ "d18-h6": {
+  "depends": "d18-h4结果表、d18-h5讨论、方法/数据/协议已有文档；实际模块实现路径。",
+  "steps": [
+   "10min：列问题、方法、数据、评测协议、结果、失败、限制、复现八部分提纲。",
+   "35min：拼接已有文档为4–6页等效Markdown，放结构图/主对照/失败图并标来源。",
+   "15min：校对每条数值、版本、checkpoint路径及引用；未完成图表标待补而非正文编造。"
+  ],
+  "outputs": [
+   "reports/technical_report.md",
+   "reports/report_assets/：结构图、主表、误差图、失败图"
+  ],
+  "checks": [
+   "读者可根据配置/数据revision/文件链接追溯核心结论；每个图有指标、单位、n及分层说明。",
+   "篇幅4–6页为目标不代替证据；正负结果、CPU renderer和sim-only限制都出现。"
+  ],
+  "exit": "成功：报告可供审阅且缺项可见。60min到保存可读初稿与TODO；不为达到页数写空泛背景，次日只修证据和复现缺口。"
+ },
+ "d19-h1": {
+  "depends": "已学题 #15 三数之和或 #200 岛屿数量；选择较弱且已完成的一题，不现场新增知识点。",
+  "steps": [
+   "5min：随机固定题目并写题号，关闭题解/旧代码。",
+   "30min：限时编码并跑3组边界，记录首次可运行时间；卡20min先写不变式/伪代码，模拟结束前不读答案。",
+   "15min：结束后看差距，修一个最小反例并口述复杂度。",
+   "10min：登记独立率与下一复刷；未解出明确失败或辅助。"
+  ],
+  "outputs": [
+   "interview/mock/mock01.py",
+   "interview/mock/mock01.md：时间、样例、错误、复杂度"
+  ],
+  "checks": [
+   "独立完成指无资料且3边界通过；修复后通过不能抹掉首次模拟失败。",
+   "#15时间 O(n²)，排序/输出空间单列；#200时间 O(rows·cols)，visited或递归栈最坏同阶。"
+  ],
+  "exit": "成功：完成真实模拟与复盘，解出与否都按实记录。30min编码结束即停；总60min结束，不继续刷到成功改写成绩。"
+ },
+ "d19-h2": {
+  "depends": "uv.lock、checkpoint与d18-h6报告；start-wm-lab.ps1及scripts/run.sh；预留诊断/复现10episodes余额。",
+  "steps": [
+   "15min：从新PowerShell终端通过项目启动器加载，禁止依赖旧shell已设置变量；先执行依赖与checkpoint存在性检查。",
+   "25min：用一条脚本命令做1个固定eval episode，checkpoint/初态/config明确；计入预留额度，后台最长10min。",
+   "20min：比对加载模型、动作/帧shape、日志schema，修README真实命令；先检查预留额度再决定是否允许重试。"
+  ],
+  "outputs": [
+   "scripts/reproduce_minimal.sh",
+   "outputs/reproduce/run.json、episodes.csv、run.log",
+   "README.md：新终端的一条复现命令"
+  ],
+  "checks": [
+   "从任意新终端可定位E:/Research/Job/wm-robot-lab与Linux venv；无手工改变量。",
+   "缺checkpoint/数据/资产清晰退出非零，文件哈希与原run一致；不要求CUDA所有数值逐位相等。",
+   "只新增1episode，失败重试计attempt并遵守全周cap。"
+  ],
+  "exit": "成功：命令真实运行并产出合规日志。10min episode或60min工单超限停止，形成复现阻塞清单；不能只写命令即标已复现。"
+ },
+ "d19-h3": {
+  "depends": "d19-h2复现记录、d18-h6报告、两段已保存失败视频及公开数据出处；无需发布权限。",
+  "steps": [
+   "15min：列出可公开源码/配置/日志/视频与不公开缓存、权重、数据；核查训练数据许可证实际出处。",
+   "25min：整理目录、README导航、两视频对应case与图，检查相对路径链接；复制已有产物不重新rollout。",
+   "20min：检索token/private key/账号和私人绝对路径，清理准备公开的副本；保存本地审阅清单。"
+  ],
+  "outputs": [
+   "README.md：方法、安装、训练、评测、结果、限制导航",
+   "reports/publication_checklist.md",
+   "outputs/videos/demo_or_failure_01.mp4、demo_or_failure_02.mp4（实际可用者）"
+  ],
+  "checks": [
+   "至少2个视频文件可解码且片名/说明与实际成功失败一致；缺视频明确pending。",
+   "未把数据/权重版权不明写成可再分发；无秘密字符串与个人信息留在准备公开文件。",
+   "不自动push、发布仓库或上传视频；产物状态只ready。"
+  ],
+  "exit": "成功：本地可审阅包与清单完成。60min到优先文档/源码导航，视频或许可缺口记blocked，禁止伪称公开完成。"
+ },
+ "d19-h4": {
+  "depends": "d17-h6定向稿、d18-h4真实结果、d19-h3产物目录；用户学籍/实习安排事实。",
+  "steps": [
+   "15min：写WM版3条贡献：自主动力学、实验对照、失败归因；每项数据附报告路径。",
+   "20min：写机器人算法版3条贡献：数据/action接口、训练恢复、仿真/性能；引用既有PPO/MPC时明确旧项目。",
+   "15min：录60秒项目介绍并区分自己实现与LeRobot/LIBERO调用。",
+   "10min：校验2028届、毕业日期范围、线下到3月底及远程6个月需协商。"
+  ],
+  "outputs": [
+   "career/resume_wm.md",
+   "career/resume_robotics.md",
+   "career/pitch_60s.md"
+  ],
+  "checks": [
+   "每版3条可举证贡献；不预写收益、不虚构真机、大规模训练或论文。",
+   "版本、n和单seed限制准确；未完成模型/实验不列为已完成经历。"
+  ],
+  "exit": "成功：两版本材料ready给本人审核。60min不足优先WM版，机器人版保留待补；不自动投递或承诺公司已接收远程。"
+ },
+ "d19-h5": {
+  "depends": "d18-h6技术报告、d19-h4简历、已有问题库；准备5–7个针对自己实现的问题。",
+  "steps": [
+   "10min：写数据泄漏、no-action、评分标签、误差、latency、失败、贡献七问。",
+   "15min：连续录音回答，至少追问3次为什么/证据在哪；不开资料。",
+   "25min：回听标3处含糊或无证据陈述，改写为事实/限制/下一实验。",
+   "10min：将答不出的内容变成11月待补，不现场读论文假装会。"
+  ],
+  "outputs": [
+   "interview/project_deep_dive.md",
+   "outputs/interview/project_mock_15min.m4a（或本地实际录音格式）",
+   "interview/gaps.md"
+  ],
+  "checks": [
+   "至少15min真实模拟和3项修正；没有录音设备可用逐问计时文字记录并说明替代。",
+   "每项回答能定位到自己代码或实验；不以泛泛模型名替代具体输入/输出/对照。"
+  ],
+  "exit": "成功：模拟和改写完成；答不出允许登记缺口。60min到停止阅读扩展，保留未解决追问，不能仅写问答模板标已模拟。"
+ },
+ "d19-h6": {
+  "depends": "D7 PlaNet、D9 RSSM、D10 V-JEPA及D14 Genie论文卡；实际MLP/GRU结构与结果。",
+  "steps": [
+   "15min：画自己的encoder→dynamics→score→replanning，标训练/推理与观测可用性。",
+   "25min：写与PlaNet/Dreamer/V-JEPA在latent、目标、随机性、规划/actor及数据规模上的5维差异。",
+   "20min：只提一个可在11月测试的小假设，给baseline、变量、验证指标、2h训练门控及负结果判据。"
+  ],
+  "outputs": [
+   "reports/method_comparison.md",
+   "reports/figures/my_model_pipeline.svg",
+   "reports/next_experiment_proposal.md"
+  ],
+  "checks": [
+   "比较至少3类WM，明确未实现RSSM/actor imagination/大视频生成；图与代码一致。",
+   "提案只改1个主要因素，验证数据和资源门控明确，不先写预期成功率。"
+  ],
+  "exit": "成功：结构图与1页提案可讨论。60min不足以实际模型说明优先，论文不确定细节标待核对；不把阅读写成完整复现。"
+ },
+ "d20-h1": {
+  "depends": "application_tracker与本人实际投递/反馈；未投递材料ready不算提交；先前JD证据和6个月远程意愿。",
+  "steps": [
+   "15min：按未投递/已投递/有回复/条件不符四状态清理，记录真实来源时间。",
+   "25min：逐条补机构/团队、WM职责、带教/算力、周期、远程未知/允许/拒绝及证据链接。",
+   "20min：为每个候选写下一步和日期，准备3个具体询问模板给本人使用，不发送。"
+  ],
+  "outputs": [
+   "career/application_tracker.csv：status、evidence、next_action、next_date",
+   "career/questions_for_teams.md"
+  ],
+  "checks": [
+   "每个候选都有下一步；无回复不是拒绝，未知远程不标可远程。",
+   "必须6个月岗位若线下仅12–3不满足，明确需后续远程经公司接受；材料ready与实际提交分开。"
+  ],
+  "exit": "成功：所有已选候选状态真实、下一步明确。无实际反馈也可完成整理，但不编造HR答复；60min到停，未核实项留unknown。"
+ },
+ "d20-h2": {
+  "depends": "d19-h5深挖修正、d18-h6报告、d19-h6方法比较；可用计时器/录音或计时文字替代。",
+  "steps": [
+   "10min：用问题30秒、方法60秒、证据120秒、失败60秒、下一步30秒写五分钟提纲。",
+   "15min：无稿计时讲一次并回听，删掉没证据的模型名和收益。",
+   "20min：回答为何轻量latent而非真实视频生成器、无真机如何限制结论、评分与WM贡献如何区分。",
+   "15min：第二次讲解并记录时长与两处仍待补。"
+  ],
+  "outputs": [
+   "career/research_pitch_5min.md",
+   "outputs/interview/research_pitch_5min.m4a（或计时文字记录）"
+  ],
+  "checks": [
+   "第二次讲解4–6min，至少明确一个真实结果、一个失败及一个未完成项。",
+   "能说明2080/CPU仿真预算、sim-only与轻量模型边界；不将未来工作说成已完成。"
+  ],
+  "exit": "成功：真实彩排和缺口记录完成。60min未达到时长则保存提纲与本次记录，11月继续练；不要求强行给正面研究结论。"
+ },
+ "d21-h1": {
+  "depends": "已学 #3 最长无重复子串或 #215 第K大元素；选择最近复刷较弱题；D19模拟记录。",
+  "steps": [
+   "5min：固定题号，关闭旧代码/题解。",
+   "30min：独立限时编码，20min卡住写不变式继续；模拟结束前不读答案。",
+   "15min：至少3边界核验，失败后阅读并只修关键错，记录独立/辅助。",
+   "10min：讲复杂度，比较D19耗时/错误类型，定11月复刷顺序。"
+  ],
+  "outputs": [
+   "interview/mock/mock02.py",
+   "interview/mock/mock02.md"
+  ],
+  "checks": [
+   "#3覆盖空串/全重复/跨窗口重复，时间 O(n)、空间 O(min(n,字符集))；#215覆盖k=1/k=n/重复值。",
+   "#215小根堆实现时间 O(n log k)、额外 O(k)；若不同算法说明对应复杂度。",
+   "首次无资料30min结果与事后修复结果分开记录。"
+  ],
+  "exit": "成功：真实模拟及复盘完成，不要求必须解出。30min编码结束即停，60min工单停止；辅助完成不得转成独立掌握。"
+ },
+ "d21-h2": {
+  "depends": "d19-h4两版简历、d20-h1候选状态；官方岗位要求证据及完整实习时间。",
+  "steps": [
+   "15min：选3–5个优先目标，机器人WM、高校/教授团队、具身算法工程分层；逐条核学历/届别/周期。",
+   "30min：每岗完成resume版本、1页摘要和要求→证据→缺口对照，优先完成3份。",
+   "15min：校对附件、代码/报告链接、远程条件和联系问题，将状态置ready待本人提交。"
+  ],
+  "outputs": [
+   "career/batch3/target01.md、target02.md、target03.md（最多5份）",
+   "career/application_tracker.csv：ready与未就绪原因"
+  ],
+  "checks": [
+   "至少3份具名定向材料，每份3条岗位要求对应实证；严苛岗位用于标准不等于已满足。",
+   "未确认日常实习/远程/接收2028届明确unknown；不仅投竞争最激烈项目。"
+  ],
+  "exit": "成功：材料ready即可，实际申请由本人进行并另记时间。60min不足先完成3份，额外两份可取消；不自动发邮件/申请，也不虚称已投递。"
+ },
+ "d21-h3": {
+  "depends": "d18-h6报告、d20-h2五分钟讲解、d19-h3代码产物；团队候选与用户时长安排。",
+  "steps": [
+   "15min：准备1页WM研究摘要：问题、自己实现、主证据、失败、下一步，引用实际文件。",
+   "25min：整理代码链接（未公开则本地包状态）、5min视频或录音、简历与时间说明。",
+   "20min：写可供本人发送的沟通草稿，明确12月至3月底线下、可协商远程总6个月及期望带教；检查未公开链接不可伪称可访问。"
+  ],
+  "outputs": [
+   "career/wm_team_pack/summary.md",
+   "career/wm_team_pack/contact_draft.md",
+   "career/wm_team_pack/manifest.json：附件状态与路径"
+  ],
+  "checks": [
+   "摘要1页、讲解4–6min，数字可回链；没有视频则标待补并提供真实音频/文字替代。",
+   "远程是请求非已接受安排；无真实公开仓库时标本地审阅包，缺附件可见。"
+  ],
+  "exit": "成功：本地沟通材料ready待本人审核发送。60min停止，缺公开链接/视频列pending；不自行联系导师或公司。"
+ },
+ "d21-h4": {
+  "depends": "d19-h2复现、d18-h6报告、全部真实实验日志、交付清单与ready求职包；不以任务勾选代替证据。",
+  "steps": [
+   "15min：逐项核环境、数据切分/action、语言、WM基准、多步、闭环、失败、复现、材料证据。",
+   "25min：写Gate3：pass/partial/blocked，每项具体文件、运行日期、缺口和影响；核总工时/rollout预算。",
+   "20min：把关键未完成项转11月todo，按复现阻塞→核心对照→样本/seed→可选结构优先；不重新开启大训练。"
+  ],
+  "outputs": [
+   "reports/gate3_acceptance.md",
+   "reports/november_backlog.csv：priority、input、deliverable、done_condition",
+   "reports/final_artifact_manifest.json"
+  ],
+  "checks": [
+   "至少8类交付逐项有存在且可检验文件；未运行、缺文件和小样本限制明确。",
+   "Gate3可partial/blocked，负结果不自动失败；语言无依赖时缩小VLA主张，闭环缺测不宣称WM收益。",
+   "总episode attempt≤160/rollout wall≤16h，实际与计划区分；异常和复现计数完整。"
+  ],
+  "exit": "成功：审核完成且诚实给状态，不要求所有研究实验通过。60min到冻结范围，以block清单和11月todo退出；没有证据的任务不可因为到终点而勾完成。"
+ },
+ "d21-h5": {
+  "depends": "D4/D5旧MHA实现与SDPA对照、已验证PyTorch；float32、dropout=0、小张量CPU为默认。",
+  "steps": [
+   "30min：无资料复写QKV投影、split heads、缩放attention、输出投影；写causal与padding组合mask及输出shape。",
+   "15min：与torch SDPA比较无mask/causal/至少1个padding样例，B=2/H=2/T=4/d_head=8；分别比较输出和Q/K/V输入梯度。",
+   "10min：解释SDPA布尔True=允许参与、加性mask、pre/post LayerNorm；只测试至少一个有效key的行并说明全mask行策略。",
+   "5min：保存最大误差、容差和失败样例，复写失败登记待补。"
+  ],
+  "outputs": [
+   "interview/transformer/mha_review.py",
+   "outputs/interview/mha_sdpa_check.json"
+  ],
+  "checks": [
+   "float32输出allclose(atol=1e-6,rtol=1e-5)、Q/K/V梯度allclose(atol=1e-5,rtol=1e-4)，记录真实max_abs_error；比较使用同一输入、权重与上游梯度。",
+   "3种mask样例finite且shape为(B,T,H*d_head)；causal与padding不能因语义相反而把正确key屏蔽。",
+   "解释attention O(T²d)及权重 O(T²)；Transformer LayerNorm位置与原实现一致说明。"
+  ],
+  "exit": "成功：真实输出/梯度对照通过并能解释；不重做完整Transformer。60min到停止，保存最小失败样例、期望/实际误差与11月修复项；shape通过不等于数值验证通过。"
+ },
+ "d21-h6": {
+  "depends": "d21-h4 Gate3缺口、d19-h6单变量提案、实际训练/rollout吞吐和候选岗位要求。",
+  "steps": [
+   "15min：按最阻碍投递的证据缺口排序，先保证复现与核心对照，科研扩展其次。",
+   "25min：写11月4周每周1个假设：例如补paired样本/seed、短历史对照、评分泛化、随机latent；未过前一门槛不升级模型。",
+   "20min：每周标数据、baseline、变量、指标、人工预算/后台deadline及失败替代；继续复刷16题，每周2次30min模拟。"
+  ],
+  "outputs": [
+   "reports/november_iteration_plan.md",
+   "interview/leetcode/november_review_schedule.md",
+   "career/november_followup_plan.md"
+  ],
+  "checks": [
+   "4周各只有1个主要可检验假设及明确gate；第一周先补实际blocked而非默认上RSSM/大视频模型。",
+   "每周输出文件、验证集/测试集边界与停止规则具体；样本/seed增加不承诺达到某成功率。",
+   "投递跟进由本人执行，刷题和模型扩展不挤占岗位沟通材料。"
+  ],
+  "exit": "成功：四周有可执行门槛与负结果退出，不需今天运行。60min到停止扩展，只保留优先事项；不能将11月计划预先标为完成。"
+ }
+};
+DAYS.forEach(d=>d.tasks.forEach(t=>{t.detail=CONTRACTS[t.id]}));
+const ALL=DAYS.flatMap(d=>d.tasks), KEY='embodied-wm-roadmap-v1', EXPS=['无 WM 基线','动作条件 MLP + 重规划','无动作 WM + 重规划','直接动作评分 Q / 无动态展开','GRU + 重规划','H=1 / K=4','H=5 / K=1','语言/OOD 分层'];
+const DEL=['独立环境与锁定版本，CUDA/渲染资源记录','任务/episode 切分清单、action 契约与数据 revision','小型语言策略及正确/空/错误语言对照','动作条件 WM、复制/线性/无动作基准和多步曲线','闭环主对照或明确未完成原因，真实原始指标','两段失败视频与可定位的原因分析','一条复现命令、模型/配置/实验报告','WM 简历、1页研究摘要、5分钟讲解及实习安排'];
+const QUESTIONS=[['动作条件预测与普通视频预测有什么区别？','明确状态/动作/历史输入、监督目标和可干预性；用no-action重训和动作打乱诊断说明自己的证据。'],['为什么一步误差小，多步规划仍失败？','分布漂移、误差累积、部分可观测和模型被搜索利用；用真实失败曲线说明，不能只说“误差累积”。'],['RSSM 的 prior 和 posterior 分别在哪里使用？','训练时posterior条件观测推断，prior用于动态预测/想象；讲随机与确定状态、KL和重构目标，本项目仅实现轻量对照。'],['JEPA 的表征为何不会坍塌？你的实现如何处理？','区分固定预训练encoder与联合学习、teacher/stop-gradient等具体机制；只对实际所用方法作保证，检查feature variance。'],['为什么需要评分模型？可以只用 latent MSE 吗？','预测准确性不等于目标达成；说清任务条件目标和可观测信息、评分标签与负样本，oracle与部署输入必须分开。'],['Flow Matching 和 Diffusion 在 action head 上有何取舍？','分别讲训练目标、采样路径/步骤、条件注入和推理时延；不照搬通用文本生成回答。'],['无真机经历怎么说明？','如实说明sim-only，能讲动作接口/坐标系/延迟/安全回退；把真机迁移作为未验证问题，不夸sim-to-real。'],['MPC/PPO 对你的 WM 项目有什么帮助？','用已有经验解释重规划时域、约束和模型误差；复习PPO/GAE，不把不同范式混为同一个优化目标。'],['如果 WM 没有提升成功率，项目还证明了什么？','指出规范对照、动作条件有效性或失效、预测与控制错配、算力与数据限制；提出最小下一实验，保留负结果。']];
+const CAPS=[
+ {id:'code',name:'算法与编程',proof:'40分钟内完成已学中等题，解释复杂度和边界；按岗位要求补C++，Python题解不能代替C++工程经验。',when:'D1—21 / 11月复刷'},
+ {id:'torch',name:'PyTorch 训练工程',proof:'数据加载、mask、AMP、checkpoint恢复、梯度与train/eval实际运行；保存可复现训练配置。',when:'D3 / D16 / D19'},
+ {id:'wm',name:'动作条件世界模型',proof:'复制/线性/无动作对照，1/5/10步误差、动作干预、闭环收益或负结果；能定位模型误差。',when:'D4—18'},
+ {id:'gen',name:'生成式与时序模型',proof:'能实现一个小型条件Flow Matching训练/采样实验，并解释Transformer/Diffusion/AR的目标；仅阅读记为待补。',when:'D11 / D14入门；11月实现'},
+ {id:'vla',name:'机器人数据与VLA/IL',proof:'时序对齐、action契约、归一化、chunk、语言消融；另能讲清OpenVLA/π0或SmolVLA接口。',when:'D2 / D7—8 / D12'},
+ {id:'eval',name:'评测与部署诊断',proof:'配对ID/OOD、成功定义、原始数据、置信区间、端到端p50/p95时延、失败视频和复现命令。',when:'D12 / D15—19'},
+ {id:'sim',name:'仿真与控制',proof:'独立搭建/修改一个机器人场景、reset和评测；用原PPO/MPC实验解释reward、约束、动作缩放。',when:'既有经验 + D1 / D6'},
+ {id:'robot',name:'机器人基础与C++/ROS2',proof:'坐标系/运动学/控制频率、ROS2接口或C++模块实际跑通；运控岗另需按JD补动力学/力控。',when:'11月按目标补'},
+ {id:'real',name:'真机/遥操作',proof:'真实机器人采集、训练或部署记录；仿真视频不能勾成真机经验。需研究团队/实习平台机会。',when:'外部条件'},
+ {id:'distributed',name:'分布式/推理优化',proof:'有实际多GPU训练或量化/部署实验、性能测量与恢复记录；知道名词不等于实践。',when:'11月或团队资源'},
+ {id:'research',name:'研究成果与英文表达',proof:'论文若为硬要求须有实际成果；项目则需完整技术报告、一页可证伪提案和5分钟中英文讲解。',when:'D18—21 / 长期'}
+];
+let state={version:1,start:'2026-10-13',tasks:{},days:{},experiments:{},deliverables:{},problems:{},applications:'',capabilities:{},evidenceApplied:false},storageOK=true;
+try{const saved=localStorage.getItem(KEY);if(saved)state=validateState(JSON.parse(saved));}catch(e){storageOK=false;}
+let selected=0,week=0,currentView='schedule',expanded=true;
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s&&s>='2020-01-01'&&s<='2099-11-30'}
+function validateState(x){if(!x||x.version!==1||!validDate(x.start))throw Error('进度文件版本或日期无效');const clean={version:1,start:x.start,tasks:{},days:{},experiments:{},deliverables:{},problems:{},applications:typeof x.applications==='string'?x.applications.slice(0,20000):'',capabilities:{},evidenceApplied:x.evidenceApplied===true};for(const t of ALL){const v=x.tasks?.[t.id];if(v){if(!['todo','active','blocked','done'].includes(v.status))throw Error('无效任务状态');clean.tasks[t.id]={status:v.status,note:typeof v.note==='string'?v.note.slice(0,10000):''};}}for(let i=0;i<21;i++)if(typeof x.days?.[i]==='string')clean.days[i]=x.days[i].slice(0,10000);for(let i=0;i<EXPS.length;i++){const row=x.experiments?.[i];if(Array.isArray(row))clean.experiments[i]=Array.from({length:4},(_,j)=>typeof row[j]==='string'?row[j].slice(0,2000):'');}for(let i=0;i<DEL.length;i++)clean.deliverables[i]=x.deliverables?.[i]===true;for(const p of P)if(['todo','assisted','independent','reviewed'].includes(x.problems?.[p[1]]))clean.problems[p[1]]=x.problems[p[1]];for(const c of CAPS)if(['todo','ready','external'].includes(x.capabilities?.[c.id]))clean.capabilities[c.id]=x.capabilities[c.id];return clean;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;$('save-status').textContent='已保存 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});}catch(e){storageOK=false;$('save-status').textContent='保存不可用，请导出 JSON 保留进度';}$('storage-label').textContent=storageOK?'完成状态、备注与实验结果只保存在当前浏览器。离线文件与线上页面各自保存，请用 JSON 迁移；导出前检查私人内容。':'浏览器存储不可用，本次进度仅在内存；关闭前请导出 JSON。';}
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3500)}
+function dateAt(i){const d=new Date(state.start+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d}
+function isoAt(i){return dateAt(i).toISOString().slice(0,10)}
+function fmtDate(i){return dateAt(i).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric',weekday:'short',timeZone:'UTC'})}
+function status(t){return state.tasks[t.id]?.status||'todo'}
+function done(t){return status(t)==='done'}
+function stats(){const completed=ALL.filter(done).length,wm=ALL.filter(t=>t.c==='wm').length;$('stats').innerHTML=`<div class="stat"><div class="value">114 <small>小时</small></div><div class="label">21 天 / 18 个训练日</div></div><div class="stat"><div class="value">${completed}<small> / 114</small></div><div class="progress-track"><span style="width:${completed/114*100}%"></span></div><div class="label">已完成任务 · 按验收勾选</div></div><div class="stat"><div class="value">${wm} <small>小时</small></div><div class="label">世界模型主线 · 直接工时</div></div><div class="stat"><div class="value">18 <small>小时</small></div><div class="label">16 道基础题 / 2 场模拟</div></div>`;}
+function renderDays(){const goals=['W1 · 跑通数据与策略，建立动作条件预测','W2 · 验证多步模型、评分与短时规划','W3 · 配对消融、失败分析与求职交付'];$('weeks').innerHTML=goals.map((g,i)=>`<button class="${week===i?'active':''}" data-week="${i}" aria-pressed="${week===i}">${g}</button>`).join('');$('days').innerHTML=DAYS.slice(week*7,week*7+7).map((d,j)=>{const i=week*7+j,n=d.tasks.filter(done).length;return `<button class="day ${selected===i?'active':''}" data-day="${i}" aria-pressed="${selected===i}"><span class="day-number">DAY ${String(i+1).padStart(2,'0')} · ${d.tasks.length}h</span><strong>${dateAt(i).getUTCMonth()+1}.${String(dateAt(i).getUTCDate()).padStart(2,'0')}</strong><div class="day-topic">${esc(d.title)}</div><div class="progress-track"><span style="width:${n/d.tasks.length*100}%"></span></div></button>`}).join('');$('week-goal').textContent=goals[week]+'。训练超出当日人工工时可后台继续；排障占用时先取消可选扩展。';}
+function renderTasks(){
+ const d=DAYS[selected],query=$('search').value.trim().toLowerCase(),cat=$('category').value,only=$('unfinished').checked;
+ $('day-heading').innerHTML=`<div><h2>Day ${selected+1} · ${esc(d.title)}</h2><div class="muted small">${fmtDate(selected)} · ${d.tasks.length} 小时人工预算 · ${d.tasks.length===2?'轻量复盘日':'12:00—13:00 午休'}</div></div><span class="flag ok">${d.tasks.filter(done).length} / ${d.tasks.length} 完成</span>`;
+ const tasks=d.tasks.filter(t=>(cat==='all'||t.c===cat)&&(!only||!done(t))&&(!query||[t.id,t.title,t.work,t.accept,JSON.stringify(t.detail)].join(' ').toLowerCase().includes(query)));
+ $('tasks').innerHTML=tasks.length?tasks.map(t=>{
+  const x=t.detail,depIds=[...new Set((x.depends.match(/d\d+-h\d+/g)||[]).filter(id=>ALL.some(u=>u.id===id)))];
+  return `<article class="task ${done(t)?'done':''} ${status(t)==='blocked'?'blocked':''}" data-id="${t.id}"><div class="time">${String(t.hour).padStart(2,'0')}:00<small>— ${String(t.hour+1).padStart(2,'0')}:00</small><span class="task-id">${t.id}</span></div><details ${expanded?'open':''}><summary><span class="tag" style="--tag-color:${CATS[t.c].color}">${CATS[t.c].name}</span><br><h3>${esc(t.title)}</h3><span class="task-meta">60min 人工预算 · ${x.outputs.length} 项产物 · ${x.checks.length} 项验收${['d1-h3','d1-h4'].includes(t.id)?' · 已有安装验证证据':''}</span></summary><div class="task-content"><p class="goal"><b>任务目标：</b>${esc(t.work)}</p><section class="contract-block"><h4>01 · 输入与前置依赖</h4><p class="small">${esc(x.depends)}</p><div class="dependency-links">${depIds.map(id=>`<button data-jump-task="${id}" title="跳转 ${esc(ALL.find(u=>u.id===id).title)}">${id} · ${{todo:'待做',active:'进行',blocked:'阻塞',done:'完成'}[status(ALL.find(u=>u.id===id))]}</button>`).join('')}</div></section><section class="contract-block"><h4>02 · 执行步骤与时间分配</h4><ol class="small">${x.steps.map(v=>`<li>${esc(v)}</li>`).join('')}</ol></section><section class="contract-block"><h4>03 · 必须保存的产物</h4><ul class="small">${x.outputs.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></section><section class="contract-block"><h4>04 · 验收标准</h4><ul class="small">${x.checks.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></section><div class="contract-exit"><b>05 · 成功退出 / 超时止损：</b><br>${esc(x.exit)}</div><div class="contract-tools"><span class="small muted">正向研究结果不作为完成条件；缺失运行结果保持进行/阻塞。</span><button data-copy-task="${t.id}">复制工单</button></div><div class="resources">${t.refs.map(r=>`<a href="${REF[r][1]}" target="_blank" rel="noopener">${REF[r][0]} ↗</a>`).join('')}${t.c==='algo'&&P.find(p=>p[0]===t.day)?`<a href="https://leetcode.cn/problems/${P.find(p=>p[0]===t.day)[3]}/" target="_blank" rel="noopener">题目 ↗</a>`:''}</div><label for="note-${t.id}">实际产物路径 / 验收结果 / 阻塞与下一检查点</label><textarea id="note-${t.id}" data-task-note="${t.id}" placeholder="产物路径：…；已检查：…；后台进程/下一检查点：…；阻塞与替代路线：…">${esc(state.tasks[t.id]?.note||'')}</textarea></div></details><div class="task-actions"><button class="done-btn" data-done="${t.id}" aria-pressed="${done(t)}" aria-label="${done(t)?'撤销完成':'标记完成'} ${esc(t.title)}">${done(t)?'✓ 完成':'完成'}</button><select class="status-select" data-status="${t.id}" aria-label="任务状态 ${esc(t.title)}">${[['todo','待做'],['active','进行'],['blocked','阻塞'],['done','完成']].map(([v,l])=>`<option value="${v}" ${status(t)===v?'selected':''}>${l}</option>`).join('')}</select></div></article>`;
+ }).join(''):'<div class="empty">当天没有符合筛选条件的任务。清空搜索或切换方向。</div>';
+ $('day-note').value=state.days[selected]||'';
+}
+function taskText(t){const x=t.detail;return `${t.id} · ${t.title}\n人工预算：60分钟\n目标：${t.work}\n输入/依赖：${x.depends}\n步骤：\n${x.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n产物：\n${x.outputs.join('\n')}\n验收：\n${x.checks.join('\n')}\n成功退出/止损：${x.exit}`;}
+function jumpTask(id){const t=ALL.find(t=>t.id===id);if(!t)return;showView('schedule');selected=t.day-1;week=Math.floor(selected/7);$('search').value='';$('category').value='all';$('unfinished').checked=false;expanded=true;$('expand').textContent='收起任务详情';renderSchedule();document.querySelector(`[data-id="${t.id}"]`)?.scrollIntoView({behavior:'smooth',block:'start'});}
+function applyEvidenceDefaults(){if(state.evidenceApplied)return;const records={'d1-h3':'2026-10-12 已验证：Python3.12.15、torch2.10cu128、LeRobot0.6.1；CUDA FP16反传、精简ACT10次合成优化、7维动作与checkpoint重载一致；CLI通过。证据：outputs/smoke/training_check.json。真实数据200-step仍待D5。','d1-h4':'2026-10-12 已验证：LIBERO-Spatial reset/30step，7维动作，128×128双相机、MP4/TorchCodec30帧；LeRobot接口及初始状态通过。EGL llvmpipe为CPU渲染。证据：outputs/smoke/libero_check.json、libero_preview.mp4。'};for(const [id,note] of Object.entries(records)){state.tasks[id]={...state.tasks[id],status:'done',note:[state.tasks[id]?.note,note].filter(Boolean).join('\n')};}state.deliverables[0]=true;state.evidenceApplied=true;}
+function renderSchedule(){stats();renderDays();renderTasks()}
+function renderTables(){$('experiments').querySelector('tbody').innerHTML=EXPS.map((n,i)=>`<tr><td>${esc(n)}</td>${Array.from({length:4},(_,j)=>`<td><input aria-label="${esc(n)} ${['成功数','预测误差','延迟','记录'][j]}" data-exp="${i},${j}" value="${esc(state.experiments[i]?.[j]||'')}" placeholder="未评测"></td>`).join('')}</tr>`).join('');$('deliverables').innerHTML=DEL.map((s,i)=>`<label><input type="checkbox" data-del="${i}" ${state.deliverables[i]?'checked':''}><span>${esc(s)}</span></label>`).join('');$('problem-table').querySelector('tbody').innerHTML=P.map(p=>`<tr><td>D${p[0]} · ${fmtDate(p[0]-1)}</td><td><a href="https://leetcode.cn/problems/${p[3]}/" target="_blank" rel="noopener">#${p[1]} ${p[2]}</a><div class="small muted">${p[4]} · ${p[5]}</div></td><td>${p[6]}</td><td><select data-problem="${p[1]}" aria-label="${p[2]}掌握状态">${[['todo','未开始'],['assisted','辅助完成'],['independent','独立完成'],['reviewed','复刷通过']].map(([v,l])=>`<option value="${v}" ${(state.problems[p[1]]||'todo')===v?'selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('');$('application-note').value=state.applications;}
+const ROLES=[
+ {type:'company',dirs:['wm'],stage:'intern',benchmark:true,req:['wm','gen','torch','research'],name:'字节 Seed · 多模态世界模型日常实习',url:'https://jobs.bytedance.com/campus/position/7215563256558537018/detail',evidence:'官方A171437，上海；明确日常实习。旧发布2023-03-29，2026-10-12核验正文与线上状态。',required:['本科及以上在读；CV/多模态/AIGC/ML/渲染生成任一有较深入研究。','自主分析、解决模型训练与应用问题，沟通协作。'],preferred:['顶会、优秀编程/竞赛，主导有影响力的WM/多模态/RL项目。'],links:[['Seed专项毕业窗口','https://seed.bytedance.com/zh/seedearlycareer'],['日常/ByteIntern说明','https://jobs.bytedance.com/campus/page-6272Gc']],time:'该JD面向全体在校生，至少3个月；周天数/远程未写。Seed专项2027-09以后覆盖2027年底；ByteIntern的2027-08上限不适用此日常JD。',need:'WM主投及高标准参照。“深入研究”尚需举证；交独立模型、动作消融、多步误差、失败分析和复现。小型项目不自动等于有影响力成果。'},
+ {type:'company',dirs:['robot','deploy'],stage:'intern',req:['sim','code','research'],name:'腾讯 Robotics X · 机器人日常实习',url:'https://join.qq.com/post_detail.html?postid=1219025706886098944',evidence:'官方“技术研究—机器人方向”；TEG，深圳。官方接口明确日常实习，未取得JD发布日期。',required:['机器人/计算机/AI相关博士或优秀硕士。','机器人软硬件开发经验与动手能力。','设计软件、仿真软件或C/C++、Python、Matlab至少一种（择一）。'],preferred:['第一作者机器人顶会/顶刊；实体机器人经验。'],time:'届别、周天数、最短周期、远程办公未写；远程面试不代表可远程实习。',need:'可用既有仿真/PPO/MPC、控制接口与视频作软件经验证据；“优秀硕士”不是仅凭学历即满足。无需为择一条件额外补SolidWorks。'},
+ {type:'company',dirs:['robot','vla','deploy'],stage:'intern',req:['torch','sim','robot','code'],name:'京东 JDY · 具身智能算法实习',url:'https://campus.jd.com/#/details?id=6667',evidence:'官方JD YOUNG实习计划；北京/深圳，京东科技/探索研究院。旧发布2025-09-22，核验日仍在官方列表。',required:['本科及以上在校，Python/C++、PyTorch、ML/RL/最优控制。','逻辑协作、AI开发工具和仿真平台能力。'],preferred:['27届优先（非仅限）；ROS/ROS2、顶会/竞赛、具身项目、模型后训练或独立作品。'],time:'不是已明确日常字样；批次/2028届接收与海外“统招”口径须确认；周期、天数、远程未写。',need:'经验导向候选。交训练—推理—仿真闭环、时延/鲁棒性与ROS2接口，复用控制经验；优先项不改成硬限制。'},
+ {type:'company',dirs:['wm','vla'],stage:'intern',benchmark:true,req:['wm','gen','vla','torch','research'],name:'京东 TGT · WM / 通用 VLA 架构',url:'https://campus.jd.com/#/details?id=8795',evidence:'官方TGT顶尖青年技术实习；北京探索研究院；2026-07-20。',required:['相关专业本硕博在校，ML/DL/CV、PyTorch和工程能力。','WM/VLA/RL/多模态/3D之一深入积累，理解视觉语言动作建模，独立论文复现。'],preferred:['顶会或重量级开源成果。'],time:'实习计划，不是正式研究员；毕业窗口、周期、每周天数、远程未写。',need:'高标准学习与冲刺。短项目先证明规范实验，后续补论文复现/时序建模和机器人数据适配；不能勾成已深入积累。'},
+ {type:'company',dirs:['deploy','vla'],stage:'intern',benchmark:true,req:['eval','vla','torch','research'],name:'京东 TGT · 具身训练数据评估',url:'https://campus.jd.com/#/details?id=8942',evidence:'官方“具身智能训练数据评估与配方探索”；北京，研究型实习；2026-07-20。',required:['相关专业本硕博在校，ML理论与海量数据分析。','表征/聚类检索/异常检测/主动学习/训练集构建，独立离线分析、实验设计和归因。'],preferred:['数据选择/质量论文或深入项目。'],time:'毕业窗口、天数、周期、远程未写。虽是评测数据方向，要求仍高。',need:'数据版本、去重/切分、过滤前后策略消融与质量报告；两任务小数据不证明海量分析能力。'},
+ {type:'company',dirs:['wm'],stage:'intern',req:['wm','gen','torch','research'],name:'小鹏 · 世界模型 Research Intern',url:'https://xiaopeng.jobs.feishu.cn/445142/position/7688175893932558633/detail',evidence:'官方实习页；深圳/上海，人形机器人中心。2026-10-12可读取并投递，未显示发布日期。',required:['ML/DL基础，了解Transformer/Diffusion/VLM。','多模态/视频生成/RL/机器人/3D/训练推理之一有研究、项目、实习或课程实践。','熟练Python/PyTorch，能读论文、复现并开展实验。'],preferred:['顶会或研究潜力成果；深入WM/机器人项目；分布式/CUDA/部署或Wan/Cosmos/OpenVLA实践。'],time:'长期优先，周期可沟通；周天数/最低月数/远程未写。未限制届别，确认2028届与12月到岗。',need:'WM主目标。PPO课程/项目可对应“任一方向”基础；交多步预测、动作干预、OOD闭环和失败报告。小型项目不能写成视频基础模型研发。'},
+ {type:'company',dirs:['vla'],stage:'intern',req:['vla','torch','code'],name:'小鹏 · 机器人 VLA 算法实习',url:'https://xiaopeng.jobs.feishu.cn/445142/position/7658229808334162222/detail',evidence:'官方实习页；上海；未显示发布日期。',required:['ML、监督/模仿/RL基础；Transformer/VLM/VLA。','PyTorch或TensorFlow，熟练Python、了解C++；线代、概率统计、优化与工程实现。'],preferred:['相关顶会/顶刊论文。'],time:'学历层级、届别、周天数、月数与远程未明确；按日常实习询问。',need:'语言动作头、chunk、轨迹切分、正确/错误/空语言对照。旧MHA实现和PPO用于证明基础，C++熟练度仍待举证。'},
+ {type:'company',dirs:['vla','deploy'],stage:'intern',req:['gen','robot','distributed','eval'],name:'小鹏 · 具身模型量化与部署实习',url:'https://xiaopeng.jobs.feishu.cn/445142/position/7638968605111929098/detail',evidence:'官方实习页；深圳；未显示发布日期。',required:['在读硕博或优秀本科；Transformer/VLA；C++和Python。','至少一项实际经验：PTQ/QAT/混精量化、CUDA kernel、AI芯片部署或TensorRT/ONNX Runtime/vLLM等应用优化。'],preferred:['推理服务、端侧量化、KV Cache/投机解码、大型开源贡献或竞赛。'],time:'≥4天/周，连续≥4个月；6个月优先。远程未写；实际入职日决定12—3是否满4个月。',need:'当前资料尚未证明部署硬要求。补ONNX/可用TensorRT管道、精度/延迟/显存对照、C++调用。不要虚报Orin/FP8验证。'},
+ {type:'company',dirs:['vla','robot'],stage:'intern',req:['vla','gen','torch','robot'],name:'小米 · 机器人实验室算法实习',url:'https://xiaomi.jobs.f.mioffice.cn/internship/position/7496379402911383660/detail',evidence:'官方“机器人具身智能算法工程师实习生”；北京；未显示发布日期。',required:['硕士及以上；VLM+VLA快慢双系统，ACT/DP/RDT/π0基础。','多模态/自监督/迁移/RL/蒸馏/CoT之一SOTA项目经验或坚实基础。','Python/C++，PyTorch/TensorFlow、Git和英文读写。'],preferred:['机器人/机械臂/自动驾驶/大模型经历；GR00T/AgiBot GO1/Helix实施经验。'],time:'未明确届别、最短周期或远程。门户“校招”标签不能单独证明转正批次。',need:'专业层级对应；PPO可支撑RL基础。补一个操作策略的实训与ACT/DP/π0区别，C++接口证据；不必三周训练全部模型。'},
+ {type:'company',dirs:['wm','vla'],stage:'intern',benchmark:true,req:['wm','gen','torch','research'],name:'小米 · 顶尖具身研究实习',url:'https://xiaomi.jobs.f.mioffice.cn/internship/position/7666032765686942006/detail',evidence:'官方机器人事业部实习；北京。顶尖项目毕业年份见官方项目页；未显示JD日期。',required:['博士或具长期科研意愿的硕士。','VLM/多模态/视频/3D/VLN/Agent/RL/WM之一研究基础。','熟练PyTorch，熟悉Transformer/Diffusion/CLIP/SigLIP/Qwen-VL，独立推进研究。'],preferred:['顶会论文（录用/在审/投稿）或高影响力开源。'],links:[['项目毕业年份','https://hr.xiaomi.com/website/top-talent.html']],time:'项目面向2027年及以后毕业，年份覆盖2027年底；团队周期/届别/远程仍需确认。',need:'高标准参照与冲刺。授课硕士不自动满足研究基础；交独立实现、可信消融、研究提案和技术报告。'},
+ {type:'company',dirs:['vla','deploy'],stage:'intern',req:['vla','torch','code','eval'],name:'智元 · VLA 大模型实习',url:'https://agirobot.jobs.feishu.cn/internrecruitment/position/7683427268110993673/detail',evidence:'官方实习；上海；本科及以上在读；未显示日期。',required:['工作包括OpenVLA/π0实机适配、数据清洗/时序/泄漏检查、微调、延迟与动作精度评测。','需准备模型/数据管线及落地工程能力；真机经验按事实写。'],time:'期限、周天数、远程未显示；核实日常实习接收周期。',need:'务实VLA备选。用action契约、数据审计、训练恢复和评测报告对接；无真机经验明确作为待补链路。'},
+ {type:'company',dirs:['robot','vla'],stage:'intern',req:['sim','torch','robot'],name:'智元 · 真机 RL 算法实习',url:'https://agirobot.jobs.feishu.cn/internrecruitment/position/7666019751365200147/detail',evidence:'官方实习；上海；在读硕博，优秀本科亦可；未显示日期。',required:['PPO/SAC/TD3/GRPO、offline/online RL，Python/PyTorch。','涉及多模态与接触操作、真实平台训练和测试。'],preferred:['RLINF/VeRL实践。'],time:'每周到岗≥4天；6个月以上优先，不是硬性最低6月。远程未写。',need:'复用PPO/reward/MPC项目，不新增完整DRL复现。能解释offline/online及接触控制缺口，确认真机资源和带教。'},
+ {type:'company',dirs:['vla','deploy'],stage:'intern',req:['vla','torch','eval'],name:'智元 · 灵巧手算法实习',url:'https://agirobot.jobs.feishu.cn/internrecruitment/position/7690406083856943402/detail',evidence:'官方“灵巧手具身算法助理研究员（实习生）”；上海；在读硕博。',required:['至少一项训练或部署项目基础。','采训测推、VLA/WAM、DAgger/RL、端侧部署、成功率和长期运行。'],time:'日期、期限、周天数和远程未显示。',need:'项目可对应训练与评测证据；触觉、灵巧手与真机长期运行尚未证明。确认实际模块职责。'},
+ {type:'company',dirs:['deploy'],stage:'intern',req:['eval','torch','code'],name:'智元 · 算法评测实习',url:'https://agirobot.jobs.feishu.cn/internrecruitment/m/position/7654835504474802470/detail',evidence:'官方实习；上海；本科及以上。职责偏模型评测/测试。',required:['真机测试计划、metrics、评测集管理、模型部署、Linux/Python和报告。','能接受较频繁国内外出差。'],time:'日期、期限、周天数、远程未显示；出差安排要单独确认。',need:'经验积累型备选。交可重跑评测、ID/OOD、失败归因、资源数据；不是WM研究岗，确认能否承担算法改进。'},
+ {type:'company',dirs:['wm','vla'],stage:'graduate',benchmark:true,req:['wm','gen','torch','eval','research'],name:'智元 · Genie 世界模型后训练',url:'https://agirobot.jobs.feishu.cn/campusrecruitment/position/7670760310362671411/detail',evidence:'官方校招正式研究员；北京/上海；硕士及以上。',required:['视频/多模态序列预测，Transformer/Diffusion/AR。','规划/model-based RL/闭环评测与PyTorch训练。'],time:'未取得明确毕业窗口/日期；不是已确认WM实习，询问同组日常实习。',need:'高要求WM标尺。多步误差与闭环是三周基础；生成式/时序结构和研究深度在11月继续补。'},
+ {type:'company',dirs:['vla','deploy'],stage:'intern',req:['vla','torch','robot','sim'],name:'千觉 Xense · VLA 算法（同步实习）',url:'https://www.xenserobotics.com/picture/39',evidence:'千觉机器人科技（上海），与千寻不同。官方全职JD明确同步招聘实习生；上海。',required:['VLA/IL/RL、视觉与触觉、数据采集和benchmark。','Python/C++、数据结构、PyTorch，ACT/DP/π0/GR00T，IsaacLab/MuJoCo。'],preferred:['硕士优先；列表本科+，正文硕士+且优秀本科可，按正文与HR确认。'],time:'日期、期限、周天数、远程未写；接收实习已明确，未查到独立WM实习。',need:'语言策略和数据评测可对接；补ROS2接口，触觉/真机为缺口。教授背景由华科企业公告说明。'},
+ {type:'company',dirs:['robot','deploy'],stage:'intern',req:['sim','robot','eval'],name:'千觉 Xense · 仿真 / 自动化实习',url:'https://www.xenserobotics.com/picture/39',evidence:'官方两个全职方向均注明同步招实习；上海。',required:['仿真：本科+，Python、ROS/ROS2，MuJoCo/Isaac Sim、运动学动力学、视觉/触觉仿真。','自动化：硕士+，视觉伺服、阻抗/导纳/力位混合控制、动力学辨识。'],time:'期限、周天数与远程未写；两个方向分别确认团队。',need:'优先用既有IsaacLab/PPO/MPC证明仿真与控制；自动化另需机械臂坐标与接触控制，不能只靠RL项目。'},
+ {type:'company',dirs:['wm','robot'],stage:'graduate',benchmark:true,gate:'不符合该校招毕业窗口',req:['wm','gen','sim','research'],name:'优必选 · U-Core WM / RL 参照',url:'https://ubtrobot.zhiye.com/campus/jobs/511198829',evidence:'官方J18715 WM、J18716/J18718 RL为校招全职；2026-08-18，深圳。',required:['WM：世界/动作统一表征、AR与扩散策略融合、长程评测；至少一篇顶会或同等开源贡献。','RL：PPO/SAC/offline RL、奖励/安全探索或可微动力学、辨识与梯度规划。'],links:[['2027校招范围','https://zhaopin.ubtrobot.com/campus']],time:'批次毕业范围2026-09—2027-08，不覆盖预计2027年底。字段博士/正文硕士+口径不一致。',need:'作为高标准学习参照，不把三周报告等同顶会/高影响开源。公司日常实习另询问；不因正式批次不符排除公司。'},
+ {type:'company',dirs:['wm','vla','robot','deploy'],stage:'inquiry',req:[],name:'优必选 · 日常实习入口待核实',url:'https://zhaopin.ubtrobot.com/campus',evidence:'官网称社招/实习通道持续开放；本轮未核实具体WM/VLA实习正文。',time:'具体岗位、2028届资格、周天数/月数、远程均待核实。',need:'询问机器人算法、数据/仿真、部署评测日常实习。未取得JD前不套用U-Core论文或博士要求。'},
+ {type:'company',dirs:['vla','deploy'],stage:'graduate',req:['vla','robot','distributed','eval'],name:'宇树 · 视觉大模型算法参照',url:'https://unitree.zhiye.com/campus/detail?jobAdId=37e315eb-3314-4b35-9680-3876c5d19221',evidence:'官方校园全职；杭州；2026-06-16，硕士及以上应届生。',required:['视觉/多模态数据、SFT、量化蒸馏；ONNX/TensorRT、ROS2/C++和6DoF相关能力。'],time:'毕业窗口须按批次确认；未确认对应日常实习或远程。',need:'视觉数据/评测可先举证，部署与机器人接口需实际实验；正式JD作为能力参照。'},
+ {type:'company',dirs:['vla','robot','deploy'],stage:'inquiry',req:['sim','robot','eval'],name:'宇树 · 大模型 / RL / 运控 / 部署',url:'https://www.unitree.com/cn/position/',evidence:'官网列J10033模型、J10035 RL、J10081运控及具身软件；杭州。相关实习类别未确认。',required:['公开职责：模型数据处理与真机测试；多自由度/双足/四足RL验证；控制SDK测试；端侧集成与低延迟闭环。'],links:[['官方校招入口','https://unitree.zhiye.com/campus/']],time:'本轮未核实各方向学历、日期、实习周期与远程，不能标为已确认实习。',need:'经验备选询问。PPO/MPC对接RL/运控；部署方向补C++/ROS2、模型延迟、接口测试。各岗位要求须分别读JD。'},
+ {type:'company',dirs:['wm','vla'],stage:'graduate',benchmark:true,req:['wm','vla','torch','eval'],name:'傅利叶 · VLA / WM 能力参照',url:'https://app.mokahr.com/campus-recruitment/fftai/147078?locale=zh-CN',evidence:'官方校招入口；浙江大学企业公告的具身AGI全职JD发布2025-10-11，是历史参照。',required:['应届硕士+；机器人操作VLA/WM研发、真实多任务数据处理与质量分析、模型部署/硬件适配。'],links:[['历史企业JD（浙大）','https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=40C770422B784567E0653A68DD0E9B18']],time:'该历史正式批次不作为当前实习；日常VLA/运控实习、2028资格与期限另询问。',need:'同类机器人公司扩展。用数据/WM/评测对照；无真机或部署不得写已满足，当前实习正文待核。'},
+ {type:'company',match:'inquiry',name:'银河通用 · 官方职位库',url:'https://app.mokahr.com/social-recruitment/yinhetongyong/165929',evidence:'北大王鹤教师页确认其助理教授身份、创立银河通用并任CTO。公司官网链接此职位库；当前WM实习正文未核实。',time:'公司实习期限/远程待核实；不能套用联合实验室RA条件。',need:'教授背景机器人公司重点目标。核实WM岗位、直属带教和算法职责；背景不保证教授亲自带教。'},
+ {type:'research',match:'wm',name:'北大—银河通用 · 王鹤团队 RA',url:'https://cs.pku.edu.cn/info/1083/1707.htm',evidence:'北大官方教师页面明确招科研实习；具身感知交互与多模态机器人研究。无公告发布日期。',time:'明确≥6个月线下，位于中关村；目前最多4个月线下不满足。',need:'仅在团队同意混合办公例外时考虑。不能因为接受远程6个月就标已满足该RA。'},
+ {type:'company',match:'inquiry',name:'星动纪元 · 官方加入我们',url:'https://www.robotera.com/',evidence:'清华交叉信息院2025-08-05确认陈建宇助理教授/创始人。官网有加入我们；当前WM实习JD未可靠取得。',time:'期限/远程/实习HC均待核实。',need:'教授背景机器人目标机构。确认机器人WM课题和实验研发岗位，不把研究合作报道等同当前在招。'},
+ {type:'research',match:'wm',name:'上海 AI Lab · 物理智能 WM 训练实习',url:'https://www.shlab.org.cn/joinus/detail/7684165090257799460?mode=campus',evidence:'官方 JD · 2026-09-11。动作条件预测、轨迹/状态、数据对齐、失败分析；本科高年级/硕博在读。',time:'长期优先；最低月数未写。远程未确认。',need:'主投询问。用WM误差和闭环实验对接；真机/部署链路是缺口。'},
+ {type:'research',match:'wm',name:'清华 AIR · 詹仙园团队',url:'https://air.tsinghua.edu.cn/info/1030/2541.htm',evidence:'官方 · 2026-09-09。具身基础模型、VLA/WAM；另有自动驾驶世界模型方向。本硕博在读。',time:'≥6个月，≥4天/周。远程/混合未确认。',need:'优先询问机器人课题与混合6个月，避免申请内容偏成纯自动驾驶。准备论文卡与可证伪提案。'},
+ {type:'research',match:'adjacent',name:'清华 AIR · 李航团队',url:'https://air.tsinghua.edu.cn/info/1030/2543.htm',evidence:'官方 · 2026-09-11。机器人基础模型，PyTorch、Transformer、Flow Matching、PPO；VLA/VLM优先。',time:'≥6个月，≥4天/周。远程/混合未确认。',need:'VLA/机器人备选。突出既有控制基础与新WM课题，不声称是纯WM专岗。'},
+ {type:'research',match:'wm',name:'复旦 · 可信具身智能研究院',url:'https://teai.fudan.edu.cn/document/stu-zh.pdf',evidence:'官方 RA/实习公告，无发布日期，写明长期有效。世界模型、物理引擎、多模态与机器人操作；项目/论文优先。',time:'长期参与6个月以上；每周天数、远程未写。',need:'主投询问。附项目型研究摘要，确认导师、是否接收外校硕士和远程带教。'},
+ {type:'research',match:'adjacent',name:'上海 AI Lab · 具身操作算法实习',url:'https://www.shlab.org.cn/joinus/detail/7677892979700992298?mode=campus',evidence:'官方 · 2026-08-25。世界模型、多模态表征、模仿/序列建模与长时序决策；硕士及以上在读。',time:'最低月数未写；远程未确认。',need:'机器人模型实验备选。重点讲数据、操作评测和工程复现。'},
+ {type:'company',match:'inquiry',name:'千寻智能 · 官方校园入口',url:'https://nwd4iy9rd2s.jobs.feishu.cn/campusofSpiritAI',evidence:'清华新闻网确认高阳助理教授/联合创始人及首席科学家。吉大企业公告（2026-08-17）列多模态WM校招，毕业范围含2027年底。',time:'WM日常实习、期限与远程均待询问。',need:'教授背景重点目标。先确认实习HC，不能将正式岗标成已匹配实习。'},
+ {type:'company',match:'adjacent',name:'自变量 · 模型实验实习',url:'https://x2-robot.jobs.feishu.cn/912130/position/list?spread=71364CJ',evidence:'官方列表，未标日期。VLA/WAM/ACT/DP/Transformer policy复现、ID/OOD评测、接口适配和失败分析。',time:'北京/深圳；期限与远程未确认。',need:'务实备选。可复现评测与失败报告直接对接；确认WM研究占比。'},
+ {type:'company',match:'adjacent',name:'智平方 · VLA/WAM 实习',url:'https://ai2robotics.jobs.feishu.cn/',evidence:'官方列表，未标日期。训练评测、数据清洗、仿真、ACT/DP、部署与sim-to-real分析。',time:'本岗位期限和远程未确认。',need:'备选算法实习。不要套用同页产品岗位期限；2026届未来领袖计划与2027毕业身份另核实。'},
+ {type:'company',match:'adjacent',name:'原力灵机 · VLA+RL 实习',url:'https://career.nankai.edu.cn/correcruit/content/id/115082.html',evidence:'企业在南开就业网公告 · 2026-04-14，非公司官网。仿真/Sim2Real、真机RL、VLA+RL；本硕博。',time:'≥3个月；>6个月及线下优先。远程未确认。',need:'线下窗口可对应最低时长；复用PPO/MPC经验，确认当前岗位与机器人职责。'}
+];
+const DIR_NAMES={wm:'WM',vla:'VLA/操作',robot:'RL/控制',deploy:'仿真/部署/评测'};
+const OLD_SKILLS={'上海 AI Lab · 物理智能 WM 训练实习':['wm','torch','eval'],'清华 AIR · 詹仙园团队':['wm','gen','torch','research'],'清华 AIR · 李航团队':['gen','vla','torch'],'复旦 · 可信具身智能研究院':['wm','sim','research'],'上海 AI Lab · 具身操作算法实习':['wm','vla','eval'],'自变量 · 模型实验实习':['vla','torch','eval'],'智平方 · VLA/WAM 实习':['vla','torch','eval'],'原力灵机 · VLA+RL 实习':['sim','torch','robot']};
+function roleDirs(r){return r.dirs||(r.match==='wm'?['wm']:r.match==='adjacent'?(r.name.includes('VLA+RL')?['vla','robot']:['vla','deploy']):['wm','vla']);}
+function roleStage(r){return r.stage||(r.match==='inquiry'?'inquiry':'intern');}
+function renderCapabilities(){$('capabilities').innerHTML=CAPS.map(c=>`<label><span style="flex:1"><b>${esc(c.name)}</b><br><span class="small muted">${esc(c.proof)}<br>${esc(c.when)}</span></span><select data-capability="${c.id}" aria-label="${esc(c.name)}证据状态" style="max-width:130px;align-self:start">${[['todo','尚需举证'],['ready','已有证据'],['external','需外部条件']].map(([v,l])=>`<option value="${v}" ${(state.capabilities?.[c.id]||'todo')===v?'selected':''}>${l}</option>`).join('')}</select></label>`).join('');}
+function renderRoles(){const type=$('role-type').value,match=$('role-match').value,use=$('role-use').value,q=$('role-search').value.trim().toLowerCase();const rows=ROLES.filter(r=>(type==='all'||r.type===type)&&(match==='all'||roleDirs(r).includes(match))&&(use==='all'||(use==='intern'? !['graduate','history'].includes(roleStage(r)) : ['graduate','history'].includes(roleStage(r))||r.benchmark))&&(!q||[r.name,r.evidence,r.time,r.need,...r.required||[],...r.preferred||[]].join(' ').toLowerCase().includes(q))).sort((a,b)=>Number(roleDirs(b).includes('wm'))-Number(roleDirs(a).includes('wm')));$('role-count').textContent=`显示 ${rows.length} / ${ROLES.length} 个岗位或团队条目 · 按 WM 优先排列 · ${rows.filter(r=>roleStage(r)==='intern').length} 条有实习接收证据，实际名额与周期需确认`;$('role-table').querySelector('tbody').innerHTML=rows.map(r=>{const req=r.req||OLD_SKILLS[r.name]||[],ready=req.filter(k=>state.capabilities?.[k]==='ready').length,stage=roleStage(r),gate=r.gate||(r.name.includes('王鹤团队')?'线下期限不匹配':'');return `<tr><td style="min-width:175px"><a href="${r.url}" target="_blank" rel="noopener">${esc(r.name)} ↗</a><div class="small">${roleDirs(r).map(k=>`<span class="tag" style="--tag-color:${k==='wm'?'#0d625a':'#4365a3'}">${DIR_NAMES[k]}</span>`).join(' ')}<br><span class="flag ${stage==='intern'?'ok':''}">${{intern:'实习接收已核实',graduate:'校招正式 / 能力参照',history:'历史 / 已下线',inquiry:'实习 JD 待核实'}[stage]}</span>${r.benchmark?'<span class="flag">高标准参照</span>':''}</div><p class="small muted">${esc(r.evidence)}</p>${(r.links||[]).map(([l,u])=>`<a class="small" href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a><br>`).join('')}</td><td style="min-width:265px">${r.required?`<b>基本 / 技术要求</b><ul>${r.required.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:`<b>已核实信息</b><p>${esc(r.evidence)}</p><p class="small muted">详细学历、技能或批次以原 JD 确认；未提供的条件不自动判为满足。</p>`}${r.preferred?`<details class="small"><summary>加分 / 优先项</summary><ul>${r.preferred.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:''}</td><td style="min-width:180px">${gate?`<span class="flag danger">${esc(gate)}</span><br>`:''}<span class="flag">远程未确认</span><br>${esc(r.time)}</td><td style="min-width:235px">${req.length?`<span class="flag ${ready===req.length?'ok':''}">能力证据 ${ready}/${req.length} · 自评</span><p class="small muted">${req.map(k=>esc(CAPS.find(c=>c.id===k).name)).join(' / ')}</p>`:'<span class="flag">条件不完整，无法判断满足</span>'}<p>${esc(r.need)}</p><p class="small muted">此证据计数不包含学历/周期资格，也不代替招聘方要求。</p></td></tr>`}).join('')||'<tr><td colspan="4">当前筛选没有匹配条目。可切换用途查看正式或历史学习参照。</td></tr>';}
+const SOURCES=[
+ ['官方具体实习 / 公开正文核验','字节 Seed · 多模态 WM 日常实习','https://jobs.bytedance.com/campus/position/7215563256558537018/detail','明确日常、全体在校生、至少3个月；深入相关领域和独立解决问题为要求，论文/竞赛/影响项目为优先。旧发布时间与本次线上核验分开。'],
+ ['官方具体日常实习','腾讯 Robotics X · 技术研究机器人','https://join.qq.com/post_detail.html?postid=1219025706886098944','博士或优秀硕士、机器人软硬件经验；设计/仿真/一种语言是择一。官网远程面试不代表远程办公。'],
+ ['官方实习计划','京东 JDY · 具身智能算法','https://campus.jd.com/#/details?id=6667','JD YOUNG实习；27届优先不是仅限27届。海外学历口径、2028接收和日常形式须确认。'],
+ ['官方高要求实习','京东 TGT · WM / VLA 架构','https://campus.jd.com/#/details?id=8795','2026-07-20，本硕博在校及方向深入积累、论文复现。顶会/开源为优先。'],
+ ['官方高要求数据实习','京东 TGT · 具身训练数据评估','https://campus.jd.com/#/details?id=8942','2026-07-20，海量数据分析、实验设计、表征/选择/归因能力。不是自动更容易的岗位。'],
+ ['官方具体机器人实习','小鹏 · WM Research Intern','https://xiaopeng.jobs.feishu.cn/445142/position/7688175893932558633/detail','接受相关方向研究/项目/课程实践，长期优先且周期可沟通；无明确最低月数与远程条款。'],
+ ['官方具体机器人实习','小鹏 · VLA 算法','https://xiaopeng.jobs.feishu.cn/445142/position/7658229808334162222/detail','ML/IL/RL、Transformer/VLM/VLA、Python并了解C++。届别和周期未明确。'],
+ ['官方具体部署实习','小鹏 · 具身模型量化部署','https://xiaopeng.jobs.feishu.cn/445142/position/7638968605111929098/detail','C++/Python及量化/CUDA/部署栈至少一项实践；每周4天、至少4个月，6个月优先。'],
+ ['官方机器人日常候选','小米 · 机器人实验室算法实习','https://xiaomi.jobs.f.mioffice.cn/internship/position/7496379402911383660/detail','硕士+，VLA/操作策略与相关基础、Python/C++、深度学习框架和Git；具体届别/周期未显示。'],
+ ['官方高要求研究实习','小米 · 顶尖具身大模型研究','https://xiaomi.jobs.f.mioffice.cn/internship/position/7666032765686942006/detail','博士或长期科研意愿硕士；研究基础与独立推进。项目面向2027年及以后毕业，团队条件另确认。'],
+ ['官方列表 / 全职同步招实习','千觉 Xense · VLA / 仿真 / 自动化','https://www.xenserobotics.com/picture/39','千觉与千寻是不同公司；三个方向注明同步招实习。未核实独立WM实习，周期与远程未写。'],
+ ['企业公告 / 高校就业网','千觉 · 华科企业招聘公告','https://job.hust.edu.cn/zpinfo1/2413312.htm','2026-09-07，说明上海交大副教授马道林创立千觉；是企业在高校发布的材料。'],
+ ['官方具体实习','智元 · VLA 工程实习','https://agirobot.jobs.feishu.cn/internrecruitment/position/7683427268110993673/detail','机器人数据与时序、实机适配、微调和部署评测；不是单看URL判断岗位类型。'],
+ ['官方具体实习','智元 · 真机 RL 实习','https://agirobot.jobs.feishu.cn/internrecruitment/position/7666019751365200147/detail','至少4天/周；6个月以上优先。RL项目和真机/接触场景需区分举证。'],
+ ['官方具体实习','智元 · 灵巧手算法实习','https://agirobot.jobs.feishu.cn/internrecruitment/position/7690406083856943402/detail','采训测推、VLA/WAM与端侧部署；至少一项训练/部署项目基础。'],
+ ['官方具体评测实习','智元 · 算法评测','https://agirobot.jobs.feishu.cn/internrecruitment/m/position/7654835504474802470/detail','真机评测、指标、数据集管理、Linux/Python与报告；频繁国内外出差要确认。'],
+ ['官方正式 / WM能力参照','智元 · 世界模型后训练','https://agirobot.jobs.feishu.cn/campusrecruitment/position/7670760310362671411/detail','硕士+正式校招，视频/序列预测、规划和闭环；不是已确认WM日常实习。'],
+ ['官方正式 / 毕业窗口','优必选 · U-Core岗位与2027批次','https://ubtrobot.zhiye.com/campus/jobs/511198829','2026-08-18正式WM/RL。该批毕业到2027-08，不覆盖预计年底；学历字段/正文口径需确认，日常实习另询问。'],
+ ['官方岗位目录','宇树 · 模型 / RL / 运控 / 部署','https://www.unitree.com/cn/position/','官方方向已取得；相关日常实习、时长与远程未核实，不给未知条件填推测值。'],
+ ['历史正式 / 企业高校公告','傅利叶 · VLA和WM AGI岗位','https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=40C770422B784567E0653A68DD0E9B18','2025-10-11全职历史要求，作技术参照；当前日常实习与毕业范围另查。'],
+ ['高校官方 / 教师背景与RA条件','北大王鹤 · 银河通用','https://cs.pku.edu.cn/info/1083/1707.htm','确认助理教授与公司创立/CTO关系；同页RA明确至少6个月线下。该条件不自动适用于公司的其他实习。'],
+ ['高校官方 / 教师创业背景','清华陈建宇 · 星动纪元','https://iiis.tsinghua.edu.cn/info/1018/4773.htm','2025-08-05，确认清华助理教授及星动纪元创始人身份；并非当前岗位招聘公告。'],
+ ['学校官网承载媒体报道','清华高阳 · 千寻智能','https://www.tsinghua.edu.cn/info/1182/128169.htm','2026-09-11，学校转载北京日报报道确认高阳助理教授、千寻联合创始人兼首席科学家。不能推断当前实习由其亲自带教。'],
+ ['官方文档','LeRobot 硬件指南','https://huggingface.co/docs/lerobot/main/hardware_guide','batch 8 / AdamW 粗估：ACT 2–6GB，DP 8–14GB，SmolVLA 10–16GB。实际资源由D1/D5验证。'],
+ ['官方文档','Isaac Sim 5.1 系统要求','https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/requirements.html','最低规格列16GB显存，Isaac Lab训练还增加资源需求。2080不作为确定能运行该版本的前提。'],
+ ['版本源码','LeRobot v0.6.1 pyproject','https://github.com/huggingface/lerobot/blob/v0.6.1/pyproject.toml','核对training/libero/evaluation等extras；该版本torch范围≥2.7且<2.12。主线安装页不同，不能混用。'],
+ ['官方文档','LeRobot 安装 / Python / 视频解码','https://huggingface.co/docs/lerobot/installation','按官方步骤配置WSL、ffmpeg/视频后端。源码与PyPI安装行为不同，固定解析结果后再开始实验。'],
+ ['官方文档','LIBERO 数据与动作接口','https://huggingface.co/docs/lerobot/libero','语言任务；官方当前指南有LeRobot兼容数据。缩小到两任务属于自定义子集评测，不对照完整排行榜。'],
+ ['官方文档','Meta-World 备选','https://huggingface.co/docs/lerobot/metaworld','官方数据与任务条件化适合工程备选；固定场景/one-hot任务可能让语言失去必要性，替换时重新审计。'],
+ ['论文 / 原始研究','PlaNet · Latent Dynamics','https://arxiv.org/abs/1811.04551','2018提交、2019修订。阅读潜变量动态与在线规划，比较轻量项目省略的机制。'],
+ ['论文 / 原始研究','DreamerV3','https://arxiv.org/abs/2301.04104','读世界模型与想象训练行为的关系。本项目没有在想象中训练actor-critic，不是Dreamer复现。'],
+ ['论文 / 原始研究','V-JEPA 2 / 2-AC','https://arxiv.org/abs/2506.09985','2025研究。表征预测与机器人规划连接，拆解动作条件后训练机制；不安排大模型本机复现。'],
+ ['论文 / 原始研究','Genie · Generative Interactive Environments','https://arxiv.org/abs/2402.15391','2024研究。视频tokenizer、latent action和自回归动力学，补视频世界模型方向结构知识。'],
+ ['论文 / 原始研究','SmolVLA','https://arxiv.org/abs/2506.01844','2025研究。读VLM/action expert与异步chunk执行，推理和微调预算分别判断。'],
+ ['官方文档','PyTorch SDPA','https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention','核对mask、dropout和调用约定，用来复习旧MHA实现。'],
+ ['论坛 / 第一人称记录','26年下半年实习汇总 · 小鹏 VLA','https://www.nowcoder.com/feed/main/detail/88dab1d276894104b01f5740f0425342','页面显示07-15已编辑，年份由作者标题自述。记录三数之和、项目和模型代码讨论；只支持可能出现编码题。'],
+ ['论坛 / 个人面经','跨维智能具身实习面经','https://www.nowcoder.com/feed/main/detail/780793bf105545e1932cf002c13cb852','页面01-21，未显年份；作者记录无八股/手撕、围绕简历讨论。不能推断整个公司不考编码。'],
+ ['论坛 / 个人题目清单','具身智能 VLA 面经分享','https://www.nowcoder.com/feed/main/detail/7b8f541c9bef4733a0f738d0628b1f65','03-17，未显年份，公司未注明。action head/chunk、数据、Flow Matching、延迟与平滑。技术答案需另核论文。'],
+ ['论坛 / 相邻大模型方向','字节大模型算法实习面经','https://www.nowcoder.com/feed/main/detail/59b472d7ec6645cc95ac0735885234e3','03-19，未显年份，非确证VLA岗。记录算法题、QKV和MHA；仅作为复习参考，不统计具身岗位题频。'],
+ ['企业公告 / 高校就业网','千寻智能2027校招公告','https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=0008fcf78e214b0c96ed29728e56bec7','2026-08-17，列多模态WM正式岗和海内外毕业时间范围；没有证明WM实习或远程许可。']
+];
+function renderSources(){const totals=Object.entries(CATS).map(([k,v])=>({...v,n:ALL.filter(t=>t.c===k).length}));$('distribution').innerHTML=totals.map(v=>`<span title="${v.name} ${v.n}h" style="width:${v.n/114*100}%;background:${v.color}"></span>`).join('');$('legend').innerHTML=totals.map(v=>`<span><i class="dot" style="background:${v.color}"></i>${v.name} ${v.n}h (${(v.n/114*100).toFixed(1)}%)</span>`).join('');$('source-list').innerHTML=SOURCES.map(s=>`<article class="source"><div class="type">${s[0]}</div><a href="${s[2]}" target="_blank" rel="noopener">${s[1]} ↗</a><p class="muted">${s[3]}</p></article>`).join('');}
+function showView(v){currentView=v;document.querySelectorAll('.section').forEach(el=>el.classList.toggle('active',el.id===v));document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-selected',String(el.dataset.view===v)));if(v==='roles'){renderCapabilities();renderRoles()}if(v==='interview'||v==='project')renderTables();}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('weeks').addEventListener('click',e=>{const b=e.target.closest('[data-week]');if(b){week=Number(b.dataset.week);selected=week*7;renderSchedule()}});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(b){selected=Number(b.dataset.day);renderSchedule()}});
+['search','category','unfinished'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderTasks));
+$('category').insertAdjacentHTML('beforeend',Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join(''));
+$('expand').addEventListener('click',()=>{expanded=!expanded;$('expand').textContent=expanded?'收起任务详情':'展开任务详情';renderTasks()});
+function taskUpdate(id,field,val){state.tasks[id]={status:'todo',note:'',...state.tasks[id],[field]:val};save();}
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(b){const t=ALL.find(t=>t.id===b.dataset.done);taskUpdate(t.id,'status',done(t)?'todo':'done');renderSchedule();toast(done(t)?'完成状态已记录；请保留验收产物。':'已撤销完成')}});
+$('tasks').addEventListener('click',async e=>{const jump=e.target.closest('[data-jump-task]');if(jump){jumpTask(jump.dataset.jumpTask);return}const copy=e.target.closest('[data-copy-task]');if(copy){const t=ALL.find(t=>t.id===copy.dataset.copyTask);try{await navigator.clipboard.writeText(taskText(t));toast('完整工单已复制')}catch(err){download(t.id+'.md',taskText(t),'text/markdown;charset=utf-8');toast('剪贴板不可用，已导出这张工单 Markdown')}}});
+$('view-environment').addEventListener('click',()=>{showView('project');$('environment-proof').scrollIntoView({behavior:'smooth',block:'start'});});
+$('tasks').addEventListener('change',e=>{if(e.target.dataset.status){taskUpdate(e.target.dataset.status,'status',e.target.value);renderSchedule()}});
+$('tasks').addEventListener('input',e=>{if(e.target.dataset.taskNote)taskUpdate(e.target.dataset.taskNote,'note',e.target.value)});
+$('day-note').addEventListener('input',e=>{state.days[selected]=e.target.value;save()});
+$('start-date').value=state.start;$('start-date').addEventListener('change',e=>{if(!validDate(e.target.value)){e.target.value=state.start;toast('请输入 2020—2099 年内的有效开始日期');return}state.start=e.target.value;save();renderSchedule();renderTables()});
+$('go-today').addEventListener('click',()=>{const now=new Date(),today=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())),i=Math.round((today-dateAt(0))/86400000);selected=Math.max(0,Math.min(20,i));week=Math.floor(selected/7);renderSchedule();if(i<0||i>20)toast('今天在计划范围外，已定位最近日期')});
+$('next-task').addEventListener('click',()=>{const t=ALL.find(t=>!done(t));if(!t){toast('114 小时计划全部完成');return}selected=t.day-1;week=Math.floor(selected/7);$('search').value='';$('category').value='all';$('unfinished').checked=true;expanded=true;$('expand').textContent='收起任务详情';renderSchedule();document.querySelector(`[data-id="${t.id}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})});
+$('experiments').addEventListener('input',e=>{if(e.target.dataset.exp){const [i,j]=e.target.dataset.exp.split(',').map(Number);state.experiments[i]??=['','','',''];state.experiments[i][j]=e.target.value;save()}});
+$('deliverables').addEventListener('change',e=>{if(e.target.dataset.del!==undefined){state.deliverables[e.target.dataset.del]=e.target.checked;save()}});
+$('problem-table').addEventListener('change',e=>{if(e.target.dataset.problem){state.problems[e.target.dataset.problem]=e.target.value;save()}});
+$('application-note').addEventListener('input',e=>{state.applications=e.target.value;save()});
+['role-type','role-match','role-use'].forEach(id=>$(id).addEventListener('change',renderRoles));
+$('role-search').addEventListener('input',renderRoles);
+$('capabilities').addEventListener('change',e=>{const id=e.target.dataset.capability;if(id&&CAPS.some(c=>c.id===id)){state.capabilities??={};state.capabilities[id]=e.target.value;save();renderRoles()}});
+function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+$('export-json').addEventListener('click',()=>download('wm-roadmap-progress.json',JSON.stringify(state,null,2),'application/json'));
+$('import-json').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('文件过大');const imported=validateState(JSON.parse(await file.text()));if(confirm('导入会替换当前进度，建议先导出备份。继续导入？')){state=imported;applyEvidenceDefaults();save();$('start-date').value=state.start;renderSchedule();renderTables();renderCapabilities();renderRoles();toast('进度已导入')}}catch(err){toast('导入失败：'+err.message)}finally{e.target.value=''}});
+const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+$('export-csv').addEventListener('click',()=>{const rows=[['任务ID','日期','Day','开始','结束','方向','任务','目标','依赖','步骤与预算','交付物','验收标准','退出/止损','状态','记录'],...ALL.map(t=>[t.id,isoAt(t.day-1),t.day,`${t.hour}:00`,`${t.hour+1}:00`,CATS[t.c].name,t.title,t.work,t.detail.depends,t.detail.steps.join('\n'),t.detail.outputs.join('\n'),t.detail.checks.join('\n'),t.detail.exit,status(t),state.tasks[t.id]?.note||''])];download('wm-roadmap-tasks.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')});
+const icsEscape=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+function foldICS(line){const enc=new TextEncoder();let out='',chunk='',size=0;for(const c of line){const n=enc.encode(c).length;if(size+n>73){out+=chunk+'\r\n ';chunk='';size=1;}chunk+=c;size+=n;}return out+chunk;}
+$('export-ics').addEventListener('click',()=>{const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Embodied Lab//WM Roadmap//ZH','CALSCALE:GREGORIAN'];for(const t of ALL){const date=isoAt(t.day-1).replace(/-/g,'');lines.push('BEGIN:VEVENT',`UID:${t.id}-${state.start}@wm-roadmap.local`,`DTSTAMP:${stamp}`,`DTSTART:${date}T${String(t.hour).padStart(2,'0')}0000`,`DTEND:${date}T${String(t.hour+1).padStart(2,'0')}0000`,`SUMMARY:${icsEscape(t.title)}`,`DESCRIPTION:${icsEscape(taskText(t)+'\n时间为浮动本地时间，导入后核对。')}`,'END:VEVENT')}lines.push('END:VCALENDAR');download('wm-roadmap.ics',lines.map(foldICS).join('\r\n')+'\r\n','text/calendar;charset=utf-8');toast('已导出 114 个时段；ICS 为本地浮动时间，导入后核对时区')});
+$('download-html').addEventListener('click',()=>{const doc=document.documentElement.cloneNode(true);for(const id of ['stats','weeks','days','day-heading','tasks','deliverables','questions','distribution','legend','source-list','capabilities','role-count'])doc.querySelector('#'+id).replaceChildren();for(const table of doc.querySelectorAll('tbody'))table.replaceChildren();for(const area of doc.querySelectorAll('textarea'))area.textContent='';doc.querySelector('#category').innerHTML='<option value="all">全部方向</option>';for(const field of doc.querySelectorAll('input[type=search]'))field.setAttribute('value','');doc.querySelector('#unfinished').removeAttribute('checked');doc.querySelector('#start-date').setAttribute('value','2026-10-13');doc.querySelector('#toast').hidden=true;doc.querySelector('#save-status').textContent='当前浏览器保存';for(const section of doc.querySelectorAll('.section'))section.classList.toggle('active',section.id==='schedule');for(const item of doc.querySelectorAll('[data-view]'))item.setAttribute('aria-selected',String(item.dataset.view==='schedule'));download('world-model-roadmap-v2.html','<!doctype html>\n'+doc.outerHTML,'text/html;charset=utf-8');toast('离线文件可直接打开；进度请另导出 JSON')});
+$('print').addEventListener('click',()=>{document.querySelectorAll('#'+currentView+' details').forEach(d=>d.open=true);window.print()});
+$('copy-setup').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('setup-code').textContent);toast('命令已复制')}catch(e){const range=document.createRange();range.selectNodeContents($('setup-code'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);toast('浏览器限制剪贴板，命令已选中，请手动复制')}});
+$('questions').innerHTML=QUESTIONS.map(q=>`<details class="question"><summary>${q[0]}</summary><p class="small muted">${q[1]}</p></details>`).join('');
+if(ALL.length!==114||DAYS.length!==21)throw Error('计划工时不一致');
+applyEvidenceDefaults();if(storageOK)save();renderSchedule();renderTables();renderCapabilities();renderRoles();renderSources();if(!storageOK){$('save-status').textContent='无法读取存储，请导出 JSON 备份';$('storage-label').textContent='存储不可用或已有进度文件无效；本次进度在内存中，关闭前请导出 JSON。';}
+</script>
+</body>
+</html>
