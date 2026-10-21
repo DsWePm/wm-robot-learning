@@ -1,0 +1,81 @@
+# d1-h6 评测协议（草案，2026-10-19）
+# 标注 [待补] 的字段尚未确定；标注 [提议] 的值是占位提议，实验前由你确认后冻结。
+
+software:  # 来自 README.md 的已验证环境（2026-10-12）
+  python: "3.12.15"
+  lerobot: "0.6.1"
+  hf_libero: "0.1.4"
+  robosuite: "1.4.0"
+  mujoco: "3.8.1"
+  torch: "2.10.0"
+  torchvision: "0.25.0"
+  torchcodec: "0.10.0"
+  lockfile: "wm-robot-lab/uv.lock"
+  render_backend: "egl (llvmpipe, CPU 离屏渲染)"
+
+data:
+  repo_id: "lerobot/libero"
+  revision: "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4"   # Hub 提交哈希，2026-10-19 读取；最后修改 2026-06-08
+  format: "LeRobot dataset v3.0 (parquet + mp4)"
+  license: "apache-2.0"
+  episodes: 1693
+  frames: 273465
+  tasks: 40            # 含 libero_spatial / object / goal / 10 四个套件
+  fps: 10.0
+  download_size_gb: 1.94
+  local_path: "wm-robot-lab/data/libero_demonstrations"   # 目录已预留，尚未下载
+  hf_cache: "wm-robot-lab/.cache/huggingface"
+  downloaded: "meta/（0.1MB）与 data/ parquet（20MB，不含图像）已于 2026-10-21 下载；videos/（1915MB，74 个 mp4）未下载"
+  task_index:                   # 由 meta/tasks.parquet 与逐帧 data 核对
+    pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate: {task_index: 34, demo_episodes: 45, length_frames: {min: 75, mean: 99.7, max: 168}}
+    pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate: {task_index: 38, demo_episodes: 46, length_frames: {min: 93, mean: 116.2, max: 143}}
+  example_episode: {episode_index: 1272, task_index: 34, length: 84, data_file: "data/chunk-000/file-309.parquet", video_files: "videos/observation.images.image[,2]/chunk-000/file-027.mp4", video_time_range_s: [607.9, 616.3]}
+
+fields:
+  observation_state: {key: "observation.state", dtype: float32, dim: 8}     # 文档：末端位置+轴角朝向+夹爪位置；各维顺序 [待 D2 核对]
+  action:            {key: "action",            dtype: float32, dim: 7}     # 6 维末端增量+1 维夹爪；各维坐标系与缩放 [待 D2 核对]
+  image_main:        {key: "observation.images.image",  shape: [256, 256, 3]}   # = 仿真 agentview_image
+  image_wrist:       {key: "observation.images.image2", shape: [256, 256, 3]}   # = 仿真 robot0_eye_in_hand_image
+  bookkeeping: [timestamp, frame_index, episode_index, index, task_index]
+  language_instruction: "meta/tasks.parquet 按 task_index 查询 [待核对]"
+
+environment:
+  suite: "libero_spatial"
+  n_envs: 1
+  image_size_sim: 128           # 路线图规定单 env 128px；与数据集 256px 不一致，缩放方式 [待补]
+  control_mode: "relative"      # LeRobot 默认；必须与数据集动作一致 [待 D2 核对]
+  control_freq_sim_hz: 20       # d1-h4 报告：仿真默认；数据集 fps 为 10，是否需要匹配 [待 D2 核对]
+  max_steps_per_episode: 300    # 路线图 d15-h2：horizon = min(冻结任务协议 300 步, 任务本来上限)，成功即早停；具体"任务本来上限"待核对后冻结
+  episode_watchdog_min: 10      # 路线图 d15-h2：每局 10 分钟统一超时，超时记 truncated/崩溃，与真实任务失败分开计数
+  tasks:                        # 两任务；任务 1 已在 d1-h5 定；任务 2 为 [提议]
+    - "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate"
+    - "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate"
+
+seed:
+  global: 7                     # [提议] 与 d1-h4 验证脚本一致
+
+demo_split:                     # 示教 episode 的切分（用于训练/验证 WM 与策略），不等同闭环测试
+  source_split: "数据集只有 train: 0:1693，自行按 episode_index 切分"
+  rule: "[待补] 每个任务内按 episode_index 留出一部分作验证，切分在训练前冻结"
+  note: "闭环测试的 init 池与示教分区是两回事；需在 D2 核对示教 episode 是否从官方 init 状态出发（防泄漏）"
+
+closed_loop_init_pools:         # LIBERO 每任务官方 init 共 50 个（本机核对，(50, 92)）
+  per_task_official_inits: 50
+  pilot_validation_pool: {ids: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19], pilot_uses_first_per_task: 5, used_by: "D14 pilot 各任务取 5 个，仅验证用"}   # [提议]；路线图 d14：两任务各 5 个 validation 初态
+  test_pool: {ids: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], first_batch_if_tight: [0, 1, 2, 3, 4]}                  # [提议] 固定后不改
+  unused_reserve: "20-49"
+  overlap: "pilot 池与测试池无交集"
+
+evaluation:
+  arms: [A, B, C, D]            # 核心 4 臂（见 reports/research-question.md）
+  core_episodes: "4 臂 × 2 任务 × 10 测试 init = 80；预算紧时先 5 个 = 40"
+  optional_arms: "超时则标'未运行'，不补做"
+  closed_loop_cap_total: 160    # 路线图：D15–19 新增闭环 episode 总上限 160 = core80 + H10 + K10 + OOD20 + language20 + seed10 + reserve10
+  background_budget_h: 16       # 路线图：后台 rollout 总预算 ≤16h；每臂最多 2h
+  termination: "环境 check_success() 判定成功即早停，或达到 max_steps_per_episode"
+  planner: {K: 4, H: 5}         # 路线图 d10-h6 的主配置
+
+fallback:
+  download: "20 分钟无进展则停止大下载；只读官方样例与元数据，记录'真实数据未就绪'"
+  single_episode: "预计超时则只取 1 个 episode（含其所在的 parquet/mp4 分片）"
+  rule: "禁止随意拼接多个来源的数据"
