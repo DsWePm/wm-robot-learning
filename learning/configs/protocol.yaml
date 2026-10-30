@@ -25,7 +25,7 @@ data:
   download_size_gb: 1.94
   local_path: "wm-robot-lab/data/libero_demonstrations"   # 目录已预留，尚未下载
   hf_cache: "wm-robot-lab/.cache/huggingface"
-  downloaded: "meta/（0.1MB）与 data/ parquet（20MB，不含图像）已于 2026-10-21 下载；videos/（1915MB，74 个 mp4）未下载"
+  downloaded: "meta/（0.1MB）与 data/ parquet（20MB，不含图像）已于 2026-10-21 下载；videos/ 仅下载示例 episode 所在的 file-027.mp4 两路（约 53MB），其余（共 1915MB，74 个 mp4）未下载"
   task_index:                   # 由 meta/tasks.parquet 与逐帧 data 核对
     pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate: {task_index: 34, demo_episodes: 45, length_frames: {min: 75, mean: 99.7, max: 168}}
     pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate: {task_index: 38, demo_episodes: 46, length_frames: {min: 93, mean: 116.2, max: 143}}
