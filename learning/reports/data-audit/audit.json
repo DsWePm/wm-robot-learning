@@ -1,0 +1,233 @@
+{
+ "schema": {
+  "observation.state": {
+   "dtype": "float32",
+   "per_row_shape": [
+    8
+   ]
+  },
+  "action": {
+   "dtype": "float32",
+   "per_row_shape": [
+    7
+   ]
+  },
+  "timestamp": {
+   "dtype": "float32",
+   "per_row_shape": []
+  },
+  "frame_index": {
+   "dtype": "int64",
+   "per_row_shape": []
+  },
+  "episode_index": {
+   "dtype": "int64",
+   "per_row_shape": []
+  },
+  "index": {
+   "dtype": "int64",
+   "per_row_shape": []
+  },
+  "task_index": {
+   "dtype": "int64",
+   "per_row_shape": []
+  }
+ },
+ "episode": {
+  "episode_index": 1272,
+  "task_index": 34,
+  "length": 84,
+  "duration_s": 8.4,
+  "data_file": "data/chunk-000/file-309.parquet",
+  "video_file_index": 27,
+  "video_range_s": [
+   607.9,
+   616.3
+  ]
+ },
+ "action_continuous_stats": {
+  "min": {
+   "a0": -0.742,
+   "a1": -0.1473,
+   "a2": -0.9375,
+   "a3": -0.0504,
+   "a4": -0.1061,
+   "a5": -0.0996
+  },
+  "max": {
+   "a0": 0.9375,
+   "a1": 0.6241,
+   "a2": 0.8759,
+   "a3": 0.0986,
+   "a4": 0.1339,
+   "a5": 0.015
+  },
+  "mean": {
+   "a0": 0.2001,
+   "a1": 0.1341,
+   "a2": -0.231,
+   "a3": 0.0052,
+   "a4": 0.0007,
+   "a5": -0.0296
+  },
+  "std": {
+   "a0": 0.4932,
+   "a1": 0.208,
+   "a2": 0.6212,
+   "a3": 0.0247,
+   "a4": 0.0543,
+   "a5": 0.0341
+  }
+ },
+ "state_stats": {
+  "min": {
+   "s0": -0.2044,
+   "s1": 0.0021,
+   "s2": 0.9159,
+   "s3": 3.1043,
+   "s4": -0.4497,
+   "s5": -0.0991,
+   "s6": 0.0027,
+   "s7": -0.0398
+  },
+  "max": {
+   "s0": 0.0707,
+   "s1": 0.164,
+   "s2": 1.1884,
+   "s3": 3.1613,
+   "s4": 0.0184,
+   "s5": 0.0664,
+   "s6": 0.0398,
+   "s7": -0.0027
+  },
+  "mean": {
+   "s0": -0.0343,
+   "s1": 0.1247,
+   "s2": 1.026,
+   "s3": 3.1281,
+   "s4": -0.1235,
+   "s5": -0.0167,
+   "s6": 0.0226,
+   "s7": -0.0225
+  },
+  "std": {
+   "s0": 0.0766,
+   "s1": 0.0461,
+   "s2": 0.096,
+   "s3": 0.0146,
+   "s4": 0.1558,
+   "s5": 0.045,
+   "s6": 0.0168,
+   "s7": 0.0169
+  }
+ },
+ "gripper_flips": 2,
+ "lag_correlation": {
+  "-3": 0.7679,
+  "-2": 0.8424,
+  "-1": 0.9039,
+  "0": 0.9464,
+  "1": 0.9631,
+  "2": 0.9526,
+  "3": 0.9192
+ },
+ "alignment_note": "索引约定 a_t 对应 s_t->s_{t+1}；实测效果约滞后一步（k=+1 最高）。",
+ "usable_transitions": 83,
+ "checks": [
+  {
+   "check": "state 每行 8 维 float32，与 info.json 一致",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "action 每行 7 维 float32，与 info.json 一致",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "episode_index、task_index 在整条 episode 内恒定",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "frame_index 为 0..L-1 连续",
+   "pass": true,
+   "detail": "L=84"
+  },
+  {
+   "check": "元数据 length 与实际帧数一致",
+   "pass": true,
+   "detail": "meta=84"
+  },
+  {
+   "check": "全局 index 连续且落在 [dataset_from_index, dataset_to_index)",
+   "pass": true,
+   "detail": "221834..221917"
+  },
+  {
+   "check": "时间戳从 0 起，间隔恒为 0.1 s（= 10 fps）",
+   "pass": true,
+   "detail": "间隔范围 0.1000~0.1000"
+  },
+  {
+   "check": "视频时间段长度 = 帧数/fps",
+   "pass": true,
+   "detail": "607.9~616.3 s，差 8.40 s"
+  },
+  {
+   "check": "state、action 无 NaN/Inf",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "action 全部落在 [-1, 1]",
+   "pass": true,
+   "detail": "min=-1.000 max=1.000"
+  },
+  {
+   "check": "夹爪动作只有 -1 与 +1 两种值",
+   "pass": true,
+   "detail": "{-1.0: 45, 1.0: 39}"
+  },
+  {
+   "check": "state[3:6] 的范数接近 π（符合'轴角朝向、夹爪朝下'）",
+   "pass": true,
+   "detail": "均值 3.135"
+  },
+  {
+   "check": "state[6]>0、state[7]<0 且对称（两指夹爪位置）",
+   "pass": true,
+   "detail": "开度范围 0.005~0.080"
+  },
+  {
+   "check": "夹爪动作 -1 时开度更大（-1=张开，+1=闭合）",
+   "pass": true,
+   "detail": "-1:0.0687  +1:0.0179"
+  },
+  {
+   "check": "动作前 3 维更像'位置增量'而不是'绝对位置'",
+   "pass": true,
+   "detail": "与位置变化相关 [0.92 0.97 0.98]；与位置水平相关 [-0.54 -0.79 -0.15]"
+  },
+  {
+   "check": "agentview：解码帧数 = episode 帧数",
+   "pass": true,
+   "detail": "84 vs 84"
+  },
+  {
+   "check": "agentview：图像为 256x256x3 uint8、非全黑",
+   "pass": true,
+   "detail": "均值 115.8"
+  },
+  {
+   "check": "wrist：解码帧数 = episode 帧数",
+   "pass": true,
+   "detail": "84 vs 84"
+  },
+  {
+   "check": "wrist：图像为 256x256x3 uint8、非全黑",
+   "pass": true,
+   "detail": "均值 142.5"
+  }
+ ]
+}

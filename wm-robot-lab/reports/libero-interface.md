@@ -21,3 +21,5 @@
 
 机器人state字段、实际数据的动作坐标系/缩放、时间戳和反归一化将在D2示教审计中确定；安装阶段的合成ACT state维度不能代替真实数据契约。
 示教数据尚未批量下载，闭环策略成功率未验证。若需要复核，使用现有 `scripts/run.sh` / PowerShell启动入口，不另装WSL NVIDIA驱动。
+
+更新（2026-10-30）：`scripts/job-env.sh` 现默认 `GALLIUM_DRIVER=d3d12`，渲染改用GPU（`D3D12 (NVIDIA GeForce RTX 2080)`），重新运行 `verify.sh` 通过，总耗时22.36秒（此前CPU渲染为35.1秒）；`outputs/smoke/libero_check.json` 已被这次运行覆盖。上文的 llvmpipe/CPU 渲染与35.1秒是2026-10-12的验证记录。注意：原始图像需旋转180°（上下、左右都翻）才与示教数据方向一致，`check_libero.py` 只做了上下翻转，其保存的图片左右镜像。

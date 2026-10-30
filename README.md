@@ -43,7 +43,7 @@ uv run --frozen lerobot-eval --help
 | LeRobot 的 Gymnasium 接口与官方初始状态 | 通过 |
 | MP4 编码、TorchCodec 解码 30 帧 | 通过 |
 
-**训练使用 GPU；LIBERO 当前使用 CPU 离屏渲染。** 实测后端为 EGL，渲染器为 `llvmpipe (LLVM 20.1.2, 256 bits)`。起步使用单个环境、128×128 图像；增加分辨率或并行环境数量前再测吞吐。OSMesa 系统依赖也已准备好，但当前 EGL 已正常工作。
+**训练和 LIBERO 渲染现在都使用 GPU。** 2026-10-30 起，`scripts/job-env.sh` 默认设置 `GALLIUM_DRIVER=d3d12`，EGL 经 Mesa 的 d3d12 驱动用 NVIDIA GPU 渲染（实测渲染器为 `D3D12 (NVIDIA GeForce RTX 2080)`）。此前（2026-10-12 验证时）是 CPU 渲染，渲染器为 `llvmpipe (LLVM 20.1.2, 256 bits)`；需要退回 CPU 时运行 `GALLIUM_DRIVER=llvmpipe bash scripts/run.sh ...`。起步使用单个环境、128×128 图像；增加分辨率或并行环境数量前再测吞吐。
 
 RTX 2080 实测不支持原生 BF16。后续混合精度实验使用 FP16，并检查梯度是否有限；也可以使用 FP32。
 

@@ -8,5 +8,7 @@ export LIBERO_CONFIG_PATH="$JOB_PROJECT_DIR/.cache/libero"
 export WANDB_MODE="offline"
 export MUJOCO_GL="${MUJOCO_GL:-egl}"
 export PYOPENGL_PLATFORM="${PYOPENGL_PLATFORM:-$MUJOCO_GL}"
+# WSL2 下通过 Mesa 的 d3d12 驱动用 NVIDIA GPU 渲染；需要退回 CPU 渲染时运行：GALLIUM_DRIVER=llvmpipe bash scripts/run.sh ...
+export GALLIUM_DRIVER="${GALLIUM_DRIVER:-d3d12}"
 export PATH="$HOME/.local/bin:$PATH"
 cd -- "$JOB_PROJECT_DIR"
