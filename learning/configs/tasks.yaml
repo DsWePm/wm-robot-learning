@@ -1,0 +1,53 @@
+note: d2-h3 生成；脚本 learning/scripts/build_task_manifest.py。示教被视为成功示教（LIBERO 示教均为成功演示），未逐条回放验证。
+sampling_cap_per_task: 50
+min_demos_for_closed_loop: 3
+policy_inputs_exclude: [task_index, episode_index, libero_task_id_in_suite, task name]
+policy_inputs_include: [两路相机图像, observation.state, 语言指令（来自原始字段）]
+scene_difference_between_tasks: ['-  (:language Pick the akita black bowl between the plate and the ramekin and place it on the plate)', '+  (:language
+    Pick the akita black bowl from table center and place it on the plate)', '-    (On akita_black_bowl_1 main_table_between_plate_ramekin_region)',
+  '-    (On akita_black_bowl_2 main_table_next_to_ramekin_region)', +    (On akita_black_bowl_1 main_table_table_center), +    (On akita_black_bowl_2
+    main_table_next_to_plate_region)]
+shrink_rule: 若某任务可用示教少于 3 条，则收缩为单任务（保留示教更多的任务）；语言结论本来就取消（见 task-cards.md）
+tasks:
+  34:
+    libero_suite: libero_spatial
+    libero_task_id_in_suite: 0
+    libero_task_name: pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate
+    bddl_file: bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl
+    language_dataset: pick up the black bowl between the plate and the ramekin and place it on the plate
+    language_libero: pick up the black bowl between the plate and the ramekin and place it on the plate
+    language_source: 数据集 meta/tasks.parquet 与 LIBERO task.language 逐字相同（原始字段，非手工映射）
+    language_in_bddl: Pick the akita black bowl between the plate and the ramekin and place it on the plate
+    init_regions: {akita_black_bowl_1: between_plate_ramekin_region, akita_black_bowl_2: next_to_ramekin_region, plate_1: plate_region, cookies_1: box_region,
+      glazed_rim_porcelain_ramekin_1: ramekin_region, wooden_cabinet_1: cabinet_region, flat_stove_1: stove_region}
+    goal: (And (On akita_black_bowl_1 plate_1))
+    success_definition: 环境 check_success()：goal 中 On(akita_black_bowl_1, plate_1) 成立，即碗中心 z 不高于盘子中心、两者接触、水平距离 < 0.03 m（读自 LIBERO 源码）
+    demo_episodes:
+      count: 45
+      used_cap: 45
+      length_frames: {min: 75, mean: 99.7, max: 168}
+      meets_min_for_closed_loop: true
+      episode_ids: [1272, 1273, 1275, 1282, 1300, 1327, 1330, 1344, 1347, 1352, 1368, 1379, 1382, 1395, 1397, 1401, 1410, 1425, 1449, 1450, 1491,
+        1493, 1500, 1504, 1506, 1517, 1527, 1532, 1560, 1563, 1567, 1568, 1574, 1579, 1583, 1589, 1597, 1602, 1615, 1617, 1642, 1660, 1669, 1672,
+        1679]
+  38:
+    libero_suite: libero_spatial
+    libero_task_id_in_suite: 2
+    libero_task_name: pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate
+    bddl_file: bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.bddl
+    language_dataset: pick up the black bowl from table center and place it on the plate
+    language_libero: pick up the black bowl from table center and place it on the plate
+    language_source: 数据集 meta/tasks.parquet 与 LIBERO task.language 逐字相同（原始字段，非手工映射）
+    language_in_bddl: Pick the akita black bowl from table center and place it on the plate
+    init_regions: {akita_black_bowl_1: table_center, akita_black_bowl_2: next_to_plate_region, plate_1: plate_region, cookies_1: box_region, glazed_rim_porcelain_ramekin_1: ramekin_region,
+      wooden_cabinet_1: cabinet_region, flat_stove_1: stove_region}
+    goal: (And (On akita_black_bowl_1 plate_1))
+    success_definition: 环境 check_success()：goal 中 On(akita_black_bowl_1, plate_1) 成立，即碗中心 z 不高于盘子中心、两者接触、水平距离 < 0.03 m（读自 LIBERO 源码）
+    demo_episodes:
+      count: 46
+      used_cap: 46
+      length_frames: {min: 93, mean: 116.2, max: 143}
+      meets_min_for_closed_loop: true
+      episode_ids: [1283, 1287, 1289, 1299, 1310, 1315, 1316, 1317, 1320, 1345, 1353, 1354, 1358, 1377, 1380, 1383, 1385, 1426, 1428, 1432, 1440,
+        1442, 1445, 1455, 1460, 1466, 1478, 1479, 1483, 1509, 1510, 1514, 1545, 1549, 1556, 1557, 1573, 1603, 1622, 1641, 1652, 1657, 1665, 1668,
+        1682, 1686]
