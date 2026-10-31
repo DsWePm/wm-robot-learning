@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path("/mnt/e/Research/Job")
+ROOT = Path("/home/denni/Job")
 D = ROOT / "wm-robot-lab/data/libero_demonstrations/lerobot_libero"
 TMP = ROOT / "wm-robot-lab/outputs/d1h6"
 TMP.mkdir(parents=True, exist_ok=True)

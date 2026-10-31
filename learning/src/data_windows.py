@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-DATA_DIR = Path("/mnt/e/Research/Job/wm-robot-lab/data/libero_demonstrations/lerobot_libero")
+DATA_DIR = Path("/home/denni/Job/wm-robot-lab/data/libero_demonstrations/lerobot_libero")
 TASK_IDS = (34, 38)
 EPS = 1e-6        # 标准化时加在标准差上，防止零方差维度除以零
 

@@ -2,7 +2,7 @@
 
 安装与验证：2026-10-12；记录复核：2026-10-13。
 
-项目：`E:\Research\Job\wm-robot-lab`；WSL2 发行版：`Ubuntu-24.04`。
+项目：`/home/denni/Job/wm-robot-lab`（验收时在 `E:\Research\Job\wm-robot-lab`，2026-10-31 迁到 WSL 本地盘）；WSL2 发行版：`Ubuntu-24.04`。
 独立 Python 环境：`/home/denni/.venvs/job-wm-robot-lab`；依赖锁：`uv.lock`。
 
 | 项目 | 实测结果 |
@@ -21,14 +21,14 @@
 证据：`outputs/smoke/training_check.json`、`act_synthetic_checkpoint/`、`lerobot-train-help.txt`、`lerobot-eval-help.txt`。
 检查实现：`scripts/check_training.py`。
 
-PowerShell 入口：
+进入环境（在 WSL 终端）：
 
-```powershell
-cd E:\Research\Job
-.\start-wm-lab.ps1
+```bash
+cd ~/Job/wm-robot-lab
+bash scripts/run.sh
 ```
 
-进入 WSL 后按 `scripts/job-env.sh` 中的环境变量执行 `uv run --frozen ...`。
-需要完整复核时可在 PowerShell 使用 `./start-wm-lab.ps1 bash scripts/verify.sh`。
+进入后按 `scripts/job-env.sh` 中的环境变量执行 `uv run --frozen ...`。
+需要完整复核时运行 `bash scripts/run.sh bash scripts/verify.sh`。
 
 这是安装验收，未完成真实示教数据训练，也没有验证策略任务成功率。报告中的255.4MiB为精简合成ACT检查的torch峰值分配，不能代表默认ACT完整训练显存。真实数据200-step ACT另列为D5任务。现有Isaac Lab环境未修改。

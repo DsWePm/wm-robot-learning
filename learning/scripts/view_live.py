@@ -1,6 +1,6 @@
 """实时窗口：在 WSLg 里弹出 MuJoCo 查看器，让机械臂把示教 episode 的动作逐步"演"一遍。
 
-    .\\start-wm-lab.ps1 python /mnt/e/Research/Job/learning/scripts/view_live.py [episode_index] [速度倍率]
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/view_live.py [episode_index] [速度倍率]
 窗口里可以：鼠标左键拖动旋转、右键拖动平移、滚轮缩放、空格暂停（查看器自带）。
 说明：这是回放示教动作的探索性演示。示教帧率（10 fps）与仿真控制频率（20Hz）、示教是否从这个初始状态出发都没有核对过，
 所以机械臂不一定能完成任务；终点是否成功会如实打印，不代表任何评测结果。
@@ -16,7 +16,7 @@ import pandas as pd
 from libero.libero import benchmark
 from libero.libero.envs import OffScreenRenderEnv
 
-ROOT = Path("/mnt/e/Research/Job")
+ROOT = Path("/home/denni/Job")
 D = ROOT / "wm-robot-lab/data/libero_demonstrations/lerobot_libero"
 EPISODE = int(sys.argv[1]) if len(sys.argv) > 1 else 1272
 SPEED = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0

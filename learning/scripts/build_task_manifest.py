@@ -1,6 +1,6 @@
 """d2-h3：建立 数据集任务编号 → LIBERO 任务 → BDDL → 语言 → episode 清单 的映射，写出 configs/tasks.yaml，并打印两个任务的场景差异。
 
-    .\\start-wm-lab.ps1 python /mnt/e/Research/Job/learning/scripts/build_task_manifest.py
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/build_task_manifest.py
 """
 import difflib
 import re
@@ -11,7 +11,7 @@ import pandas as pd
 import yaml
 from libero.libero import benchmark
 
-ROOT = Path("/mnt/e/Research/Job")
+ROOT = Path("/home/denni/Job")
 D = ROOT / "wm-robot-lab/data/libero_demonstrations/lerobot_libero"
 OUT = ROOT / "learning/configs/tasks.yaml"
 SAMPLING_CAP = 50          # 路线图：每任务初始最多 50 条

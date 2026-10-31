@@ -1,6 +1,6 @@
 """d1-h6：下载示例 episode 所在的两个 mp4（固定 revision），解码该 episode 的帧并保存几张预览图。
 
-    bash scripts/run.sh python /mnt/e/Research/Job/learning/scripts/verify_episode_video.py
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/verify_episode_video.py
 """
 from pathlib import Path
 
@@ -11,8 +11,8 @@ from torchcodec.decoders import VideoDecoder
 
 REPO = "lerobot/libero"
 REV = "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4"
-LOCAL = Path("/mnt/e/Research/Job/wm-robot-lab/data/libero_demonstrations/lerobot_libero")
-OUT = Path("/mnt/e/Research/Job/wm-robot-lab/outputs/d1h6")
+LOCAL = Path("/home/denni/Job/wm-robot-lab/data/libero_demonstrations/lerobot_libero")
+OUT = Path("/home/denni/Job/wm-robot-lab/outputs/d1h6")
 OUT.mkdir(parents=True, exist_ok=True)
 
 EPISODE, LENGTH = 1272, 84

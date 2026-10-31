@@ -1,17 +1,18 @@
 # 具身智能学习工作区
 
-学习代码放在 `E:\Research\Job\wm-robot-lab`。训练工具链与 LIBERO 仿真共用一个独立的 **WSL2 Ubuntu-24.04** 环境。
+整个项目放在 WSL 本地磁盘 `/home/denni/Job`（2026-10-31 起，此前在 E 盘）。训练工具链与 LIBERO 仿真共用一个独立的 **WSL2 Ubuntu-24.04** 环境。
+Windows 资源管理器里的入口：`\\wsl.localhost\Ubuntu-24.04\home\denni\Job`。
 
-## 从 Windows 启动
+## 进入环境
 
-在 PowerShell 中运行：
+用 VS Code 的 WSL 模式打开项目（在 WSL 终端运行 `code ~/Job`，窗口左下角应显示"WSL: Ubuntu-24.04"），在它的终端里运行：
 
-```powershell
-cd E:\Research\Job
-.\start-wm-lab.ps1
+```bash
+cd ~/Job/wm-robot-lab
+bash scripts/run.sh
 ```
 
-这会进入项目目录并激活 Linux 虚拟环境。之后可直接运行：
+这会进入项目目录并激活 Linux 虚拟环境，`exit` 退出。之后可直接运行：
 
 ```bash
 uv run --frozen python scripts/check_training.py
@@ -20,16 +21,22 @@ uv run --frozen lerobot-train --help
 uv run --frozen lerobot-eval --help
 ```
 
-也可从 PowerShell 直接执行一个命令：
+也可以不进入交互环境，直接执行一个命令：
 
-```powershell
-.\start-wm-lab.ps1 python scripts/check_training.py
-.\start-wm-lab.ps1 python scripts/check_libero.py
-.\start-wm-lab.ps1 lerobot-train --help
-.\start-wm-lab.ps1 bash scripts/verify.sh
+```bash
+bash scripts/run.sh python scripts/check_training.py
+bash scripts/run.sh python scripts/check_libero.py
+bash scripts/run.sh lerobot-train --help
+bash scripts/run.sh bash scripts/verify.sh
 ```
 
-`exit` 退出 WSL 项目终端。训练和仿真命令请在此 Linux 环境运行。
+从 Windows PowerShell 调用同样可行，`start-wm-lab.ps1` 只是把命令转交给 WSL（2026-10-31 实测通过）：
+
+```powershell
+& "\\wsl.localhost\Ubuntu-24.04\home\denni\Job\start-wm-lab.ps1" python scripts/check_libero.py
+```
+
+训练和仿真命令请在此 Linux 环境运行。
 
 ## 已验证结果（2026-10-12）
 
@@ -53,7 +60,7 @@ RTX 2080 实测不支持原生 BF16。后续混合精度实验使用 FP16，并�
 
 | 内容 | 位置／版本 |
 | --- | --- |
-| 代码、依赖声明、锁文件 | `E:\Research\Job\wm-robot-lab` |
+| 代码、依赖声明、锁文件 | `/home/denni/Job/wm-robot-lab` |
 | Python 虚拟环境 | Ubuntu-24.04 的 `/home/denni/.venvs/job-wm-robot-lab` |
 | Python | 3.12.15，由 uv 0.13.0 管理 |
 | LeRobot | 0.6.1，包含 training / libero / evaluation extras |
@@ -81,7 +88,7 @@ RTX 2080 实测不支持原生 BF16。后续混合精度实验使用 FP16，并�
 ## 从 WSL 直接使用或重建
 
 ```bash
-cd /mnt/e/Research/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
 source scripts/job-env.sh
 uv run --frozen python scripts/check_training.py
 ```

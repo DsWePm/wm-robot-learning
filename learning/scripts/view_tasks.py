@@ -3,7 +3,7 @@
   B. 示教数据里每个任务的一条真人演示 → reports/task-views/demo_<task_index>_ep<episode>.mp4（左 agentview，右 wrist；10 fps）
 
 在 wm-robot-lab 环境里运行（CPU 渲染，约 1 分钟）：
-    bash scripts/run.sh python /mnt/e/Research/Job/learning/scripts/view_tasks.py
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/view_tasks.py
 示教视频只处理已经下载的 mp4；缺失的会提示，不会自动下载。
 """
 from pathlib import Path
@@ -16,7 +16,7 @@ from libero.libero.envs import OffScreenRenderEnv
 from PIL import Image, ImageDraw
 from torchcodec.decoders import VideoDecoder
 
-ROOT = Path("/mnt/e/Research/Job")
+ROOT = Path("/home/denni/Job")
 D = ROOT / "wm-robot-lab/data/libero_demonstrations/lerobot_libero"
 OUT = ROOT / "learning/reports/task-views"
 OUT.mkdir(parents=True, exist_ok=True)

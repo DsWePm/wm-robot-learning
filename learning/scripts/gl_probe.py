@@ -1,7 +1,7 @@
 """查看当前用的是 CPU 还是 GPU 渲染，并粗测渲染速度（一个只有球和地面的小场景，不是 LIBERO）。
 
-    .\\start-wm-lab.ps1 python /mnt/e/Research/Job/learning/scripts/gl_probe.py
-    .\\start-wm-lab.ps1 env GALLIUM_DRIVER=d3d12 python /mnt/e/Research/Job/learning/scripts/gl_probe.py
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/gl_probe.py
+    bash scripts/run.sh env GALLIUM_DRIVER=d3d12 python /home/denni/Job/learning/scripts/gl_probe.py
 """
 import os
 import time

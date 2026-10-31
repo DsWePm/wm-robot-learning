@@ -1,0 +1,55 @@
+created: '2026-10-30'
+note: d2-h5 下载清单；脚本 learning/scripts/download_assets.py
+demo_videos:
+  repo: lerobot/libero
+  revision: a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4
+  files: 20
+  total_mb: 415.4
+  paths:
+  - videos/observation.images.image/chunk-000/file-027.mp4
+  - videos/observation.images.image/chunk-000/file-028.mp4
+  - videos/observation.images.image/chunk-000/file-029.mp4
+  - videos/observation.images.image/chunk-000/file-030.mp4
+  - videos/observation.images.image/chunk-000/file-031.mp4
+  - videos/observation.images.image/chunk-000/file-032.mp4
+  - videos/observation.images.image/chunk-000/file-033.mp4
+  - videos/observation.images.image/chunk-000/file-034.mp4
+  - videos/observation.images.image/chunk-000/file-035.mp4
+  - videos/observation.images.image/chunk-000/file-036.mp4
+  - videos/observation.images.image2/chunk-000/file-027.mp4
+  - videos/observation.images.image2/chunk-000/file-028.mp4
+  - videos/observation.images.image2/chunk-000/file-029.mp4
+  - videos/observation.images.image2/chunk-000/file-030.mp4
+  - videos/observation.images.image2/chunk-000/file-031.mp4
+  - videos/observation.images.image2/chunk-000/file-032.mp4
+  - videos/observation.images.image2/chunk-000/file-033.mp4
+  - videos/observation.images.image2/chunk-000/file-034.mp4
+  - videos/observation.images.image2/chunk-000/file-035.mp4
+  - videos/observation.images.image2/chunk-000/file-036.mp4
+  verified: 每个文件大小与 Hub 记录一致
+resnet18:
+  source: https://download.pytorch.org/models/resnet18-f37072fd.pth
+  weights_enum: torchvision.models.ResNet18_Weights.IMAGENET1K_V1
+  torchvision: 0.25.0+cu128
+  file: .cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+  size_bytes: 46830571
+  sha256: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+  image_transform: torchvision 预设：缩放 256、中心裁剪 224、按 ImageNet 均值/标准差归一化（以 weights.transforms() 为准；本项目是否改用 128 输入在 d2-h5 再定）
+  feature_dim: 512
+  verified: sha256 前缀与官方文件名中的哈希一致
+text_encoder:
+  repo: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  license: apache-2.0
+  files:
+    config.json: 612
+    tokenizer.json: 466247
+    tokenizer_config.json: 350
+    vocab.txt: 231508
+    special_tokens_map.json: 112
+    model.safetensors: 90868376
+  total_mb: 91.6
+  local_snapshot: .cache/huggingface/hub/models--sentence-transformers--all-MiniLM-L6-v2/snapshots/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  feature_dim: 384
+  pooling: 对最后一层隐状态按注意力掩码做平均池化（需自己实现，不依赖 sentence-transformers 包）
+  smoke_test: transformers 5.5.4；两条任务指令编码形状 [2, 384]，余弦相似度 0.806

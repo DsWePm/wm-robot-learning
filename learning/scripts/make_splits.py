@@ -1,6 +1,6 @@
 """d2-h4：生成 data/manifests/splits.json 与 train_stats.json。
 
-    .\\start-wm-lab.ps1 python /mnt/e/Research/Job/learning/scripts/make_splits.py
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/make_splits.py
 再运行 check_splits.py 做断言。种子与分区 ID 一旦写入就冻结，不要为了让验证/测试结果更好看而重新划分。
 """
 import json
@@ -8,12 +8,12 @@ import sys
 from datetime import date
 from pathlib import Path
 
-sys.path.insert(0, "/mnt/e/Research/Job/learning/src")
+sys.path.insert(0, "/home/denni/Job/learning/src")
 import data_windows as dw
 
 SEED, VAL_FRAC, TEST_FRAC = 7, 0.15, 0.15
 REVISION = "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4"
-OUT = Path("/mnt/e/Research/Job/learning/data/manifests")
+OUT = Path("/home/denni/Job/learning/data/manifests")
 OUT.mkdir(parents=True, exist_ok=True)
 
 table = dw.load_table()

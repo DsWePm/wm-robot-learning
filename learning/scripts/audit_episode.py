@@ -1,7 +1,7 @@
 """d2-h2：审计一条示教 episode（字段形状/类型、时间与索引、有限值、动作/状态含义、对齐、图像对应）。
 
 在 wm-robot-lab 环境里运行：
-    bash scripts/run.sh python /mnt/e/Research/Job/learning/scripts/audit_episode.py [episode_index]
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/audit_episode.py [episode_index]
 输出：learning/reports/data-audit/ 下的图（action_curves.png、state_curves.png、frames.png）、audit.json、sample_table.md。
 前置：meta/ 与 data/ 已下载；该 episode 所在的 mp4 已下载（见 verify_episode_video.py），缺失时跳过图像检查。
 """
@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-REPO_ROOT = Path("/mnt/e/Research/Job")
+REPO_ROOT = Path("/home/denni/Job")
 D = REPO_ROOT / "wm-robot-lab/data/libero_demonstrations/lerobot_libero"
 OUT = REPO_ROOT / "learning/reports/data-audit"
 OUT.mkdir(parents=True, exist_ok=True)

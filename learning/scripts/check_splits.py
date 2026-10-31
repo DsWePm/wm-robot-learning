@@ -1,6 +1,6 @@
 """d2-h4：对划分、窗口、统计量做断言，并用故意制造的错误验证这些断言真的能抓住问题。
 
-    .\\start-wm-lab.ps1 python /mnt/e/Research/Job/learning/scripts/check_splits.py
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/check_splits.py
 有任何一项失败，退出码为 1。
 """
 import copy
@@ -10,10 +10,10 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, "/mnt/e/Research/Job/learning/src")
+sys.path.insert(0, "/home/denni/Job/learning/src")
 import data_windows as dw
 
-M = Path("/mnt/e/Research/Job/learning/data/manifests")
+M = Path("/home/denni/Job/learning/data/manifests")
 splits = json.loads((M / "splits.json").read_text(encoding="utf-8"))
 stats = json.loads((M / "train_stats.json").read_text(encoding="utf-8"))
 table = dw.load_table()

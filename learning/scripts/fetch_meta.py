@@ -1,7 +1,7 @@
 """d1-h6：只拉 lerobot/libero 的 meta 文件（固定 revision），并汇总两个目标任务的 episode 信息。
 
 不下载 data/ 与 videos/。在 wm-robot-lab 环境里运行：
-    bash scripts/run.sh python /mnt/e/Research/Job/learning/scripts/fetch_meta.py
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/fetch_meta.py
 """
 from pathlib import Path
 
@@ -10,7 +10,7 @@ from huggingface_hub import HfApi, snapshot_download
 
 REPO = "lerobot/libero"
 REV = "a1aaacb7f6cd6ee5fb43120f673cebb0cfea7dd4"
-LOCAL = Path("/mnt/e/Research/Job/wm-robot-lab/data/libero_demonstrations/lerobot_libero")
+LOCAL = Path("/home/denni/Job/wm-robot-lab/data/libero_demonstrations/lerobot_libero")
 MAX_META_MB = 50
 
 TARGET_TASKS = [

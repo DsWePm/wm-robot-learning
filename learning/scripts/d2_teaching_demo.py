@@ -1,6 +1,6 @@
 """D2 教学演示：用真实示教数据（task_index 34、38）演示数据读取、对齐、划分、窗口、标准化、基线与冻结编码器。
 
-    bash scripts/run.sh python /mnt/e/Research/Job/learning/scripts/d2_teaching_demo.py
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/d2_teaching_demo.py
 只读 data/ 的 parquet（已下载）和 outputs/d1h6 的预览图；不写任何文件。
 """
 from pathlib import Path
@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 np.set_printoptions(precision=3, suppress=True, linewidth=150)
-D = Path("/mnt/e/Research/Job/wm-robot-lab/data/libero_demonstrations/lerobot_libero")
+D = Path("/home/denni/Job/wm-robot-lab/data/libero_demonstrations/lerobot_libero")
 TASKS = {34: "碗在盘子与小碟之间", 38: "碗在桌子中央"}
 
 fr = pd.concat([pd.read_parquet(p) for p in sorted((D / "data").rglob("*.parquet"))], ignore_index=True)
@@ -102,7 +102,7 @@ print("可训练参数个数（冻结前）:", sum(p.requires_grad for p in net.
 for p in net.parameters():
     p.requires_grad_(False)
 print("冻结后可训练参数个数:", sum(p.requires_grad for p in net.parameters()))
-img = Image.open("/mnt/e/Research/Job/wm-robot-lab/outputs/d1h6/ep1272_agentview_first.png").convert("RGB").resize((128, 128))
+img = Image.open("/home/denni/Job/wm-robot-lab/outputs/d1h6/ep1272_agentview_first.png").convert("RGB").resize((128, 128))
 x = torch.from_numpy(np.asarray(img)).permute(2, 0, 1).float().div(255)[None]
 x = (x - torch.tensor([0.485, 0.456, 0.406])[:, None, None]) / torch.tensor([0.229, 0.224, 0.225])[:, None, None]
 x2 = torch.cat([x, x * 0.5], 0)                      # 一个批里放两张不同的图

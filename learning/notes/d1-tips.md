@@ -149,10 +149,10 @@
 
 ## Tip 15：环境与 Git 同步操作
 
-- **进入环境**：PowerShell 里运行 `cd E:\Research\Job` 然后 `.\start-wm-lab.ps1`；`exit` 退出。
+- **进入环境**：（2026-10-31 起项目在 WSL 本地盘）在 VS Code 的 WSL 终端里运行 `cd ~/Job/wm-robot-lab` 然后 `bash scripts/run.sh`；`exit` 退出。此前在 PowerShell 里用 `.\start-wm-lab.ps1` 进入，现在仍可用，见 README。
 - **检查环境**：在环境里运行 `bash scripts/verify.sh`。
 - **仓库**：已同步到私有仓库 `DsWePm/wm-robot-learning`（main 分支）。
-- **同步命令**（在 `E:\Research\Job`）：`git add -A`、`git commit -m "说明"`、`git push`。
+- **同步命令**（在 `~/Job`）：`git add -A`、`git commit -m "说明"`、`git push`。
 - **不会上传**：`data/`、`outputs/`、`.cache/`（约 450MB，已被 `.gitignore` 排除）。
 
 ## Tip 16：待确认清单

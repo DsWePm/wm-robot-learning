@@ -3,6 +3,167 @@
 > 规矩：有独立报告的任务只放链接和梗概；没有独立报告的任务在这里写清楚。
 > 日期按对话时间整理。每条的结果都标明"已验证"还是"推断"。
 
+## 速查：WSL 日常流程——启动／运行与训练／VS Code 改代码／调试／关闭（2026-10-31 整理，无独立报告，详述）
+
+项目在 WSL 的 `Ubuntu-24.04` 里，路径 `/home/denni/Job`。`E:\Research\Job` 只是旧备份，不要再改。标"已验证"的命令都在本机跑过；标"未验证"的是照文档和已知配置写的，第一次用时要留意。
+
+### 先记住三个坑
+
+1. **默认发行版是 `Ubuntu`（26.04，用户 `dennis`），项目在 `Ubuntu-24.04`（用户 `denni`）。** 直接敲 `wsl` 会进错。永远写 `wsl -d Ubuntu-24.04`；提示符是 `dennis@` 就说明进错了，`exit` 重来。
+2. 在 PowerShell 里把带引号的复杂命令传给 `wsl.exe -- bash -c '...'` 会被拆坏。要么先进 WSL 再敲，要么把命令写成脚本文件，再 `wsl.exe -d Ubuntu-24.04 -- bash 脚本路径`。
+3. 任何 `wsl ...` 命令都会把已关闭的 WSL 重新拉起来；所以"确认已关闭"查完就别再碰它。
+
+### 1. 启动
+
+1. **用 VS Code 的 WSL 模式打开项目**（步骤见第 3 节）。
+2. 在 VS Code 的终端里进入项目目录并进环境（已验证）：
+   ```bash
+   cd ~/Job/wm-robot-lab
+   bash scripts/run.sh
+   ```
+   提示符变成 `bash-5.2$` 就进了环境。`exit` 退出，回到普通提示符。
+3. 确认进对了：`which python` 应是 `/home/denni/.venvs/job-wm-robot-lab/bin/python`（已验证）。
+4. **不想进交互环境，直接跑一条命令**（已验证）：
+   ```bash
+   bash scripts/run.sh python scripts/check_libero.py
+   ```
+   带参数时，`run.sh` 等于 `uv run --frozen <参数>`。
+5. 从 Windows PowerShell 调用（已验证）：
+   ```powershell
+   & "\\wsl.localhost\Ubuntu-24.04\home\denni\Job\start-wm-lab.ps1" python scripts/check_libero.py
+   ```
+
+`run.sh` 先加载 `scripts/job-env.sh`，设置：`UV_PROJECT_ENVIRONMENT`（虚拟环境在 `~/.venvs/job-wm-robot-lab`）、`HF_HOME` 和 `LIBERO_CONFIG_PATH`（都在 `wm-robot-lab/.cache/` 下）、`WANDB_MODE=offline`、`MUJOCO_GL=egl`、`GALLIUM_DRIVER=d3d12`（用 NVIDIA GPU 渲染），然后进入 `wm-robot-lab`。**直接用环境里的 python 而不经过 `run.sh`，这些变量都不会有。**
+
+### 2. 运行与训练
+
+- **工具链自检**（已验证）：`bash scripts/run.sh python scripts/check_training.py`（随机合成数据，检查 GPU 半精度反向传播、精简 ACT 的 10 次优化、checkpoint 保存和重载）；`check_libero.py` 检查仿真。它们不代表真实训练或成功率。
+- **d2-h5 特征缓存**：写完三个 ★ 函数后，先跑检查器，通过再跑提取：
+  ```bash
+  bash scripts/run.sh python ~/Job/learning/scripts/check_features.py
+  ```
+  ```bash
+  bash scripts/run.sh python ~/Job/learning/src/encode_features.py --help
+  ```
+  参数以 `--help` 为准。先用一小批 episode 试，看耗时和显存，再全量缓存。
+- **真实训练：还没有做过。** `lerobot-train --help` 能打开（已验证），但具体训练命令要等 d2-h6 之后再定，这里不预先写。
+- **看 GPU**：`nvidia-smi` 在普通 WSL 终端里直接能用（已验证，RTX 2080，总显存 8192 MiB；当时空闲，已被占用 1905 MiB——Windows 桌面也在用显卡，所以可用显存不到 8GB）。在 `run.sh` 环境里没单独验证，不行就用完整路径 `/usr/lib/wsl/lib/nvidia-smi`。
+- **渲染退回 CPU**（排查渲染问题时）：`GALLIUM_DRIVER=llvmpipe bash scripts/run.sh ...`。
+- **停止**：运行中按 `Ctrl+C`。跑长任务时不要关 VS Code 窗口，更不要 `wsl --shutdown`（它会立刻结束所有进程）。关窗口是否会杀掉后台任务，未验证。
+
+### 3. 用 VS Code 改代码
+
+**打开（三选一）：**
+
+- 终端法（推荐）：
+  ```powershell
+  wsl -d Ubuntu-24.04
+  ```
+  进去后：
+  ```bash
+  cd ~/Job
+  ```
+  ```bash
+  code .
+  ```
+  第一次会安装"VS Code Server"，要等一会儿，不要关也不要重复运行。
+- 界面法：VS Code 里 `Ctrl+Shift+P` → `WSL: Connect to WSL in Distro...` → 选 **Ubuntu-24.04**（不要选没有 "in Distro" 的那条，它连默认的 26.04）→ `Ctrl+O` 打开 `/home/denni/Job`。
+- PowerShell 一行（未验证）：`code --remote wsl+Ubuntu-24.04 /home/denni/Job`。
+
+前提已核对：Windows 的 VS Code 1.144.0，`ms-vscode-remote.remote-wsl` 已装，Ubuntu-24.04 里 `code` 命令存在。**弹窗打开本身没有实测。**
+
+**确认进对了：** 窗口左下角写 `WSL: Ubuntu-24.04`；资源管理器顶部是 `JOB [WSL: UBUNTU-24.04]`；终端里 `pwd` 输出 `/home/denni/Job`。左下角没有 WSL 字样、路径是 `E:\...`，说明开的是旧备份，关掉重开。
+
+**改代码：** 在资源管理器点文件、`Ctrl+S` 保存，然后在终端里直接运行，不用复制。项目的 `.vscode/settings.json` 已设置：解释器 `/home/denni/.venvs/job-wm-robot-lab/bin/python`、补全搜索路径 `learning/src`、换行用 `\n`。`.vscode/` 在 `.gitignore` 里，不会进仓库。
+
+**扩展不会自动跟过来（已验证）：** WSL 窗口是"远程窗口"。本地装了约 70 个扩展，WSL 这一侧只有中文语言包一个，**没有 Python 扩展**。官方文档写明设置同步不会把扩展同步到远程窗口，WSL 文档里也没有"默认自动安装扩展"的设置。主题这类纯界面扩展留在本地也能用；跑代码的扩展（Python、补全、调试等）要在 WSL 里再装一份：
+
+- 扩展面板里，"本地 - 已安装"下被调暗的扩展点"安装"；或点该栏标题右边的云朵图标，勾选后批量装进 WSL。
+- 或在 WSL 终端里用 `code --install-extension ms-python.python` 这样的命令（已验证：2026-11-01 用它装了下面 4 个，都装进了 WSL 一侧；在 WSL 终端里 `code --list-extensions` 列出的就是 WSL 一侧）。
+- 只装用得到的。Java、C++、Unreal、Docker 等与本项目无关，全装会占内存。
+- **已装进 WSL（2026-11-01，已验证）：** `ms-python.python` 2026.10.0（连带装上 `ms-python.debugpy` 2026.6.0、`ms-python.vscode-pylance` 2026.4.1、`ms-python.vscode-python-envs` 1.40.0）、`yzhang.markdown-all-in-one` 3.6.3、`usernamehw.errorlens` 3.30.0、`mhutchie.git-graph` 1.30.0。装完 WSL 一侧共 8 个（含中文语言包）。已打开的 WSL 窗口若没出现新扩展，`Ctrl+Shift+P` → `Developer: Reload Window`。
+
+**VS Code 本体的更新（已验证）：** 本体是 Windows 上的程序（用户级安装，1.144.0），WSL 窗口只是它的一个窗口。向官方更新接口询问，当前提交 `2c33b50b…` 返回 204，即已是最新。WSL 里的 server 目录 `~/.vscode-server/bin/2c33b50b…` 与本体提交号一致。本体更新后下次连接会换成匹配的 server（常规行为，官方文档该页未写，未实测）。
+
+**提交：** 在 WSL 终端里用 git，凭据已配好（见后面 2026-10-31 的搬迁条目）；只在说"同步"时提交推送，提交前先搜禁用词，不加归属行。
+
+### 4. 调试（由易到难）
+
+1. **看报错和退出码**（已验证）：Python 的 traceback 从最下面一行往上读。`echo $?` 看退出码；**139 是段错误**——`view_live.py` 就遇到过：结果已经出来，退出时崩溃，用 `os._exit(0)` 收尾解决。
+2. **`breakpoint()` + pdb**（已验证）：在要看的位置插一行 `breakpoint()`，在 VS Code 终端里正常运行脚本，程序停在那行，出现 `(Pdb)` 提示符。实测用管道喂入 `p x*2` 和 `c`：打印出 10，脚本继续跑完，退出码 0。交互时同理。常用命令：
+
+   | 命令 | 作用 |
+   | --- | --- |
+   | `p 变量` | 打印变量的值 |
+   | `n` | 执行下一行（不进入函数） |
+   | `s` | 进入当前行调用的函数 |
+   | `c` | 继续运行到下一个断点或结束 |
+   | `l` | 显示当前位置附近的代码 |
+   | `w` | 显示调用栈 |
+   | `q` | 退出调试（会终止程序） |
+
+   调完记得删掉 `breakpoint()`。
+3. **VS Code 图形断点**（未验证）：装好 Python 扩展后，在行号左边点红点，按 `F5` 选"Python 文件"。**两个注意点：**
+   - 项目环境里没有 `debugpy`（实测 `ModuleNotFoundError`）。Python 扩展已连带装上自带的调试器 `ms-python.debugpy`（已验证已安装），所以不必往项目环境里装；`F5` 能否真的停在断点上，仍未实测。
+   - `F5` 不经过 `run.sh`，`job-env.sh` 里的变量不会有。涉及仿真、渲染或 HF 缓存的脚本，需要在 `.vscode/launch.json` 的 `env` 里补上，否则可能找不到 LIBERO 配置或改用别的渲染器（推断）。草稿如下，同样未验证：
+     ```json
+     {
+       "version": "0.2.0",
+       "configurations": [
+         {
+           "name": "当前文件（项目环境）",
+           "type": "debugpy",
+           "request": "launch",
+           "program": "${file}",
+           "console": "integratedTerminal",
+           "cwd": "${workspaceFolder}/wm-robot-lab",
+           "env": {
+             "HF_HOME": "/home/denni/Job/wm-robot-lab/.cache/huggingface",
+             "LIBERO_CONFIG_PATH": "/home/denni/Job/wm-robot-lab/.cache/libero",
+             "MUJOCO_GL": "egl",
+             "PYOPENGL_PLATFORM": "egl",
+             "GALLIUM_DRIVER": "d3d12",
+             "WANDB_MODE": "offline"
+           }
+         }
+       ]
+     }
+     ```
+
+### 5. 关闭
+
+1. 停掉正在跑的程序（`Ctrl+C`）。
+2. 在终端里 `exit`，退出 `run.sh` 的交互环境。
+3. 关掉 VS Code 的 WSL 窗口（直接关窗口，或 文件 → 关闭远程连接）。
+4. 等待自动退出，或手动关：
+   ```powershell
+   wsl -t Ubuntu-24.04
+   ```
+   只关我们的发行版。要连 Docker 用的 `docker-desktop` 一起关：
+   ```powershell
+   wsl --shutdown
+   ```
+
+**确认彻底关闭（已验证，三层）：**
+
+| 层 | 命令 | 关好的样子 |
+| --- | --- | --- |
+| 发行版状态 | `wsl -l -v` | 三个发行版（Ubuntu、docker-desktop、Ubuntu-24.04）都是 `Stopped` |
+| 有无运行中的 | `wsl --list --running` | 提示没有运行的分发，返回码 255（正常，不是出错） |
+| 虚拟机进程 | `Get-Process vmmemWSL -ErrorAction SilentlyContinue` | **没有任何输出**，才算内存已释放 |
+
+**`Stopped` 不等于内存已释放。** 实测：三个发行版都 `Stopped` 时，`vmmemWSL`（约 1GB）还在，约 42 秒后才消失。`.wslconfig` 里只设了 `networkingMode=mirrored`，没改空闲时间，所以用默认值（文档写约 60 秒；我没有从最后一个发行版停下的时刻精确计时）。常驻的 `wslservice`（约 35MB）是 Windows 的管理服务，不用管。
+
+**关不掉的常见原因**：VS Code 还开着 WSL 窗口；某个终端停在 `wsl` 或 `run.sh` 里没 `exit`；后台还有进程（`view_live.py` 窗口、没结束的下载）；Docker Desktop 在运行。先用 `wsl --list --running` 看是哪个发行版还在跑，再找对应的窗口。
+
+### 本节里尚未验证的点
+
+- VS Code 窗口真正弹出并连上 WSL；`code --remote ...` 一行写法。
+- 图形断点调试和上面的 `launch.json` 草稿；Python 扩展装进 WSL 后解释器是否自动选中项目环境。
+- 长任务运行时关闭 VS Code 窗口会不会中断它。
+- `run.sh` 环境内 `nvidia-smi` 是否在 `PATH`。
+- 真实训练的命令和显存、耗时（还没训练过）。
+
 ## 2026-10-15　建立学习目录与研究问题
 
 - **d1-h5 研究问题**：[research-question.md](reports/research-question.md)。假设、四组对照（A 无 WM / B 动作条件 WM+V / C 无动作 WM+V / D 无动态 Q）、指标、否证条件、范围与止损都已填。笔记见 [d1-tips.md](notes/d1-tips.md)。
@@ -161,12 +322,42 @@
   - 划分和统计量已写入文件并冻结，之后不要为了让验证或测试结果更好看而重新划分。
 - **审计过程中修正的一处**：第一版 `check_splits.py` 里有一项"零方差维度"检查写成了恒为真（`... or True`），发现后改为"登记的零方差维度与重新计算一致"。
 
+## 2026-10-30　d2-h5 下载与特征提取脚手架（无独立报告，详述）
+
+- **下载（已验证）**：[download_assets.py](scripts/download_assets.py)，清单见 [assets.yaml](configs/assets.yaml)。
+  - 示教视频：两个任务全部 91 个 episode 涉及 20 个 mp4（两路相机各 10 个），合计约 418MB（含此前已下的元数据和表格），逐个校验大小与 Hub 一致；任务 38 的示教视频也已下载。
+  - ResNet18：torchvision `IMAGENET1K_V1`，46.8MB，sha256 前缀 `f37072fd` 与官方文件名一致。
+  - 文本编码器：`sentence-transformers/all-MiniLM-L6-v2`，固定版本 `1110a243…`，92MB，384 维；用 transformers 5.5.4 加载并编码了两条任务指令，得 (2, 384)，两条指令的余弦相似度 0.806。加载时有一条 `position_ids UNEXPECTED` 提示，是该库已知的无害提示。
+  - 全部放在被 `.gitignore` 排除的目录里，没有进仓库。
+- **脚手架**：[encode_features.py](src/encode_features.py)：三个 ★ 函数（`build_visual_encoder`、`preprocess`、`encode_frames`）留给用户写，其余（读视频、缓存、元数据、文本缓存）已写好；[check_features.py](scripts/check_features.py) 检查用户写的函数。
+- **检查器自身的验证**：我用自己写的参考解答通过全部 22 项；又故意制造 8 种错误版本（不调用 eval、不冻结、不关梯度、不除以 255、均值写成一个数、不加载预训练权重、拼接顺序错、没换掉全连接层），每一种都被检查器抓住。
+- **过程中发现并修正的问题**：检查器第一版有两处自身错误——没设置 `TORCH_HOME` 导致找不到权重文件；缓存函数在临时目录下算相对路径报错。另外"不关梯度"在参数已冻结时不改变结果，只靠看输出发现不了，改为用前向钩子记录前向时的梯度开关。
+- **待办**：用户完成三个 ★ 函数后运行检查器，再运行 `encode_features.py` 缓存初始小子集（2 条训练 + 1 条验证）。
+
+## 2026-10-31　腾出 C 盘空间，并把项目搬进 WSL 本地盘（无独立报告，详述）
+
+- **起因**：10-30 讨论过，项目放在 E 盘时 Python 经 `/mnt/e` 读文件要跨文件系统，VS Code 也弹出了"文件存储"提示；当时没搬，是因为 WSL 的虚拟磁盘文件在 C 盘，C 盘只剩 25.9GB。
+- **腾空间（已验证）**：C 盘的 Windows 侧 uv 缓存 `AppData\Local\uv\cache` 占 64.8GB（其中 `archive-v0` 62.4GB），与 WSL 里的项目环境互相独立。`uv cache prune` 等锁等了 300 秒超时，原因是 Blender 的 MCP 扩展常驻着两个 `uv run blender-mcp` 进程握着缓存锁；改用 `uv cache clean --force`（用户自己执行）。清之前抽查确认扩展的虚拟环境文件与缓存是硬链接，删缓存不影响它；清后缓存剩 0GB，扩展环境文件仍在，C 盘剩余 **25.9GB → 89.4GB**。NVIDIA 着色器缓存（35.5GB）和 `Temp\wsl-crashes`（6.7GB）还没清，等用户决定。
+- **搬迁**：目标位置 `/home/denni/Job`。
+  - 做法：`rsync -a` 把 `E:\Research\Job` 整个复制过去（3157 个文件、7 个符号链接，约 1.06GB，用时 39 秒）；E 盘原目录**没有删**，作为备份。复制后按文件内容校验和对比，两边逐字节一致；7 个模型缓存符号链接全部有效。
+  - 仓库：`.git` 随目录一起复制，复制后 `git status`（9 项改动）与原仓库完全一致，`git fsck` 无报错；取消了 E 盘上为绕开权限位设的 `core.filemode=false`，用 Linux 默认值。
+  - 改路径：先检查虚拟环境里没有写死项目路径；然后把 `learning/scripts`、`learning/src`、`start-wm-lab.ps1` 里的 `/mnt/e/Research/Job` 换成 `/home/denni/Job`（共 20 个文件），并把脚本用法注释里的 `.\start-wm-lab.ps1` 改成 `bash scripts/run.sh`。**必须改的一处**是 LIBERO 配置 `wm-robot-lab/.cache/libero/config.yaml` 的 `datasets` 和 `assets`，原来指向 `/mnt/e/...`。
+  - 改文档：`README.md`（"进入环境"整段按 WSL 终端流程重写）、`wm-robot-lab/reports/environment-acceptance.md`、`notes/d1-tips.md` 的 Tip 15。
+- **验证（已验证，每项只跑了一次）**
+  - `check_splits.py`：旧位置 27/27 通过、7.2 秒；新位置 27/27 通过、1.9 秒（读小文件快约 3.8 倍，与 10-30 的实测 6.9 秒对 1.7 秒一致）。
+  - `check_libero.py`：经 PowerShell 启动桥 `& "\\wsl.localhost\Ubuntu-24.04\home\denni\Job\start-wm-lab.ps1" python scripts/check_libero.py` 运行，状态 passed，渲染器 `D3D12 (NVIDIA GeForce RTX 2080)`，30 步，22.76 秒。
+  - `check_features.py`：能找到模块和数据，三个 ★ 函数仍是"尚未实现"，与复制前一致。
+- **没有验证的**：没有做"让旧路径完全不可访问"的隔离测试，只靠"新副本里代码和配置无 `/mnt/e` 残留"和上面的耗时变化来判断读的是新位置。
+- **git 推送凭据（已验证）**：WSL 的 git 原本没有 GitHub 登录信息（报 `could not read Username`）。经用户同意，在 WSL 的全局 git 配置里加了一项 `credential.helper`，指向 Windows 的 Git Credential Manager（`/mnt/c/Program Files/Git/mingw64/bin/git-credential-manager.exe`），借用 Windows 上已保存的登录，没有改动配置里的其他项。验证：`git ls-remote --heads origin` 返回 `main` 的提交 `2a284fd`，与本地 HEAD 一致；`git push --dry-run origin main` 显示 Everything up-to-date，即连通性和写权限都通过，但没有上传任何内容，真正的推送留到下次同步。
+- **此前条目里的路径是搬迁前的**：读到 `/mnt/e/Research/Job` 请换成 `/home/denni/Job`，`.\start-wm-lab.ps1` 换成 `bash scripts/run.sh`（PowerShell 里仍可用上面那种写法）。
+
 ## 待办
 
 - d2-h5 特征缓存 → d2-h6 基线。
 - 逐条回放示教验证成功（约 20 分钟）；用视频第 0 帧与各 init 渲染比对物体位置（需下载较多视频）。
 - d1-h1（两数之和）、d1-h2（岗位要求）、d2-h1（有效的括号）：用户自己的任务，尚无产物。
 - 留给后续审计：数据 10 fps 与仿真 20Hz、图像 256 与 128、示教是否从官方 init 出发。
-- 任务 38 的示教视频（约 50MB）待用户确认后下载。
+- 任务 38 的示教视频已下载，可用 `view_tasks.py` 生成它的演示视频。
+- E 盘旧目录（搬迁前的备份）何时删除：WSL 里推送已验证可用，等用户确认后再删。
 - 评估循环里是否加入常驻实时窗口：写评估脚本时再做（调试用，批量评估录视频）。
 - 本次改动（audit_episode.py、data-audit.md、view_tasks.py、logbook.md 等）尚未提交。
