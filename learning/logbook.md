@@ -7,11 +7,25 @@
 
 项目在 WSL 的 `Ubuntu-24.04` 里，路径 `/home/denni/Job`。`E:\Research\Job` 只是旧备份，不要再改。标"已验证"的命令都在本机跑过；标"未验证"的是照文档和已知配置写的，第一次用时要留意。
 
-### 先记住三个坑
+### 先记住几个坑
 
 1. **默认发行版是 `Ubuntu`（26.04，用户 `dennis`），项目在 `Ubuntu-24.04`（用户 `denni`）。** 直接敲 `wsl` 会进错。永远写 `wsl -d Ubuntu-24.04`；提示符是 `dennis@` 就说明进错了，`exit` 重来。
 2. 在 PowerShell 里把带引号的复杂命令传给 `wsl.exe -- bash -c '...'` 会被拆坏。要么先进 WSL 再敲，要么把命令写成脚本文件，再 `wsl.exe -d Ubuntu-24.04 -- bash 脚本路径`。
 3. 任何 `wsl ...` 命令都会把已关闭的 WSL 重新拉起来；所以"确认已关闭"查完就别再碰它。
+4. **`/mnt/e/Research/Job` 是 E 盘的旧备份，不是第二个项目**（已验证）。`/mnt/e` 是 WSL 看到的 Windows E 盘；它是独立的 git 仓库，HEAD 停在 `2a284fd`，和 `/home/denni/Job` 不是同一个目录（设备号、inode 都不同）。VS Code 的"最近打开"里可能出现两个 `Job`，认准 `/home/denni/Job`；别在备份里改文件、提交或推送。
+5. **WSL 里运行 Windows 程序报 `Exec format error`（interop 失效，2026-11-01 遇到）。**
+   - 现象（已验证）：`cmd.exe`、`code`、git 的 Windows 凭据管理器都跑不起来，WSL 里 `git push` 报 `could not read Username`。判断：`ls /proc/sys/fs/binfmt_misc/` 里只有 `register` 和 `status`，没有 `WSLInterop`。
+   - 时间线（已验证）：WSL 23:53 启动；00:08:19–00:08:22 系统包被升级（`linux-libc-dev` 等，谁触发的不知道）；`binfmt_misc/register` 的修改时间 00:08:32、目录 00:09:01。**因果没有证实**，只是时间吻合；当时 Docker Desktop 没有在运行。
+   - 当场修复（需要在你自己的 WSL 终端里输入 sudo 密码，我没有执行；登记项的写法是常见做法，未在本机试过）：
+     ```bash
+     sudo sh -c 'echo :WSLInterop:M::MZ::/init:PF > /proc/sys/fs/binfmt_misc/register'
+     ```
+     然后 `cmd.exe /c echo ok` 能打印 `ok` 就恢复了。**结果（已验证，用户执行后）**：`binfmt_misc` 里 `WSLInterop` 回来了（`interpreter /init`、`flags: PF`）；`cmd.exe` 打出 `ok`，凭据管理器 2.7.3 和 `code` 1.144.0 都能运行；WSL 里 `git ls-remote` 返回的 `main` 是 `52d207c`，`git push --dry-run` 显示 `Everything up-to-date`，即 WSL 里推送恢复。这条命令只改运行中的登记，WSL 重启后由系统自己登记（此前每次启动后都正常，属推断）；若中途又被清掉，再运行一次。备用办法：关掉 VS Code 的 WSL 窗口，再 `wsl --shutdown` 重启（重启会重新登记，但同样的事可能再发生）。
+   - 临时绕过（已验证）：从 PowerShell 用 Windows 的 git 经 UNC 路径一次性推送，`-c safe.directory` 只对这一条命令有效，不改配置：
+     ```powershell
+     git -c safe.directory='*' -C '\\wsl.localhost\Ubuntu-24.04\home\denni\Job' push origin main
+     ```
+     推送后会多出一行关于凭据助手路径的报错，不影响结果。
 
 ### 1. 启动
 
@@ -85,7 +99,7 @@
 
 **VS Code 本体的更新（已验证）：** 本体是 Windows 上的程序（用户级安装，1.144.0），WSL 窗口只是它的一个窗口。向官方更新接口询问，当前提交 `2c33b50b…` 返回 204，即已是最新。WSL 里的 server 目录 `~/.vscode-server/bin/2c33b50b…` 与本体提交号一致。本体更新后下次连接会换成匹配的 server（常规行为，官方文档该页未写，未实测）。
 
-**提交：** 在 WSL 终端里用 git，凭据已配好（见后面 2026-10-31 的搬迁条目）；只在说"同步"时提交推送，提交前先搜禁用词，不加归属行。
+**提交：** 在 WSL 终端里用 git，凭据借用 Windows 的凭据管理器（见后面 2026-10-31 的搬迁条目；若 `cmd.exe /c echo ok` 打不出 `ok`，说明 interop 失效，见本节开头第 5 条）；该仓库已设 `core.autocrlf=input`，CRLF 文件提交时自动转 LF（见 2026-11-01 条目）。只在说"同步"时提交推送，提交前先搜禁用词，不加归属行。
 
 ### 4. 调试（由易到难）
 
@@ -351,6 +365,19 @@
 - **git 推送凭据（已验证）**：WSL 的 git 原本没有 GitHub 登录信息（报 `could not read Username`）。经用户同意，在 WSL 的全局 git 配置里加了一项 `credential.helper`，指向 Windows 的 Git Credential Manager（`/mnt/c/Program Files/Git/mingw64/bin/git-credential-manager.exe`），借用 Windows 上已保存的登录，没有改动配置里的其他项。验证：`git ls-remote --heads origin` 返回 `main` 的提交 `2a284fd`，与本地 HEAD 一致；`git push --dry-run origin main` 显示 Everything up-to-date，即连通性和写权限都通过，但没有上传任何内容，真正的推送留到下次同步。
 - **此前条目里的路径是搬迁前的**：读到 `/mnt/e/Research/Job` 请换成 `/home/denni/Job`，`.\start-wm-lab.ps1` 换成 `bash scripts/run.sh`（PowerShell 里仍可用上面那种写法）。
 
+## 2026-11-01　同步到 GitHub：换行符问题与 WSL interop 失效（无独立报告，详述）
+
+- **提交（已验证）**：`52d207c`，23 个文件，+742／−54，信息里没有归属行。提交者沿用此前所有提交的 Yuhan Yan；WSL 里没有设置 `user.name`／`user.email`，这次用一次性 `-c` 参数提供，没有改任何 git 配置。提交前扫描禁用词：待提交内容、文件名、提交信息均为 0；提交后对全部 7 个提交（信息、作者、文件内容）再扫，0。
+- **换行符问题**
+  - 现象：`git status` 把 `world-model-roadmap.html` 报成改了近 5000 行（2444 行全变）。检查（已验证）：忽略行尾后差异为 0；仓库里存的是 LF（0 个 CR），工作区那份是 CRLF（2444／2444 行含 CR）。`README.md`、`logbook.md`、`libero-interface.md`、`check_features.py`、`encode_features.py` 也是整份 CRLF，来自 Windows 一侧的工具。
+  - 风险：WSL 的 git 设了 `core.autocrlf=false`，不会像 Windows 的 git 那样在提交时把 CRLF 转回 LF，直接提交会把这些文件整份改成 CRLF，历史里出现几千行假改动。
+  - 做法：暂存时用 `git -c core.autocrlf=input add -A`（只对这一条命令有效）；暂存后用 `git ls-files --eol` 确认暂存区 crlf 文件数为 0、mixed 为 0。路线图 html 和 `libero-interface.md` 内容没变，归一化后与 HEAD 相同，所以没进这次提交。提交后把这 4 个文档的工作区也改成 LF（`sed 's/\r$//'`，内容不变，与提交逐字节一致）。
+  - 一个小坑（已验证）：改成 LF 后 `git status` 仍把它们列为已修改。哈希对比证明内容相同；原因是索引里记着提交那一刻工作区文件的大小，换行符一改大小就变了。重新 `git add` 这几个文件刷新记录即可（不产生新内容）。
+  - 没查清的：暂存后 `git diff --cached --numstat` 仍显示 `README.md` "105 增 98 删"，而加 `-w` 和提交对象的统计（`git show --stat`）都是 37 行。提交内容经逐字节对比无误，只是这个显示数字的原因没弄清。
+  - **已设置（用户同意）**：`git config --local core.autocrlf input`，只写进这个仓库的 `.git/config`，全局配置里的 `false` 没动。验证（已验证）：用 `git hash-object --stdin --path=demo.md` 分别对 CRLF 和 LF 的同一段内容算哈希，两者相同，即以后 `git add` 时 CRLF 会自动转成 LF，不必再手动加参数；设置后 `git status` 没有变化。它只在 `git add` 时转换，不会改动工作区文件，也不影响 E 盘备份仓库。以后添加 CRLF 文件时会看到 `CRLF will be replaced by LF` 的提示，是正常的。
+- **推送**：WSL 里的 `git push` 因 interop 失效（见速查第 5 条）失败；改用 Windows 的 git 一次性推送成功：`2a284fd..52d207c  main -> main`。核对（已验证）：远端 `main` = `52d207c` = 本地 HEAD；本地与 `origin/main` 无领先落后；未登录访问仓库接口返回 404，仍为私有。
+- **WSL 里 "Research 下的 Job"**：就是 E 盘旧备份（速查第 4 条）。
+
 ## 待办
 
 - d2-h5 特征缓存 → d2-h6 基线。
@@ -358,6 +385,7 @@
 - d1-h1（两数之和）、d1-h2（岗位要求）、d2-h1（有效的括号）：用户自己的任务，尚无产物。
 - 留给后续审计：数据 10 fps 与仿真 20Hz、图像 256 与 128、示教是否从官方 init 出发。
 - 任务 38 的示教视频已下载，可用 `view_tasks.py` 生成它的演示视频。
-- E 盘旧目录（搬迁前的备份）何时删除：WSL 里推送已验证可用，等用户确认后再删。
+- E 盘旧目录（搬迁前的备份）何时删除：新位置的内容已推送到 GitHub（`52d207c`），等用户确认后再删。
+- 是否把 `WSLInterop` 登记项写进 `/etc/binfmt.d/`，让它不再被中途清掉：等用户决定，未做（interop 本身已在 2026-11-01 修好，见速查第 5 条）。
 - 评估循环里是否加入常驻实时窗口：写评估脚本时再做（调试用，批量评估录视频）。
-- 本次改动（audit_episode.py、data-audit.md、view_tasks.py、logbook.md 等）尚未提交。
+- 2026-11-01 提交 `52d207c` 之后新写的 logbook 内容（本条及速查第 4、5 条）尚未提交。
