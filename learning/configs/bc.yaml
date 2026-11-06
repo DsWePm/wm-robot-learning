@@ -1,0 +1,29 @@
+# d3-h2：单步行为克隆策略的配置。训练脚本 src/train_bc.py 读取它；跑完后的"实际生效配置"会随 checkpoint 一起保存。
+seed: 7                       # 随机种子（初始化、数据顺序）；换种子要在报告里写明
+
+data:
+  cameras: [image]            # 用哪些相机的冻结视觉特征；image=第三人称 agentview（与 d2-h6 基线主表一致），image2=腕部
+  feature_dir: wm-robot-lab/data/features        # 相对仓库根目录（/home/denni/Job）
+  splits: learning/data/manifests/splits.json     # d2-h4 冻结的分区
+  train_stats: learning/data/manifests/train_stats.json   # d2-h4 的训练统计（状态、动作）
+  eps: 1.0e-6                 # 标准化时加在标准差上，防零方差
+  gripper_dim: 6              # 动作第 7 维是 ±1 夹爪开关，原样不标准化
+
+model:
+  input_dim: 520              # = 512 × 相机个数 + 8（状态）；加载时会核对
+  hidden: 256                 # 路线图限制 ≤ 256
+  n_hidden_layers: 2          # 两个隐藏层
+  action_dim: 7
+
+loss:
+  grip_weight: 1.0            # 总损失 = 连续 6 维的 MSE + grip_weight × 夹爪的 MSE
+
+optim:
+  name: adamw
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip: 1.0              # 梯度范数裁剪上限；记录的是裁剪前的范数
+
+train:
+  batch_size: 256
+  eval_every: 50
