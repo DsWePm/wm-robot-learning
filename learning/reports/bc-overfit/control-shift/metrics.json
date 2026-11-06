@@ -1,0 +1,13 @@
+{
+ "control": "shift",
+ "episodes": [
+  1273,
+  1283
+ ],
+ "n_frames": 220,
+ "steps": 200,
+ "lr": 0.0003,
+ "loss_first": 2.1487388610839844,
+ "loss_last": 0.0035862107761204243,
+ "ratio_last_over_first": 0.0016689839985075115
+}

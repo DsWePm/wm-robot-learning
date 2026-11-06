@@ -19,6 +19,8 @@
 | d2-h4 按 episode 划分、窗口、训练统计 | [d2-h4-splits-windows.md](notes/d2-h4-splits-windows.md) | [splits_basics.py](splits_basics.py)（S01–S08，含 8 道选择题） | `check_splits_basics.py` | 为什么按 episode、任务分层与 round 细节、窗口数 L−H、统计量泄漏、零方差的浮点陷阱、反向测试；S01/S03/S04 会复现项目里真实的划分与统计 |
 | d2-h5 冻结视觉特征缓存 | [d2-h5-features.md](notes/d2-h5-features.md) | [torch_basics.py](torch_basics.py)（E01–E19） | `check_torch_basics.py` | PyTorch／torchvision 基本功、eval 与 BatchNorm、预处理与广播、分批、帧号与浮点数、npz |
 | d2-h6 一步预测基线 | [d2-h6-baselines.md](notes/d2-h6-baselines.md) | [baselines_basics.py](baselines_basics.py)（B01–B14，含 10 道选择题） | `check_baselines_basics.py` | 基线与残差目标、只用训练集的标准化、岭回归、分组交叉验证选 λ、按 episode 的 bootstrap、串起来的迷你流程 |
+| d3-h2 行为克隆（BC）策略与训练接口 | [d3-h2-bc-policy.md](notes/d3-h2-bc-policy.md) | [bc_basics.py](bc_basics.py)（C01–C10，含 10 道选择题） | `check_bc_basics.py` | BC 的局限（分布偏移、多峰）、MLP 与参数个数、夹爪原样的标准化、分项损失、训练一步的顺序、评估（eval＋no_grad＋加权）、checkpoint 与续训等价性、`weights_only` 陷阱、可复现的 DataLoader |
+| d3-h3 BC 过拟合小实验 | [d3-h3-overfit-test.md](notes/d3-h3-overfit-test.md) | [overfit_basics.py](overfit_basics.py)（O01–O09，含 8 道选择题） | `check_overfit_basics.py` | 过拟合测试怎么做、能抓什么与抓不到什么（标签错位、随机标签的对照）、夹爪符号准确率、裁剪报告、误差除以真实标准差、训练拟合与闭环成功率的区别 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
@@ -59,7 +61,7 @@ bash scripts/run.sh python ~/Job/learning/exercises/check_baselines_basics.py --
 
 ## 这些材料可信到什么程度
 
-- **检查器已被验证**：参考答案全部通过；题目原样全部显示“尚未做”；另外人为造了大批典型错误版本，检查器基本都能抓住（d2-h5：34 个全抓住；d2-h6：29 个中抓住 28 个，漏掉的 1 个在数学上与正确版本等价，笔记里有解释；d2-h2：12 个中抓住 11 个，漏掉的 1 个——“水平相关配错了一行”——在我造的测试数据上不改变结果，属于测试数据的区分力局限；d2-h4：12 个全抓住）。
+- **检查器已被验证**：参考答案全部通过；题目原样全部显示“尚未做”；另外人为造了大批典型错误版本，检查器基本都能抓住（d2-h5：34 个全抓住；d2-h6：29 个中抓住 28 个，漏掉的 1 个在数学上与正确版本等价，笔记里有解释；d2-h2：12 个中抓住 11 个，漏掉的 1 个——“水平相关配错了一行”——在我造的测试数据上不改变结果，属于测试数据的区分力局限；d2-h4：12 个全抓住；d3-h2：25 个全抓住；d3-h3：19 个全抓住）。
 - **d2-h2、d2-h4 的材料是回头补写的**：当时的工作已经做完，这次补的是知识点说明和练习；其中 d2-h4 的几个检查项会读取项目里真实冻结的 `splits.json`、`train_stats.json` 去复现。
 - **没验证的**：题目的难度顺序只是我的估计，还没有人实际做过一遍；如果你觉得某题太难或说明不清，告诉我，我来改。
 - **笔记里的数字**都是本机实测；标“推断”的是我的解释，没有验证。

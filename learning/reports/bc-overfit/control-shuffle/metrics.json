@@ -1,0 +1,13 @@
+{
+ "control": "shuffle",
+ "episodes": [
+  1273,
+  1283
+ ],
+ "n_frames": 220,
+ "steps": 200,
+ "lr": 0.0003,
+ "loss_first": 2.130260705947876,
+ "loss_last": 0.06516455113887787,
+ "ratio_last_over_first": 0.030589941858727755
+}

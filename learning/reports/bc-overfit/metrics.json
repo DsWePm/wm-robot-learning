@@ -1,0 +1,106 @@
+{
+ "episodes": [
+  1273,
+  1283
+ ],
+ "n_frames": 220,
+ "frames_per_episode": {
+  "1273": 85,
+  "1283": 135
+ },
+ "steps": 200,
+ "lr": 0.0003,
+ "device": "cpu",
+ "seed": 7,
+ "seconds": 0.97,
+ "loss_first": 2.1488497257232666,
+ "loss_last": 0.0031447396613657475,
+ "loss_cont_first": 1.134060263633728,
+ "loss_cont_last": 0.003021794371306896,
+ "loss_grip_first": 1.0147894620895386,
+ "loss_grip_last": 0.00012294540647417307,
+ "grad_norm_first": 2.5077056884765625,
+ "grad_norm_last": 0.00909601803869009,
+ "grad_norm_max": 2.5077056884765625,
+ "all_finite": true,
+ "monotone_violations": 0,
+ "first_step_loss_below_half_initial": 11,
+ "first_step_loss_below_tenth_initial": 40,
+ "raw_units": {
+  "mae_per_dim": [
+   0.0158,
+   0.0077,
+   0.0169,
+   0.0015,
+   0.0031,
+   0.0021,
+   0.0037
+  ],
+  "true_std_per_dim": [
+   0.4221,
+   0.2327,
+   0.5585,
+   0.0396,
+   0.093,
+   0.0436,
+   0.9998
+  ],
+  "mae_over_true_std_continuous": [
+   0.037,
+   0.033,
+   0.03,
+   0.039,
+   0.033,
+   0.047
+  ],
+  "corr_continuous": [
+   0.999,
+   0.999,
+   0.999,
+   0.999,
+   0.999,
+   0.997
+  ],
+  "gripper_sign_accuracy": 1.0,
+  "gripper_pred_range": [
+   -1.0,
+   1.0
+  ],
+  "pred_outside_unit_before_clip_fraction": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.4864
+  ],
+  "pred_max_abs_before_clip_per_dim": [
+   0.977,
+   0.7191,
+   0.9657,
+   0.1063,
+   0.1966,
+   0.1296,
+   1.0459
+  ],
+  "clip_max_change_per_dim": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0459
+  ],
+  "true_at_saturation_0.9375_fraction": [
+   0.0591,
+   0.0,
+   0.1091,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "inverse_normalize_max_abs_diff": 5.960464477539063e-08
+ }
+}
