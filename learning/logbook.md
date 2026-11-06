@@ -496,10 +496,20 @@
 - **没验证／没做**：成功率未测量（没有闭环），训练拟合不登记为任务成功；200 步时损失仍在下降，没有训练到收敛；学习率没调过；只在 CPU 上做，GPU 没验证；夹爪最终怎么变成开／合还没决定；数据在 ±0.9375 有饱和平台，裁剪范围是 ±1，环境如何处理大于 0.9375 的值没有查证。
 - **学习材料**：笔记 [d3-h3-overfit-test.md](exercises/notes/d3-h3-overfit-test.md)（过拟合测试能抓什么、抓不到什么、夹爪与裁剪、训练拟合与闭环的区别；16 条易错点、11 个面试问答）；练习 [overfit_basics.py](exercises/overfit_basics.py)（O01–O09，含 8 道选择题）、检查器 [check_overfit_basics.py](exercises/check_overfit_basics.py)、参考答案 [overfit_basics_answers.py](exercises/overfit_basics_answers.py)。检查器验证：参考答案 9／9，原样题目 0／9，19 个错误版本全部抓住；难度顺序仍只是估计。
 
+## 2026-11-07　d3-h4 BC 短训练基线
+
+完整报告：[bc-baseline.md](reports/bc-baseline.md)（含损失表、原始单位表、曲线图）。脚本 [run_bc_baseline.py](scripts/run_bc_baseline.py)，核对 [check_bc_baseline.py](scripts/check_bc_baseline.py)，资源日志 [resource-log.csv](reports/resource-log.csv)，实际配置 [resolved-config.yaml](reports/bc-baseline/resolved-config.yaml)。
+
+- **梗概（已验证）**：全部训练数据（63 个 episode、6758 帧）上训练 500 次更新（约 19 个 epoch），每 50 次在验证集（14 个 episode、1571 帧）上评估，**只按验证损失选 best**（第 450 步，0.8118），另存 last（第 500 步，0.8239）；初始化时 2.071，“永远预测训练均值”的参照 2.0235，best 低约 60%。训练 2.35 秒（4.70 毫秒／次、约 5.4 万样本／秒），峰值显存 25.6MB（分配器口径），远低于 20 分钟与 6GB 的上限，没有降 batch。重载 best 对验证集前 256 帧输出动作，有限且在 [-1,1] 内。测试分区没有加载。
+- **需要如实记住的两点**：① 训练损失降到 0.27 而验证损失从第 150 步起基本走平（0.81–0.85），泛化差距明显；② best 的选择有噪声（第 300、400、450、500 步差别不到 0.012），不能说 450 步本质上最好。原始单位下平移维度相关约 0.82、旋转维度约 0.5，夹爪符号准确率 93%；a3 上 BC 的平均绝对误差÷标准差（0.664）比常数预测（0.611）更差，原因没有分析。
+- **核对脚本 33／33 通过**（已验证）：训练与验证分开、best 的依据、两个 checkpoint 重载一致且重算的验证损失与记录相同、动作输出与表里真实动作对得上、资源记录、报告限定语；篡改测试 10 个全部被抓住（其中一个最初的篡改本身没生效，改正后抓住）。
+- **没验证／没做**：没有闭环，成功率未测量；学习率没调、只用一个种子、验证集只有 14 个 episode 没给区间；泛化差距“主要是记忆”是推断；“后台预算的瓶颈更可能是仿真评估”是推断；人工耗时没有计时，资源日志里留空；GPU 的可复现性只看到同一命令连跑两次各步验证损失一致到小数点后 4 位。
+- **学习材料**：笔记 [d3-h4-bc-baseline.md](exercises/notes/d3-h4-bc-baseline.md)（16 条易错点、11 个面试问答）；练习 [training_basics.py](exercises/training_basics.py)（T01–T09）、检查器 [check_training_basics.py](exercises/check_training_basics.py)、参考答案 [training_basics_answers.py](exercises/training_basics_answers.py)；检查器验证：参考答案 9／9，原样 0／9，18 个错误版本抓住 17 个（漏掉的是 NaN 比较本来就恒为假的等价写法）。
+
 ## 待办
 
-- **下一步 d3-h4**：BC 短训练（上限 500 次更新或 20 分钟，按验证损失选 best、另存 last，记录吞吐和显存）；d3-h1（反转链表）是用户自己的任务，尚无产物。
-- 提交：d3-h2、d3-h3 的改动都还没有提交，等用户说“同步”。
+- **下一步 d3-h5：世界模型的架构设计——用户说他有自己的架构想法，要在这一步叫他，由他来定，我不替他设计。** d3-h1（反转链表）是用户自己的任务，尚无产物。
+- d3-h6（转移对齐审计）在路线图里排在 d3-h5 之后，它不依赖具体的架构；是否先做，等用户的意见。
 - 配套练习（d2-h2 的 A01–A08、d2-h4 的 S01–S08、d2-h5 的 E01–E19、d2-h6 的 B01–B14、d3-h2 的 C01–C10）：用户抽空自己练，不阻塞后面的任务。
 - 重跑 `view_tasks.py`，生成任务 38 的示教视频（按帧号取帧的修法改过之后还没跑过）。
 - 可选：输入尺寸 128 与 224 的对比。

@@ -1,0 +1,2 @@
+date,task,device,updates,n_train_samples,n_val_samples,batch_size,wall_seconds_total,train_seconds,sec_per_update,samples_per_sec,peak_vram_allocated_mb,peak_vram_reserved_mb,stopped_by,manual_minutes,note
+2026-11-07,d3-h4 BC 短训练,cuda,500,6758,1571,256,7.88,2.351,0.0047,54451.2,25.6,29.4,max_updates,,wall 为墙钟时间（含读数据与评估）；人工耗时没有计时，留空；显存为 PyTorch 分配器口径，不含 CUDA 上下文

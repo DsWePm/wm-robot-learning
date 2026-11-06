@@ -1,0 +1,32 @@
+seed: 7
+data:
+  cameras:
+  - image
+  feature_dir: wm-robot-lab/data/features
+  splits: learning/data/manifests/splits.json
+  train_stats: learning/data/manifests/train_stats.json
+  eps: 1.0e-06
+  gripper_dim: 6
+model:
+  input_dim: 520
+  hidden: 256
+  n_hidden_layers: 2
+  action_dim: 7
+loss:
+  grip_weight: 1.0
+optim:
+  name: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  grad_clip: 1.0
+train:
+  batch_size: 256
+  eval_every: 50
+run:
+  max_updates: 500
+  max_minutes: 20.0
+  device: cuda
+  selection: 最低验证总损失（每隔 eval_every 次更新评估一次）
+  partitions:
+  - train
+  - val
