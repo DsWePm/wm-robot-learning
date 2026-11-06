@@ -1,0 +1,939 @@
+cached:
+  image_ep1273:
+    partition: train
+    frames: 85
+    ms_per_frame: 8.765
+    mb: 0.176
+  image2_ep1273:
+    partition: train
+    frames: 85
+    ms_per_frame: 1.083
+    mb: 0.176
+  image_ep1283:
+    partition: train
+    frames: 135
+    ms_per_frame: 1.072
+    mb: 0.279
+  image2_ep1283:
+    partition: train
+    frames: 135
+    ms_per_frame: 1.052
+    mb: 0.279
+  image_ep1300:
+    partition: val
+    frames: 102
+    ms_per_frame: 0.955
+    mb: 0.211
+  image2_ep1300:
+    partition: val
+    frames: 102
+    ms_per_frame: 0.92
+    mb: 0.211
+  image_ep1275:
+    partition: train
+    frames: 128
+    ms_per_frame: 8.561
+    mb: 0.264
+  image2_ep1275:
+    partition: train
+    frames: 128
+    ms_per_frame: 1.025
+    mb: 0.264
+  image_ep1282:
+    partition: train
+    frames: 84
+    ms_per_frame: 1.044
+    mb: 0.174
+  image2_ep1282:
+    partition: train
+    frames: 84
+    ms_per_frame: 0.948
+    mb: 0.174
+  image_ep1316:
+    partition: train
+    frames: 103
+    ms_per_frame: 1.01
+    mb: 0.213
+  image2_ep1316:
+    partition: train
+    frames: 103
+    ms_per_frame: 0.993
+    mb: 0.213
+  image_ep1317:
+    partition: train
+    frames: 114
+    ms_per_frame: 0.997
+    mb: 0.236
+  image2_ep1317:
+    partition: train
+    frames: 114
+    ms_per_frame: 0.934
+    mb: 0.236
+  image_ep1320:
+    partition: train
+    frames: 123
+    ms_per_frame: 0.951
+    mb: 0.254
+  image2_ep1320:
+    partition: train
+    frames: 123
+    ms_per_frame: 0.941
+    mb: 0.254
+  image_ep1327:
+    partition: train
+    frames: 124
+    ms_per_frame: 0.958
+    mb: 0.256
+  image2_ep1327:
+    partition: train
+    frames: 124
+    ms_per_frame: 0.946
+    mb: 0.256
+  image_ep1344:
+    partition: train
+    frames: 112
+    ms_per_frame: 0.94
+    mb: 0.232
+  image2_ep1344:
+    partition: train
+    frames: 112
+    ms_per_frame: 0.924
+    mb: 0.232
+  image_ep1345:
+    partition: train
+    frames: 109
+    ms_per_frame: 0.91
+    mb: 0.225
+  image2_ep1345:
+    partition: train
+    frames: 109
+    ms_per_frame: 0.9
+    mb: 0.225
+  image_ep1347:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.041
+    mb: 0.19
+  image2_ep1347:
+    partition: train
+    frames: 92
+    ms_per_frame: 0.921
+    mb: 0.19
+  image_ep1352:
+    partition: train
+    frames: 96
+    ms_per_frame: 0.928
+    mb: 0.199
+  image2_ep1352:
+    partition: train
+    frames: 96
+    ms_per_frame: 0.933
+    mb: 0.199
+  image_ep1358:
+    partition: train
+    frames: 105
+    ms_per_frame: 0.969
+    mb: 0.217
+  image2_ep1358:
+    partition: train
+    frames: 105
+    ms_per_frame: 0.911
+    mb: 0.217
+  image_ep1377:
+    partition: train
+    frames: 134
+    ms_per_frame: 1.033
+    mb: 0.277
+  image2_ep1377:
+    partition: train
+    frames: 134
+    ms_per_frame: 0.922
+    mb: 0.277
+  image_ep1379:
+    partition: train
+    frames: 75
+    ms_per_frame: 0.958
+    mb: 0.156
+  image2_ep1379:
+    partition: train
+    frames: 75
+    ms_per_frame: 1.139
+    mb: 0.156
+  image_ep1380:
+    partition: train
+    frames: 110
+    ms_per_frame: 1.11
+    mb: 0.227
+  image2_ep1380:
+    partition: train
+    frames: 110
+    ms_per_frame: 1.085
+    mb: 0.227
+  image_ep1383:
+    partition: train
+    frames: 114
+    ms_per_frame: 1.148
+    mb: 0.236
+  image2_ep1383:
+    partition: train
+    frames: 114
+    ms_per_frame: 1.221
+    mb: 0.236
+  image_ep1385:
+    partition: train
+    frames: 108
+    ms_per_frame: 1.369
+    mb: 0.223
+  image2_ep1385:
+    partition: train
+    frames: 108
+    ms_per_frame: 1.106
+    mb: 0.223
+  image_ep1395:
+    partition: train
+    frames: 87
+    ms_per_frame: 1.135
+    mb: 0.18
+  image2_ep1395:
+    partition: train
+    frames: 87
+    ms_per_frame: 1.176
+    mb: 0.18
+  image_ep1397:
+    partition: train
+    frames: 95
+    ms_per_frame: 1.167
+    mb: 0.197
+  image2_ep1397:
+    partition: train
+    frames: 95
+    ms_per_frame: 1.189
+    mb: 0.197
+  image_ep1401:
+    partition: train
+    frames: 89
+    ms_per_frame: 1.243
+    mb: 0.184
+  image2_ep1401:
+    partition: train
+    frames: 89
+    ms_per_frame: 1.264
+    mb: 0.184
+  image_ep1410:
+    partition: train
+    frames: 89
+    ms_per_frame: 1.243
+    mb: 0.184
+  image2_ep1410:
+    partition: train
+    frames: 89
+    ms_per_frame: 1.16
+    mb: 0.184
+  image_ep1425:
+    partition: train
+    frames: 86
+    ms_per_frame: 1.203
+    mb: 0.178
+  image2_ep1425:
+    partition: train
+    frames: 86
+    ms_per_frame: 1.122
+    mb: 0.178
+  image_ep1426:
+    partition: train
+    frames: 115
+    ms_per_frame: 1.204
+    mb: 0.238
+  image2_ep1426:
+    partition: train
+    frames: 115
+    ms_per_frame: 1.197
+    mb: 0.238
+  image_ep1428:
+    partition: train
+    frames: 111
+    ms_per_frame: 1.264
+    mb: 0.23
+  image2_ep1428:
+    partition: train
+    frames: 111
+    ms_per_frame: 1.27
+    mb: 0.23
+  image_ep1440:
+    partition: train
+    frames: 129
+    ms_per_frame: 1.406
+    mb: 0.267
+  image2_ep1440:
+    partition: train
+    frames: 129
+    ms_per_frame: 1.391
+    mb: 0.267
+  image_ep1442:
+    partition: train
+    frames: 124
+    ms_per_frame: 1.285
+    mb: 0.256
+  image2_ep1442:
+    partition: train
+    frames: 124
+    ms_per_frame: 1.207
+    mb: 0.256
+  image_ep1445:
+    partition: train
+    frames: 109
+    ms_per_frame: 1.119
+    mb: 0.225
+  image2_ep1445:
+    partition: train
+    frames: 109
+    ms_per_frame: 1.101
+    mb: 0.225
+  image_ep1449:
+    partition: train
+    frames: 93
+    ms_per_frame: 1.211
+    mb: 0.193
+  image2_ep1449:
+    partition: train
+    frames: 93
+    ms_per_frame: 1.199
+    mb: 0.193
+  image_ep1478:
+    partition: train
+    frames: 122
+    ms_per_frame: 1.246
+    mb: 0.252
+  image2_ep1478:
+    partition: train
+    frames: 122
+    ms_per_frame: 1.261
+    mb: 0.252
+  image_ep1479:
+    partition: train
+    frames: 115
+    ms_per_frame: 1.15
+    mb: 0.238
+  image2_ep1479:
+    partition: train
+    frames: 115
+    ms_per_frame: 1.215
+    mb: 0.238
+  image_ep1491:
+    partition: train
+    frames: 100
+    ms_per_frame: 1.139
+    mb: 0.207
+  image2_ep1491:
+    partition: train
+    frames: 100
+    ms_per_frame: 1.198
+    mb: 0.207
+  image_ep1493:
+    partition: train
+    frames: 84
+    ms_per_frame: 1.249
+    mb: 0.174
+  image2_ep1493:
+    partition: train
+    frames: 84
+    ms_per_frame: 1.195
+    mb: 0.174
+  image_ep1504:
+    partition: train
+    frames: 89
+    ms_per_frame: 1.178
+    mb: 0.184
+  image2_ep1504:
+    partition: train
+    frames: 89
+    ms_per_frame: 1.164
+    mb: 0.184
+  image_ep1509:
+    partition: train
+    frames: 123
+    ms_per_frame: 1.205
+    mb: 0.254
+  image2_ep1509:
+    partition: train
+    frames: 123
+    ms_per_frame: 1.193
+    mb: 0.254
+  image_ep1510:
+    partition: train
+    frames: 114
+    ms_per_frame: 1.133
+    mb: 0.236
+  image2_ep1510:
+    partition: train
+    frames: 114
+    ms_per_frame: 1.301
+    mb: 0.236
+  image_ep1514:
+    partition: train
+    frames: 119
+    ms_per_frame: 1.233
+    mb: 0.246
+  image2_ep1514:
+    partition: train
+    frames: 119
+    ms_per_frame: 1.313
+    mb: 0.246
+  image_ep1517:
+    partition: train
+    frames: 127
+    ms_per_frame: 1.224
+    mb: 0.262
+  image2_ep1517:
+    partition: train
+    frames: 127
+    ms_per_frame: 1.172
+    mb: 0.262
+  image_ep1527:
+    partition: train
+    frames: 134
+    ms_per_frame: 1.273
+    mb: 0.277
+  image2_ep1527:
+    partition: train
+    frames: 134
+    ms_per_frame: 1.396
+    mb: 0.277
+  image_ep1532:
+    partition: train
+    frames: 96
+    ms_per_frame: 1.471
+    mb: 0.199
+  image2_ep1532:
+    partition: train
+    frames: 96
+    ms_per_frame: 1.723
+    mb: 0.199
+  image_ep1549:
+    partition: train
+    frames: 125
+    ms_per_frame: 1.354
+    mb: 0.258
+  image2_ep1549:
+    partition: train
+    frames: 125
+    ms_per_frame: 1.432
+    mb: 0.258
+  image_ep1556:
+    partition: train
+    frames: 110
+    ms_per_frame: 1.224
+    mb: 0.227
+  image2_ep1556:
+    partition: train
+    frames: 110
+    ms_per_frame: 1.338
+    mb: 0.227
+  image_ep1557:
+    partition: train
+    frames: 98
+    ms_per_frame: 1.292
+    mb: 0.203
+  image2_ep1557:
+    partition: train
+    frames: 98
+    ms_per_frame: 1.334
+    mb: 0.203
+  image_ep1563:
+    partition: train
+    frames: 151
+    ms_per_frame: 1.463
+    mb: 0.312
+  image2_ep1563:
+    partition: train
+    frames: 151
+    ms_per_frame: 1.373
+    mb: 0.312
+  image_ep1567:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.175
+    mb: 0.19
+  image2_ep1567:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.14
+    mb: 0.19
+  image_ep1568:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.129
+    mb: 0.19
+  image2_ep1568:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.11
+    mb: 0.19
+  image_ep1573:
+    partition: train
+    frames: 117
+    ms_per_frame: 1.167
+    mb: 0.242
+  image2_ep1573:
+    partition: train
+    frames: 117
+    ms_per_frame: 1.211
+    mb: 0.242
+  image_ep1579:
+    partition: train
+    frames: 108
+    ms_per_frame: 1.143
+    mb: 0.223
+  image2_ep1579:
+    partition: train
+    frames: 108
+    ms_per_frame: 1.426
+    mb: 0.223
+  image_ep1583:
+    partition: train
+    frames: 97
+    ms_per_frame: 1.274
+    mb: 0.201
+  image2_ep1583:
+    partition: train
+    frames: 97
+    ms_per_frame: 1.316
+    mb: 0.201
+  image_ep1597:
+    partition: train
+    frames: 96
+    ms_per_frame: 1.323
+    mb: 0.199
+  image2_ep1597:
+    partition: train
+    frames: 96
+    ms_per_frame: 1.334
+    mb: 0.199
+  image_ep1603:
+    partition: train
+    frames: 122
+    ms_per_frame: 1.359
+    mb: 0.252
+  image2_ep1603:
+    partition: train
+    frames: 122
+    ms_per_frame: 1.338
+    mb: 0.252
+  image_ep1615:
+    partition: train
+    frames: 90
+    ms_per_frame: 1.296
+    mb: 0.186
+  image2_ep1615:
+    partition: train
+    frames: 90
+    ms_per_frame: 1.339
+    mb: 0.186
+  image_ep1617:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.322
+    mb: 0.19
+  image2_ep1617:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.231
+    mb: 0.19
+  image_ep1622:
+    partition: train
+    frames: 131
+    ms_per_frame: 1.361
+    mb: 0.271
+  image2_ep1622:
+    partition: train
+    frames: 131
+    ms_per_frame: 1.197
+    mb: 0.271
+  image_ep1641:
+    partition: train
+    frames: 93
+    ms_per_frame: 1.236
+    mb: 0.193
+  image2_ep1641:
+    partition: train
+    frames: 93
+    ms_per_frame: 1.226
+    mb: 0.193
+  image_ep1642:
+    partition: train
+    frames: 90
+    ms_per_frame: 1.178
+    mb: 0.186
+  image2_ep1642:
+    partition: train
+    frames: 90
+    ms_per_frame: 1.184
+    mb: 0.186
+  image_ep1657:
+    partition: train
+    frames: 126
+    ms_per_frame: 1.217
+    mb: 0.26
+  image2_ep1657:
+    partition: train
+    frames: 126
+    ms_per_frame: 1.153
+    mb: 0.26
+  image_ep1660:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.199
+    mb: 0.19
+  image2_ep1660:
+    partition: train
+    frames: 92
+    ms_per_frame: 1.113
+    mb: 0.19
+  image_ep1665:
+    partition: train
+    frames: 117
+    ms_per_frame: 1.168
+    mb: 0.242
+  image2_ep1665:
+    partition: train
+    frames: 117
+    ms_per_frame: 1.137
+    mb: 0.242
+  image_ep1668:
+    partition: train
+    frames: 102
+    ms_per_frame: 1.057
+    mb: 0.211
+  image2_ep1668:
+    partition: train
+    frames: 102
+    ms_per_frame: 1.104
+    mb: 0.211
+  image_ep1679:
+    partition: train
+    frames: 88
+    ms_per_frame: 1.217
+    mb: 0.182
+  image2_ep1679:
+    partition: train
+    frames: 88
+    ms_per_frame: 1.167
+    mb: 0.182
+  image_ep1682:
+    partition: train
+    frames: 111
+    ms_per_frame: 1.176
+    mb: 0.23
+  image2_ep1682:
+    partition: train
+    frames: 111
+    ms_per_frame: 1.179
+    mb: 0.23
+  image_ep1686:
+    partition: train
+    frames: 117
+    ms_per_frame: 1.38
+    mb: 0.242
+  image2_ep1686:
+    partition: train
+    frames: 117
+    ms_per_frame: 1.261
+    mb: 0.242
+  image_ep1287:
+    partition: val
+    frames: 100
+    ms_per_frame: 1.13
+    mb: 0.207
+  image2_ep1287:
+    partition: val
+    frames: 100
+    ms_per_frame: 1.198
+    mb: 0.207
+  image_ep1289:
+    partition: val
+    frames: 120
+    ms_per_frame: 1.303
+    mb: 0.248
+  image2_ep1289:
+    partition: val
+    frames: 120
+    ms_per_frame: 1.221
+    mb: 0.248
+  image_ep1330:
+    partition: val
+    frames: 168
+    ms_per_frame: 1.144
+    mb: 0.347
+  image2_ep1330:
+    partition: val
+    frames: 168
+    ms_per_frame: 1.146
+    mb: 0.347
+  image_ep1353:
+    partition: val
+    frames: 107
+    ms_per_frame: 1.013
+    mb: 0.221
+  image2_ep1353:
+    partition: val
+    frames: 107
+    ms_per_frame: 1.08
+    mb: 0.221
+  image_ep1354:
+    partition: val
+    frames: 138
+    ms_per_frame: 1.128
+    mb: 0.285
+  image2_ep1354:
+    partition: val
+    frames: 138
+    ms_per_frame: 1.121
+    mb: 0.285
+  image_ep1382:
+    partition: val
+    frames: 121
+    ms_per_frame: 1.149
+    mb: 0.25
+  image2_ep1382:
+    partition: val
+    frames: 121
+    ms_per_frame: 1.179
+    mb: 0.25
+  image_ep1432:
+    partition: val
+    frames: 131
+    ms_per_frame: 1.217
+    mb: 0.271
+  image2_ep1432:
+    partition: val
+    frames: 131
+    ms_per_frame: 1.252
+    mb: 0.271
+  image_ep1450:
+    partition: val
+    frames: 92
+    ms_per_frame: 1.119
+    mb: 0.19
+  image2_ep1450:
+    partition: val
+    frames: 92
+    ms_per_frame: 1.105
+    mb: 0.19
+  image_ep1460:
+    partition: val
+    frames: 109
+    ms_per_frame: 1.12
+    mb: 0.225
+  image2_ep1460:
+    partition: val
+    frames: 109
+    ms_per_frame: 1.086
+    mb: 0.225
+  image_ep1500:
+    partition: val
+    frames: 91
+    ms_per_frame: 1.104
+    mb: 0.188
+  image2_ep1500:
+    partition: val
+    frames: 91
+    ms_per_frame: 1.133
+    mb: 0.188
+  image_ep1506:
+    partition: val
+    frames: 79
+    ms_per_frame: 1.32
+    mb: 0.164
+  image2_ep1506:
+    partition: val
+    frames: 79
+    ms_per_frame: 1.184
+    mb: 0.164
+  image_ep1589:
+    partition: val
+    frames: 93
+    ms_per_frame: 1.257
+    mb: 0.193
+  image2_ep1589:
+    partition: val
+    frames: 93
+    ms_per_frame: 1.275
+    mb: 0.193
+  image_ep1652:
+    partition: val
+    frames: 120
+    ms_per_frame: 1.261
+    mb: 0.248
+  image2_ep1652:
+    partition: val
+    frames: 120
+    ms_per_frame: 1.245
+    mb: 0.248
+  image_ep1272:
+    partition: test
+    frames: 84
+    ms_per_frame: 1.304
+    mb: 0.174
+  image2_ep1272:
+    partition: test
+    frames: 84
+    ms_per_frame: 1.198
+    mb: 0.174
+  image_ep1299:
+    partition: test
+    frames: 121
+    ms_per_frame: 1.259
+    mb: 0.25
+  image2_ep1299:
+    partition: test
+    frames: 121
+    ms_per_frame: 1.277
+    mb: 0.25
+  image_ep1310:
+    partition: test
+    frames: 111
+    ms_per_frame: 1.103
+    mb: 0.23
+  image2_ep1310:
+    partition: test
+    frames: 111
+    ms_per_frame: 1.262
+    mb: 0.23
+  image_ep1315:
+    partition: test
+    frames: 106
+    ms_per_frame: 1.179
+    mb: 0.219
+  image2_ep1315:
+    partition: test
+    frames: 106
+    ms_per_frame: 1.211
+    mb: 0.219
+  image_ep1368:
+    partition: test
+    frames: 88
+    ms_per_frame: 1.345
+    mb: 0.182
+  image2_ep1368:
+    partition: test
+    frames: 88
+    ms_per_frame: 1.233
+    mb: 0.182
+  image_ep1455:
+    partition: test
+    frames: 143
+    ms_per_frame: 1.378
+    mb: 0.295
+  image2_ep1455:
+    partition: test
+    frames: 143
+    ms_per_frame: 1.305
+    mb: 0.295
+  image_ep1466:
+    partition: test
+    frames: 125
+    ms_per_frame: 1.244
+    mb: 0.258
+  image2_ep1466:
+    partition: test
+    frames: 125
+    ms_per_frame: 1.148
+    mb: 0.258
+  image_ep1483:
+    partition: test
+    frames: 101
+    ms_per_frame: 1.146
+    mb: 0.209
+  image2_ep1483:
+    partition: test
+    frames: 101
+    ms_per_frame: 1.148
+    mb: 0.209
+  image_ep1545:
+    partition: test
+    frames: 106
+    ms_per_frame: 1.128
+    mb: 0.219
+  image2_ep1545:
+    partition: test
+    frames: 106
+    ms_per_frame: 1.155
+    mb: 0.219
+  image_ep1560:
+    partition: test
+    frames: 105
+    ms_per_frame: 1.107
+    mb: 0.217
+  image2_ep1560:
+    partition: test
+    frames: 105
+    ms_per_frame: 1.132
+    mb: 0.217
+  image_ep1574:
+    partition: test
+    frames: 105
+    ms_per_frame: 1.199
+    mb: 0.217
+  image2_ep1574:
+    partition: test
+    frames: 105
+    ms_per_frame: 1.214
+    mb: 0.217
+  image_ep1602:
+    partition: test
+    frames: 95
+    ms_per_frame: 1.296
+    mb: 0.197
+  image2_ep1602:
+    partition: test
+    frames: 95
+    ms_per_frame: 1.302
+    mb: 0.197
+  image_ep1669:
+    partition: test
+    frames: 98
+    ms_per_frame: 1.275
+    mb: 0.203
+  image2_ep1669:
+    partition: test
+    frames: 98
+    ms_per_frame: 1.275
+    mb: 0.203
+  image_ep1672:
+    partition: test
+    frames: 113
+    ms_per_frame: 1.326
+    mb: 0.234
+  image2_ep1672:
+    partition: test
+    frames: 113
+    ms_per_frame: 1.348
+    mb: 0.234
+visual:
+  model: torchvision resnet18 (fc 换成 Identity)
+  weights: torchvision.models.ResNet18_Weights.IMAGENET1K_V1
+  weights_sha256: f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec
+  feature_dim: 512
+  input_size: 128
+  mean:
+  - 0.485
+  - 0.456
+  - 0.406
+  std:
+  - 0.229
+  - 0.224
+  - 0.225
+  frozen: true
+  mode: eval + no_grad
+  cameras:
+    image: agentview
+    image2: wrist
+text:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  feature_dim: 384
+  source_of_language: configs/tasks.yaml 的 language_dataset（原始指令），不是 task_index
+storage:
+  dir: data/features
+  format: 每个 (相机, episode) 一个 npz：features(L,512)、frame_index(L)；只追加不覆盖
+peak_vram_mb_last_run: 332.7

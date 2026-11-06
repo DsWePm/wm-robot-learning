@@ -77,8 +77,13 @@ for tk, (name, short) in TASKS.items():
     if not ok:
         print(f"[{short}] episode {e} 的视频未下载（需要 {[p.name for p in paths]}，约 50MB），跳过")
         continue
-    t0, t1 = float(row["videos/observation.images.image/from_timestamp"]), float(row["videos/observation.images.image/to_timestamp"])
-    main, wrist = (VideoDecoder(str(p)).get_frames_played_in_range(t0, t1).data.permute(0, 2, 3, 1).numpy() for p in paths)
+    t0, n = float(row["videos/observation.images.image/from_timestamp"]), int(row["length"])
+
+    def decode(p):   # 按帧号取：元数据起点有浮点误差（如 49.99999999999999），按时间区间取会多拿到上一个 episode 的最后一帧
+        dec = VideoDecoder(str(p))
+        first = round(t0 * dec.metadata.average_fps)
+        return dec.get_frames_in_range(first, first + n).data.permute(0, 2, 3, 1).numpy()
+    main, wrist = (decode(p) for p in paths)
     out = OUT / f"demo_{short}_ep{e}.mp4"
     with av.open(str(out), mode="w") as c:
         s = c.add_stream("libx264", rate=10)

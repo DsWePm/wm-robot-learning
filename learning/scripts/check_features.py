@@ -102,6 +102,9 @@ def t_real():
     net = state.get("net") or ef.build_visual_encoder()
     frames = ef.decode_episode(1272, "image")
     check("读出 episode 1272：84 帧，(84,3,256,256) uint8", tuple(frames.shape) == (84, 3, 256, 256) and frames.dtype == torch.uint8)
+    a, b = ef.decode_episode(1282, "image"), ef.decode_episode(1283, "image")   # 1283 的元数据起点是 49.99999999999999，按时间取会多一帧
+    check("起点有浮点误差的 episode 1283 解出 135 帧，且第 0 帧不是上一个 episode 的最后一帧",
+          b.shape[0] == 135 and not torch.equal(b[0], a[-1]), f"解出 {b.shape[0]} 帧；应按帧号取，不能按时间区间取")
     with tempfile.TemporaryDirectory() as d:
         r = ef.cache_episode(1272, "image", net, 128, 32, "cpu", d)
         z = np.load(Path(d) / "image_ep1272.npz")

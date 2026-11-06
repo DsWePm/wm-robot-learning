@@ -42,7 +42,15 @@ def build_visual_encoder() -> torch.nn.Module:
       5. 返回 net。
     提示：from torchvision.models import resnet18, ResNet18_Weights
     """
-    raise NotImplementedError("★ 请实现 build_visual_encoder")
+    from torchvision.models import resnet18, ResNet18_Weights
+    
+    net = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)   # 带括号才是"调用"：造出网络并装上官方预训练参数
+    net.fc = torch.nn.Identity()                             # 把 512→1000 的分类层换成"原样输出"，网络就输出 512 维特征
+    net.eval()                                               # 推理模式：BatchNorm 用固定统计量，同一张图在任何批次里特征都一样
+    for p in net.parameters():
+        p.requires_grad_(False)                              # 冻结：参数不被训练，也不记录梯度
+    
+    return net
 
 
 def preprocess(frames_uint8: torch.Tensor, size: int) -> torch.Tensor:
@@ -57,7 +65,11 @@ def preprocess(frames_uint8: torch.Tensor, size: int) -> torch.Tensor:
       3. 逐通道归一化：(x - mean) / std，mean 和 std 要变形成 (1,3,1,1) 才能和 (N,3,size,size) 相减（广播）。
          用上面写好的常量 IMAGENET_MEAN、IMAGENET_STD，例如 torch.tensor(IMAGENET_MEAN).view(1, 3, 1, 1)
     """
-    raise NotImplementedError("★ 请实现 preprocess")
+    x = frames_uint8.float() / 255                           # 整数 0..255 → 小数 0..1
+    x = torch.nn.functional.interpolate(x, size=(size, size), mode="bilinear", align_corners=False, antialias=True)
+    mean = torch.tensor(IMAGENET_MEAN, dtype=x.dtype, device=x.device).view(1, 3, 1, 1)   # (3,) → (1,3,1,1)，才能和 (N,3,s,s) 广播
+    std = torch.tensor(IMAGENET_STD, dtype=x.dtype, device=x.device).view(1, 3, 1, 1)
+    return (x - mean) / std
 
 
 def encode_frames(encoder: torch.nn.Module, frames_uint8: torch.Tensor, size: int = DEFAULT_SIZE,
@@ -72,7 +84,13 @@ def encode_frames(encoder: torch.nn.Module, frames_uint8: torch.Tensor, size: in
          为什么要分批：整个 episode 一次塞进显卡可能超过 6GB；为什么 no_grad：不需要梯度，省显存和时间；
       3. 用 torch.cat(..., dim=0) 把各批结果拼回 (L,512)。
     """
-    raise NotImplementedError("★ 请实现 encode_frames")
+    encoder.to(device)                                       # 网络搬到 device（就地修改，不需要接收返回值）
+    outs = []
+    with torch.no_grad():                                    # 不记录梯度：省显存、省时间
+        for i in range(0, frames_uint8.shape[0], batch_size):
+            x = preprocess(frames_uint8[i:i + batch_size], size).to(device)   # 切出一批 → 预处理 → 搬到 device
+            outs.append(encoder(x).cpu())                    # 编码后立刻搬回 CPU，显存里不堆积结果
+    return torch.cat(outs, dim=0)                            # 各批 (b,512) 在第 0 维拼回 (L,512)，顺序不变
 
 
 # =============================================================== 以下由我写好
@@ -88,10 +106,15 @@ def decode_episode(episode_id: int, camera: str = "image") -> torch.Tensor:
     row = _episode_meta().loc[int(episode_id)]
     key = f"observation.images.{camera}"
     path = DATA / f"videos/{key}/chunk-{int(row[f'videos/{key}/chunk_index']):03d}/file-{int(row[f'videos/{key}/file_index']):03d}.mp4"
-    frames = VideoDecoder(str(path)).get_frames_played_in_range(float(row[f"videos/{key}/from_timestamp"]),
-                                                                 float(row[f"videos/{key}/to_timestamp"])).data
-    assert frames.shape[0] == int(row["length"]), f"episode {episode_id} 解码帧数 {frames.shape[0]} != 元数据长度 {int(row['length'])}"
-    return frames
+    # 按"帧号"取，不按"时间区间"取：元数据里的起止时间有浮点误差（如 49.99999999999999，本应是 50.0），
+    # 按时间取会把上一个 episode 的最后一帧也捞进来，整段帧错位 1 帧（91 个 episode 里有 55 个如此）。
+    dec = VideoDecoder(str(path))
+    fps, t0, n = dec.metadata.average_fps, float(row[f"videos/{key}/from_timestamp"]), int(row["length"])
+    first = round(t0 * fps)
+    batch = dec.get_frames_in_range(first, first + n)
+    assert abs(batch.pts_seconds[0].item() - t0) < 0.5 / fps, f"episode {episode_id} 首帧时间 {batch.pts_seconds[0].item()} 与元数据起点 {t0} 对不上"
+    assert batch.data.shape[0] == n, f"episode {episode_id} 解码帧数 {batch.data.shape[0]} != 元数据长度 {n}"
+    return batch.data
 
 
 def cache_episode(episode_id, camera, encoder, size=DEFAULT_SIZE, batch_size=64, device="cpu", out_dir=FEATURE_DIR):
