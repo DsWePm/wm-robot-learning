@@ -1,0 +1,66 @@
+# 学习地图：知识点笔记 + 实操题
+
+这里放的是**从项目里提炼出来、用来学习和复习（面试）的材料**。分工：项目里的代码和实验由我完成并验证，你负责学懂、练熟、能讲清楚。
+
+每完成一个任务，都会新增一套材料，放在这里并登记到下面的表里：
+
+| 部分 | 内容 |
+|---|---|
+| `notes/<任务>.md` | 知识点说明：这一步在干什么、知识点、实现思路、具体操作命令、**可能出问题的地方**、结果怎么说（含“不能这么说”）、**面试问答**、题目对照表、自检清单 |
+| `<主题>.py` | 练习题：每题只练一个点，函数说明里有背景、例子、提示 |
+| `check_<主题>.py` | 检查器：告诉你对不对、错在哪、往哪改。测试数据专门挑了“容易写错”的情形 |
+| `<主题>_answers.py` | 参考答案：先自己做，再对照 |
+
+## 学习地图
+
+| 任务 | 笔记 | 练习（题数） | 检查命令 | 说明 |
+|---|---|---|---|---|
+| d2-h2 示教数据审计 | [d2-h2-data-audit.md](notes/d2-h2-data-audit.md) | [data_audit_basics.py](data_audit_basics.py)（A01–A08，含 8 道选择题） | `check_data_audit_basics.py` | 数据集结构、审计查什么、时间戳与 NaN 陷阱、逐维相关、增量还是绝对、滞后配对的负下标陷阱、结论怎么写 |
+| d2-h4 按 episode 划分、窗口、训练统计 | [d2-h4-splits-windows.md](notes/d2-h4-splits-windows.md) | [splits_basics.py](splits_basics.py)（S01–S08，含 8 道选择题） | `check_splits_basics.py` | 为什么按 episode、任务分层与 round 细节、窗口数 L−H、统计量泄漏、零方差的浮点陷阱、反向测试；S01/S03/S04 会复现项目里真实的划分与统计 |
+| d2-h5 冻结视觉特征缓存 | [d2-h5-features.md](notes/d2-h5-features.md) | [torch_basics.py](torch_basics.py)（E01–E19） | `check_torch_basics.py` | PyTorch／torchvision 基本功、eval 与 BatchNorm、预处理与广播、分批、帧号与浮点数、npz |
+| d2-h6 一步预测基线 | [d2-h6-baselines.md](notes/d2-h6-baselines.md) | [baselines_basics.py](baselines_basics.py)（B01–B14，含 10 道选择题） | `check_baselines_basics.py` | 基线与残差目标、只用训练集的标准化、岭回归、分组交叉验证选 λ、按 episode 的 bootstrap、串起来的迷你流程 |
+
+> 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
+
+## 怎么学（建议顺序）
+
+1. **先读笔记**（`notes/`），重点看“实现思路”和“可能出问题的地方”。
+2. **做题**：从第 1 题开始，每做完一题就运行检查器。检查器的提示会指出错在哪、往哪改。
+3. **实在做不出**，先把提示再读一遍、在终端里试几行；还是不行再看参考答案。先自己做完再对照，学到的最多。
+4. **对着“自检清单”过一遍**，每条都能用自己的话讲出来才算过。
+5. **大声说“面试问答”**：笔记里每个问题都有口头回答模板，合上笔记自己讲一遍，卡住的地方回头看。
+6. **复习**：过几天后再把自检清单和选择题过一遍；选择题是“最容易判断错的地方”。
+
+## 统一的运行方式（在 VS Code 的 WSL 终端里）
+
+```bash
+cd ~/Job/wm-robot-lab
+```
+
+检查某个主题的全部题（没做的显示“尚未做”，不影响其他题）：
+
+```bash
+bash scripts/run.sh python ~/Job/learning/exercises/check_baselines_basics.py
+```
+
+只检查其中几题（题号写在后面）：
+
+```bash
+bash scripts/run.sh python ~/Job/learning/exercises/check_baselines_basics.py 2 9
+```
+
+把检查器指向参考答案（用来确认检查器本身没问题，也可以对照）：
+
+```bash
+bash scripts/run.sh python ~/Job/learning/exercises/check_baselines_basics.py --file ~/Job/learning/exercises/baselines_basics_answers.py
+```
+
+把上面的 `check_baselines_basics.py` 换成 `check_torch_basics.py`（d2-h5）、`check_data_audit_basics.py`（d2-h2）或 `check_splits_basics.py`（d2-h4），就是对应那一套；每一套都有 `--file ..._answers.py` 的用法。
+
+## 这些材料可信到什么程度
+
+- **检查器已被验证**：参考答案全部通过；题目原样全部显示“尚未做”；另外人为造了大批典型错误版本，检查器基本都能抓住（d2-h5：34 个全抓住；d2-h6：29 个中抓住 28 个，漏掉的 1 个在数学上与正确版本等价，笔记里有解释；d2-h2：12 个中抓住 11 个，漏掉的 1 个——“水平相关配错了一行”——在我造的测试数据上不改变结果，属于测试数据的区分力局限；d2-h4：12 个全抓住）。
+- **d2-h2、d2-h4 的材料是回头补写的**：当时的工作已经做完，这次补的是知识点说明和练习；其中 d2-h4 的几个检查项会读取项目里真实冻结的 `splits.json`、`train_stats.json` 去复现。
+- **没验证的**：题目的难度顺序只是我的估计，还没有人实际做过一遍；如果你觉得某题太难或说明不清，告诉我，我来改。
+- **笔记里的数字**都是本机实测；标“推断”的是我的解释，没有验证。
+- 这些代码是我写的，不是你亲手写的；材料的目的是让你能理解、复述、改写它们。
