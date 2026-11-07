@@ -506,9 +506,18 @@
 - **没验证／没做**：没有闭环，成功率未测量；学习率没调、只用一个种子、验证集只有 14 个 episode 没给区间；泛化差距“主要是记忆”是推断；“后台预算的瓶颈更可能是仿真评估”是推断；人工耗时没有计时，资源日志里留空；GPU 的可复现性只看到同一命令连跑两次各步验证损失一致到小数点后 4 位。
 - **学习材料**：笔记 [d3-h4-bc-baseline.md](exercises/notes/d3-h4-bc-baseline.md)（16 条易错点、11 个面试问答）；练习 [training_basics.py](exercises/training_basics.py)（T01–T09）、检查器 [check_training_basics.py](exercises/check_training_basics.py)、参考答案 [training_basics_answers.py](exercises/training_basics_answers.py)；检查器验证：参考答案 9／9，原样 0／9，18 个错误版本抓住 17 个（漏掉的是 NaN 比较本来就恒为假的等价写法）。
 
+## 2026-11-08　概念笔记：编码器／解码器／隐状态，WM 与策略的配合方式（无独立报告，详述）
+
+- **起因**：用户在讨论世界模型架构时问“编解码器的功能就是把观测变成隐状态吗”“把 WM 的未来输出作为策略观测，和在 WM 预测的未来里训练策略有什么不同”，并要求把编解码器的知识点放进学习材料。
+- **新增**：笔记 [concept-encoder-decoder-latent.md](exercises/notes/concept-encoder-decoder-latent.md)（编码器与解码器的方向、重建损失与表征坍塌、重建的代价、后验与先验与 KL、(h, z) 隐状态、坍塌检查、冻结与端到端的取舍；我们的实测：agentview 视觉特征各维标准差最小 5.6e-3，无小于 1e-6 的维度）、[concept-wm-policy-coupling.md](exercises/notes/concept-wm-policy-coupling.md)（三种配合方式的对比表、想象里训练的流程、λ-回报、model exploitation、奖励从哪来）；练习 [latent_basics.py](exercises/latent_basics.py)（L01–L06：重建 MSE、死维度占比、类别 KL、想象轨迹、λ-回报、10 道选择题）、检查器 [check_latent_basics.py](exercises/check_latent_basics.py)、参考答案 [latent_basics_answers.py](exercises/latent_basics_answers.py)。
+- **检查器验证（已验证）**：参考答案 6／6，原样题目 0／6，15 个错误版本全部抓住。
+- **同日补充的两份概念笔记**（用户要求：以后问到的不会的知识点自动整理进学习资料）：[concept-policy-scorer-language.md](exercises/notes/concept-policy-scorer-language.md)（策略、评分头 V／Q、语言条件、WM 的定位）、[concept-sim-observations-and-design.md](exercises/notes/concept-sim-observations-and-design.md)（仿真的 32 个观测字段与特权信息、示教与仿真的四处不一致、硬件条件到设计选择、估计与实测的差距）。这两份只有笔记（自检清单与面试问答），没有配代码题。
+- **说明**：笔记里 Dreamer 的内容是一般性说法，依据是搜索到的摘要（Dreamer 4 的 arXiv 摘要、PyTorch RL 的 DreamerV3 文档），没有逐条对照原论文；没有在本项目里验证。
+- **用户的方向（记录）**：倾向 A（循环记忆加随机隐变量）和 C（WM 参与训练策略：策略在 WM 想象的未来里训练、给出动作）；不做 B（端到端的 Transformer，机器吃不下），沿用冻结的视觉特征。这意味着路线图的研究假设和 A–D 四组对照需要重写，由用户确认后再改；奖励或成败信号的来源（示教全是成功的）是最大的未决问题。
+
 ## 待办
 
-- **下一步 d3-h5：世界模型的架构设计——用户说他有自己的架构想法，要在这一步叫他，由他来定，我不替他设计。** d3-h1（反转链表）是用户自己的任务，尚无产物。
+- **下一步 d3-h5：世界模型的架构设计——由用户来定。用户已倾向 A（循环记忆加随机隐变量）加 C（在 WM 想象里训练策略），不做端到端的 Transformer；待他确认：奖励／成败信号从哪来、想象视野、起点、是否保留解码器、新的对照设计，确认后我复述再动手。** d3-h1（反转链表）是用户自己的任务，尚无产物。
 - d3-h6（转移对齐审计）在路线图里排在 d3-h5 之后，它不依赖具体的架构；是否先做，等用户的意见。
 - 配套练习（d2-h2 的 A01–A08、d2-h4 的 S01–S08、d2-h5 的 E01–E19、d2-h6 的 B01–B14、d3-h2 的 C01–C10）：用户抽空自己练，不阻塞后面的任务。
 - 重跑 `view_tasks.py`，生成任务 38 的示教视频（按帧号取帧的修法改过之后还没跑过）。

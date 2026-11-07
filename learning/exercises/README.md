@@ -13,6 +13,8 @@
 
 ## 学习地图
 
+> 概念笔记（不对应某一个任务）也登记在下表里，按需要阅读。
+
 | 任务 | 笔记 | 练习（题数） | 检查命令 | 说明 |
 |---|---|---|---|---|
 | d2-h2 示教数据审计 | [d2-h2-data-audit.md](notes/d2-h2-data-audit.md) | [data_audit_basics.py](data_audit_basics.py)（A01–A08，含 8 道选择题） | `check_data_audit_basics.py` | 数据集结构、审计查什么、时间戳与 NaN 陷阱、逐维相关、增量还是绝对、滞后配对的负下标陷阱、结论怎么写 |
@@ -22,8 +24,13 @@
 | d3-h2 行为克隆（BC）策略与训练接口 | [d3-h2-bc-policy.md](notes/d3-h2-bc-policy.md) | [bc_basics.py](bc_basics.py)（C01–C10，含 10 道选择题） | `check_bc_basics.py` | BC 的局限（分布偏移、多峰）、MLP 与参数个数、夹爪原样的标准化、分项损失、训练一步的顺序、评估（eval＋no_grad＋加权）、checkpoint 与续训等价性、`weights_only` 陷阱、可复现的 DataLoader |
 | d3-h3 BC 过拟合小实验 | [d3-h3-overfit-test.md](notes/d3-h3-overfit-test.md) | [overfit_basics.py](overfit_basics.py)（O01–O09，含 8 道选择题） | `check_overfit_basics.py` | 过拟合测试怎么做、能抓什么与抓不到什么（标签错位、随机标签的对照）、夹爪符号准确率、裁剪报告、误差除以真实标准差、训练拟合与闭环成功率的区别 |
 | d3-h4 BC 短训练基线 | [d3-h4-bc-baseline.md](notes/d3-h4-bc-baseline.md) | [training_basics.py](training_basics.py)（T01–T09，含 8 道选择题） | `check_training_basics.py` | 训练／验证／测试各管什么、按验证损失选 best（NaN、并列、噪声）、早停、泛化差距、“永远预测训练均值”的参照、epoch 与吞吐、显存口径、停止条件 |
+| 概念笔记：编码器／解码器／隐状态；WM 与策略的配合方式 | [concept-encoder-decoder-latent.md](notes/concept-encoder-decoder-latent.md)、[concept-wm-policy-coupling.md](notes/concept-wm-policy-coupling.md) | [latent_basics.py](latent_basics.py)（L01–L06，含 10 道选择题） | `check_latent_basics.py` | 编码器与解码器各做什么、重建损失与坍塌检查、后验／先验与 KL、三种配合方式（排序／预测当输入／想象里训练策略）、想象轨迹、λ-回报、model exploitation |
+| 概念笔记：策略、评分头、语言条件、WM 的定位 | [concept-policy-scorer-language.md](notes/concept-policy-scorer-language.md) | （仅笔记；含自检清单与面试问答） | — | 策略／WM／评分头／编码器四个模块的输入输出对比、V 与 Q、评分头为什么需要失败数据、语言条件与“语义到动作”的现状 |
+| 概念笔记：仿真观测、示教数据、实验设计与硬件 | [concept-sim-observations-and-design.md](notes/concept-sim-observations-and-design.md) | （仅笔记；含自检清单与面试问答） | — | 仿真的 32 个观测字段、特权信息、仿真与示教的四处不一致、硬件条件到设计选择、估计与实测的差距 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
+
+> 以后你在对话里问到、暴露出还不会的知识点，我会自动整理成概念笔记登记在这里，不用你再提醒。
 
 ## 怎么学（建议顺序）
 
@@ -62,7 +69,7 @@ bash scripts/run.sh python ~/Job/learning/exercises/check_baselines_basics.py --
 
 ## 这些材料可信到什么程度
 
-- **检查器已被验证**：参考答案全部通过；题目原样全部显示“尚未做”；另外人为造了大批典型错误版本，检查器基本都能抓住（d2-h5：34 个全抓住；d2-h6：29 个中抓住 28 个，漏掉的 1 个在数学上与正确版本等价，笔记里有解释；d2-h2：12 个中抓住 11 个，漏掉的 1 个——“水平相关配错了一行”——在我造的测试数据上不改变结果，属于测试数据的区分力局限；d2-h4：12 个全抓住；d3-h2：25 个全抓住；d3-h3：19 个全抓住；d3-h4：18 个中抓住 17 个，漏掉的 1 个在数学上等价——NaN 比较本来就恒为假）。
+- **检查器已被验证**：参考答案全部通过；题目原样全部显示“尚未做”；另外人为造了大批典型错误版本，检查器基本都能抓住（d2-h5：34 个全抓住；d2-h6：29 个中抓住 28 个，漏掉的 1 个在数学上与正确版本等价，笔记里有解释；d2-h2：12 个中抓住 11 个，漏掉的 1 个——“水平相关配错了一行”——在我造的测试数据上不改变结果，属于测试数据的区分力局限；d2-h4：12 个全抓住；d3-h2：25 个全抓住；d3-h3：19 个全抓住；d3-h4：18 个中抓住 17 个，漏掉的 1 个在数学上等价——NaN 比较本来就恒为假；概念题：15 个全抓住）。
 - **d2-h2、d2-h4 的材料是回头补写的**：当时的工作已经做完，这次补的是知识点说明和练习；其中 d2-h4 的几个检查项会读取项目里真实冻结的 `splits.json`、`train_stats.json` 去复现。
 - **没验证的**：题目的难度顺序只是我的估计，还没有人实际做过一遍；如果你觉得某题太难或说明不清，告诉我，我来改。
 - **笔记里的数字**都是本机实测；标“推断”的是我的解释，没有验证。
