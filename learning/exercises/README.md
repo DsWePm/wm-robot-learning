@@ -32,6 +32,7 @@
 | 概念笔记：前瞻的四种做法 F1–F4、联合还是分开训练、固定还是自适应视野 | [concept-foresight-design-choices.md](notes/concept-foresight-design-choices.md) | 选择题 q11–q18（在 latent_basics 里） | `check_latent_basics.py` | 隐状态当输入／无动作显式前瞻／动作条件迭代／一体模型的大白话与泄漏风险、文献里联合与分开两种都有、按不确定性调整视野的办法（来源为二手摘要，未核实） |
 | 概念笔记：物体位置在哪里、显式检测物体、按误差触发重新预测 | [concept-object-info-and-replan-trigger.md](notes/concept-object-info-and-replan-trigger.md) | （仅笔记；含自检清单、面试问答与来源） | — | 隐含 vs 可读出（探针）、YOLO 加相机投影与两个相同碗的歧义、VIOLA／GROOT、按预测—观测偏差触发重新预测（FFDC-WAM、AdaReP、TempoWAM，二手摘要） |
 | 概念笔记：七篇文献深读，哪些在我们的机器上值得借鉴 | [concept-paper-deep-read-object-replan.md](notes/concept-paper-deep-read-object-replan.md) | （仅笔记；含面试问答与来源） | — | 池化保留位置的机制（零填充）、VIOLA 区域特征加位置编码、GROOT 的单实例假设、DINO-WM 的 patch 优于 CLS 与数据规模曲线、三种触发重新预测的做法与真实收益（主要省调用）、借鉴优先级表 |
+| 概念笔记：探针怎么做、坍塌怎么办、显存估算、自己写编码器 | [concept-probe-collapse-own-encoder.md](notes/concept-probe-collapse-own-encoder.md) | （仅笔记；含自检清单与面试问答） | — | 探针四步与为什么用线性、探针 vs 解码器、坍塌的条件与四种对策、11M 参数的显存与计算量估算、经典 WM（World Models、Dreamer）的编码器、embedding 的两种含义、自己训练编码器的好处与风险 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
