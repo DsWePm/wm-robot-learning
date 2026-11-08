@@ -36,6 +36,7 @@
 | 概念笔记：embedding 的几种形态、微调 ResNet18、模块能不能分开训练 | [concept-embedding-finetune-modular-training.md](notes/concept-embedding-finetune-modular-training.md) | （仅笔记；含自检清单与面试问答） | — | 向量／空间网格／token／离散编码／物体槽、NLP 的查表矩阵、微调三档与 BN／学习率／过拟合、缓存冻结部分的技巧、层不能单独训练而模块可以、World Models 与 Dreamer 的取舍；配套实验 [spatial-bc.md](../reports/spatial-bc.md)（空间头比池化好约 5%，按每一维标准化的坑） |
 | 实验配套：物体位置探针、空间特征、微调 layer4（2026-11-08） | [concept-probe-collapse-own-encoder.md](notes/concept-probe-collapse-own-encoder.md)、[concept-embedding-finetune-modular-training.md](notes/concept-embedding-finetune-modular-training.md)；报告 [object-probe.md](../reports/object-probe.md)、[spatial-bc.md](../reports/spatial-bc.md)、[finetune-layer4.md](../reports/finetune-layer4.md) | [encoder_probe_basics.py](encoder_probe_basics.py)（P01–P08，含 12 道选择题） | `check_encoder_probe_basics.py` | 岭回归探针（截距不惩罚、只用训练集统计量）、平面误差、按通道标准化与“分母≈0”的坑、1×1 卷积=格子共享的线性层、训练显存估算、分层学习率的参数分组、微调为什么没赢、层与模块能不能分开训练 |
 | 概念笔记：随机隐变量、GRU、RSSM、对照组在检验什么、策略算法怎么选 | [concept-stochastic-latent-gru-rssm-controls-policy.md](notes/concept-stochastic-latent-gru-rssm-controls-policy.md) | （仅笔记；含自检清单与面试问答） | — | 确定性模型预测“平均的未来”、GRU 的门、RSSM 的先验／后验／KL 与后验坍塌、F2 是无动作前瞻、五个对照组各排除哪种解释、BC／动作块／多峰头／强化学习的取舍与“对照组之间策略算法要相同” |
+| 概念笔记：避免平均未来、GRU 与过期、强化学习怎么接进来、诚实前瞻、后验坍塌、KL、GRU 与 RAG | [concept-multimodal-wm-rl-kl-memory.md](notes/concept-multimodal-wm-rl-kl-memory.md) | （仅笔记；KL 的计算见 latent_basics 的 L03） | — | 随机 z／离散 token／扩散／特征空间预测的取舍、对付过期的四个办法（含“告诉策略 j”）、配合方式与训练算法是两件事、强化学习三种接法与仿真算力估算、泄漏来源、后验坍塌的原因与五种对策、KL 三条性质、压缩记忆与检索记忆 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
