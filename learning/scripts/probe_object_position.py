@@ -89,9 +89,9 @@ def ridge_fit_predict(Xtr, Ytr, Xte, lam):
     return (Xte - xm) @ W + ym
 
 
-def probe(F, P, tr, te, lams, folds=5, seed=0):
+def probe(F, P, tr, te, lams, folds=5, seed=0, per_dim_scale=True):
     mu, sd = F[tr].mean(0), F[tr].std(0) + 1e-6                               # 标准化只用训练集
-    X = (F - mu) / sd
+    X = (F - mu) / sd if per_dim_scale else F - mu                            # per_dim_scale=False：调用方已按通道标准化，这里只去均值
     idx = np.random.default_rng(seed).permutation(tr)
     fold = np.arange(len(idx)) % folds
     cv = {}

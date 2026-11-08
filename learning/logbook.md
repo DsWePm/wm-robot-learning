@@ -548,6 +548,16 @@
 - **没验证**：只看离线验证损失，没有闭环；超参没为空间变体调。
 - **学习材料**：[concept-probe-collapse-own-encoder.md](exercises/notes/concept-probe-collapse-own-encoder.md)（探针怎么做、坍塌、显存估算、自己写编码器）、[concept-embedding-finetune-modular-training.md](exercises/notes/concept-embedding-finetune-modular-training.md)（embedding 的形态、微调 ResNet18、模块能不能分开训练）。
 
+## 2026-11-08　微调 ResNet18 的 layer4 vs 冻结
+
+完整报告：[finetune-layer4.md](reports/finetune-layer4.md)。脚本 [run_finetune_layer4.py](scripts/run_finetune_layer4.py)，数据 [metrics.json](reports/finetune-layer4/metrics.json)。
+
+- **起因**：用户问“如果做 ResNet18 的微调呢”，选择先做这个对比。
+- **梗概（已验证，3 个种子）**：缓存 layer3 输出、只训练 layer4 + 空间头（峰值显存 834 MB）。冻结 best 0.7557±0.0087；微调（主干十分之一学习率）0.8113；同学习率 0.7582；加特征图平移 0.7674。微调变体 150–300 步后过拟合（平台 0.88–0.93），冻结稳定在 0.78；平移增强减轻过拟合但没超过冻结。位置探针：小学习率微调后几乎不变（1.20 → 1.11 cm），同学习率变差（1.39 cm，单种子）。结论：当前数据量下保持冻结 + 空间头。
+- **顺带发现**：① 微调变体重跑结果有波动（GPU 反向传播不确定），冻结版完全一致；② 探针按每一维标准化也会被 float16 的微小差值放大，改为按通道后空间特征探针为中位 1.20 cm、94% 在 3 cm 内、R² 0.97／0.98，已在 object-probe 报告补注；`probe_object_position.probe` 增加了 `per_dim_scale` 参数（默认行为不变）。
+- **没验证**：没有闭环；没试全部微调和图像层面增强；ft_lowlr 比 ft_samelr 的 best 更差，原因未解释。
+- **学习材料**：练习 [encoder_probe_basics.py](exercises/encoder_probe_basics.py)（P01–P08：岭回归探针、平面误差、按通道统计、数近似常数的维度、1×1 卷积、显存估算、分层学习率分组、12 道选择题，覆盖探针、空间特征、微调、坍塌、模块化训练这几轮）、检查器 [check_encoder_probe_basics.py](exercises/check_encoder_probe_basics.py)、参考答案 [encoder_probe_basics_answers.py](exercises/encoder_probe_basics_answers.py)；检查器验证：参考答案 8／8，原样 0／8（全部“尚未做”），21 个错误版本全部抓住（第一版里有一个“错误版本”其实与正确答案数学等价，换成了真正的错误）。
+
 ## 待办
 
 - **WM 设计决定（2026-11-08，用户最终确认，取代先前的 F1）**：F2 加历史——WM 低频（每 m 个控制步一次）输入过去执行的动作、WM 隐状态、语言指令、当前状态和视觉特征，预测未来 k 步隐状态序列；动作预测器每步运行，输入该序列加当前观测输出动作；分开训练、WM 冻结；隐状态序列可解码成状态或动作序列在仿真里回放（诊断用）。m、k 待定；训练时要模拟“前瞻过期”。详见 [concept-foresight-design-choices.md](exercises/notes/concept-foresight-design-choices.md) 3.8 节。
