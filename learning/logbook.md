@@ -528,6 +528,16 @@
 - **没验证／局限**：单种子、500 次更新、线性 WM、只看提前 1–2 步；训练样本上的前瞻是样本内预测；没有跑闭环；用户的“先冻结再训练”直觉是合理的稳妥起点，但没有证据说它一定更好。
 - **学习材料**：[concept-foresight-leakage.md](exercises/notes/concept-foresight-leakage.md)、[concept-foresight-design-choices.md](exercises/notes/concept-foresight-design-choices.md)；latent_basics 的选择题增加到 18 道（q15–q18：泄漏与泛化差距的区别、怎么检测、诚实前瞻为什么可能没增益、联合还是分开训练）。
 
+## 2026-11-08　物体位置探针与文献深读
+
+完整报告：[object-probe.md](reports/object-probe.md)。脚本 [probe_object_position.py](scripts/probe_object_position.py)，数据 [metrics.json](reports/object-probe/metrics.json)。
+
+- **起因**：用户问“物体位置不是隐含在隐状态里吗”，并提出 YOLO 加相机投影的显式方案（决定等探针结果再说）。
+- **梗概（已验证）**：1500 个随机摆放的碗、保留平放的 1097 个；冻结 ResNet18 池化特征的线性探针平面中位误差 1.54 cm、82% 在 3 cm 内；池化前的空间特征 1.14 cm、92%；永远猜平均的 RMSE 约 7 cm。结论：位置信息在池化特征里，空间特征更好但差距不大。局限：只动目标碗、机械臂无遮挡、单种子、线性探针。
+- **过程中的修正**：试运行时碗悬空或倾斜（初始状态里的高度是悬空的、只落 3 步）→ 放到桌面静止高度、落 8 步、按高度筛选；全量运行报“在已结束的回合里执行动作” → 每个样本清零回合步数与结束标志。
+- **文献深读（读了原文页面，后半部分为工具摘要，未对照 PDF）**：[concept-paper-deep-read-object-replan.md](exercises/notes/concept-paper-deep-read-object-replan.md)。最值得借鉴的是不需要训练的偏差触发重新预测（AdaReP）；DINO-WM 的 patch 特征明显好于全局向量，且数据量少时 WM 很弱（Push-T 200 条轨迹成功率 0.08）——对我们 91 条示教是一个警示（推断）。更正了旧笔记里 FFDC-WAM 的真机数字（核实后是 65.83% → 75.00%）。
+- **学习材料**：[concept-encoder-decoder-latent.md](exercises/notes/concept-encoder-decoder-latent.md) 新增“ResNet18 编码器算不算隐状态、连着编码器一起训练会怎样”一节（坍塌、过拟合、成本与三档建议）。
+
 ## 待办
 
 - **WM 设计决定（2026-11-08，用户最终确认，取代先前的 F1）**：F2 加历史——WM 低频（每 m 个控制步一次）输入过去执行的动作、WM 隐状态、语言指令、当前状态和视觉特征，预测未来 k 步隐状态序列；动作预测器每步运行，输入该序列加当前观测输出动作；分开训练、WM 冻结；隐状态序列可解码成状态或动作序列在仿真里回放（诊断用）。m、k 待定；训练时要模拟“前瞻过期”。详见 [concept-foresight-design-choices.md](exercises/notes/concept-foresight-design-choices.md) 3.8 节。

@@ -31,6 +31,7 @@
 | 概念笔记：前瞻泄漏（含我们的实测） | [concept-foresight-leakage.md](notes/concept-foresight-leakage.md) | 选择题 q11–q17（在 latent_basics 里） | `check_latent_basics.py` | 数据泄漏 vs 泛化差距 vs 训练—部署不一致、逆动力学捷径、为什么普通验证抓不住、实测（用真实动作生成的前瞻验证好 20%、部署持平；差值形式 −59%）、检测清单、诚实前瞻为什么可能没增益 |
 | 概念笔记：前瞻的四种做法 F1–F4、联合还是分开训练、固定还是自适应视野 | [concept-foresight-design-choices.md](notes/concept-foresight-design-choices.md) | 选择题 q11–q18（在 latent_basics 里） | `check_latent_basics.py` | 隐状态当输入／无动作显式前瞻／动作条件迭代／一体模型的大白话与泄漏风险、文献里联合与分开两种都有、按不确定性调整视野的办法（来源为二手摘要，未核实） |
 | 概念笔记：物体位置在哪里、显式检测物体、按误差触发重新预测 | [concept-object-info-and-replan-trigger.md](notes/concept-object-info-and-replan-trigger.md) | （仅笔记；含自检清单、面试问答与来源） | — | 隐含 vs 可读出（探针）、YOLO 加相机投影与两个相同碗的歧义、VIOLA／GROOT、按预测—观测偏差触发重新预测（FFDC-WAM、AdaReP、TempoWAM，二手摘要） |
+| 概念笔记：七篇文献深读，哪些在我们的机器上值得借鉴 | [concept-paper-deep-read-object-replan.md](notes/concept-paper-deep-read-object-replan.md) | （仅笔记；含面试问答与来源） | — | 池化保留位置的机制（零填充）、VIOLA 区域特征加位置编码、GROOT 的单实例假设、DINO-WM 的 patch 优于 CLS 与数据规模曲线、三种触发重新预测的做法与真实收益（主要省调用）、借鉴优先级表 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
