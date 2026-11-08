@@ -24,10 +24,12 @@
 | d3-h2 行为克隆（BC）策略与训练接口 | [d3-h2-bc-policy.md](notes/d3-h2-bc-policy.md) | [bc_basics.py](bc_basics.py)（C01–C10，含 10 道选择题） | `check_bc_basics.py` | BC 的局限（分布偏移、多峰）、MLP 与参数个数、夹爪原样的标准化、分项损失、训练一步的顺序、评估（eval＋no_grad＋加权）、checkpoint 与续训等价性、`weights_only` 陷阱、可复现的 DataLoader |
 | d3-h3 BC 过拟合小实验 | [d3-h3-overfit-test.md](notes/d3-h3-overfit-test.md) | [overfit_basics.py](overfit_basics.py)（O01–O09，含 8 道选择题） | `check_overfit_basics.py` | 过拟合测试怎么做、能抓什么与抓不到什么（标签错位、随机标签的对照）、夹爪符号准确率、裁剪报告、误差除以真实标准差、训练拟合与闭环成功率的区别 |
 | d3-h4 BC 短训练基线 | [d3-h4-bc-baseline.md](notes/d3-h4-bc-baseline.md) | [training_basics.py](training_basics.py)（T01–T09，含 8 道选择题） | `check_training_basics.py` | 训练／验证／测试各管什么、按验证损失选 best（NaN、并列、噪声）、早停、泛化差距、“永远预测训练均值”的参照、epoch 与吞吐、显存口径、停止条件 |
-| 概念笔记：编码器／解码器／隐状态；WM 与策略的配合方式 | [concept-encoder-decoder-latent.md](notes/concept-encoder-decoder-latent.md)、[concept-wm-policy-coupling.md](notes/concept-wm-policy-coupling.md) | [latent_basics.py](latent_basics.py)（L01–L06，含 14 道选择题（含前瞻泄漏）） | `check_latent_basics.py` | 编码器与解码器各做什么、重建损失与坍塌检查、后验／先验与 KL、三种配合方式（排序／预测当输入／想象里训练策略）、想象轨迹、λ-回报、model exploitation |
+| 概念笔记：编码器／解码器／隐状态；WM 与策略的配合方式 | [concept-encoder-decoder-latent.md](notes/concept-encoder-decoder-latent.md)、[concept-wm-policy-coupling.md](notes/concept-wm-policy-coupling.md) | [latent_basics.py](latent_basics.py)（L01–L06，含 18 道选择题（含前瞻泄漏、联合还是分开训练）） | `check_latent_basics.py` | 编码器与解码器各做什么、重建损失与坍塌检查、后验／先验与 KL、三种配合方式（排序／预测当输入／想象里训练策略）、想象轨迹、λ-回报、model exploitation |
 | 概念笔记：策略、评分头、语言条件、WM 的定位 | [concept-policy-scorer-language.md](notes/concept-policy-scorer-language.md) | （仅笔记；含自检清单与面试问答） | — | 策略／WM／评分头／编码器四个模块的输入输出对比、V 与 Q、评分头为什么需要失败数据、语言条件与“语义到动作”的现状 |
 | 概念笔记：仿真观测、示教数据、实验设计与硬件 | [concept-sim-observations-and-design.md](notes/concept-sim-observations-and-design.md) | （仅笔记；含自检清单与面试问答） | — | 仿真的 32 个观测字段、特权信息、仿真与示教的四处不一致、硬件条件到设计选择、估计与实测的差距 |
 | 概念笔记：世界模型在机器人操作里现在怎么用 | [concept-wm-in-robotics-landscape.md](notes/concept-wm-in-robotics-landscape.md) | （仅笔记；含自检清单、面试问答与来源） | — | 四类用法（规划、想象里训练、预测与动作联合、合成数据与策略评估）及代表工作、方式 2/3 的现状、没有统一标准、依据是二手摘要未核实 |
+| 概念笔记：前瞻泄漏（含我们的实测） | [concept-foresight-leakage.md](notes/concept-foresight-leakage.md) | 选择题 q11–q17（在 latent_basics 里） | `check_latent_basics.py` | 数据泄漏 vs 泛化差距 vs 训练—部署不一致、逆动力学捷径、为什么普通验证抓不住、实测（用真实动作生成的前瞻验证好 20%、部署持平；差值形式 −59%）、检测清单、诚实前瞻为什么可能没增益 |
+| 概念笔记：前瞻的四种做法 F1–F4、联合还是分开训练、固定还是自适应视野 | [concept-foresight-design-choices.md](notes/concept-foresight-design-choices.md) | 选择题 q11–q18（在 latent_basics 里） | `check_latent_basics.py` | 隐状态当输入／无动作显式前瞻／动作条件迭代／一体模型的大白话与泄漏风险、文献里联合与分开两种都有、按不确定性调整视野的办法（来源为二手摘要，未核实） |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 

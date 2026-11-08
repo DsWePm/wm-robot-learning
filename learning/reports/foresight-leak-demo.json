@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "updates": 500,
+  "batch": 256,
+  "seed": 7,
+  "device": "cuda",
+  "n_train_transitions": 6695,
+  "n_val_transitions": 1557,
+  "wm_lambdas": {
+   "act": [
+    1000.0,
+    100.0
+   ],
+   "noact": [
+    1000.0,
+    1000.0
+   ]
+  },
+  "note": "单种子的教学性诊断；线性 WM 在训练集上拟合，训练样本上的前瞻是样本内预测；每个变体只训练一次，最终步（第 500 步）的损失，没有按验证选 best"
+ },
+ "results": [
+  {
+   "variant": "base",
+   "input_dim": 520,
+   "train_loss": 0.24943248603751714,
+   "val_same": 0.8390804465642401,
+   "val_deploy": 0.8390804465642401,
+   "val_same_cont": 0.5850119269192793,
+   "val_deploy_cont": 0.5850119269192793,
+   "val_same_grip": 0.25406852904312416,
+   "val_deploy_grip": 0.25406852904312416,
+   "val_same_vs_base": 1.0,
+   "val_deploy_vs_base": 1.0
+  },
+  {
+   "variant": "oracle_all",
+   "input_dim": 1040,
+   "train_loss": 0.16068158729295395,
+   "val_same": 0.81191008421727,
+   "val_deploy": 0.8552217966635869,
+   "val_same_cont": 0.5873934956950566,
+   "val_deploy_cont": 0.6131239449970218,
+   "val_same_grip": 0.22451658812025532,
+   "val_deploy_grip": 0.24209782696528243,
+   "val_same_vs_base": 0.9676188827206927,
+   "val_deploy_vs_base": 1.0192369517910236
+  },
+  {
+   "variant": "oracle_s",
+   "input_dim": 528,
+   "train_loss": 0.22823752334885317,
+   "val_same": 0.7610334842420956,
+   "val_deploy": 0.7832145513290768,
+   "val_same_cont": 0.5536165407397614,
+   "val_deploy_cont": 0.5604909890802073,
+   "val_same_grip": 0.20741697330465667,
+   "val_deploy_grip": 0.2227235822510704,
+   "val_same_vs_base": 0.906985125631611,
+   "val_deploy_vs_base": 0.9334200964115946
+  },
+  {
+   "variant": "oracle_z",
+   "input_dim": 1032,
+   "train_loss": 0.16981981057921303,
+   "val_same": 0.8248191272592269,
+   "val_deploy": 0.8626632598170731,
+   "val_same_cont": 0.5757319387826081,
+   "val_deploy_cont": 0.6032354232586571,
+   "val_same_grip": 0.24908721827894123,
+   "val_deploy_grip": 0.2594278365584161,
+   "val_same_vs_base": 0.9830036328895416,
+   "val_deploy_vs_base": 1.028105545003935
+  },
+  {
+   "variant": "leaky_wm",
+   "input_dim": 1040,
+   "train_loss": 0.16240879916895495,
+   "val_same": 0.6672786823740048,
+   "val_deploy": 0.8410122104769114,
+   "val_same_cont": 0.4919694105860662,
+   "val_deploy_cont": 0.6035032917003105,
+   "val_same_grip": 0.1753092666868989,
+   "val_deploy_grip": 0.23750892387764072,
+   "val_same_vs_base": 0.7952499490439715,
+   "val_deploy_vs_base": 1.0023022392198284
+  },
+  {
+   "variant": "honest_wm",
+   "input_dim": 1040,
+   "train_loss": 0.2092385930032139,
+   "val_same": 0.8425691403405515,
+   "val_deploy": 0.8425691403405515,
+   "val_same_cont": 0.599599381517583,
+   "val_deploy_cont": 0.599599381517583,
+   "val_same_grip": 0.24296975882296848,
+   "val_deploy_grip": 0.24296975882296848,
+   "val_same_vs_base": 1.0041577584015888,
+   "val_deploy_vs_base": 1.0041577584015888
+  },
+  {
+   "variant": "shuffled",
+   "input_dim": 1040,
+   "train_loss": 0.18455487004494472,
+   "val_same": 0.8849384957731881,
+   "val_deploy": 0.8849384957731881,
+   "val_same_cont": 0.6123669640560064,
+   "val_deploy_cont": 0.6123669640560064,
+   "val_same_grip": 0.27257154191926114,
+   "val_deploy_grip": 0.27257154191926114,
+   "val_same_vs_base": 1.05465274443794,
+   "val_deploy_vs_base": 1.05465274443794
+  }
+ ],
+ "lag_check": [
+  {
+   "variant": "base_sub",
+   "n_train": 6632,
+   "n_val": 1543,
+   "val_loss": 0.8142496875100373,
+   "val_cont": 0.5704622153562149,
+   "val_grip": 0.24378746239998397,
+   "vs_base": 1.0
+  },
+  {
+   "variant": "true_s_t+1",
+   "n_train": 6632,
+   "n_val": 1543,
+   "val_loss": 0.7457873577122864,
+   "val_cont": 0.5515833144364076,
+   "val_grip": 0.19420402850991939,
+   "vs_base": 0.9159197346367948
+  },
+  {
+   "variant": "true_s_t+2",
+   "n_train": 6632,
+   "n_val": 1543,
+   "val_loss": 0.6993985762861898,
+   "val_cont": 0.5308655817170307,
+   "val_grip": 0.16853298955703816,
+   "vs_base": 0.8589485350923985
+  },
+  {
+   "variant": "true_ds_t+1",
+   "n_train": 6632,
+   "n_val": 1543,
+   "val_loss": 0.3318722965419099,
+   "val_cont": 0.17914646404251525,
+   "val_grip": 0.1527258324993947,
+   "vs_base": 0.4075805021881803
+  },
+  {
+   "variant": "true_ds_t+2",
+   "n_train": 6632,
+   "n_val": 1543,
+   "val_loss": 0.27970445181206305,
+   "val_cont": 0.1566790020164544,
+   "val_grip": 0.12302544241262889,
+   "vs_base": 0.34351189334489624
+  }
+ ]
+}

@@ -41,4 +41,4 @@ def l05_lambda_returns(rewards, values, gamma, lam):
 
 
 QUIZ_LATENT = {"q1": "B", "q2": "D", "q3": "A", "q4": "C", "q5": "B", "q6": "D", "q7": "A", "q8": "C", "q9": "B", "q10": "D",
-               "q11": "B", "q12": "C", "q13": "B", "q14": "A"}
+               "q11": "B", "q12": "C", "q13": "B", "q14": "A", "q15": "B", "q16": "C", "q17": "B", "q18": "C"}
