@@ -538,6 +538,16 @@
 - **文献深读（读了原文页面，后半部分为工具摘要，未对照 PDF）**：[concept-paper-deep-read-object-replan.md](exercises/notes/concept-paper-deep-read-object-replan.md)。最值得借鉴的是不需要训练的偏差触发重新预测（AdaReP）；DINO-WM 的 patch 特征明显好于全局向量，且数据量少时 WM 很弱（Push-T 200 条轨迹成功率 0.08）——对我们 91 条示教是一个警示（推断）。更正了旧笔记里 FFDC-WAM 的真机数字（核实后是 65.83% → 75.00%）。
 - **学习材料**：[concept-encoder-decoder-latent.md](exercises/notes/concept-encoder-decoder-latent.md) 新增“ResNet18 编码器算不算隐状态、连着编码器一起训练会怎样”一节（坍塌、过拟合、成本与三档建议）。
 
+## 2026-11-08　空间特征 vs 池化特征（BC 验证损失）
+
+完整报告：[spatial-bc.md](reports/spatial-bc.md)。脚本 [run_spatial_bc.py](scripts/run_spatial_bc.py)，数据 [metrics.json](reports/spatial-bc/metrics.json)。
+
+- **起因**：探针显示空间特征读位置更准，用户说“下一步可以试试空间特征”。
+- **梗概（已验证，3 个种子）**：同一 BC 设置下，空间特征经 1×1 卷积压到 32 通道再接 MLP，best 验证损失 0.7596±0.0115，池化基线 0.7993±0.0164（好约 5%，三个种子都更好，参数量几乎一样）；直接展平 8192 维反而更差（0.8877，过拟合）。一致性核对：空间特征取平均与池化缓存相对差 1.7e-4。
+- **踩坑**：空间特征按每一维标准化时，174 维在训练集恒为 0，验证损失爆到 1540–52550；改为按通道标准化解决，原版本保留为反面对照。
+- **没验证**：只看离线验证损失，没有闭环；超参没为空间变体调。
+- **学习材料**：[concept-probe-collapse-own-encoder.md](exercises/notes/concept-probe-collapse-own-encoder.md)（探针怎么做、坍塌、显存估算、自己写编码器）、[concept-embedding-finetune-modular-training.md](exercises/notes/concept-embedding-finetune-modular-training.md)（embedding 的形态、微调 ResNet18、模块能不能分开训练）。
+
 ## 待办
 
 - **WM 设计决定（2026-11-08，用户最终确认，取代先前的 F1）**：F2 加历史——WM 低频（每 m 个控制步一次）输入过去执行的动作、WM 隐状态、语言指令、当前状态和视觉特征，预测未来 k 步隐状态序列；动作预测器每步运行，输入该序列加当前观测输出动作；分开训练、WM 冻结；隐状态序列可解码成状态或动作序列在仿真里回放（诊断用）。m、k 待定；训练时要模拟“前瞻过期”。详见 [concept-foresight-design-choices.md](exercises/notes/concept-foresight-design-choices.md) 3.8 节。

@@ -33,6 +33,7 @@
 | 概念笔记：物体位置在哪里、显式检测物体、按误差触发重新预测 | [concept-object-info-and-replan-trigger.md](notes/concept-object-info-and-replan-trigger.md) | （仅笔记；含自检清单、面试问答与来源） | — | 隐含 vs 可读出（探针）、YOLO 加相机投影与两个相同碗的歧义、VIOLA／GROOT、按预测—观测偏差触发重新预测（FFDC-WAM、AdaReP、TempoWAM，二手摘要） |
 | 概念笔记：七篇文献深读，哪些在我们的机器上值得借鉴 | [concept-paper-deep-read-object-replan.md](notes/concept-paper-deep-read-object-replan.md) | （仅笔记；含面试问答与来源） | — | 池化保留位置的机制（零填充）、VIOLA 区域特征加位置编码、GROOT 的单实例假设、DINO-WM 的 patch 优于 CLS 与数据规模曲线、三种触发重新预测的做法与真实收益（主要省调用）、借鉴优先级表 |
 | 概念笔记：探针怎么做、坍塌怎么办、显存估算、自己写编码器 | [concept-probe-collapse-own-encoder.md](notes/concept-probe-collapse-own-encoder.md) | （仅笔记；含自检清单与面试问答） | — | 探针四步与为什么用线性、探针 vs 解码器、坍塌的条件与四种对策、11M 参数的显存与计算量估算、经典 WM（World Models、Dreamer）的编码器、embedding 的两种含义、自己训练编码器的好处与风险 |
+| 概念笔记：embedding 的几种形态、微调 ResNet18、模块能不能分开训练 | [concept-embedding-finetune-modular-training.md](notes/concept-embedding-finetune-modular-training.md) | （仅笔记；含自检清单与面试问答） | — | 向量／空间网格／token／离散编码／物体槽、NLP 的查表矩阵、微调三档与 BN／学习率／过拟合、缓存冻结部分的技巧、层不能单独训练而模块可以、World Models 与 Dreamer 的取舍；配套实验 [spatial-bc.md](../reports/spatial-bc.md)（空间头比池化好约 5%，按每一维标准化的坑） |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 

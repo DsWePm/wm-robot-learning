@@ -1,0 +1,79 @@
+{
+ "n_train_frames": 6758,
+ "n_val_frames": 1571,
+ "pool_consistency_max_abs_diff": 0.00218963623046875,
+ "spatial_dims_train_std_below_1e-3": 195,
+ "spatial_dims_train_std_zero": 174,
+ "pooled_dims_train_std_below_1e-3": 0,
+ "variants": {
+  "pooled": {
+   "n_params": 200967,
+   "best_val": [
+    0.8199,
+    0.7799,
+    0.7981
+   ],
+   "plateau_val_300_500": [
+    0.836,
+    0.7943,
+    0.818
+   ],
+   "best_mean": 0.7993,
+   "best_std": 0.0164,
+   "plateau_mean": 0.8161,
+   "plateau_std": 0.0171
+  },
+  "flat_perdim": {
+   "n_params": 2167047,
+   "best_val": [
+    3677.5981,
+    1540.0529,
+    3046.2601
+   ],
+   "plateau_val_300_500": [
+    7759.3077,
+    3421.1005,
+    4653.045
+   ],
+   "best_mean": 2754.637,
+   "best_std": 896.682,
+   "plateau_mean": 5277.8177,
+   "plateau_std": 1825.334
+  },
+  "flat": {
+   "n_params": 2167047,
+   "best_val": [
+    0.8995,
+    0.897,
+    0.8665
+   ],
+   "plateau_val_300_500": [
+    0.9304,
+    0.9408,
+    0.8939
+   ],
+   "best_mean": 0.8877,
+   "best_std": 0.015,
+   "plateau_mean": 0.9217,
+   "plateau_std": 0.0201
+  },
+  "conv1x1": {
+   "n_params": 217383,
+   "best_val": [
+    0.7446,
+    0.7724,
+    0.7618
+   ],
+   "plateau_val_300_500": [
+    0.7561,
+    0.7878,
+    0.786
+   ],
+   "best_mean": 0.7596,
+   "best_std": 0.0115,
+   "plateau_mean": 0.7766,
+   "plateau_std": 0.0145
+  }
+ },
+ "peak_vram_mb": 337.6
+}
