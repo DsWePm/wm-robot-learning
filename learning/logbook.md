@@ -512,6 +512,7 @@
 - **新增**：笔记 [concept-encoder-decoder-latent.md](exercises/notes/concept-encoder-decoder-latent.md)（编码器与解码器的方向、重建损失与表征坍塌、重建的代价、后验与先验与 KL、(h, z) 隐状态、坍塌检查、冻结与端到端的取舍；我们的实测：agentview 视觉特征各维标准差最小 5.6e-3，无小于 1e-6 的维度）、[concept-wm-policy-coupling.md](exercises/notes/concept-wm-policy-coupling.md)（三种配合方式的对比表、想象里训练的流程、λ-回报、model exploitation、奖励从哪来）；练习 [latent_basics.py](exercises/latent_basics.py)（L01–L06：重建 MSE、死维度占比、类别 KL、想象轨迹、λ-回报、10 道选择题）、检查器 [check_latent_basics.py](exercises/check_latent_basics.py)、参考答案 [latent_basics_answers.py](exercises/latent_basics_answers.py)。
 - **检查器验证（已验证）**：参考答案 6／6，原样题目 0／6，15 个错误版本全部抓住。
 - **同日补充的两份概念笔记**（用户要求：以后问到的不会的知识点自动整理进学习资料）：[concept-policy-scorer-language.md](exercises/notes/concept-policy-scorer-language.md)（策略、评分头 V／Q、语言条件、WM 的定位）、[concept-sim-observations-and-design.md](exercises/notes/concept-sim-observations-and-design.md)（仿真的 32 个观测字段与特权信息、示教与仿真的四处不一致、硬件条件到设计选择、估计与实测的差距）。这两份只有笔记（自检清单与面试问答），没有配代码题。
+- **再补一份**：[concept-wm-in-robotics-landscape.md](exercises/notes/concept-wm-in-robotics-landscape.md)（用户问“方式 2、方式 3 是不是大家都在用的”）：四类用法与代表工作（规划：DINO-WM、V-JEPA 2-AC；想象里训练：Dreamer 系列、DayDreamer、Dreamer 4；预测与动作联合：GR-1、UniPi、VPP；合成数据与策略评估：DreamGen、WorldEval），结论是没有统一标准、没有统计数据能说哪种占多数；依据是 2026-11-08 的搜索摘要，多为二手整理，**没有逐条对照原论文**，数字未核实。
 - **说明**：笔记里 Dreamer 的内容是一般性说法，依据是搜索到的摘要（Dreamer 4 的 arXiv 摘要、PyTorch RL 的 DreamerV3 文档），没有逐条对照原论文；没有在本项目里验证。
 - **用户的方向（记录）**：倾向 A（循环记忆加随机隐变量）和 C（WM 参与训练策略：策略在 WM 想象的未来里训练、给出动作）；不做 B（端到端的 Transformer，机器吃不下），沿用冻结的视觉特征。这意味着路线图的研究假设和 A–D 四组对照需要重写，由用户确认后再改；奖励或成败信号的来源（示教全是成功的）是最大的未决问题。
 

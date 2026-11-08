@@ -27,6 +27,7 @@
 | 概念笔记：编码器／解码器／隐状态；WM 与策略的配合方式 | [concept-encoder-decoder-latent.md](notes/concept-encoder-decoder-latent.md)、[concept-wm-policy-coupling.md](notes/concept-wm-policy-coupling.md) | [latent_basics.py](latent_basics.py)（L01–L06，含 10 道选择题） | `check_latent_basics.py` | 编码器与解码器各做什么、重建损失与坍塌检查、后验／先验与 KL、三种配合方式（排序／预测当输入／想象里训练策略）、想象轨迹、λ-回报、model exploitation |
 | 概念笔记：策略、评分头、语言条件、WM 的定位 | [concept-policy-scorer-language.md](notes/concept-policy-scorer-language.md) | （仅笔记；含自检清单与面试问答） | — | 策略／WM／评分头／编码器四个模块的输入输出对比、V 与 Q、评分头为什么需要失败数据、语言条件与“语义到动作”的现状 |
 | 概念笔记：仿真观测、示教数据、实验设计与硬件 | [concept-sim-observations-and-design.md](notes/concept-sim-observations-and-design.md) | （仅笔记；含自检清单与面试问答） | — | 仿真的 32 个观测字段、特权信息、仿真与示教的四处不一致、硬件条件到设计选择、估计与实测的差距 |
+| 概念笔记：世界模型在机器人操作里现在怎么用 | [concept-wm-in-robotics-landscape.md](notes/concept-wm-in-robotics-landscape.md) | （仅笔记；含自检清单、面试问答与来源） | — | 四类用法（规划、想象里训练、预测与动作联合、合成数据与策略评估）及代表工作、方式 2/3 的现状、没有统一标准、依据是二手摘要未核实 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
