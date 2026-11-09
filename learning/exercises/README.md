@@ -41,6 +41,7 @@
 | 概念笔记：“无动作”指什么、记忆与预测、无记忆 WM 与 MPC、Transformer 与 Mamba、小扩散头、动作块与取平均、强化学习忘掉示教 | [concept-action-free-memory-mamba-rl-forgetting.md](notes/concept-action-free-memory-mamba-rl-forgetting.md) | （仅笔记；含自检清单与面试问答） | — | 过去有动作未来无动作、循环 WM 里记忆与预测是同一个转移、马尔可夫性与帧堆叠、MPC 是控制方法、现在 WM 的主流结构、Mamba 的选择性状态空间、扩散放在 WM 或策略里、动作块要配 CVAE／扩散才解决多峰、评论家冷启动等四个原因与五个对策 |
 | 概念笔记：扩散怎么避免取平均、预测自己的动作算不算泄漏、多方案打分的上层、RNN→Transformer→Mamba、历史长度、CVAE、处理多峰的损失 | [concept-diffusion-intent-hierarchy-cvae-loss.md](notes/concept-diffusion-intent-hierarchy-cvae-loss.md) | （仅笔记；含自检清单与面试问答） | — | ±1 例子、泄漏看信息来源、样本内预测与交叉拟合、三层结构与难点、状态空间模型的来源、历史长度怎么选、CVAE 的 z、L1 为什么不行、赢者通吃／混合密度／扩散／能量模型 |
 | 概念笔记：k／m／j／n、动作条件 WM 与预测自己的动作、MimicGen 与 SuperMimic、强化学习算法选择、路径点奖励与好奇心 | [concept-rl-algorithm-reward-shaping-mimic.md](notes/concept-rl-algorithm-reward-shaping-mimic.md) | （仅笔记；含自检清单、面试问答与来源） | — | 四个符号与 k≥m、状态动作交错序列的两种用法与泄漏规则、额外轨迹的四种来源、PPO／SAC／RLPD／Q-chunking 对示教与动作块的支持、势函数塑形的公式与四个坑、RND 与 WM 分歧、消融顺序（来源为搜索摘要，未读全文） |
+| 概念笔记：策略提候选动作→WM 预测后果→回给策略、别人怎么做、为什么选 RLPD＋Q-chunking、路径点奖励的已有做法 | [concept-candidate-actions-foresight-rl-choice.md](notes/concept-candidate-actions-foresight-rl-choice.md) | （仅笔记；含自检清单、面试问答与来源） | — | 动作条件 WM 只学物理、I2A／MBOP／TD-MPC2／MuZero／DINO-WM 的对比、候选的四种来源与“最小势能＝上层打分”、等长 k＋掩码＋不确定性、误差累积与分布偏移（“偏好示教”的利弊）、冻结 π0 才能缓存前瞻、RLPD＋Q-chunking 的四个理由与 PPO 靠后的原因、AWE／DrS／Brys 的路径点与奖励做法（来源为搜索摘要，未读全文） |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
