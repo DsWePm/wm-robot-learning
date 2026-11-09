@@ -560,9 +560,9 @@
 
 ## 2026-11-09　示教里动作的影响与可预测性（为 WM 候选回路提供数字，无独立报告）
 
-- **起因**：用户提出“策略提候选、WM 逐个预测、再传回策略”的回路，并问意图动作对未来影响有多大。
+- **起因**：用户提出 WM 与策略互相交换信息的设计（WM 以策略给出的可行动作为条件预测，策略再读 WM 的预测；另一条路是 WM 只吃历史给预测），并问意图动作对未来影响有多大。（我第一次把它误解成“多候选打分、给策略加示教偏好”，用户纠正后已改正笔记和设计草案。）
 - **实测（已验证，训练 + 验证 77 个 episode）**：末端每步移动中位数 0.92 cm、8 步 7.1 cm、16 步 12.6 cm，整条路径中位数 85 cm（episode 长度中位数 109 步）；夹爪每个 episode 中位数切换 2 次。用上一步动作线性预测当前动作，验证 R² 0.91–0.98；只用当前状态 0.18–0.68。
-- **含义（推断）**：示教动作极其平滑，只用示教训练的动作条件 WM 可能忽略动作输入，候选回路会失效；需要反事实测试和带动作扰动的仿真数据（MimicGen 不能解决这一点）。
+- **含义（推断）**：示教动作极其平滑，只用示教训练的动作条件 WM 可能忽略动作输入，“以策略动作为条件的预测”会悄悄退化成示教习惯的预测；需要反事实测试和带动作扰动的仿真数据（MimicGen 不能解决这一点）。
 - **产物**：脚本 [analyze_action_effect.py](scripts/analyze_action_effect.py)，结果 [action-effect.json](reports/action-effect.json)；笔记 [concept-candidate-rollout-rl-choice-waypoints.md](exercises/notes/concept-candidate-rollout-rl-choice-waypoints.md)；设计草案 [wm-design-draft.md](reports/wm-design-draft.md) 加了 1.1 节。
 
 ## 待办
