@@ -558,6 +558,13 @@
 - **没验证**：没有闭环；没试全部微调和图像层面增强；ft_lowlr 比 ft_samelr 的 best 更差，原因未解释。
 - **学习材料**：练习 [encoder_probe_basics.py](exercises/encoder_probe_basics.py)（P01–P08：岭回归探针、平面误差、按通道统计、数近似常数的维度、1×1 卷积、显存估算、分层学习率分组、12 道选择题，覆盖探针、空间特征、微调、坍塌、模块化训练这几轮）、检查器 [check_encoder_probe_basics.py](exercises/check_encoder_probe_basics.py)、参考答案 [encoder_probe_basics_answers.py](exercises/encoder_probe_basics_answers.py)；检查器验证：参考答案 8／8，原样 0／8（全部“尚未做”），21 个错误版本全部抓住（第一版里有一个“错误版本”其实与正确答案数学等价，换成了真正的错误）。
 
+## 2026-11-09　示教里动作的影响与可预测性（为 WM 候选回路提供数字，无独立报告）
+
+- **起因**：用户提出“策略提候选、WM 逐个预测、再传回策略”的回路，并问意图动作对未来影响有多大。
+- **实测（已验证，训练 + 验证 77 个 episode）**：末端每步移动中位数 0.92 cm、8 步 7.1 cm、16 步 12.6 cm，整条路径中位数 85 cm（episode 长度中位数 109 步）；夹爪每个 episode 中位数切换 2 次。用上一步动作线性预测当前动作，验证 R² 0.91–0.98；只用当前状态 0.18–0.68。
+- **含义（推断）**：示教动作极其平滑，只用示教训练的动作条件 WM 可能忽略动作输入，候选回路会失效；需要反事实测试和带动作扰动的仿真数据（MimicGen 不能解决这一点）。
+- **产物**：脚本 [analyze_action_effect.py](scripts/analyze_action_effect.py)，结果 [action-effect.json](reports/action-effect.json)；笔记 [concept-candidate-rollout-rl-choice-waypoints.md](exercises/notes/concept-candidate-rollout-rl-choice-waypoints.md)；设计草案 [wm-design-draft.md](reports/wm-design-draft.md) 加了 1.1 节。
+
 ## 待办
 
 - **WM 设计决定（2026-11-08，用户最终确认，取代先前的 F1）**：F2 加历史——WM 低频（每 m 个控制步一次）输入过去执行的动作、WM 隐状态、语言指令、当前状态和视觉特征，预测未来 k 步隐状态序列；动作预测器每步运行，输入该序列加当前观测输出动作；分开训练、WM 冻结；隐状态序列可解码成状态或动作序列在仿真里回放（诊断用）。m、k 待定；训练时要模拟“前瞻过期”。详见 [concept-foresight-design-choices.md](exercises/notes/concept-foresight-design-choices.md) 3.8 节。**最新的完整设计草案（已定／倾向／待定逐项标注）见 [wm-design-draft.md](reports/wm-design-draft.md)。**

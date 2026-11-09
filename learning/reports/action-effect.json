@@ -1,0 +1,60 @@
+{
+ "episodes": 77,
+ "episode_length": {
+  "min": 75,
+  "median": 109,
+  "max": 168
+ },
+ "eef_move_cm_per_step": {
+  "p10": 0.16,
+  "median": 0.92,
+  "p90": 1.28
+ },
+ "eef_move_cm_over_8_steps": {
+  "p10": 1.78,
+  "median": 7.12,
+  "p90": 9.92
+ },
+ "eef_move_cm_over_16_steps": {
+  "p10": 3.72,
+  "median": 12.61,
+  "p90": 18.18
+ },
+ "eef_path_length_cm_per_episode": {
+  "p10": 78.46,
+  "median": 85.15,
+  "p90": 94.95
+ },
+ "gripper_toggles_per_episode": {
+  "min": 1,
+  "median": 2.0,
+  "max": 6
+ },
+ "r2_predict_a_t_from_state_and_prev_action": {
+  "dx": 0.972,
+  "dy": 0.962,
+  "dz": 0.984,
+  "rx": 0.912,
+  "ry": 0.956,
+  "rz": 0.96,
+  "grip": 0.922
+ },
+ "r2_predict_a_t_from_state_only": {
+  "dx": 0.517,
+  "dy": 0.363,
+  "dz": 0.358,
+  "rx": 0.181,
+  "ry": 0.265,
+  "rz": 0.176,
+  "grip": 0.677
+ },
+ "r2_predict_a_t_from_prev_action_only": {
+  "dx": 0.965,
+  "dy": 0.957,
+  "dz": 0.98,
+  "rx": 0.907,
+  "ry": 0.953,
+  "rz": 0.956,
+  "grip": 0.921
+ }
+}
