@@ -44,6 +44,7 @@
 | 概念笔记：WM 与策略交换信息的两条路、会不会趋同于示教、强化学习算法的取舍、路径点别人怎么做 | [concept-candidate-rollout-rl-choice-waypoints.md](notes/concept-candidate-rollout-rl-choice-waypoints.md)；实测 [action-effect.json](../reports/action-effect.json) | （仅笔记；含自检清单、面试问答与来源） | — | 路 A（只吃历史）与路 B（以策略草稿为条件、两遍推理）、路 A = 草稿来自 WM 意图的路 B、只预测动作块覆盖的 n 步、I2A 与 Seer、趋同于示教的四种情况与怎么测怎么控、单步 0.92 cm 与 16 步 12.6 cm、**动作能从上一步猜出（R² 0.91–0.98）→ WM 可能忽略动作**、PPO 在 CPU 仿真里的缺点、异策略下“存预测还是重算”、AWE 与示教势函数 |
 | 概念笔记：路 B 为什么没成为主流、有没有人分析过 | [concept-why-path-b-not-mainstream.md](notes/concept-why-path-b-not-mainstream.md) | （仅笔记；含自检清单、面试问答与来源） | — | 纠正“路 B 过时”的前提、七个原因（数据、表征 vs 输入、隐式规划、模型误差、延迟、非平稳训练、van Hasselt 2019）、UVA 部署时跳过视频、Ctrl-World／VLAW／WorldVLA、仿真反事实数据是我们的独特条件 |
 | 概念笔记：扰动数据、反事实测试、为什么把 WM 拆成动力学和意图 | [concept-perturbation-counterfactual-wm-split.md](notes/concept-perturbation-counterfactual-wm-split.md) | （仅笔记；含自检清单与面试问答） | — | 同历史不同动作打破捷径、分支点与保存—恢复、四种扰动、反事实测试的四个指标、动力学是物理／意图是行为、按数据来源掩码损失、把示教偏向关在意图头里 |
+| 概念笔记：什么是输出头、共享主干 + 两个头的 WM 怎么训练和推理 | [concept-shared-backbone-two-heads-training.md](notes/concept-shared-backbone-two-heads-training.md) | （仅笔记；含伪代码、自检清单与面试问答） | — | 主干与头（ResNet18 的 fc、BC 的最后一层）、交错序列与因果遮罩、在 s 位置出动作在 a 位置出状态、两个损失与按位置掩码、扰动动作只作输入不作标签、教师强制、路 A／路 B 是同一个模型、与两个独立网络的比较 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
