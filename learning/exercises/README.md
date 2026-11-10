@@ -43,6 +43,7 @@
 | 概念笔记：k／m／j／n、动作条件 WM 与预测自己的动作、MimicGen 与 SuperMimic、强化学习算法选择、路径点奖励与好奇心 | [concept-rl-algorithm-reward-shaping-mimic.md](notes/concept-rl-algorithm-reward-shaping-mimic.md) | （仅笔记；含自检清单、面试问答与来源） | — | 四个符号与 k≥m、状态动作交错序列的两种用法与泄漏规则、额外轨迹的四种来源、PPO／SAC／RLPD／Q-chunking 对示教与动作块的支持、势函数塑形的公式与四个坑、RND 与 WM 分歧、消融顺序（来源为搜索摘要，未读全文） |
 | 概念笔记：WM 与策略交换信息的两条路、会不会趋同于示教、强化学习算法的取舍、路径点别人怎么做 | [concept-candidate-rollout-rl-choice-waypoints.md](notes/concept-candidate-rollout-rl-choice-waypoints.md)；实测 [action-effect.json](../reports/action-effect.json) | （仅笔记；含自检清单、面试问答与来源） | — | 路 A（只吃历史）与路 B（以策略草稿为条件、两遍推理）、路 A = 草稿来自 WM 意图的路 B、只预测动作块覆盖的 n 步、I2A 与 Seer、趋同于示教的四种情况与怎么测怎么控、单步 0.92 cm 与 16 步 12.6 cm、**动作能从上一步猜出（R² 0.91–0.98）→ WM 可能忽略动作**、PPO 在 CPU 仿真里的缺点、异策略下“存预测还是重算”、AWE 与示教势函数 |
 | 概念笔记：路 B 为什么没成为主流、有没有人分析过 | [concept-why-path-b-not-mainstream.md](notes/concept-why-path-b-not-mainstream.md) | （仅笔记；含自检清单、面试问答与来源） | — | 纠正“路 B 过时”的前提、七个原因（数据、表征 vs 输入、隐式规划、模型误差、延迟、非平稳训练、van Hasselt 2019）、UVA 部署时跳过视频、Ctrl-World／VLAW／WorldVLA、仿真反事实数据是我们的独特条件 |
+| 概念笔记：扰动数据、反事实测试、为什么把 WM 拆成动力学和意图 | [concept-perturbation-counterfactual-wm-split.md](notes/concept-perturbation-counterfactual-wm-split.md) | （仅笔记；含自检清单与面试问答） | — | 同历史不同动作打破捷径、分支点与保存—恢复、四种扰动、反事实测试的四个指标、动力学是物理／意图是行为、按数据来源掩码损失、把示教偏向关在意图头里 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
