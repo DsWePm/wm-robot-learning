@@ -47,6 +47,7 @@
 | 概念笔记：什么是输出头、共享主干 + 两个头的 WM 怎么训练和推理 | [concept-shared-backbone-two-heads-training.md](notes/concept-shared-backbone-two-heads-training.md) | （仅笔记；含伪代码、自检清单与面试问答） | — | 主干与头（ResNet18 的 fc、BC 的最后一层）、交错序列与因果遮罩、在 s 位置出动作在 a 位置出状态、两个损失与按位置掩码、扰动动作只作输入不作标签、教师强制、路 A／路 B 是同一个模型、与两个独立网络的比较 |
 | 概念笔记：冻结一个头不等于冻结它的行为（共享主干下的表示漂移） | [concept-frozen-head-shared-backbone-drift.md](notes/concept-frozen-head-shared-backbone-drift.md) | （仅笔记；含自检清单与面试问答） | — | 更正“意图头不动先验就不变”、梯度传进主干导致漂移、灾难性遗忘、冻结主干／保留副本／复习／蒸馏／EWC、更新前后测意图误差 |
 | D1 示教与仿真的对齐审计（时间对齐、初始状态、重放、确定性、仿真速度） | [d1-replay-alignment.md](notes/d1-replay-alignment.md)；报告 [replay-alignment.md](../reports/replay-alignment.md) | [alignment_basics.py](alignment_basics.py)（R01–R07，含 10 道选择题） | `check_alignment_basics.py` | 一帧 = 一个控制步（H1 1.6 cm vs H2 16.7 cm）、元数据不能替代测量、最近 ÷ 第二近的模糊度、示教起点与官方初始状态相近但不同、先 reset 再设状态才逐位确定、噪声下限、仿真每秒 12.4 步与耗时估算 |
+| E1 BC 基线的闭环评估（成功率、配对比较、评估的可复现性、失败阶段） | [e1-closed-loop-eval.md](notes/e1-closed-loop-eval.md)；报告 [closed-loop-bc.md](../reports/closed-loop-bc.md) | [closed_loop_basics.py](closed_loop_basics.py)（V01–V07，含 10 道选择题） | `check_closed_loop_basics.py` | 离线损失 ≠ 闭环成功率（误差累积、DAgger 的 T²）、输入对接（旋转 180°、四元数 x,y,z,w → 轴角、夹爪二值化、落稳）、Wilson 区间、McNemar 配对检验、回合层面 vs 种子层面、LIBERO 固定物体每次 reset 随机摆放与摆放种子、GPU 渲染的像素级噪声被闭环放大（2% 回合翻转）、换摆放 22–27% 翻转（闭环 BC 很脆）、失败 2/3 是没抓起来、猜测被数据否定也照实写 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 

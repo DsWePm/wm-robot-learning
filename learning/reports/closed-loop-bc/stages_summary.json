@@ -1,0 +1,51 @@
+{
+ "source": "diagnose_closed_loop_failures.py 回放（与评估不同进程），固定摆放",
+ "thresholds_m": {
+  "lift": 0.03,
+  "over_plate_xy": 0.06,
+  "carry_lift": 0.02
+ },
+ "n": 600,
+ "n_mismatch_vs_eval": 51,
+ "n_outcome_flip_vs_eval": 12,
+ "flip_detail": {
+  "conv1x1: 评估成→回放败": 3,
+  "conv1x1: 评估败→回放成": 2,
+  "pooled: 评估败→回放成": 5,
+  "pooled: 评估成→回放败": 2
+ },
+ "replay_success": {
+  "pooled": 74,
+  "conv1x1": 100
+ },
+ "stages": {
+  "pooled_34": {
+   "success": 45,
+   "wrong_bowl": 0,
+   "no_lift": 67,
+   "lift_not_over": 14,
+   "over_not_placed": 24
+  },
+  "pooled_38": {
+   "success": 29,
+   "wrong_bowl": 1,
+   "no_lift": 97,
+   "lift_not_over": 15,
+   "over_not_placed": 8
+  },
+  "conv1x1_34": {
+   "success": 38,
+   "wrong_bowl": 0,
+   "no_lift": 55,
+   "lift_not_over": 15,
+   "over_not_placed": 42
+  },
+  "conv1x1_38": {
+   "success": 62,
+   "wrong_bowl": 2,
+   "no_lift": 65,
+   "lift_not_over": 7,
+   "over_not_placed": 14
+  }
+ }
+}

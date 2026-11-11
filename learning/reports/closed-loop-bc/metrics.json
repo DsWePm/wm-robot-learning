@@ -1,0 +1,245 @@
+{
+ "note": "4 个进程并行（任务 × 变体），每个分片的协议与摘要如下",
+ "shards": {
+  "34-conv1x1": {
+   "protocol": {
+    "variants": "conv1x1",
+    "seeds": "7,8,9",
+    "tasks": "34",
+    "n_init": 50,
+    "max_steps": 220,
+    "settle": 10,
+    "layout_base": 0
+   },
+   "checkpoints": {
+    "conv1x1_seed7": {
+     "best_val": 0.7446,
+     "best_step": 350
+    },
+    "conv1x1_seed8": {
+     "best_val": 0.7724,
+     "best_step": 300
+    },
+    "conv1x1_seed9": {
+     "best_val": 0.7618,
+     "best_step": 300
+    }
+   },
+   "summary": {
+    "conv1x1": {
+     "success_rate_mean_over_seeds": 0.2467,
+     "success_rate_std_over_seeds": 0.068,
+     "per_task_mean_over_seeds": {
+      "34": 0.2467
+     },
+     "per_seed": [
+      {
+       "seed": 7,
+       "per_task": {
+        "34": 0.18
+       },
+       "mean_over_tasks": 0.18
+      },
+      {
+       "seed": 8,
+       "per_task": {
+        "34": 0.22
+       },
+       "mean_over_tasks": 0.22
+      },
+      {
+       "seed": 9,
+       "per_task": {
+        "34": 0.34
+       },
+       "mean_over_tasks": 0.34
+      }
+     ],
+     "steps_to_success_median": 75.0,
+     "n_episodes": 150
+    }
+   },
+   "sim_policy_steps_per_second": 7.25
+  },
+  "34-pooled": {
+   "protocol": {
+    "variants": "pooled",
+    "seeds": "7,8,9",
+    "tasks": "34",
+    "n_init": 50,
+    "max_steps": 220,
+    "settle": 10,
+    "layout_base": 0
+   },
+   "checkpoints": {
+    "pooled_seed7": {
+     "best_val": 0.8199,
+     "best_step": 300
+    },
+    "pooled_seed8": {
+     "best_val": 0.7799,
+     "best_step": 350
+    },
+    "pooled_seed9": {
+     "best_val": 0.7981,
+     "best_step": 300
+    }
+   },
+   "summary": {
+    "pooled": {
+     "success_rate_mean_over_seeds": 0.2933,
+     "success_rate_std_over_seeds": 0.0899,
+     "per_task_mean_over_seeds": {
+      "34": 0.2933
+     },
+     "per_seed": [
+      {
+       "seed": 7,
+       "per_task": {
+        "34": 0.24
+       },
+       "mean_over_tasks": 0.24
+      },
+      {
+       "seed": 8,
+       "per_task": {
+        "34": 0.42
+       },
+       "mean_over_tasks": 0.42
+      },
+      {
+       "seed": 9,
+       "per_task": {
+        "34": 0.22
+       },
+       "mean_over_tasks": 0.22
+      }
+     ],
+     "steps_to_success_median": 75.0,
+     "n_episodes": 150
+    }
+   },
+   "sim_policy_steps_per_second": 7.12
+  },
+  "38-conv1x1": {
+   "protocol": {
+    "variants": "conv1x1",
+    "seeds": "7,8,9",
+    "tasks": "38",
+    "n_init": 50,
+    "max_steps": 220,
+    "settle": 10,
+    "layout_base": 0
+   },
+   "checkpoints": {
+    "conv1x1_seed7": {
+     "best_val": 0.7446,
+     "best_step": 350
+    },
+    "conv1x1_seed8": {
+     "best_val": 0.7724,
+     "best_step": 300
+    },
+    "conv1x1_seed9": {
+     "best_val": 0.7618,
+     "best_step": 300
+    }
+   },
+   "summary": {
+    "conv1x1": {
+     "success_rate_mean_over_seeds": 0.4267,
+     "success_rate_std_over_seeds": 0.1408,
+     "per_task_mean_over_seeds": {
+      "38": 0.4267
+     },
+     "per_seed": [
+      {
+       "seed": 7,
+       "per_task": {
+        "38": 0.58
+       },
+       "mean_over_tasks": 0.58
+      },
+      {
+       "seed": 8,
+       "per_task": {
+        "38": 0.24
+       },
+       "mean_over_tasks": 0.24
+      },
+      {
+       "seed": 9,
+       "per_task": {
+        "38": 0.46
+       },
+       "mean_over_tasks": 0.46
+      }
+     ],
+     "steps_to_success_median": 99.0,
+     "n_episodes": 150
+    }
+   },
+   "sim_policy_steps_per_second": 7.22
+  },
+  "38-pooled": {
+   "protocol": {
+    "variants": "pooled",
+    "seeds": "7,8,9",
+    "tasks": "38",
+    "n_init": 50,
+    "max_steps": 220,
+    "settle": 10,
+    "layout_base": 0
+   },
+   "checkpoints": {
+    "pooled_seed7": {
+     "best_val": 0.8199,
+     "best_step": 300
+    },
+    "pooled_seed8": {
+     "best_val": 0.7799,
+     "best_step": 350
+    },
+    "pooled_seed9": {
+     "best_val": 0.7981,
+     "best_step": 300
+    }
+   },
+   "summary": {
+    "pooled": {
+     "success_rate_mean_over_seeds": 0.18,
+     "success_rate_std_over_seeds": 0.102,
+     "per_task_mean_over_seeds": {
+      "38": 0.18
+     },
+     "per_seed": [
+      {
+       "seed": 7,
+       "per_task": {
+        "38": 0.22
+       },
+       "mean_over_tasks": 0.22
+      },
+      {
+       "seed": 8,
+       "per_task": {
+        "38": 0.28
+       },
+       "mean_over_tasks": 0.28
+      },
+      {
+       "seed": 9,
+       "per_task": {
+        "38": 0.04
+       },
+       "mean_over_tasks": 0.04
+      }
+     ],
+     "steps_to_success_median": 100.0,
+     "n_episodes": 150
+    }
+   },
+   "sim_policy_steps_per_second": 7.3
+  }
+ }
+}

@@ -575,6 +575,16 @@
 - **没验证**：不确定性来自哪个内部部件；物体初始位置没比；每任务只重放 10 条。
 - **学习材料**：笔记 [d1-replay-alignment.md](exercises/notes/d1-replay-alignment.md)；练习 [alignment_basics.py](exercises/alignment_basics.py)（R01–R07）、检查器 [check_alignment_basics.py](exercises/check_alignment_basics.py)、参考答案 [alignment_basics_answers.py](exercises/alignment_basics_answers.py)；检查器验证：参考答案 7／7，原样 0／7（全部尚未做），16 个错误版本全部抓住（第一版漏了 2 个，补了“仿真轨迹更长”和“最大差在不相邻两次之间”两个测试）。
 
+## 2026-11-11　E1：BC 基线的闭环评估
+
+完整报告：[closed-loop-bc.md](reports/closed-loop-bc.md)。代码 [closed_loop.py](src/closed_loop.py)（通用回合模块，策略只需 `reset()`、`act(obs)`）、[eval_bc_closed_loop.py](scripts/eval_bc_closed_loop.py)、[analyze_closed_loop.py](scripts/analyze_closed_loop.py)、[diagnose_closed_loop_failures.py](scripts/diagnose_closed_loop_failures.py)；数据 [closed-loop-bc/](reports/closed-loop-bc/)（固定摆放，主结果）、[closed-loop-bc-randlayout/](reports/closed-loop-bc-randlayout/)（第一次，摆放不固定）。
+
+- **起因**：用户说“先搭闭环评估”；E1 协议（每任务 50 个官方初始状态 × 3 个种子）已于当天同意。
+- **梗概（已验证）**：固定摆放下 pooled 23.7%（19.2–28.8%）、conv1x1 33.7%（28.6–39.2%），示教开环重放是 80%。配对比较 conv1x1 多赢 30 个（p = 0.005），全部来自任务 38；种子层面 +15／−12／+27 个百分点，方法层面证据不足。离线验证损失与成功率 Spearman −0.75（p = 0.08，n = 6）。失败的 2/3 是没抓起来，放偏其次，抓错碗 3/600。
+- **评估中查出的两个问题**：① LIBERO 的柜子、炉子每次 reset 用全局随机数重新摆放（1–2 cm），不在官方初始状态里，官方评估也如此 → 加摆放种子，逐帧可复现；换摆放 22–27% 的回合翻转。② WSL 的 GPU 渲染（d3d12 转译）约 1.6% 的帧差几个像素，物理不受影响，闭环下放大成 2% 的回合翻转；CPU 渲染逐位确定、慢约 1.6 倍。D1 的“reset 后逐位确定”已补充为“机械臂轨迹逐位确定”。
+- **没验证**：方法层面的优劣（种子太少）；“没抓起来”是没够到还是没抓住（末端离碗的距离没记录）；渲染噪声的具体机制。
+- **学习材料**：笔记 [e1-closed-loop-eval.md](exercises/notes/e1-closed-loop-eval.md)；练习 [closed_loop_basics.py](exercises/closed_loop_basics.py)（V01–V07）、检查器 [check_closed_loop_basics.py](exercises/check_closed_loop_basics.py)、参考答案 [closed_loop_basics_answers.py](exercises/closed_loop_basics_answers.py)；检查器验证：参考答案 7／7，原样 0／7（全部尚未做），18 个错误版本全部抓住。D1 的练习编号改为 R01–R07（避免与数据审计的 A01–A08 冲突），重新验证 16 个错误版本全部抓住。
+
 ## 待办
 
 - **WM 设计决定（2026-11-08，用户最终确认，取代先前的 F1）**：F2 加历史——WM 低频（每 m 个控制步一次）输入过去执行的动作、WM 隐状态、语言指令、当前状态和视觉特征，预测未来 k 步隐状态序列；动作预测器每步运行，输入该序列加当前观测输出动作；分开训练、WM 冻结；隐状态序列可解码成状态或动作序列在仿真里回放（诊断用）。m、k 待定；训练时要模拟“前瞻过期”。详见 [concept-foresight-design-choices.md](exercises/notes/concept-foresight-design-choices.md) 3.8 节。**最新的完整设计草案（已定／倾向／待定逐项标注）见 [wm-design-draft.md](reports/wm-design-draft.md)。**
@@ -590,5 +600,7 @@
 - 任务 38 的示教视频已下载，可用 `view_tasks.py` 生成它的演示视频。
 - E 盘旧目录（搬迁前的备份）何时删除：新位置的内容已推送到 GitHub（`52d207c`），等用户确认后再删。
 - 是否把 `WSLInterop` 登记项写进 `/etc/binfmt.d/`，让它不再被中途清掉：等用户决定，未做（interop 本身已在 2026-11-01 修好，见速查第 5 条）。
-- 评估循环里是否加入常驻实时窗口：写评估脚本时再做（调试用，批量评估录视频）。
+- 评估循环里是否加入常驻实时窗口：E1 没加（批量评估录视频）；需要时再加。
+- **下一步：D4 扰动数据**（每任务 300–500 条分支）。待用户定：用 GPU 渲染（快，个别帧有几个像素的噪声）还是 CPU 渲染（逐位可复现，慢约 1.6 倍）；分支点是否多放在接近／抓取、放置两段（E1 失败主要在这里）。
+- 可选：E1 加训练种子（每个种子两个变体共 200 个回合，并行约 25 分钟），判断空间特征在方法层面是否更好；诊断里补“末端离碗的最近距离”，分清没够到和没抓住。
 - 2026-11-01 提交 `52d207c` 之后新写的 logbook 内容（本条及速查第 4、5 条）尚未提交。

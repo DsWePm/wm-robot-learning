@@ -1,0 +1,9 @@
+variant,seed,task,init,success,steps,seconds
+pooled,7,34,0,0,220,25.01
+pooled,7,34,1,1,70,7.2
+conv1x1,7,34,0,0,220,23.61
+conv1x1,7,34,1,1,79,8.03
+pooled,7,38,0,0,220,17.23
+pooled,7,38,1,0,220,20.24
+conv1x1,7,38,0,1,104,10.87
+conv1x1,7,38,1,0,220,22.91

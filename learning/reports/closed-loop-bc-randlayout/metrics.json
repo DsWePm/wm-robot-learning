@@ -1,0 +1,111 @@
+{
+ "protocol": {
+  "variants": "pooled,conv1x1",
+  "seeds": "7,8,9",
+  "tasks": "34,38",
+  "n_init": 50,
+  "max_steps": 220,
+  "settle": 10
+ },
+ "checkpoints": {
+  "pooled_seed7": {
+   "best_val": 0.8199,
+   "best_step": 300
+  },
+  "pooled_seed8": {
+   "best_val": 0.7799,
+   "best_step": 350
+  },
+  "pooled_seed9": {
+   "best_val": 0.7981,
+   "best_step": 300
+  },
+  "conv1x1_seed7": {
+   "best_val": 0.7446,
+   "best_step": 350
+  },
+  "conv1x1_seed8": {
+   "best_val": 0.7724,
+   "best_step": 300
+  },
+  "conv1x1_seed9": {
+   "best_val": 0.7618,
+   "best_step": 300
+  }
+ },
+ "summary": {
+  "pooled": {
+   "success_rate_mean_over_seeds": 0.2067,
+   "success_rate_std_over_seeds": 0.0899,
+   "per_task_mean_over_seeds": {
+    "34": 0.2467,
+    "38": 0.1667
+   },
+   "per_seed": [
+    {
+     "seed": 7,
+     "per_task": {
+      "34": 0.24,
+      "38": 0.28
+     },
+     "mean_over_tasks": 0.26
+    },
+    {
+     "seed": 8,
+     "per_task": {
+      "34": 0.36,
+      "38": 0.2
+     },
+     "mean_over_tasks": 0.28
+    },
+    {
+     "seed": 9,
+     "per_task": {
+      "34": 0.14,
+      "38": 0.02
+     },
+     "mean_over_tasks": 0.08
+    }
+   ],
+   "steps_to_success_median": 90.0,
+   "n_episodes": 300
+  },
+  "conv1x1": {
+   "success_rate_mean_over_seeds": 0.29,
+   "success_rate_std_over_seeds": 0.0787,
+   "per_task_mean_over_seeds": {
+    "34": 0.24,
+    "38": 0.34
+   },
+   "per_seed": [
+    {
+     "seed": 7,
+     "per_task": {
+      "34": 0.22,
+      "38": 0.5
+     },
+     "mean_over_tasks": 0.36
+    },
+    {
+     "seed": 8,
+     "per_task": {
+      "34": 0.16,
+      "38": 0.2
+     },
+     "mean_over_tasks": 0.18
+    },
+    {
+     "seed": 9,
+     "per_task": {
+      "34": 0.34,
+      "38": 0.32
+     },
+     "mean_over_tasks": 0.33
+    }
+   ],
+   "steps_to_success_median": 92.0,
+   "n_episodes": 300
+  }
+ },
+ "sim_policy_steps_per_second": 9.38
+}

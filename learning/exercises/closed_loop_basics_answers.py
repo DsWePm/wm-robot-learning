@@ -48,4 +48,4 @@ def v06_mcnemar_p(a_success, b_success):
     return b, c, float(min(1.0, 2 * tail))                       # 双侧
 
 
-QUIZ_CLOSED_LOOP = {}
+QUIZ_CLOSED_LOOP = {"q1": "C", "q2": "A", "q3": "B", "q4": "D", "q5": "A", "q6": "B", "q7": "C", "q8": "D", "q9": "B", "q10": "B"}
