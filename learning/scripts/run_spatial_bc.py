@@ -99,6 +99,7 @@ def run(variant, X, Y, Xv, Yv, seed, device, updates=500, eval_every=50, bs=256)
         return tot / len(Xvd)
 
     curve.append((0, val()))
+    best = (float("inf"), 0, None)                                # 按验证损失保留最好的权重（供闭环评估用）
     while step < updates:
         if pos >= len(perm):
             perm, pos = torch.randperm(len(X), generator=g), 0
@@ -112,14 +113,18 @@ def run(variant, X, Y, Xv, Yv, seed, device, updates=500, eval_every=50, bs=256)
         step += 1
         if step % eval_every == 0:
             curve.append((step, val()))
+            if curve[-1][1] < best[0]:
+                best = (curve[-1][1], step, {k: v.detach().cpu().clone() for k, v in model.state_dict().items()})
     n_params = sum(p.numel() for p in model.parameters())
-    return curve, n_params, float(loss.detach())
+    return curve, n_params, float(loss.detach()), best
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="7,8,9")
     ap.add_argument("--updates", type=int, default=500)
+    ap.add_argument("--variants", default="pooled,flat_perdim,flat,conv1x1")
+    ap.add_argument("--save-dir", default="", help="给出时：把每个 (变体, 种子) 验证损失最好的权重和标准化参数存到这里，指标也写到这里（不覆盖 spatial-bc 报告）")
     a = ap.parse_args()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     REP.mkdir(parents=True, exist_ok=True)
@@ -154,7 +159,9 @@ def main():
                 "pooled_dims_train_std_below_1e-3": int((P[tr].std(0) < 1e-3).sum())}
     print("训练集里标准差很小的维度：", res_dims)
 
-    def make(Z, per_channel=False):
+    norms = {}
+
+    def make(Z, name, per_channel=False):
         if per_channel:
             zc = Z[tr].reshape(-1, C, G * G)
             z_mean, z_std = np.repeat(zc.mean((0, 2)), G * G), np.repeat(zc.std((0, 2)), G * G)   # 展平顺序是 通道×格子，所以每个通道重复 16 次
@@ -162,18 +169,25 @@ def main():
             z_mean, z_std = Z[tr].mean(0), Z[tr].std(0)
         norm = bp.Normalizer.from_train_stats(z_mean, z_std, ts["state"]["mean"], ts["state"]["std"],
                                               ts["action"]["mean"], ts["action"]["std"], 1e-6)       # 统计量只用训练集
+        norms[name] = norm
         f = lambda r: (norm.norm_obs(torch.as_tensor(np.concatenate([Z[r], state[r]], 1))),
                        norm.norm_action(torch.as_tensor(action[r])))
         return (*f(tr), *f(va))
 
-    data = {"pooled": make(P), "flat_perdim": make(S), "flat": make(S, per_channel=True)}
+    data = {"pooled": make(P, "pooled"), "flat_perdim": make(S, "flat_perdim"), "flat": make(S, "flat", per_channel=True)}
     data["conv1x1"] = data["flat"]                                # 同样的标准化后的空间输入，只是模型不同
+    norms["conv1x1"] = norms["flat"]
     res, rows = {"n_train_frames": len(tr), "n_val_frames": len(va), "pool_consistency_max_abs_diff": diff, **res_dims, "variants": {}}, []
-    for v in ("pooled", "flat_perdim", "flat", "conv1x1"):
+    for v in a.variants.split(","):
         bests, plateaus = [], []
         for s in [int(x) for x in a.seeds.split(",")]:
             t0 = time.perf_counter()
-            curve, n_params, last_train = run(v, *data[v], s, dev, a.updates)
+            curve, n_params, last_train, best_ck = run(v, *data[v], s, dev, a.updates)
+            if a.save_dir:
+                Path(a.save_dir).mkdir(parents=True, exist_ok=True)
+                torch.save({"variant": v, "seed": s, "best_val": best_ck[0], "best_step": best_ck[1], "state_dict": best_ck[2],
+                            "normalizer": norms[v].state_dict(), "per_channel_norm": v in ("flat", "conv1x1"), "updates": a.updates},
+                           Path(a.save_dir) / f"{v}_seed{s}.pt")
             vals = dict(curve)
             best = min(curve[1:], key=lambda c: c[1])
             plateau = float(np.mean([l for st, l in curve if 300 <= st <= 500]))
@@ -188,10 +202,11 @@ def main():
         print(f"{v:8s} best {r['best_mean']:.4f}±{r['best_std']:.4f}   300–500 步平均 {r['plateau_mean']:.4f}±{r['plateau_std']:.4f}   参数 {r['n_params']}")
     if dev == "cuda":
         res["peak_vram_mb"] = round(torch.cuda.max_memory_allocated() / 1e6, 1)
-    (REP / "metrics.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-    with open(REP / "val_curves.csv", "w", encoding="utf-8") as f:
+    out = Path(a.save_dir) if a.save_dir else REP                 # 指定 --save-dir 时不覆盖 spatial-bc 的报告
+    (out / "metrics.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    with open(out / "val_curves.csv", "w", encoding="utf-8") as f:
         f.write("variant,seed,step,val_loss\n" + "".join(f"{r['variant']},{r['seed']},{r['step']},{r['val_loss']}\n" for r in rows))
-    print("已写出", REP)
+    print("已写出", out)
 
 
 if __name__ == "__main__":

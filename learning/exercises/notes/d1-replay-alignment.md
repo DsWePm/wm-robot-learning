@@ -1,6 +1,6 @@
 # D1 学习笔记：示教与仿真的对齐审计
 
-> 对应报告 [replay-alignment.md](../../reports/replay-alignment.md)；练习 [alignment_basics.py](../alignment_basics.py)（A01–A07）。代码由我写，用户负责学习和练习。
+> 对应报告 [replay-alignment.md](../../reports/replay-alignment.md)；练习 [alignment_basics.py](../alignment_basics.py)（R01–R07）。代码由我写，用户负责学习和练习。
 
 ## 1. 这一步在干什么
 
@@ -74,10 +74,10 @@ bash scripts/run.sh python ~/Job/learning/scripts/audit_init_match_determinism.p
 
 | 题号 | 练什么 | 对应的坑 |
 |---|---|---|
-| A01 | 轨迹误差（厘米，长度不同取共同长度） | 长度不一致、单位 |
-| A02 | 按假设展开动作 | `np.tile` 与 `np.repeat` 的区别 |
-| A03 | 把仿真轨迹按帧对齐 | 一帧对应 repeat 步 |
-| A04 | 最近邻与模糊度 | 只看最近距离 |
-| A05 | 多次重放的最大差 | 只比相邻两次、没截共同长度 |
-| A06 | 分支数据耗时估算 | 忘了前缀重放 |
-| A07 | 10 道选择题 | 本次的结论与“不能这么说” |
+| R01 | 轨迹误差（厘米，长度不同取共同长度） | 长度不一致、单位 |
+| R02 | 按假设展开动作 | `np.tile` 与 `np.repeat` 的区别 |
+| R03 | 把仿真轨迹按帧对齐 | 一帧对应 repeat 步 |
+| R04 | 最近邻与模糊度 | 只看最近距离 |
+| R05 | 多次重放的最大差 | 只比相邻两次、没截共同长度 |
+| R06 | 分支数据耗时估算 | 忘了前缀重放 |
+| R07 | 10 道选择题 | 本次的结论与“不能这么说” |

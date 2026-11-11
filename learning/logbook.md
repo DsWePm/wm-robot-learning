@@ -573,7 +573,7 @@
 - **梗概（已验证，每任务 10 条）**：一帧 = 一个控制步（H1 末端误差中位数 1.6 cm、H2 16.7 cm、H2 零成功）。画面特征分不出示教从哪个官方初始状态出发（最近 ÷ 第二近约 0.98）；按机械臂起始位置匹配，最近也差约 0.5 cm——示教起点与官方初始状态相近但不同（推断）；按此重放 80% 成功。只调用 `set_init_state` 时重放不完全确定（最大差 0.1–3.2 cm），先 `env.reset()` 再设状态则三次重放差 0.0。仿真每秒 12.4 步（含 256 渲染）。
 - **对扰动数据的影响**：每条分支 reset → 设初始状态 → 重放前缀 → 执行扰动块；估算每任务 500 条约 45 分钟。
 - **没验证**：不确定性来自哪个内部部件；物体初始位置没比；每任务只重放 10 条。
-- **学习材料**：笔记 [d1-replay-alignment.md](exercises/notes/d1-replay-alignment.md)；练习 [alignment_basics.py](exercises/alignment_basics.py)（A01–A07）、检查器 [check_alignment_basics.py](exercises/check_alignment_basics.py)、参考答案 [alignment_basics_answers.py](exercises/alignment_basics_answers.py)；检查器验证：参考答案 7／7，原样 0／7（全部尚未做），16 个错误版本全部抓住（第一版漏了 2 个，补了“仿真轨迹更长”和“最大差在不相邻两次之间”两个测试）。
+- **学习材料**：笔记 [d1-replay-alignment.md](exercises/notes/d1-replay-alignment.md)；练习 [alignment_basics.py](exercises/alignment_basics.py)（R01–R07）、检查器 [check_alignment_basics.py](exercises/check_alignment_basics.py)、参考答案 [alignment_basics_answers.py](exercises/alignment_basics_answers.py)；检查器验证：参考答案 7／7，原样 0／7（全部尚未做），16 个错误版本全部抓住（第一版漏了 2 个，补了“仿真轨迹更长”和“最大差在不相邻两次之间”两个测试）。
 
 ## 待办
 
