@@ -45,6 +45,7 @@
 | 概念笔记：路 B 为什么没成为主流、有没有人分析过 | [concept-why-path-b-not-mainstream.md](notes/concept-why-path-b-not-mainstream.md) | （仅笔记；含自检清单、面试问答与来源） | — | 纠正“路 B 过时”的前提、七个原因（数据、表征 vs 输入、隐式规划、模型误差、延迟、非平稳训练、van Hasselt 2019）、UVA 部署时跳过视频、Ctrl-World／VLAW／WorldVLA、仿真反事实数据是我们的独特条件 |
 | 概念笔记：扰动数据、反事实测试、为什么把 WM 拆成动力学和意图 | [concept-perturbation-counterfactual-wm-split.md](notes/concept-perturbation-counterfactual-wm-split.md) | （仅笔记；含自检清单与面试问答） | — | 同历史不同动作打破捷径、分支点与保存—恢复、四种扰动、反事实测试的四个指标、动力学是物理／意图是行为、按数据来源掩码损失、把示教偏向关在意图头里 |
 | 概念笔记：什么是输出头、共享主干 + 两个头的 WM 怎么训练和推理 | [concept-shared-backbone-two-heads-training.md](notes/concept-shared-backbone-two-heads-training.md) | （仅笔记；含伪代码、自检清单与面试问答） | — | 主干与头（ResNet18 的 fc、BC 的最后一层）、交错序列与因果遮罩、在 s 位置出动作在 a 位置出状态、两个损失与按位置掩码、扰动动作只作输入不作标签、教师强制、路 A／路 B 是同一个模型、与两个独立网络的比较 |
+| 概念笔记：冻结一个头不等于冻结它的行为（共享主干下的表示漂移） | [concept-frozen-head-shared-backbone-drift.md](notes/concept-frozen-head-shared-backbone-drift.md) | （仅笔记；含自检清单与面试问答） | — | 更正“意图头不动先验就不变”、梯度传进主干导致漂移、灾难性遗忘、冻结主干／保留副本／复习／蒸馏／EWC、更新前后测意图误差 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
