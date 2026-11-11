@@ -48,7 +48,7 @@
 | 概念笔记：冻结一个头不等于冻结它的行为（共享主干下的表示漂移） | [concept-frozen-head-shared-backbone-drift.md](notes/concept-frozen-head-shared-backbone-drift.md) | （仅笔记；含自检清单与面试问答） | — | 更正“意图头不动先验就不变”、梯度传进主干导致漂移、灾难性遗忘、冻结主干／保留副本／复习／蒸馏／EWC、更新前后测意图误差 |
 | D1 示教与仿真的对齐审计（时间对齐、初始状态、重放、确定性、仿真速度） | [d1-replay-alignment.md](notes/d1-replay-alignment.md)；报告 [replay-alignment.md](../reports/replay-alignment.md) | [alignment_basics.py](alignment_basics.py)（R01–R07，含 10 道选择题） | `check_alignment_basics.py` | 一帧 = 一个控制步（H1 1.6 cm vs H2 16.7 cm）、元数据不能替代测量、最近 ÷ 第二近的模糊度、示教起点与官方初始状态相近但不同、先 reset 再设状态才逐位确定、噪声下限、仿真每秒 12.4 步与耗时估算 |
 | E1 BC 基线的闭环评估（成功率、配对比较、评估的可复现性、失败阶段） | [e1-closed-loop-eval.md](notes/e1-closed-loop-eval.md)；报告 [closed-loop-bc.md](../reports/closed-loop-bc.md) | [closed_loop_basics.py](closed_loop_basics.py)（V01–V07，含 10 道选择题） | `check_closed_loop_basics.py` | 离线损失 ≠ 闭环成功率（误差累积、DAgger 的 T²）、输入对接（旋转 180°、四元数 x,y,z,w → 轴角、夹爪二值化、落稳）、Wilson 区间、McNemar 配对检验、回合层面 vs 种子层面、LIBERO 固定物体每次 reset 随机摆放与摆放种子、GPU 渲染的像素级噪声被闭环放大（2% 回合翻转）、换摆放 22–27% 翻转（闭环 BC 很脆）、失败 2/3 是没抓起来、猜测被数据否定也照实写 |
-| 概念笔记：分支点和关键点（路径点）是不是一回事 | [concept-branch-points-vs-keypoints.md](notes/concept-branch-points-vs-keypoints.md) | （仅笔记；含自检清单与面试问答） | — | 路径点是应到达的里程碑（给奖励）、分支点是试不同动作的起点（给 WM 反事实数据）、同一个关键时刻检测器两处用、分支点放在关键时刻之前、夹爪开合／物体抬起／速度为 0／AWE、D4 建议 |
+| 概念笔记：分支点和关键点（路径点）是不是一回事；“分支点”的来历、连续动作空间下“分支”的含义 | [concept-branch-points-vs-keypoints.md](notes/concept-branch-points-vs-keypoints.md) | （仅笔记；含自检清单与面试问答） | — | 路径点是应到达的里程碑（给奖励）、分支点是试不同动作的起点（给 WM 反事实数据）、同一个关键时刻检测器两处用、分支点放在关键时刻之前、夹爪开合／物体抬起／速度为 0／AWE、D4 建议、分支是轨迹在某时刻分叉而动作仍连续（对连续空间抽样） |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
