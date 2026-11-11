@@ -46,6 +46,7 @@
 | 概念笔记：扰动数据、反事实测试、为什么把 WM 拆成动力学和意图 | [concept-perturbation-counterfactual-wm-split.md](notes/concept-perturbation-counterfactual-wm-split.md) | （仅笔记；含自检清单与面试问答） | — | 同历史不同动作打破捷径、分支点与保存—恢复、四种扰动、反事实测试的四个指标、动力学是物理／意图是行为、按数据来源掩码损失、把示教偏向关在意图头里 |
 | 概念笔记：什么是输出头、共享主干 + 两个头的 WM 怎么训练和推理 | [concept-shared-backbone-two-heads-training.md](notes/concept-shared-backbone-two-heads-training.md) | （仅笔记；含伪代码、自检清单与面试问答） | — | 主干与头（ResNet18 的 fc、BC 的最后一层）、交错序列与因果遮罩、在 s 位置出动作在 a 位置出状态、两个损失与按位置掩码、扰动动作只作输入不作标签、教师强制、路 A／路 B 是同一个模型、与两个独立网络的比较 |
 | 概念笔记：冻结一个头不等于冻结它的行为（共享主干下的表示漂移） | [concept-frozen-head-shared-backbone-drift.md](notes/concept-frozen-head-shared-backbone-drift.md) | （仅笔记；含自检清单与面试问答） | — | 更正“意图头不动先验就不变”、梯度传进主干导致漂移、灾难性遗忘、冻结主干／保留副本／复习／蒸馏／EWC、更新前后测意图误差 |
+| D1 示教与仿真的对齐审计（时间对齐、初始状态、重放、确定性、仿真速度） | [d1-replay-alignment.md](notes/d1-replay-alignment.md)；报告 [replay-alignment.md](../reports/replay-alignment.md) | [alignment_basics.py](alignment_basics.py)（A01–A07，含 10 道选择题） | `check_alignment_basics.py` | 一帧 = 一个控制步（H1 1.6 cm vs H2 16.7 cm）、元数据不能替代测量、最近 ÷ 第二近的模糊度、示教起点与官方初始状态相近但不同、先 reset 再设状态才逐位确定、噪声下限、仿真每秒 12.4 步与耗时估算 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 

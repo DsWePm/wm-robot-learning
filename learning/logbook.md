@@ -565,6 +565,16 @@
 - **含义（推断）**：示教动作极其平滑，只用示教训练的动作条件 WM 可能忽略动作输入，“以策略动作为条件的预测”会悄悄退化成示教习惯的预测；需要反事实测试和带动作扰动的仿真数据（MimicGen 不能解决这一点）。
 - **产物**：脚本 [analyze_action_effect.py](scripts/analyze_action_effect.py)，结果 [action-effect.json](reports/action-effect.json)；笔记 [concept-candidate-rollout-rl-choice-waypoints.md](exercises/notes/concept-candidate-rollout-rl-choice-waypoints.md)；设计草案 [wm-design-draft.md](reports/wm-design-draft.md) 加了 1.1 节。
 
+## 2026-11-11　D1：示教与仿真的对齐审计
+
+完整报告：[replay-alignment.md](reports/replay-alignment.md)。脚本 [audit_replay_alignment.py](scripts/audit_replay_alignment.py)、[audit_init_match_determinism.py](scripts/audit_init_match_determinism.py)，数据 [replay-alignment.json](reports/replay-alignment.json)、[init-match-determinism.json](reports/init-match-determinism.json)。
+
+- **起因**：WM 设计的待决定项 D1（时间对齐）；扰动数据排在 WM 训练之前，需要先知道一帧对应几步、能否回到示教状态、仿真是否确定。
+- **梗概（已验证，每任务 10 条）**：一帧 = 一个控制步（H1 末端误差中位数 1.6 cm、H2 16.7 cm、H2 零成功）。画面特征分不出示教从哪个官方初始状态出发（最近 ÷ 第二近约 0.98）；按机械臂起始位置匹配，最近也差约 0.5 cm——示教起点与官方初始状态相近但不同（推断）；按此重放 80% 成功。只调用 `set_init_state` 时重放不完全确定（最大差 0.1–3.2 cm），先 `env.reset()` 再设状态则三次重放差 0.0。仿真每秒 12.4 步（含 256 渲染）。
+- **对扰动数据的影响**：每条分支 reset → 设初始状态 → 重放前缀 → 执行扰动块；估算每任务 500 条约 45 分钟。
+- **没验证**：不确定性来自哪个内部部件；物体初始位置没比；每任务只重放 10 条。
+- **学习材料**：笔记 [d1-replay-alignment.md](exercises/notes/d1-replay-alignment.md)；练习 [alignment_basics.py](exercises/alignment_basics.py)（A01–A07）、检查器 [check_alignment_basics.py](exercises/check_alignment_basics.py)、参考答案 [alignment_basics_answers.py](exercises/alignment_basics_answers.py)；检查器验证：参考答案 7／7，原样 0／7（全部尚未做），16 个错误版本全部抓住（第一版漏了 2 个，补了“仿真轨迹更长”和“最大差在不相邻两次之间”两个测试）。
+
 ## 待办
 
 - **WM 设计决定（2026-11-08，用户最终确认，取代先前的 F1）**：F2 加历史——WM 低频（每 m 个控制步一次）输入过去执行的动作、WM 隐状态、语言指令、当前状态和视觉特征，预测未来 k 步隐状态序列；动作预测器每步运行，输入该序列加当前观测输出动作；分开训练、WM 冻结；隐状态序列可解码成状态或动作序列在仿真里回放（诊断用）。m、k 待定；训练时要模拟“前瞻过期”。详见 [concept-foresight-design-choices.md](exercises/notes/concept-foresight-design-choices.md) 3.8 节。**最新的完整设计草案（已定／倾向／待定逐项标注）见 [wm-design-draft.md](reports/wm-design-draft.md)。**
@@ -574,9 +584,9 @@
 - 配套练习（d2-h2 的 A01–A08、d2-h4 的 S01–S08、d2-h5 的 E01–E19、d2-h6 的 B01–B14、d3-h2 的 C01–C10）：用户抽空自己练，不阻塞后面的任务。
 - 重跑 `view_tasks.py`，生成任务 38 的示教视频（按帧号取帧的修法改过之后还没跑过）。
 - 可选：输入尺寸 128 与 224 的对比。
-- 逐条回放示教验证成功（约 20 分钟）；用视频第 0 帧与各 init 渲染比对物体位置（需下载较多视频）。
+- ~~逐条回放示教验证成功~~：D1 抽查 20 条，按起始位置匹配初始状态后开环重放 80% 成功（见 2026-11-11 D1）。物体初始位置的比对仍未做。
 - d1-h1（两数之和）、d1-h2（岗位要求）、d2-h1（有效的括号）：用户自己的任务，尚无产物。
-- 留给后续审计：数据 10 fps 与仿真 20Hz、图像 256 与 128、示教是否从官方 init 出发。
+- 留给后续审计：~~数据 10 fps 与仿真 20Hz~~（D1：一帧 = 一个控制步）、图像 256 与 128、~~示教是否从官方 init 出发~~（D1：相近但不精确，推断）。
 - 任务 38 的示教视频已下载，可用 `view_tasks.py` 生成它的演示视频。
 - E 盘旧目录（搬迁前的备份）何时删除：新位置的内容已推送到 GitHub（`52d207c`），等用户确认后再删。
 - 是否把 `WSLInterop` 登记项写进 `/etc/binfmt.d/`，让它不再被中途清掉：等用户决定，未做（interop 本身已在 2026-11-01 修好，见速查第 5 条）。
