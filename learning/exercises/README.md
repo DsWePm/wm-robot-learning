@@ -50,7 +50,7 @@
 | E1 BC 基线的闭环评估（成功率、配对比较、评估的可复现性、失败阶段） | [e1-closed-loop-eval.md](notes/e1-closed-loop-eval.md)；报告 [closed-loop-bc.md](../reports/closed-loop-bc.md) | [closed_loop_basics.py](closed_loop_basics.py)（V01–V07，含 10 道选择题） | `check_closed_loop_basics.py` | 离线损失 ≠ 闭环成功率（误差累积、DAgger 的 T²）、输入对接（旋转 180°、四元数 x,y,z,w → 轴角、夹爪二值化、落稳）、Wilson 区间、McNemar 配对检验、回合层面 vs 种子层面、LIBERO 固定物体每次 reset 随机摆放与摆放种子、GPU 渲染的像素级噪声被闭环放大（2% 回合翻转）、换摆放 22–27% 翻转（闭环 BC 很脆）、失败 2/3 是没抓起来、猜测被数据否定也照实写 |
 | 概念笔记：分支点和关键点（路径点）是不是一回事；“分支点”的来历、连续动作空间下“分支”的含义 | [concept-branch-points-vs-keypoints.md](notes/concept-branch-points-vs-keypoints.md) | （仅笔记；含自检清单与面试问答） | — | 路径点是应到达的里程碑（给奖励）、分支点是试不同动作的起点（给 WM 反事实数据）、同一个关键时刻检测器两处用、分支点放在关键时刻之前、夹爪开合／物体抬起／速度为 0／AWE、D4 建议、分支是轨迹在某时刻分叉而动作仍连续（对连续空间抽样）、动作块决定分支的单位但不是分支的原因 |
 | 概念笔记：分支扰动数据有没有依据、没有它会怎样（文献与我们怎么自证） | [concept-branching-evidence.md](notes/concept-branching-evidence.md) | （仅笔记；含来源、自检清单与面试问答） | — | 结论强度（明显变差而非学不会）、WorldEcho／WorldSync（仿真真值、五类示教外动作、同观测不同动作的配对监督）、DreamTrue（抓空仍预测升起）、HF-WM（夹爪变化前扰动）、Visual Foresight（随机动作数据）、观测数据识别不了动作效果、检验本身就需要分支数据、只用示教 vs 加分支的小实验 |
-| 概念笔记：收集分支数据前要想清楚的问题（D4 设计） | [concept-branch-design-issues.md](notes/concept-branch-design-issues.md) | （仅笔记；含自检清单） | — | 重放漂移与前缀检查、分支长度取决于 k（扰动块 + 接着跑）、独立噪声累积只长 √n、扰动幅度与菜单、N×K 预算、从夹爪开合找关键时刻、画面来源不一致会变成捷径、划分继承、存什么、两个头的标签掩码 |
+| 概念笔记：收集分支数据前要想清楚的问题（D4 设计） | [concept-branch-design-issues.md](notes/concept-branch-design-issues.md) | （仅笔记；含自检清单） | — | 重放漂移与前缀检查、分支长度取决于 k（扰动块 + 接着跑）、独立噪声累积只长 √n、扰动幅度与菜单、N×K 预算、从夹爪开合找关键时刻、画面来源不一致会变成捷径、划分继承、存什么、两个头的标签掩码、问题 1 的大白话、k 与分支长度、不加分支 vs 加分支 WM 怎么学（“碗正上方 3 cm”的例子） |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
