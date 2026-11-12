@@ -51,6 +51,7 @@
 | 概念笔记：分支点和关键点（路径点）是不是一回事；“分支点”的来历、连续动作空间下“分支”的含义 | [concept-branch-points-vs-keypoints.md](notes/concept-branch-points-vs-keypoints.md) | （仅笔记；含自检清单与面试问答） | — | 路径点是应到达的里程碑（给奖励）、分支点是试不同动作的起点（给 WM 反事实数据）、同一个关键时刻检测器两处用、分支点放在关键时刻之前、夹爪开合／物体抬起／速度为 0／AWE、D4 建议、分支是轨迹在某时刻分叉而动作仍连续（对连续空间抽样）、动作块决定分支的单位但不是分支的原因 |
 | 概念笔记：分支扰动数据有没有依据、没有它会怎样（文献与我们怎么自证） | [concept-branching-evidence.md](notes/concept-branching-evidence.md) | （仅笔记；含来源、自检清单与面试问答） | — | 结论强度（明显变差而非学不会）、WorldEcho／WorldSync（仿真真值、五类示教外动作、同观测不同动作的配对监督）、DreamTrue（抓空仍预测升起）、HF-WM（夹爪变化前扰动）、Visual Foresight（随机动作数据）、观测数据识别不了动作效果、检验本身就需要分支数据、只用示教 vs 加分支的小实验 |
 | 概念笔记：收集分支数据前要想清楚的问题（D4 设计） | [concept-branch-design-issues.md](notes/concept-branch-design-issues.md) | （仅笔记；含自检清单） | — | 重放漂移与前缀检查、分支长度取决于 k（扰动块 + 接着跑）、独立噪声累积只长 √n、扰动幅度与菜单、N×K 预算、从夹爪开合找关键时刻、画面来源不一致会变成捷径、划分继承、存什么、两个头的标签掩码、问题 1 的大白话、k 与分支长度、不加分支 vs 加分支 WM 怎么学（“碗正上方 3 cm”的例子）、真实后果由仿真逐步算出（先收集再训练，约 0.6 倍实时） |
+| D4 扰动分支数据（关键时刻、分支点、四类扰动、前缀检查、确定性、后果统计） | [d4-branches.md](notes/d4-branches.md)；报告 [d4-branches.md](../reports/d4-branches.md) | [branching_basics.py](branching_basics.py)（K01–K07，含 10 道选择题） | `check_branching_basics.py` | reset + 重放到分支点（逐位一致 1372/1372）、夹爪开合找关键时刻、碗开头下落 7 cm 要以落稳后为基准、抬起高度相对桌面、动作值→厘米增益约 18–20 cm/16 步、独立噪声 σ√n vs 整块 σn、夹爪翻转窗口、分支继承示教划分、抓取前 68% 的点后果有分叉 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 
