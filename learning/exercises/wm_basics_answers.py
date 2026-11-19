@@ -70,4 +70,5 @@ def g07_pair_rank_acc(score, label, group):
     return float(np.mean(vals)) if vals else None
 
 
-QUIZ_WM = {"q1": "B", "q2": "A", "q3": "C", "q4": "D", "q5": "A", "q6": "B", "q7": "D", "q8": "C", "q9": "B", "q10": "C"}
+QUIZ_WM = {"q1": "B", "q2": "A", "q3": "C", "q4": "D", "q5": "A", "q6": "B", "q7": "D", "q8": "C", "q9": "B", "q10": "C",
+           "q11": "B", "q12": "C", "q13": "D"}

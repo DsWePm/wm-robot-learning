@@ -8,29 +8,46 @@
     bash scripts/run.sh python ~/Job/learning/scripts/monitor_server.py --import-wm-log outputs/wm-v1/train_mse_seed0.log wm-v1/mse_seed0
 
 接口：
-  GET /                     网页（monitor_page.html）
-  GET /api/state            全部运行的状态（进度、心跳、进程是否还在、最新一条指标）、队列、显卡占用
-  GET /api/metrics?run=ID   某个运行的全部指标记录
+  GET  /                     网页（monitor_page.html）
+  GET  /api/state            全部运行的状态（进度、心跳、进程是否还在、最新一条指标）、队列（含是否在跑、暂停请求）、显卡占用
+  GET  /api/metrics?run=ID   某个运行的全部指标记录
+  POST /api/control          队列控制，JSON {"queue": 名字, "action": 下面之一}：
+        pause_now      立即暂停（训练存好进度后停；评估直接停、恢复后重跑）
+        pause_after    当前模型跑完（训练 + 评估）再暂停
+        cancel_pause   撤回还没生效的暂停请求
+        resume         继续：队列脚本不在跑就按登记的命令重新启动它（已完成的会跳过，暂停的训练从暂停处接着训）
 只监听本机（127.0.0.1）；WSL2 会把端口转发到 Windows 的 localhost。
+控制接口能启动进程，所以多两道防护：只接受 Host 是 localhost / 127.0.0.1 的请求（防 DNS 重绑定），
+并且要带服务启动时随机生成、嵌在网页里的口令（别的网站的页面拿不到，也就没法替你点按钮）。
 """
 import argparse
 import json
 import os
 import re
+import secrets
 import subprocess
 import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, "/home/denni/Job/learning/src")
-from run_monitor import MONITOR_DIR, RunLogger
+from run_monitor import MONITOR_DIR, RunLogger, clear_pause, pause_requested, request_pause, update_queue
 
 PAGE = Path(__file__).with_name("monitor_page.html")
+TOKEN = secrets.token_hex(16)
+PORT = [8765]
+CHILDREN = []                                                   # 由网页“继续”启动的队列进程（要 poll 回收，否则退出后成僵尸、看起来还活着）
+LOCK = threading.Lock()
+QNAME = re.compile(r"^[\w.-]+$")
 
 
 def pid_alive(pid):
+    for p in CHILDREN[:]:
+        if p.poll() is not None:                                # 回收已经退出的子进程
+            CHILDREN.remove(p)
     try:
         os.kill(int(pid), 0)
         return True
@@ -78,10 +95,52 @@ def state():
     queues = []
     for qp in sorted(MONITOR_DIR.glob("queue_*.json")):
         try:
-            queues.append(json.loads(qp.read_text(encoding="utf-8")))
+            q = json.loads(qp.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
-            pass
+            continue
+        q["alive"] = bool(q.get("pid")) and pid_alive(q["pid"])
+        q["pause_request"] = pause_requested(q["name"])
+        q["can_resume"] = bool(q.get("cmd"))
+        queues.append(q)
     return {"now": time.time(), "runs": runs, "queues": queues, "gpu": gpu_info()}
+
+
+def control(name, action):
+    """返回 (HTTP 状态码, 给网页看的说明)。"""
+    if not QNAME.match(name or ""):
+        return 400, "队列名不对"
+    qp = MONITOR_DIR / f"queue_{name}.json"
+    if not qp.exists():
+        return 404, "没有这个队列"
+    with LOCK:
+        q = json.loads(qp.read_text(encoding="utf-8"))
+        alive = bool(q.get("pid")) and pid_alive(q["pid"])
+        if action in ("pause_now", "pause_after"):
+            if not alive:
+                return 409, "队列没在跑，不用暂停"
+            request_pause(name, "now" if action == "pause_now" else "after_current")
+            return 200, ("已发出立即暂停：正在训练的约 1 秒内存好进度后停，正在评估的几秒内停（恢复后重跑这一项）" if action == "pause_now"
+                         else "已发出暂停请求：当前模型训练和评估完后、开始下一个之前停")
+        if action == "cancel_pause":
+            clear_pause(name)
+            return 200, "已撤回暂停请求"
+        if action == "resume":
+            clear_pause(name)
+            if alive:
+                return 200, "队列本来就在跑（已撤回暂停请求）"
+            cmd, cwd, log = q.get("cmd"), q.get("cwd"), q.get("log")
+            if not cmd or not cwd or not log:
+                return 409, "这个队列没有登记重新启动的命令，只能在终端里手动启动"
+            with open(log, "a", encoding="utf-8") as fh:
+                fh.write(f"=== {time.strftime('%Y-%m-%d %H:%M')} 在监视网页上按了“继续”\n")
+            fh = open(log, "a", encoding="utf-8")
+            p = subprocess.Popen(cmd, cwd=cwd, stdin=subprocess.DEVNULL, stdout=fh, stderr=subprocess.STDOUT,
+                                 start_new_session=True)       # 新会话：监视服务关掉也不影响队列
+            fh.close()
+            CHILDREN.append(p)
+            update_queue(name, paused=False, pid=p.pid, note="")
+            return 200, f"已重新启动队列（进程 {p.pid}）"
+    return 400, "不认识的操作"
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -94,10 +153,31 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _host_ok(self):
+        host = (self.headers.get("Host") or "").lower()
+        return host in (f"localhost:{PORT[0]}", f"127.0.0.1:{PORT[0]}", "localhost", "127.0.0.1")
+
+    def do_POST(self):
+        u = urlparse(self.path)
+        if u.path != "/api/control":
+            self._send("not found", "text/plain", 404)
+            return
+        if not self._host_ok() or not secrets.compare_digest(self.headers.get("X-Monitor-Token", ""), TOKEN):
+            self._send(json.dumps({"ok": False, "msg": "拒绝：只接受本机监视网页发来、带正确口令的请求（服务重启过的话，刷新一下网页再试）"},
+                                  ensure_ascii=False), "application/json; charset=utf-8", 403)
+            return
+        try:
+            n = min(int(self.headers.get("Content-Length", 0)), 10000)
+            body = json.loads(self.rfile.read(n).decode("utf-8"))
+            code, msg = control(body.get("queue"), body.get("action"))
+        except Exception as e:                                  # 不让一个坏请求弄崩服务
+            code, msg = 500, f"出错：{e}"
+        self._send(json.dumps({"ok": code == 200, "msg": msg}, ensure_ascii=False), "application/json; charset=utf-8", code)
+
     def do_GET(self):
         u = urlparse(self.path)
         if u.path in ("/", "/index.html"):
-            self._send(PAGE.read_text(encoding="utf-8"), "text/html; charset=utf-8")
+            self._send(PAGE.read_text(encoding="utf-8").replace("__MONITOR_TOKEN__", TOKEN), "text/html; charset=utf-8")
         elif u.path == "/api/state":
             self._send(json.dumps(state(), ensure_ascii=False), "application/json; charset=utf-8")
         elif u.path == "/api/metrics":
@@ -160,6 +240,7 @@ def main():
         import_wm_log(*a.import_wm_log, copy_img=a.copy_img)
         return
     MONITOR_DIR.mkdir(parents=True, exist_ok=True)
+    PORT[0] = a.port
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     print(f"监视网页：http://localhost:{a.port}（数据目录 {MONITOR_DIR}）", flush=True)
     srv.serve_forever()

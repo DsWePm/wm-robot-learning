@@ -20,10 +20,12 @@
      - 敏感度：块末（第 16 步），扰动分支与对照分支的“预测差别”和“真实差别”的长度之比与夹角余弦。只用示教训练、不看动作的 WM 比值接近 0。
   D. 可信度（W9）：扩散变体对同一历史采样 n_samples 次，或集成的几个模型各预测一次；离散程度与实际误差的秩相关。
 输出：learning/reports/wm-v1/eval_<名字>.json。
+暂停：在队列里跑时，网页按“立即暂停”后，评估在几秒内以退出码 75 退出，不写结果（恢复后整段重跑，评估只要几分钟）。
 """
 import argparse
 import json
 import sys
+import time
 from collections import defaultdict
 from pathlib import Path
 
@@ -33,7 +35,24 @@ import torch
 sys.path.insert(0, "/home/denni/Job/learning/src")
 sys.path.insert(0, "/home/denni/Job/learning/scripts")
 import wm_data as wd
+from run_monitor import PAUSE_EXIT, pause_requested
 from train_wm import build_model
+
+
+class PauseRequested(Exception):
+    pass
+
+
+_last_check = [0.0]
+
+
+def check_pause():
+    """最多每 2 秒读一次暂停请求；是“立即暂停”就抛异常，由 main 以退出码 75 退出。"""
+    now = time.time()
+    if now - _last_check[0] > 2:
+        _last_check[0] = now
+        if pause_requested() == "now":
+            raise PauseRequested
 
 ROOT = Path("/home/denni/Job")
 CK = ROOT / "wm-robot-lab/outputs/wm-v1/ckpt"
@@ -79,7 +98,8 @@ def img_err(p, t):
 @torch.no_grad()
 def predict(models, D, ctx_rows, fut_rows, task, k, path_a=False, n_samples=1, diff_steps=10, seed=0):
     """返回 (feats, states, actions) 列表（每个模型 × 每次采样一份），形状 (B,k,...)。fut_rows 给出未来动作所在的行（路 A 时只用来对齐长度）。"""
-    f, s, a = D.frames(ctx_rows)                                                         # (B,h,...)
+    check_pause()
+    f, s, a = D.frames(ctx_rows)                                                       # (B,h,...)
     fa = D.frames(fut_rows)[2] if not path_a else None
     outs = []
     for m in models:
@@ -102,6 +122,7 @@ def bowl_probe(store, idx, norm):
     del Xc
     best = None
     for lam in (1e0, 1e1, 1e2, 1e3, 1e4):
+        check_pause()
         W = np.linalg.solve(G + lam * np.eye(G.shape[0]), XY)
         err = np.sqrt((((X["val"] - xm) @ W + ym - Y["val"]) ** 2).mean(0)) * 100
         if best is None or err[2] < best[2][2]:
@@ -126,6 +147,7 @@ def teacher_forced(models, D, cfg):
         sel = sel[np.random.default_rng(0).permutation(len(sel))[:1024]]
         acc = defaultdict(float); n = 0
         for i in range(0, len(sel), 64):
+            check_pause()
             b = D.samp.batch(sel[i:i + 64])
             tm = b["trans_mask"][:, :-1]
             acc["copy_img"] += float(((b["feats"][:, 1:] - b["feats"][:, :-1]) ** 2).mean((-1, -2))[tm].mean()) * len(sel[i:i + 64])
@@ -340,4 +362,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except PauseRequested:
+        print("收到“立即暂停”：评估中止，没写结果（恢复后重跑）", flush=True)
+        sys.exit(PAUSE_EXIT)
