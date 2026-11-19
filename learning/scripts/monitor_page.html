@@ -147,9 +147,11 @@ function renderQueues() {
     const left = (etas.length ? Math.max(...etas.map((e) => e.eta || 0)) : 0) + (avg ? pend.length * avg / par : 0);
     const frac = (done.length + run.reduce((a, r) => a + r.current / r.total, 0)) / rs.length;
     const list = rs.map((r) => `<span class="s-${r.status}" title="${STATUS[r.status] || r.status}">${r.run_id.split("/").pop()}</span>`).join("，");
+    const leftTxt = q.paused ? `<span class="warn">已暂停</span>${run.length ? `<br><span style="font-size:11.5px">（正在跑的还需 ${dur(Math.max(...etas.map((e) => e.eta || 0)))}）</span>` : ""}`
+      : (pend.length || run.length ? dur(left) : "—");
     h += `<tr><td>${q.name}</td><td class="num">${done.length}/${rs.length}</td><td class="num">${run.length}</td><td class="num">${pend.length}</td>
       <td><div class="bar"><span style="width:${(100 * frac).toFixed(1)}%"></span></div></td>
-      <td class="num">${pend.length || run.length ? dur(left) : "—"}</td><td class="hide-s" style="font-size:12px">${list}</td></tr>`;
+      <td class="num">${leftTxt}</td><td class="hide-s" style="font-size:12px">${list}${q.paused && q.note ? `<br><i>${q.note}</i>` : ""}</td></tr>`;
   }
   $("queues").innerHTML = h + "</table>";
 }
