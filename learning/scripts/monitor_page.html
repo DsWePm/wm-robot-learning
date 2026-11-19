@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>训练监视</title>
+<style>
+  :root {
+    --ink: #111; --muted: #555; --rule: #111; --thin: #bbb; --grid: #e6e6e6; --bg: #fff; --hl: #f3f3f3;
+    --c1: #0072B2; --c2: #D55E00; --c3: #009E73; --c4: #E69F00; --c5: #56B4E9; --c6: #CC79A7; --c7: #000000;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: "Times New Roman", "Nimbus Roman", "Songti SC", "SimSun", serif; font-size: 15px; line-height: 1.45; }
+  main { max-width: 1180px; margin: 0 auto; padding: 22px 16px 60px; }
+  h1 { font-size: 24px; font-weight: normal; text-align: center; margin: 4px 0 2px; letter-spacing: .02em; }
+  .sub { text-align: center; color: var(--muted); font-size: 13px; }
+  h2 { font-size: 15px; font-weight: normal; font-variant: small-caps; letter-spacing: .06em; margin: 26px 0 8px;
+       border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  table.booktabs { border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
+  table.booktabs th { border-bottom: 0.8px solid var(--rule); font-weight: normal; font-style: italic; text-align: left; padding: 4px 8px; }
+  table.booktabs td { padding: 3px 8px; vertical-align: middle; }
+  table.booktabs td.num, table.booktabs th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.click { cursor: pointer; }
+  tr.click:hover td { background: var(--hl); }
+  tr.sel td { background: #ececec; }
+  .status { font-size: 12.5px; }
+  .s-running { color: var(--c1); } .s-done { color: var(--c3); } .s-early_stopped { color: var(--c3); }
+  .s-failed, .s-interrupted { color: var(--c2); } .s-pending { color: var(--muted); }
+  .bar { position: relative; height: 9px; border: 0.8px solid var(--ink); min-width: 90px; background: #fff; }
+  .bar > span { position: absolute; left: 0; top: 0; bottom: 0; background: #555; }
+  .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 24px; font-size: 13px; margin: 6px 0 10px; }
+  .kv div { display: flex; justify-content: space-between; border-bottom: 0.5px dotted var(--thin); padding: 1px 0; }
+  .kv span:first-child { color: var(--muted); }
+  .controls { font-size: 13px; color: var(--muted); margin: 4px 0 8px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px 22px; }
+  figure { margin: 0; }
+  figcaption { font-size: 12.5px; color: var(--ink); text-align: center; margin-top: 2px; }
+  figcaption b { font-weight: normal; font-variant: small-caps; }
+  .plot { position: relative; width: 100%; }
+  .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 0.8px solid var(--ink); padding: 3px 6px;
+         font-size: 12px; white-space: nowrap; display: none; z-index: 2; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  .warn { color: var(--c2); }
+  select, input { font-family: inherit; font-size: 13px; }
+  .empty { color: var(--muted); font-style: italic; padding: 8px 0; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } table.booktabs { font-size: 12px; } .hide-s { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>训练监视</h1>
+  <div class="sub" id="sub">正在连接……</div>
+
+  <h2>I. 队列</h2>
+  <div id="queues"></div>
+
+  <h2>II. 运行</h2>
+  <div id="runs"></div>
+
+  <h2 id="detail-h">III. 运行详情</h2>
+  <div id="kv" class="kv"></div>
+  <div class="controls">
+    <label><input type="checkbox" id="logy" checked> 损失用对数纵轴</label>
+    <label><input type="checkbox" id="smooth"> 训练曲线平滑（滑动平均 5 点）</label>
+    <span id="lastnote"></span>
+  </div>
+  <div id="figs" class="grid"></div>
+
+  <h2>IV. 组内对比</h2>
+  <div class="controls">
+    <label>指标 <select id="cmp-metric"></select></label>
+    <span id="cmp-note"></span>
+  </div>
+  <div id="cmp" class="grid"></div>
+  <p class="note">说明：画面误差在标准化后的 PCA 空间里算（单位与训练损失相同）；“copy”是“复制当前帧”的一步误差，模型的验证曲线要低于它才有意义。
+    剩余时间按最近一次评估区间的速度估算；“若早停最早”假设之后每次评估都不再变好。队列的剩余时间是粗估（按已完成任务的平均用时、当前并行数）。</p>
+</main>
+
+<script>
+"use strict";
+const COLORS = ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#CC79A7", "#000000"];
+const SERIES_STYLE = { train: { c: "#0072B2" }, val: { c: "#D55E00" }, copy: { c: "#000000", dash: "4 3" } };
+const DESC = { total: "总损失", dyn: "动力学（画面 + 状态）", img: "画面特征一步误差", state: "机器人状态一步误差",
+  intent: "意图（动作）误差", lr: "学习率", steps_per_sec: "训练速度（步/秒）", success_rate: "成功率" };
+const ORDER = ["total", "dyn", "img", "state", "intent", "success_rate", "lr", "steps_per_sec"];
+const STATUS = { running: "运行中", done: "完成", early_stopped: "早停", failed: "失败", interrupted: "中断", pending: "排队" };
+let ST = null, SEL = null, METRICS = {}, CMP = {};
+const $ = (id) => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+function fmt(v) {
+  if (v === null || v === undefined || !isFinite(v)) return "—";
+  const a = Math.abs(v);
+  if (a === 0) return "0";
+  if (a < 1e-3 || a >= 1e5) return v.toExponential(1);
+  if (a >= 100) return v.toFixed(0);
+  return Number(v.toPrecision(3)).toString();
+}
+function dur(s) {
+  if (s === null || !isFinite(s) || s < 0) return "—";
+  s = Math.round(s);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  return h ? `${h} 时 ${m} 分` : m ? `${m} 分 ${sec} 秒` : `${sec} 秒`;
+}
+function clock(t) { return new Date(t * 1000).toLocaleTimeString("zh-CN", { hour12: false }); }
+
+// ---------------------------------------------------------------- 估计速度与剩余时间
+function runEta(r, now) {
+  const elapsed = ((r.status === "running" ? now : (r.end_time || r.heartbeat)) - r.start_time);
+  const span = (r.heartbeat - r.start_time);
+  const overall = span > 0 ? r.current / span : null;
+  const recent = r.last && r.last.metrics && r.last.metrics.steps_per_sec;
+  const speed = recent || overall;
+  let eta = null, earliest = null;
+  if (r.status === "running" && speed) {
+    eta = (r.total - r.current) / speed;
+    const m = r.meta || {};
+    if (m.no_improve && m.eval_every && r.last) {
+      const [b, p] = m.no_improve.split("/").map(Number);
+      const stopStep = r.last.step + (p - b) * m.eval_every;
+      if (stopStep < r.total) earliest = Math.max(0, (stopStep - r.current) / speed);
+    }
+  }
+  return { elapsed, speed, eta, earliest };
+}
+
+// ---------------------------------------------------------------- 表格
+function renderQueues() {
+  const qs = ST.queues || [];
+  if (!qs.length) { $("queues").innerHTML = '<div class="empty">没有登记的队列。</div>'; return; }
+  const byId = Object.fromEntries(ST.runs.map((r) => [r.run_id, r]));
+  let h = '<table class="booktabs"><tr><th>队列</th><th class="num">完成</th><th class="num">运行中</th><th class="num">排队</th><th>进度</th><th class="num">预计剩余（粗估）</th><th class="hide-s">任务</th></tr>';
+  for (const q of qs) {
+    const rs = q.runs.map((id) => byId[id] || { run_id: id, status: "pending" });
+    const done = rs.filter((r) => ["done", "early_stopped"].includes(r.status));
+    const run = rs.filter((r) => r.status === "running");
+    const pend = rs.filter((r) => ["pending", "interrupted", "failed"].includes(r.status));   // 队列会重跑没有结果的任务
+    const etas = run.map((r) => runEta(r, ST.now));
+    const durs = done.map((r) => (r.end_time || r.heartbeat) - r.start_time)
+      .concat(etas.filter((e) => e.eta !== null).map((e) => e.elapsed + e.eta)).filter((x) => x > 0);   // 已完成的用时 + 正在跑的预计总时长
+    const avg = durs.length ? durs.reduce((a, b) => a + b, 0) / durs.length : null;
+    const par = Math.max(1, run.length);
+    const left = (etas.length ? Math.max(...etas.map((e) => e.eta || 0)) : 0) + (avg ? pend.length * avg / par : 0);
+    const frac = (done.length + run.reduce((a, r) => a + r.current / r.total, 0)) / rs.length;
+    const list = rs.map((r) => `<span class="s-${r.status}" title="${STATUS[r.status] || r.status}">${r.run_id.split("/").pop()}</span>`).join("，");
+    h += `<tr><td>${q.name}</td><td class="num">${done.length}/${rs.length}</td><td class="num">${run.length}</td><td class="num">${pend.length}</td>
+      <td><div class="bar"><span style="width:${(100 * frac).toFixed(1)}%"></span></div></td>
+      <td class="num">${pend.length || run.length ? dur(left) : "—"}</td><td class="hide-s" style="font-size:12px">${list}</td></tr>`;
+  }
+  $("queues").innerHTML = h + "</table>";
+}
+
+function renderRuns() {
+  const runs = [...ST.runs].sort((a, b) => (a.status === "running" ? 0 : 1) - (b.status === "running" ? 0 : 1) || b.start_time - a.start_time);
+  if (!runs.length) { $("runs").innerHTML = '<div class="empty">还没有运行。训练脚本接入 run_monitor.RunLogger 后会出现在这里。</div>'; return; }
+  let h = '<table class="booktabs"><tr><th>运行</th><th>状态</th><th>进度</th><th class="num">速度</th><th class="num hide-s">已用</th><th class="num">预计剩余</th><th class="num hide-s">最好（步）</th><th class="num hide-s">未改善</th><th class="num">最新 val/dyn</th></tr>';
+  for (const r of runs) {
+    const e = runEta(r, ST.now), m = r.meta || {};
+    const pct = 100 * r.current / r.total;
+    const hb = ST.now - r.heartbeat;
+    let left = "—";
+    if (r.status === "running") left = dur(e.eta) + (e.earliest !== null ? `<br><span style="font-size:11.5px;color:#555">若早停最早 ${dur(e.earliest)}</span>` : "");
+    const stale = r.status === "running" && hb > 90 ? ` <span class="warn">（心跳 ${dur(hb)} 前）</span>` : "";
+    const lastDyn = r.last && r.last.metrics ? r.last.metrics["val/dyn"] : null;
+    h += `<tr class="click ${r.run_id === SEL ? "sel" : ""}" data-id="${r.run_id}"><td>${r.run_id}</td>
+      <td class="status s-${r.status}">${STATUS[r.status] || r.status}${stale}</td>
+      <td><div class="bar"><span style="width:${pct.toFixed(1)}%"></span></div><span style="font-size:11.5px">${r.current}/${r.total} ${r.unit}（${pct.toFixed(0)}%）</span></td>
+      <td class="num">${e.speed ? fmt(e.speed) + " " + r.unit + "/秒" : "—"}</td><td class="num hide-s">${dur(e.elapsed)}</td><td class="num">${left}</td>
+      <td class="num hide-s">${m.best_step ?? (r.summary || {}).best_step ?? "—"}</td><td class="num hide-s">${m.no_improve ?? "—"}</td><td class="num">${fmt(lastDyn)}</td></tr>`;
+  }
+  $("runs").innerHTML = h + "</table>";
+  for (const tr of $("runs").querySelectorAll("tr.click")) tr.onclick = () => select(tr.dataset.id);
+}
+
+function renderKV(r) {
+  const e = runEta(r, ST.now), m = r.meta || {};
+  const items = [["状态", STATUS[r.status] || r.status], ["开始", new Date(r.start_time * 1000).toLocaleString("zh-CN", { hour12: false })],
+    ["进度", `${r.current}/${r.total} ${r.unit}`], ["已用", dur(e.elapsed)], ["预计剩余", r.status === "running" ? dur(e.eta) : "—"],
+    ["速度", e.speed ? `${fmt(e.speed)} ${r.unit}/秒（每 1000 ${r.unit} ${dur(1000 / e.speed)}）` : "—"],
+    ["记录条数", r.n_records], ["最后心跳", clock(r.heartbeat)]];
+  for (const [k, v] of Object.entries(m)) items.push([k, typeof v === "number" ? fmt(v) : String(v)]);
+  for (const [k, v] of Object.entries(r.summary || {})) items.push(["结果·" + k, typeof v === "number" ? fmt(v) : String(v)]);
+  $("kv").innerHTML = items.map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("");
+  $("detail-h").textContent = "III. 运行详情：" + r.run_id;
+  const note = r.last && r.last.note ? `最新记录（第 ${r.last.step} ${r.unit}）：${r.last.note}` : "";
+  $("lastnote").textContent = note;
+}
+
+// ---------------------------------------------------------------- SVG 画图
+function niceTicks(lo, hi, n) {
+  if (!(hi > lo)) { const d = Math.abs(lo) || 1; lo -= d * 0.5; hi += d * 0.5; }
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map((f) => f * mag).find((s) => s >= raw);
+  const t = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) t.push(+v.toPrecision(12));
+  return { lo: Math.min(lo, t[0]), hi: Math.max(hi, t[t.length - 1]), ticks: t };
+}
+function logTicks(lo, hi) {
+  const a = Math.floor(Math.log10(lo)), b = Math.ceil(Math.log10(hi));
+  for (const fs of [[1], [1, 3], [1, 2, 5], [1, 1.5, 2, 3, 5, 7]]) {          // 刻度不少于 3 个时用最稀的一套
+    const t = [];
+    for (let e = a; e <= b; e++) for (const f of fs) { const v = f * Math.pow(10, e); if (v >= lo * 0.999 && v <= hi * 1.001) t.push(v); }
+    if (t.length >= 3 && t.length <= 9) return { ticks: t };
+  }
+  return { ticks: [lo, hi] };
+}
+function smoothPts(p, k) {
+  return p.map((q, i) => { const s = p.slice(Math.max(0, i - k + 1), i + 1); return [q[0], s.reduce((a, b) => a + b[1], 0) / s.length]; });
+}
+
+function plot(el, series, opt) {
+  const W = opt.W || 460, H = opt.H || 270, L = 62, R = 12, T = 10, B = 42;
+  const pts = series.flatMap((s) => s.pts);
+  if (!pts.length) { el.innerHTML = '<div class="empty">暂无数据</div>'; return; }
+  let logy = opt.logy && pts.every((p) => p[1] > 0);
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const xt = niceTicks(Math.min(...xs), Math.max(...xs), 5);
+  let yt, ymap;
+  if (logy) {
+    let lo = Math.min(...ys), hi = Math.max(...ys);
+    if (hi / lo < 1.5) { lo /= 1.2; hi *= 1.2; }
+    lo = lo / Math.pow(hi / lo, 0.04); hi = hi * Math.pow(hi / lo, 0.04);
+    yt = logTicks(lo, hi); yt.lo = lo; yt.hi = hi;
+    ymap = (v) => T + (H - T - B) * (1 - (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)));
+  } else {
+    yt = niceTicks(Math.min(...ys), Math.max(...ys), 5);
+    ymap = (v) => T + (H - T - B) * (1 - (v - yt.lo) / (yt.hi - yt.lo));
+  }
+  const xmap = (v) => L + (W - L - R) * (v - xt.lo) / (xt.hi - xt.lo || 1);
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="12">`;
+  for (const v of yt.ticks) { const y = ymap(v); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#e6e6e6" stroke-width="0.8"/>`
+      + `<line x1="${L}" x2="${L + 4}" y1="${y}" y2="${y}" stroke="#111" stroke-width="0.8"/><text x="${L - 5}" y="${y + 4}" text-anchor="end">${fmt(v)}</text>`; }
+  for (const v of xt.ticks) { const x = xmap(v); s += `<line x1="${x}" x2="${x}" y1="${H - B}" y2="${H - B - 4}" stroke="#111" stroke-width="0.8"/>`
+      + `<text x="${x}" y="${H - B + 15}" text-anchor="middle">${fmt(v)}</text>`; }
+  s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="none" stroke="#111" stroke-width="0.9"/>`;
+  s += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" font-style="italic">${opt.xlabel || "步"}</text>`;
+  s += `<text transform="translate(14,${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-style="italic">${opt.ylabel || ""}${logy ? "（对数）" : ""}</text>`;
+  for (const se of series) {
+    if (!se.pts.length) continue;
+    const d = se.pts.map((p, i) => `${i ? "L" : "M"}${xmap(p[0]).toFixed(1)},${ymap(p[1]).toFixed(1)}`).join("");
+    s += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="1.4" ${se.dash ? `stroke-dasharray="${se.dash}"` : ""}/>`;
+    if (se.pts.length <= 80 && !se.dash) for (const p of se.pts) s += `<circle cx="${xmap(p[0]).toFixed(1)}" cy="${ymap(p[1]).toFixed(1)}" r="1.7" fill="${se.color}"/>`;
+  }
+  const named = series.filter((x) => x.pts.length);
+  if (named.length > 1 || opt.legend) {
+    const lw = Math.max(...named.map((x) => x.name.length)) * 7 + 34, lh = named.length * 15 + 6;
+    const lx = W - R - lw - 6, ly = T + 6;
+    s += `<rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" fill="#fff" stroke="#111" stroke-width="0.6"/>`;
+    named.forEach((se, i) => { const y = ly + 12 + i * 15;
+      s += `<line x1="${lx + 5}" x2="${lx + 25}" y1="${y - 4}" y2="${y - 4}" stroke="${se.color}" stroke-width="1.6" ${se.dash ? `stroke-dasharray="${se.dash}"` : ""}/>`
+        + `<text x="${lx + 29}" y="${y}">${se.name}</text>`; });
+  }
+  s += `<line class="cross" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#777" stroke-width="0.7" stroke-dasharray="2 2" visibility="hidden"/>`;
+  s += `<rect class="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg><div class="tip"></div>`;
+  el.innerHTML = s;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), cross = el.querySelector(".cross");
+  svg.querySelector(".hit").addEventListener("mousemove", (ev) => {
+    const box = svg.getBoundingClientRect(), sx = (ev.clientX - box.left) * W / box.width;
+    const xv = xt.lo + (sx - L) / (W - L - R) * (xt.hi - xt.lo);
+    let near = null;
+    for (const p of pts) if (near === null || Math.abs(p[0] - xv) < Math.abs(near - xv)) near = p[0];
+    const lines = named.map((se) => { let q = null; for (const p of se.pts) if (q === null || Math.abs(p[0] - near) < Math.abs(q[0] - near)) q = p;
+      return `<span style="color:${se.color}">■</span> ${se.name}：${fmt(q[1])}`; });
+    tip.innerHTML = `${opt.xlabel || "步"} ${near}<br>` + lines.join("<br>");
+    tip.style.display = "block";
+    const px = xmap(near) * box.width / W;
+    tip.style.left = Math.min(px + 10, box.width - tip.offsetWidth - 2) + "px"; tip.style.top = "8px";
+    cross.setAttribute("x1", xmap(near)); cross.setAttribute("x2", xmap(near)); cross.setAttribute("visibility", "visible");
+  });
+  svg.querySelector(".hit").addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+}
+
+function families(rows) {
+  const fam = {};
+  for (const r of rows) for (const [k, v] of Object.entries(r.metrics)) {
+    const i = k.indexOf("/"), f = i < 0 ? k : k.slice(i + 1), part = i < 0 ? k : k.slice(0, i);
+    ((fam[f] = fam[f] || {})[part] = fam[f][part] || []).push([r.step, v]);
+  }
+  return fam;
+}
+function famOrder(names) { return names.sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b)); }
+
+function renderFigs() {
+  const r = ST.runs.find((x) => x.run_id === SEL);
+  const rows = METRICS[SEL] || [];
+  $("figs").innerHTML = "";
+  if (!r) return;
+  const fam = families(rows), logy = $("logy").checked, sm = $("smooth").checked;
+  let n = 0;
+  for (const f of famOrder(Object.keys(fam))) {
+    n += 1;
+    const parts = fam[f];
+    const series = Object.entries(parts).map(([part, pts], i) => {
+      const st = SERIES_STYLE[part] || { c: COLORS[(i + 2) % COLORS.length] };
+      return { name: part === f ? f : part, color: st.c, dash: st.dash, pts: sm && part === "train" ? smoothPts(pts, 5) : pts };
+    });
+    const isLoss = !["lr", "steps_per_sec", "success_rate"].includes(f);
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<div class="plot"></div><figcaption><b>Fig. ${n}.</b> ${DESC[f] || f}` +
+      (parts.copy ? "；黑虚线 = 复制当前帧" : "") + `</figcaption>`;
+    $("figs").appendChild(fig);
+    plot(fig.querySelector(".plot"), series, { logy: logy && isLoss, ylabel: f, xlabel: r.unit });
+  }
+  if (!n) $("figs").innerHTML = '<div class="empty">这个运行还没有指标记录（第一次评估之后才有）。</div>';
+}
+
+// ---------------------------------------------------------------- 组内对比
+async function renderCompare() {
+  const r = ST.runs.find((x) => x.run_id === SEL);
+  if (!r) { $("cmp").innerHTML = ""; return; }
+  const group = ST.runs.filter((x) => x.group === r.group);
+  await Promise.all(group.map(async (g) => {
+    const key = g.run_id;
+    if (!CMP[key] || CMP[key].n !== g.n_records) CMP[key] = { n: g.n_records, rows: await (await fetch("/api/metrics?run=" + encodeURIComponent(key))).json() };
+  }));
+  const names = new Set();
+  for (const g of group) for (const row of CMP[g.run_id].rows) for (const k of Object.keys(row.metrics)) names.add(k);
+  const sel = $("cmp-metric"), cur = sel.value || store.get("cmp-metric") || "val/dyn";
+  const opts = [...names].sort();
+  if (sel.options.length !== opts.length) sel.innerHTML = opts.map((k) => `<option ${k === cur ? "selected" : ""}>${k}</option>`).join("");
+  const metric = sel.value || cur;
+  const series = group.map((g, i) => ({ name: g.run_id.split("/").pop(), color: COLORS[i % COLORS.length], dash: i >= COLORS.length ? "4 2" : null,
+    pts: CMP[g.run_id].rows.filter((row) => metric in row.metrics).map((row) => [row.step, row.metrics[metric]]) }));
+  $("cmp").innerHTML = `<figure style="grid-column:1/-1;max-width:900px;width:100%;justify-self:center"><div class="plot"></div><figcaption><b>Fig. C.</b> 组“${r.group}”内各运行的 ${metric}</figcaption></figure>`;
+  plot($("cmp").querySelector(".plot"), series, { logy: $("logy").checked && !/lr|steps_per_sec|success/.test(metric), ylabel: metric, xlabel: r.unit, legend: true, W: 900, H: 330 });
+  $("cmp-note").textContent = `${group.length} 个运行`;
+}
+
+// ---------------------------------------------------------------- 刷新
+async function select(id) {
+  SEL = id; store.set("sel", id); location.hash = "run=" + encodeURIComponent(id);
+  delete METRICS.__n;
+  await refreshMetrics(true);
+  renderRuns(); renderAll();
+}
+async function refreshMetrics(force) {
+  const r = ST && ST.runs.find((x) => x.run_id === SEL);
+  if (!r) return;
+  if (force || !METRICS[SEL] || METRICS[SEL].length !== r.n_records)
+    METRICS[SEL] = await (await fetch("/api/metrics?run=" + encodeURIComponent(SEL))).json();
+}
+function renderAll() {
+  const r = ST.runs.find((x) => x.run_id === SEL);
+  if (r) { renderKV(r); renderFigs(); renderCompare(); }
+}
+async function tick() {
+  try {
+    ST = await (await fetch("/api/state")).json();
+    const g = ST.gpu;
+    $("sub").innerHTML = `更新于 ${clock(ST.now)} · 每 5 秒刷新` + (g ? ` · ${g.name}：利用率 ${g.util}%，显存 ${(g.mem_used / 1024).toFixed(1)}/${(g.mem_total / 1024).toFixed(1)} GB，${g.temp} °C` : " · 读不到显卡信息");
+    if (!SEL || !ST.runs.find((x) => x.run_id === SEL)) {
+      const fromHash = decodeURIComponent((location.hash.match(/run=([^&]+)/) || [])[1] || "");
+      const pick = [fromHash, store.get("sel")].find((id) => id && ST.runs.find((x) => x.run_id === id))
+        || (ST.runs.find((x) => x.status === "running") || ST.runs[0] || {}).run_id;
+      SEL = pick || null;
+    }
+    const before = (METRICS[SEL] || []).length;
+    await refreshMetrics(false);
+    renderQueues(); renderRuns();
+    const r = ST.runs.find((x) => x.run_id === SEL);
+    if (r) { renderKV(r); if ((METRICS[SEL] || []).length !== before || !$("figs").children.length) { renderFigs(); renderCompare(); } }
+  } catch (e) {
+    $("sub").innerHTML = `<span class="warn">连不上监视服务（${e.message}）。在 WSL 里启动 monitor_server.py 后会自动恢复。</span>`;
+  }
+}
+$("logy").onchange = () => { renderFigs(); renderCompare(); };
+$("smooth").onchange = renderFigs;
+$("cmp-metric").onchange = () => { store.set("cmp-metric", $("cmp-metric").value); renderCompare(); };
+tick();
+setInterval(tick, 5000);
+</script>
+</body>
+</html>

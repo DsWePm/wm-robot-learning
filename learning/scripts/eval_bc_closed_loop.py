@@ -28,6 +28,7 @@ import torch
 sys.path.insert(0, "/home/denni/Job/learning/src")
 sys.path.insert(0, "/home/denni/Job/learning/scripts")
 import bc_policy as bp
+from run_monitor import RunLogger
 import closed_loop as cl
 import data_windows as dw
 import encode_features as ef
@@ -131,6 +132,9 @@ def main():
     runners = {(v, s): BCRunner(CKPT / f"{v}_seed{s}.pt", encoders, dev) for v in variants for s in seeds}
     res["checkpoints"] = {f"{v}_seed{s}": {"best_val": round(r.best_val, 4), "best_step": r.best_step} for (v, s), r in runners.items()}
     rows, t_start, n_total, n_done = [], time.perf_counter(), len(tasks) * len(variants) * len(seeds) * a.n_init, 0
+    # 监视网页（monitor_server.py）：进度按回合计；每 10 个回合记一次各变体到目前为止的成功率（图里每个变体一条线）
+    mon = RunLogger(f"closed-loop/{a.tag or 'bc'}", total=n_total, unit="回合", group="closed-loop",
+                    meta={"variants": a.variants, "seeds": a.seeds, "tasks": a.tasks, "n_init": a.n_init, "layout_base": a.layout_base})
     for task in tasks:
         env, inits = cl.make_env(task, 256)
         for v in variants:
@@ -150,6 +154,11 @@ def main():
                             print("视频保存失败（不影响结果）：", ex, flush=True)
                     n_done += 1
                     el = time.perf_counter() - t_start
+                    mon.progress(n_done)
+                    if n_done % 10 == 0 or n_done == n_total:
+                        mon.log(n_done, {**{f"{vv}/success_rate": float(np.mean([q["success"] for q in rows if q["variant"] == vv]))
+                                            for vv in variants if any(q["variant"] == vv for q in rows)},
+                                         "episodes_per_min": n_done / (el / 60)}, note=f"任务 {task}，{v} 种子 {s}")
                     print(f"[{n_done}/{n_total}] {v} 种子{s} 任务{task} 初始{i}: {'成功' if r['success'] else '失败'} {r['steps']} 步 "
                           f"（已用 {el / 60:.1f} 分，预计还要 {el / n_done * (n_total - n_done) / 60:.1f} 分）", flush=True)
         env.close()
@@ -169,6 +178,7 @@ def main():
         print(f"{v}: 成功率 {summ[v]['success_rate_mean_over_seeds']:.3f} ± {summ[v]['success_rate_std_over_seeds']:.3f}，"
               f"各任务 {summ[v]['per_task_mean_over_seeds']}，成功所需步数中位数 {summ[v]['steps_to_success_median']}", flush=True)
     res["summary"] = summ
+    mon.finish("done", summary={v: summ[v]["success_rate_mean_over_seeds"] for v in variants})
     res["sim_policy_steps_per_second"] = round(sum(r["steps"] for r in rows) / max(1e-9, sum(r["seconds"] for r in rows)), 2)
     (rep / "metrics.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(rep / "episodes.csv", "w", newline="", encoding="utf-8") as f:

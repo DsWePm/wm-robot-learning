@@ -1,0 +1,169 @@
+"""训练监视网页的本地服务（只用 Python 标准库）。读 run_monitor.RunLogger 写的文件，给网页提供数据。
+
+    cd ~/Job/wm-robot-lab
+    nohup bash scripts/run.sh python ~/Job/learning/scripts/monitor_server.py > outputs/monitor/server.log 2>&1 &
+    # 然后在 Windows 的浏览器里打开 http://localhost:8765
+
+    # 把旧格式的 train_wm 日志（接入记录器之前跑的）导入成监视数据：
+    bash scripts/run.sh python ~/Job/learning/scripts/monitor_server.py --import-wm-log outputs/wm-v1/train_mse_seed0.log wm-v1/mse_seed0
+
+接口：
+  GET /                     网页（monitor_page.html）
+  GET /api/state            全部运行的状态（进度、心跳、进程是否还在、最新一条指标）、队列、显卡占用
+  GET /api/metrics?run=ID   某个运行的全部指标记录
+只监听本机（127.0.0.1）；WSL2 会把端口转发到 Windows 的 localhost。
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+sys.path.insert(0, "/home/denni/Job/learning/src")
+from run_monitor import MONITOR_DIR, RunLogger
+
+PAGE = Path(__file__).with_name("monitor_page.html")
+
+
+def pid_alive(pid):
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def read_metrics(run_dir):
+    p = run_dir / "metrics.jsonl"
+    if not p.exists():
+        return []
+    rows = []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass                                                # 正在写的最后一行
+    return rows
+
+
+def gpu_info():
+    try:
+        out = subprocess.run(["nvidia-smi", "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu",
+                              "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=5).stdout.strip()
+        name, util, used, total, temp = [x.strip() for x in out.split(",")]
+        return {"name": name, "util": float(util), "mem_used": float(used), "mem_total": float(total), "temp": float(temp)}
+    except Exception:
+        return None
+
+
+def state():
+    runs = []
+    for meta_path in sorted(MONITOR_DIR.glob("**/meta.json")):
+        try:
+            m = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        rows = read_metrics(meta_path.parent)
+        m["n_records"] = len(rows)
+        m["last"] = rows[-1] if rows else None
+        m["alive"] = m["status"] == "running" and pid_alive(m.get("pid"))
+        if m["status"] == "running" and not m["alive"]:
+            m["status"] = "interrupted"                        # 进程不在了却没写结束状态：被杀或崩溃
+        runs.append(m)
+    queues = []
+    for qp in sorted(MONITOR_DIR.glob("queue_*.json")):
+        try:
+            queues.append(json.loads(qp.read_text(encoding="utf-8")))
+        except json.JSONDecodeError:
+            pass
+    return {"now": time.time(), "runs": runs, "queues": queues, "gpu": gpu_info()}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _send(self, body, ctype, code=200):
+        data = body.encode("utf-8") if isinstance(body, str) else body
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        if u.path in ("/", "/index.html"):
+            self._send(PAGE.read_text(encoding="utf-8"), "text/html; charset=utf-8")
+        elif u.path == "/api/state":
+            self._send(json.dumps(state(), ensure_ascii=False), "application/json; charset=utf-8")
+        elif u.path == "/api/metrics":
+            run = parse_qs(u.query).get("run", [""])[0]
+            d = (MONITOR_DIR / run).resolve()
+            if MONITOR_DIR.resolve() not in d.parents:          # 不许读监视目录以外的文件
+                self._send('{"error": "bad run"}', "application/json", 400)
+                return
+            self._send(json.dumps(read_metrics(d), ensure_ascii=False), "application/json; charset=utf-8")
+        else:
+            self._send("not found", "text/plain", 404)
+
+    def log_message(self, *args):
+        pass                                                    # 不刷屏
+
+
+LINE = re.compile(r"步 (\d+)：训练 ([\d.]+)（画面 ([\d.]+) 状态 ([\d.]+) 意图 ([\d.]+)） 验证 ([\d.]+)（([\d.]+) / ([\d.]+) / ([\d.]+)）(\*?)\s+([\d.]+) 分")
+
+
+def import_wm_log(log_path, run_id, total=30000, copy_img=None):
+    """把 train_wm.py 接入记录器之前的文本日志转成监视数据（一次性）。"""
+    text = Path(log_path).read_text(encoding="utf-8", errors="replace")
+    mon = RunLogger(run_id, total=total, unit="步", group=run_id.split("/")[0], meta={"imported_from": str(log_path)})
+    t_end = Path(log_path).stat().st_mtime
+    rows = [m.groups() for m in LINE.finditer(text)]
+    mins = [float(r[10]) for r in rows]
+    mon.meta["start_time"] = t_end - (mins[-1] * 60 if mins else 0)
+    best, last_t, last_s = float("inf"), 0.0, 0
+    for g in rows:
+        step = int(g[0])
+        dyn = float(g[6]) + float(g[7])
+        best = min(best, dyn)
+        t = float(g[10]) * 60
+        metrics = {"train/total": g[1], "train/img": g[2], "train/state": g[3], "train/intent": g[4],
+                   "val/total": g[5], "val/img": g[6], "val/state": g[7], "val/intent": g[8], "val/dyn": dyn,
+                   "steps_per_sec": (step - last_s) / max(t - last_t, 1e-6)}
+        if copy_img:
+            metrics["copy/img"] = copy_img
+        row = {"step": step, "time": t, "metrics": {k: float(v) for k, v in metrics.items()}, "note": "动力学验证损失创新低" if g[9] else ""}
+        with open(mon.metrics_path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        last_t, last_s = t, step
+    done = "早停" in text or '"best_val_dyn"' in text
+    mon.meta["current"] = int(rows[-1][0]) if rows else 0
+    mon.meta["pid"] = None
+    if done:
+        mon.finish("early_stopped" if "早停" in text else "done", summary={"best_val_dyn": round(best, 5)})
+    else:
+        mon.finish("interrupted")
+    print(f"导入 {len(rows)} 条记录 → {mon.dir}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--import-wm-log", nargs=2, metavar=("LOG", "RUN_ID"))
+    ap.add_argument("--copy-img", type=float, default=None)
+    a = ap.parse_args()
+    if a.import_wm_log:
+        import_wm_log(*a.import_wm_log, copy_img=a.copy_img)
+        return
+    MONITOR_DIR.mkdir(parents=True, exist_ok=True)
+    srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    print(f"监视网页：http://localhost:{a.port}（数据目录 {MONITOR_DIR}）", flush=True)
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
