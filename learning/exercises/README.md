@@ -52,6 +52,7 @@
 | 概念笔记：分支扰动数据有没有依据、没有它会怎样（文献与我们怎么自证） | [concept-branching-evidence.md](notes/concept-branching-evidence.md) | （仅笔记；含来源、自检清单与面试问答） | — | 结论强度（明显变差而非学不会）、WorldEcho／WorldSync（仿真真值、五类示教外动作、同观测不同动作的配对监督）、DreamTrue（抓空仍预测升起）、HF-WM（夹爪变化前扰动）、Visual Foresight（随机动作数据）、观测数据识别不了动作效果、检验本身就需要分支数据、只用示教 vs 加分支的小实验 |
 | 概念笔记：收集分支数据前要想清楚的问题（D4 设计） | [concept-branch-design-issues.md](notes/concept-branch-design-issues.md) | （仅笔记；含自检清单） | — | 重放漂移与前缀检查、分支长度取决于 k（扰动块 + 接着跑）、独立噪声累积只长 √n、扰动幅度与菜单、N×K 预算、从夹爪开合找关键时刻、画面来源不一致会变成捷径、划分继承、存什么、两个头的标签掩码、问题 1 的大白话、k 与分支长度、不加分支 vs 加分支 WM 怎么学（“碗正上方 3 cm”的例子）、真实后果由仿真逐步算出（先收集再训练，约 0.6 倍实时） |
 | D4 扰动分支数据（关键时刻、分支点、四类扰动、前缀检查、确定性、后果统计） | [d4-branches.md](notes/d4-branches.md)；报告 [d4-branches.md](../reports/d4-branches.md) | [branching_basics.py](branching_basics.py)（K01–K07，含 10 道选择题） | `check_branching_basics.py` | reset + 重放到分支点（逐位一致 1372/1372）、夹爪开合找关键时刻、碗开头下落 7 cm 要以落稳后为基准、抬起高度相对桌面、动作值→厘米增益约 18–20 cm/16 步、独立噪声 σ√n vs 整块 σn、夹爪翻转窗口、分支继承示教划分、抓取前 68% 的点后果有分叉 |
+| WM 设计总览：现状回顾、设计理念、W1–W9 逐项讲解与决定单 | 报告 [wm-design-overview.md](../reports/wm-design-overview.md) | （仅讲解） | — | token 怎么切、固定 PCA 压缩（128 维保留 95.5%）、H／k／m 与“未来 = 现在”基线、模型规模与过拟合、意图头单峰还是多峰、给定动作时动力学是确定的、损失配比、教师强制与多步训练、用扩散采样离散程度当可信度 |
 
 > 以后每个任务（d2-h7 起）完成后，我都会往这张表里加一行。
 

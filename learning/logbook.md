@@ -634,6 +634,22 @@
 
 - **学习材料**：笔记 [d4-branches.md](exercises/notes/d4-branches.md)；练习 [branching_basics.py](exercises/branching_basics.py)（K01–K07）、检查器 [check_branching_basics.py](exercises/check_branching_basics.py)、参考答案 [branching_basics_answers.py](exercises/branching_basics_answers.py)。
 
+## 2026-11-19　WM 设计总览：现状、设计理念、W1–W9 讲解
+
+文档：[wm-design-overview.md](reports/wm-design-overview.md)。
+
+- **起因**：用户几天没看，要求重新叙述现状、重写设计理念、逐项讲 W1–W9，看完再做决定。
+- **新的实测（为 W2 提供依据）**：冻结 ResNet18 空间特征（数据集画面），每格 512 维做固定 PCA，验证集保留方差：32 维 84.5%、64 维 91.0%、128 维 95.5%、256 维 98.4%；相邻一步特征变化约为整帧范数的 14.6%，16 步后约 45.5%（“未来 = 现在”基线在 16 步的相对误差约 45%）。
+- **新提出的考虑（推断）**：仿真里动作给定时后果确定（D1、D4 逐位一致），所以给定动作的动力学本身不多峰；不确定主要来自部分可观测和意图。据此建议 W6 用测试分支比较均方误差与扩散，决定扩散头放在哪个头上（不推翻“用小扩散头”的决定）。
+
+**决策记录**
+
+| 编号 | 决策 | 取值 | 理由 | 谁定 | 验证 |
+|---|---|---|---|---|---|
+| M1 | 总览写成新文件，不改写草案 | `wm-design-overview.md`；草案开头加指向 | 草案保留讨论历史，总览给用户通读 | 我 | — |
+| M2 | 为 W2 先测 PCA 保留方差 | 用数据集画面的空间特征、训练集拟合、验证集评估 | 我们的渲染画面特征尚未缓存；数据集画面足以估计量级 | 我 | 结果见上 |
+| M3 | W1–W9 每项给出默认建议 | 见总览第 5 节决定单 | 用户要求逐项讲、再决定 | 我（建议），用户定 | 待用户回复 |
+
 ## 待办
 
 - **WM 设计决定（2026-11-08，用户最终确认，取代先前的 F1）**：F2 加历史——WM 低频（每 m 个控制步一次）输入过去执行的动作、WM 隐状态、语言指令、当前状态和视觉特征，预测未来 k 步隐状态序列；动作预测器每步运行，输入该序列加当前观测输出动作；分开训练、WM 冻结；隐状态序列可解码成状态或动作序列在仿真里回放（诊断用）。m、k 待定；训练时要模拟“前瞻过期”。详见 [concept-foresight-design-choices.md](exercises/notes/concept-foresight-design-choices.md) 3.8 节。**最新的完整设计草案（已定／倾向／待定逐项标注）见 [wm-design-draft.md](reports/wm-design-draft.md)。**
