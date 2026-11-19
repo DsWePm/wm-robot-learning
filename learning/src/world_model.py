@@ -50,6 +50,12 @@ def mlp(d_in, d_hid, d_out):
 
 
 # ------------------------------------------------------------------ 扩散解码器（画面特征）
+# 扩散采样的起点。最初写的是 1.0，评估时一步误差约 400（复制当前帧只有 0.06）：t = 1 时 ᾱ 被截到 1e-5，
+# x0 = (x − √(1−ᾱ)·ε̂)/√ᾱ 把 ε̂ 约 0.008 的误差放大成约 800，10 步 DDIM 回不来。原始 DDIM 的 10 步序列从 t = 0.9 起步；
+# 这里在验证分区上扫 t_max（scripts/sweep_diffusion_tmax.py），3 个种子都是 0.95 最好（见 logbook 2026-11-20）。
+DIFF_TMAX = 0.95
+
+
 def cosine_alpha_bar(t):
     """t ∈ [0,1] → ᾱ(t)（余弦噪声表，Nichol & Dhariwal 2021）。"""
     s = 0.008
@@ -88,11 +94,13 @@ class FrameDenoiser(nn.Module):
         return F.mse_loss(self.forward(x_t, cond, t), eps)
 
     @torch.no_grad()
-    def sample(self, cond, steps=10, gen=None):
-        """DDIM（η = 0）：从纯噪声走 steps 步到 t = 0。随机性只来自起始噪声。"""
+    def sample(self, cond, steps=10, gen=None, tmax=None):
+        """DDIM（η = 0）：从纯噪声出发，从 t = tmax 走 steps 步到 t = 0。随机性只来自起始噪声。
+        tmax 不能取 1：那里 ᾱ ≈ 0，由预测的噪声反推干净画面要除以 √ᾱ，噪声预测的小误差会被放大几百倍（见 DIFF_TMAX）。"""
+        tmax = DIFF_TMAX if tmax is None else tmax
         B = cond.shape[0]
         x = torch.randn(B, N_CELLS, F_DIM, device=cond.device, generator=gen)
-        ts = torch.linspace(1.0, 0.0, steps + 1, device=cond.device)
+        ts = torch.linspace(tmax, 0.0, steps + 1, device=cond.device)
         for a, b in zip(ts[:-1], ts[1:]):
             ab_a, ab_b = cosine_alpha_bar(a).clamp(1e-5, 1.0), cosine_alpha_bar(b).clamp(1e-5, 1.0)
             eps = self.forward(x, cond, a.expand(B))
@@ -146,13 +154,13 @@ class WorldModel(nn.Module):
         next_state = self.dyn_state(torch.cat([h_a, h_s], -1))
         return intent, cond_img, next_state
 
-    def img_from_cond(self, cond_img, feats_now, steps=10, gen=None):
+    def img_from_cond(self, cond_img, feats_now, steps=10, gen=None, tmax=None):
         """动力学头的画面输出：mse 直接回归；diffusion 采样一次。target = delta 时加回当前帧。"""
         if self.img_head == "mse":
             out = self.dyn_img(cond_img)
         else:
             sh = cond_img.shape
-            out = self.denoiser.sample(cond_img.reshape(-1, N_CELLS, sh[-1]), steps, gen).reshape(*sh[:-1], F_DIM)
+            out = self.denoiser.sample(cond_img.reshape(-1, N_CELLS, sh[-1]), steps, gen, tmax).reshape(*sh[:-1], F_DIM)
         return out * self.delta_scale + feats_now if self.target == "delta" else out
 
     def loss(self, batch, lam=1.0, gen=None):

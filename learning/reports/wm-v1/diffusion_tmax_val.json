@@ -1,0 +1,140 @@
+{
+ "split": "val",
+ "n_windows": 512,
+ "n_transitions": 11776,
+ "diff_steps": 10,
+ "n_noise": 4,
+ "copy_img": 0.0393,
+ "mse_seed0_img": 0.0293,
+ "by_tmax": {
+  "1.0": {
+   "seed0": {
+    "single": 398.3418,
+    "mean_of_4": 317.6988,
+    "spread": 80.643
+   },
+   "seed1": {
+    "single": 399.1644,
+    "mean_of_4": 316.6609,
+    "spread": 82.5034
+   },
+   "seed2": {
+    "single": 423.2495,
+    "mean_of_4": 338.2999,
+    "spread": 84.9495
+   }
+  },
+  "0.99": {
+   "seed0": {
+    "single": 0.8542,
+    "mean_of_4": 0.4422,
+    "spread": 0.412
+   },
+   "seed1": {
+    "single": 0.9197,
+    "mean_of_4": 0.4657,
+    "spread": 0.454
+   },
+   "seed2": {
+    "single": 1.0398,
+    "mean_of_4": 0.5327,
+    "spread": 0.507
+   }
+  },
+  "0.98": {
+   "seed0": {
+    "single": 0.098,
+    "mean_of_4": 0.0614,
+    "spread": 0.0367
+   },
+   "seed1": {
+    "single": 0.0991,
+    "mean_of_4": 0.061,
+    "spread": 0.0381
+   },
+   "seed2": {
+    "single": 0.1024,
+    "mean_of_4": 0.0632,
+    "spread": 0.0392
+   }
+  },
+  "0.95": {
+   "seed0": {
+    "single": 0.0609,
+    "mean_of_4": 0.0432,
+    "spread": 0.0177
+   },
+   "seed1": {
+    "single": 0.0611,
+    "mean_of_4": 0.0435,
+    "spread": 0.0176
+   },
+   "seed2": {
+    "single": 0.061,
+    "mean_of_4": 0.0433,
+    "spread": 0.0177
+   }
+  },
+  "0.9": {
+   "seed0": {
+    "single": 0.0639,
+    "mean_of_4": 0.049,
+    "spread": 0.0148
+   },
+   "seed1": {
+    "single": 0.0647,
+    "mean_of_4": 0.0498,
+    "spread": 0.0149
+   },
+   "seed2": {
+    "single": 0.0641,
+    "mean_of_4": 0.0492,
+    "spread": 0.0148
+   }
+  },
+  "0.85": {
+   "seed0": {
+    "single": 0.0759,
+    "mean_of_4": 0.0615,
+    "spread": 0.0144
+   },
+   "seed1": {
+    "single": 0.0772,
+    "mean_of_4": 0.0626,
+    "spread": 0.0145
+   },
+   "seed2": {
+    "single": 0.0764,
+    "mean_of_4": 0.062,
+    "spread": 0.0144
+   }
+  },
+  "0.8": {
+   "seed0": {
+    "single": 0.0935,
+    "mean_of_4": 0.0787,
+    "spread": 0.0147
+   },
+   "seed1": {
+    "single": 0.0953,
+    "mean_of_4": 0.0804,
+    "spread": 0.015
+   },
+   "seed2": {
+    "single": 0.0944,
+    "mean_of_4": 0.0798,
+    "spread": 0.0147
+   }
+  }
+ },
+ "avg_single_by_tmax": {
+  "1.0": 406.9185,
+  "0.99": 0.9379,
+  "0.98": 0.0999,
+  "0.95": 0.061,
+  "0.9": 0.0642,
+  "0.85": 0.0765,
+  "0.8": 0.0944
+ },
+ "best_tmax": 0.95
+}

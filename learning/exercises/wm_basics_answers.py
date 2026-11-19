@@ -71,4 +71,19 @@ def g07_pair_rank_acc(score, label, group):
 
 
 QUIZ_WM = {"q1": "B", "q2": "A", "q3": "C", "q4": "D", "q5": "A", "q6": "B", "q7": "D", "q8": "C", "q9": "B", "q10": "C",
-           "q11": "B", "q12": "C", "q13": "D"}
+           "q11": "B", "q12": "C", "q13": "D", "q14": "C", "q15": "A", "q16": "B", "q17": "D", "q18": "C", "q19": "A"}
+
+
+def g09_sample_error_split(samples, target):
+    samples, target = np.asarray(samples, float), np.asarray(target, float)
+    m = samples.mean(0)
+    single = float(((samples - target) ** 2).mean())
+    mean = float(((m - target) ** 2).mean())
+    spread = float(((samples - m) ** 2).mean())
+    return single, mean, spread
+
+
+def g10_x0_error_gain(alpha_bar):
+    ab = np.asarray(alpha_bar, float)
+    out = np.sqrt((1 - ab) / ab)
+    return float(out) if out.ndim == 0 else out
