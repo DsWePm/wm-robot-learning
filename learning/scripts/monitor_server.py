@@ -178,6 +178,13 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path in ("/", "/index.html"):
             self._send(PAGE.read_text(encoding="utf-8").replace("__MONITOR_TOKEN__", TOKEN), "text/html; charset=utf-8")
+        elif u.path == "/api/token":
+            # 网页在服务重启后取新口令。别的网站的网页能发这个请求但读不到回应（浏览器的同源限制），
+            # 再加上只认本机 Host（防 DNS 重绑定），所以口令不会泄漏出去
+            if not self._host_ok():
+                self._send("forbidden", "text/plain", 403)
+                return
+            self._send(json.dumps({"token": TOKEN}), "application/json")
         elif u.path == "/api/state":
             self._send(json.dumps(state(), ensure_ascii=False), "application/json; charset=utf-8")
         elif u.path == "/api/metrics":

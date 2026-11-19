@@ -35,6 +35,7 @@
   button.ctl:hover { background: var(--hl); }
   button.ctl:disabled { color: #999; border-color: #bbb; cursor: default; }
   .qstate { font-size: 12.5px; white-space: nowrap; }
+  .ask { font-size: 12.5px; max-width: 260px; border-left: 2px solid var(--c2); padding-left: 6px; margin: 2px 0 3px; }
   .bar { position: relative; height: 9px; border: 0.8px solid var(--ink); min-width: 90px; background: #fff; }
   .bar > span { position: absolute; left: 0; top: 0; bottom: 0; background: #555; }
   .kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 24px; font-size: 13px; margin: 6px 0 10px; }
@@ -99,21 +100,32 @@ const ORDER = ["total", "dyn", "img", "state", "intent", "success_rate", "lr", "
 const STATUS = { running: "运行中", done: "完成", early_stopped: "早停", failed: "失败", interrupted: "中断", pending: "排队", paused: "已暂停" };
 let ST = null, SEL = null, METRICS = {}, CMP = {};
 const $ = (id) => document.getElementById(id);
-const TOKEN = (document.querySelector('meta[name="monitor-token"]') || {}).content || "";
-const CONFIRM = {
-  pause_now: "立即暂停？\n正在训练的模型会在约 1 秒内存好进度后停下，之后按“继续”从同一步接着训；正在评估的会直接停，恢复后重跑这一项。",
-  pause_after: "当前模型训练和评估都完成后再暂停？",
-  resume: "继续这个队列？已完成的会跳过，暂停的训练从暂停处接着训。",
+let TOKEN = (document.querySelector('meta[name="monitor-token"]') || {}).content || "";
+// 确认写在页面里，不用浏览器的 confirm()：有的浏览器（例如嵌在应用里的）会屏蔽这类弹窗、直接当成“取消”
+const ASK = {
+  pause_now: "立即暂停：正在训练的约 1 秒内存好进度后停，之后从同一步接着训；正在评估的几秒内停，恢复后重跑这一项。",
+  pause_after: "当前模型训练和评估都完成后、开始下一个之前暂停。",
+  resume: "继续：已完成的跳过，暂停的训练从暂停处接着训。",
 };
+let PENDING = null;                                     // 等确认的操作 {q, act, until}；15 秒内不确认就作废
+let QHTML = "", Q_POINTER_DOWN = false;
+$("queues").addEventListener("pointerdown", () => { Q_POINTER_DOWN = true; });
+window.addEventListener("pointerup", () => { Q_POINTER_DOWN = false; });   // 松开后紧接着的 click 处理里要能重画（显示确认）
 
-async function ctl(queue, action, btn) {
-  if (CONFIRM[action] && !confirm(CONFIRM[action])) return;
-  if (btn) btn.disabled = true;
+async function post(queue, action) {
+  const send = () => fetch("/api/control", { method: "POST", headers: { "Content-Type": "application/json", "X-Monitor-Token": TOKEN },
+                                             body: JSON.stringify({ queue, action }) });
+  let r = await send();
+  if (r.status === 403) {                               // 服务重启过、口令换了：取新口令再试一次
+    TOKEN = (await (await fetch("/api/token")).json()).token;
+    r = await send();
+  }
+  return r.json();
+}
+async function ctl(queue, action) {
   $("ctl-msg").textContent = "正在发送……";
   try {
-    const r = await fetch("/api/control", { method: "POST", headers: { "Content-Type": "application/json", "X-Monitor-Token": TOKEN },
-                                            body: JSON.stringify({ queue, action }) });
-    const d = await r.json();
+    const d = await post(queue, action);
     $("ctl-msg").innerHTML = `${clock(Date.now() / 1000)} ${queue}：` + (d.ok ? d.msg : `<span class="warn">${d.msg}</span>`);
   } catch (e) {
     $("ctl-msg").innerHTML = `<span class="warn">发送失败：${e.message}</span>`;
@@ -122,7 +134,12 @@ async function ctl(queue, action, btn) {
 }
 $("queues").addEventListener("click", (ev) => {
   const b = ev.target.closest("button.ctl");
-  if (b && !b.disabled) ctl(b.dataset.q, b.dataset.act, b);
+  if (!b || b.disabled) return;
+  const q = b.dataset.q, act = b.dataset.act;
+  if (act === "confirm") { const p = PENDING; PENDING = null; if (p) ctl(p.q, p.act); return; }
+  if (act === "cancel_ask") { PENDING = null; renderQueues(); return; }
+  if (ASK[act]) { PENDING = { q, act, until: Date.now() + 15000 }; renderQueues(); return; }
+  ctl(q, act);
 });
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -176,7 +193,10 @@ function renderQueues() {
     const pend = rs.filter((r) => ["pending", "interrupted", "failed", "paused"].includes(r.status));   // 队列会重跑没有结果的任务
     const btn = (act, txt) => `<button class="ctl" data-q="${q.name}" data-act="${act}">${txt}</button>`;
     let ctlTxt;
-    if (q.alive && q.pause_request) {
+    if (PENDING && PENDING.until < Date.now()) PENDING = null;
+    if (PENDING && PENDING.q === q.name) {
+      ctlTxt = `<div class="ask">${ASK[PENDING.act]}</div>${btn("confirm", "确定")}${btn("cancel_ask", "取消")}`;
+    } else if (q.alive && q.pause_request) {
       ctlTxt = `<span class="qstate warn">已请求暂停（${q.pause_request === "now" ? "立即" : "当前模型跑完后"}），等待生效</span><br>${btn("cancel_pause", "撤回暂停请求")}`;
     } else if (q.alive) {
       ctlTxt = `<span class="qstate s-running">运行中</span><br>${btn("pause_now", "立即暂停")}${btn("pause_after", "当前模型跑完再暂停")}`;
@@ -200,7 +220,9 @@ function renderQueues() {
       <td><div class="bar"><span style="width:${(100 * frac).toFixed(1)}%"></span></div></td>
       <td class="num">${leftTxt}</td><td class="hide-s" style="font-size:12px">${list}${!q.alive && q.note ? `<br><i>${q.note}</i>` : ""}</td></tr>`;
   }
-  $("queues").innerHTML = h + "</table>";
+  h += "</table>";
+  // 内容没变、或者鼠标正按在表上时不重画：重画会换掉按钮，按下与松开落在不同的元素上，这一下点击就丢了
+  if (h !== QHTML && !Q_POINTER_DOWN) { $("queues").innerHTML = h; QHTML = h; }
 }
 
 function renderRuns() {
