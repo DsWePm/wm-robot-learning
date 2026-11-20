@@ -3,6 +3,8 @@
 整个项目放在 WSL 本地磁盘 `/home/denni/Job`（2026-10-31 起，此前在 E 盘）。训练工具链与 LIBERO 仿真共用一个独立的 **WSL2 Ubuntu-24.04** 环境。
 Windows 资源管理器里的入口：`\\wsl.localhost\Ubuntu-24.04\home\denni\Job`。
 
+**当前进度**（WM 第一版已训完，等用户决定下一步）：[learning/progress.md](learning/progress.md)。每天的记录与决策：[learning/logbook.md](learning/logbook.md)。知识点与经验总结：[learning/exercises/notes/knowledge-summary.md](learning/exercises/notes/knowledge-summary.md)。
+
 ## 进入环境
 
 用 VS Code 的 WSL 模式打开项目（在 WSL 终端运行 `code ~/Job`，窗口左下角应显示"WSL: Ubuntu-24.04"），在它的终端里运行：
