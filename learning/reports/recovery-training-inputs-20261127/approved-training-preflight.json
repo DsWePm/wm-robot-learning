@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "optimizer_updates": 0,
+  "device": "NVIDIA GeForce RTX 2080",
+  "microbatch": 32,
+  "future_slots": 32,
+  "train_windows": 8361,
+  "development_windows": 1188,
+  "losses": {
+    "goal": 0.20068198442459106,
+    "steps": 0.06639006733894348,
+    "visual": 0.5916884541511536,
+    "actions": 0.43382489681243896
+  },
+  "gradient_norm_before_clip": 2.0122246742248535,
+  "holding_projection_gradient_present": true,
+  "holding_projection_weight_still_zero": true,
+  "peak_allocated_bytes": 2235506176,
+  "peak_reserved_bytes": 2371878912,
+  "normalizer_unchanged": true,
+  "baseline_sha256": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8",
+  "holding_sha256": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368",
+  "shutdown_enabled": false,
+  "approved_config_sha256": "6d4b1d9b93973f6ee5d0eb85b4f0105753b469e64c2996d5cb3e4e320425741f",
+  "source_sha256": "ff7206c29fe74958a3d01c39a0579ac3aa11aa9ba1e70df9402d8ffd30807e84"
+}

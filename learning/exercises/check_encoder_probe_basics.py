@@ -30,22 +30,27 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 def ref_ridge(Xtr, Ytr, Xte, lam):
+    """用不惩罚截距的岭回归计算检查器参考解。"""
     xm, ym = Xtr.mean(0), Ytr.mean(0)
     A, B = Xtr - xm, Ytr - ym
     return (Xte - xm) @ np.linalg.solve(A.T @ A + lam * np.eye(A.shape[1]), A.T @ B) + ym
@@ -54,6 +59,7 @@ def ref_ridge(Xtr, Ytr, Xte, lam):
 # ---------------------------------------------------------------- P01 - P07
 @exercise(1, "岭回归探针")
 def _():
+    """检查第 1 题：岭回归探针，包含既有的边界和反向用例。"""
     Xtr, Ytr, Xte = np.array([[0.0], [1.0], [2.0]]), np.array([[1.0], [3.0], [5.0]]), np.array([[3.0]])
     r = np.asarray(mod.p01_ridge_probe(Xtr, Ytr, Xte, 1e-9))
     check("例子 y=2x+1，lam 很小，x=3 → 约 7", r.shape == (1, 1) and abs(r[0, 0] - 7) < 1e-6, f"实际 {r!r}")
@@ -70,6 +76,7 @@ def _():
 
 @exercise(2, "平面误差（厘米）")
 def _():
+    """检查第 2 题：平面误差（厘米），包含既有的边界和反向用例。"""
     r = np.asarray(mod.p02_planar_error_cm(np.array([[0.03, 0.04, 0.9]]), np.array([[0.0, 0.0, 0.8]])))
     check("例子 → [5.0]（z 不算）", r.shape == (1,) and abs(r[0] - 5.0) < 1e-9, f"实际 {r!r}；只用前两列，米乘 100 变厘米")
     rng = np.random.default_rng(1)
@@ -81,6 +88,7 @@ def _():
 
 @exercise(3, "按通道的均值和标准差")
 def _():
+    """检查第 3 题：按通道的均值和标准差，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(2)
     F = rng.normal(size=(5, 4, 3, 3)) * np.array([1, 2, 3, 0.5])[None, :, None, None] + np.array([0, 1, -1, 4])[None, :, None, None]
     m, s = (np.asarray(v) for v in mod.p03_per_channel_stats(F))
@@ -91,6 +99,7 @@ def _():
 
 @exercise(4, "数近似常数的维度")
 def _():
+    """检查第 4 题：数近似常数的维度，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(3)
     F = np.column_stack([np.full(20, 0.1), np.zeros(20), rng.normal(size=20), 1e-4 * rng.normal(size=20), 1e-2 * rng.normal(size=20)])
     r = mod.p04_count_near_constant(F, 1e-3)
@@ -101,6 +110,7 @@ def _():
 
 @exercise(5, "1×1 卷积")
 def _():
+    """检查第 5 题：1×1 卷积，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(4)
     x, W, b = rng.normal(size=(2, 5, 3, 4)), rng.normal(size=(3, 5)), rng.normal(size=3)
     ref = np.zeros((2, 3, 3, 4))
@@ -116,6 +126,7 @@ def _():
 
 @exercise(6, "训练显存估算")
 def _():
+    """检查第 6 题：训练显存估算，包含既有的边界和反向用例。"""
     r = mod.p06_train_vram_mb(11.7e6)
     check("ResNet18、adam、float32 → 187.2 MB", isinstance(r, float) and abs(r - 187.2) < 1e-6, f"实际 {r!r}；权重 + 梯度 + 两份动量 = 4 份，MB 按 1e6 算")
     check("sgd_momentum → 3 份", abs(mod.p06_train_vram_mb(1e6, "sgd_momentum") - 12.0) < 1e-9, "权重 + 梯度 + 1 份动量")
@@ -131,6 +142,7 @@ def _():
 
 @exercise(7, "分层学习率的参数分组")
 def _():
+    """检查第 7 题：分层学习率的参数分组，包含既有的边界和反向用例。"""
     named = [("layer4.0.conv1.weight", True), ("reduce.weight", True), ("mlp.layer4.x", True), ("stem.weight", False),
              ("layer4.1.bn2.weight", True), ("layer4.1.bn2.bias", False), ("mlp.net.0.weight", True)]
     r = mod.p07_param_groups(named, "layer4.", 3e-4, 0.1)
@@ -176,6 +188,7 @@ _WHY = {
 
 @exercise(8, "选择题：这几轮最容易判断错的地方（填 QUIZ_PROBE）")
 def _():
+    """检查第 8 题：选择题：这几轮最容易判断错的地方（填 QUIZ_PROBE），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_PROBE
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

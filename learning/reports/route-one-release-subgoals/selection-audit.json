@@ -1,0 +1,1708 @@
+{
+  "criteria": {
+    "confirmation_steps": 3,
+    "open_width_m": 0.06,
+    "stationary_bowl_m": 0.003,
+    "withdraw_gain_m": 0.02,
+    "require_stable_tail": true
+  },
+  "release_config": "/home/denni/Job/learning/configs/route-one-release-subgoals.yaml",
+  "release_config_sha256": "2fd892ceab5405f5b2da8f4e5aeb09dc98e51b98081ba7be4326e9f8880a25fb",
+  "replay_manifest_sha256": "eb023a3b733317c03d9947592746ce0dc275c88b8a8c0ebb47420e88c5701ff2",
+  "labels_sha256": "0866eecce9a012a1f7dabe77696e9a8344029fd5e65e09b5f36f67c85b7e3c02",
+  "replays": [
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1273,
+      "frames": 86,
+      "release_frames": [
+        83
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 72,
+          "first_open_observation": 73,
+          "last_open_observation": 85,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07689211235542728,
+          "release_frame": 83,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1275,
+      "frames": 129,
+      "release_frames": [
+        126
+      ],
+      "withdraw_frames": [
+        126
+      ],
+      "events": [
+        {
+          "open_action_index": 59,
+          "first_open_observation": 60,
+          "last_open_observation": 71,
+          "observations_after_open": 12,
+          "max_recorded_open_width_m": 0.07600349635180423,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": false,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "plate_support_not_confirmed"
+          ]
+        },
+        {
+          "open_action_index": 115,
+          "first_open_observation": 116,
+          "last_open_observation": 128,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07688454816390014,
+          "release_frame": 126,
+          "withdraw_frame": 126,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 2,
+          "later_bowl_drift_m": 1.3101050311883345e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 1.3101050311883345e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1282,
+      "frames": 85,
+      "release_frames": [
+        84
+      ],
+      "withdraw_frames": [
+        84
+      ],
+      "events": [
+        {
+          "open_action_index": 73,
+          "first_open_observation": 74,
+          "last_open_observation": 84,
+          "observations_after_open": 11,
+          "max_recorded_open_width_m": 0.07447118318543797,
+          "release_frame": 84,
+          "withdraw_frame": 84,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 0,
+          "later_bowl_drift_m": 0.0,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 0.0,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1347,
+      "frames": 93,
+      "release_frames": [
+        89
+      ],
+      "withdraw_frames": [
+        89
+      ],
+      "events": [
+        {
+          "open_action_index": 78,
+          "first_open_observation": 79,
+          "last_open_observation": 92,
+          "observations_after_open": 14,
+          "max_recorded_open_width_m": 0.07738037059799031,
+          "release_frame": 89,
+          "withdraw_frame": 89,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 3,
+          "later_bowl_drift_m": 2.2093291070351173e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 2.2093291070351173e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1352,
+      "frames": 97,
+      "release_frames": [
+        93
+      ],
+      "withdraw_frames": [
+        93
+      ],
+      "events": [
+        {
+          "open_action_index": 82,
+          "first_open_observation": 83,
+          "last_open_observation": 96,
+          "observations_after_open": 14,
+          "max_recorded_open_width_m": 0.07738294800461501,
+          "release_frame": 93,
+          "withdraw_frame": 93,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 3,
+          "later_bowl_drift_m": 3.5503694904403296e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 3.5503694904403296e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1395,
+      "frames": 88,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 78,
+          "first_open_observation": 79,
+          "last_open_observation": 87,
+          "observations_after_open": 9,
+          "max_recorded_open_width_m": 0.06666721783541282,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1410,
+      "frames": 90,
+      "release_frames": [
+        89
+      ],
+      "withdraw_frames": [
+        89
+      ],
+      "events": [
+        {
+          "open_action_index": 78,
+          "first_open_observation": 79,
+          "last_open_observation": 89,
+          "observations_after_open": 11,
+          "max_recorded_open_width_m": 0.07447749453342664,
+          "release_frame": 89,
+          "withdraw_frame": 89,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 0,
+          "later_bowl_drift_m": 0.0,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 0.0,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1425,
+      "frames": 87,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 77,
+          "first_open_observation": 78,
+          "last_open_observation": 86,
+          "observations_after_open": 9,
+          "max_recorded_open_width_m": 0.06678780637565285,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1449,
+      "frames": 94,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 84,
+          "first_open_observation": 85,
+          "last_open_observation": 93,
+          "observations_after_open": 9,
+          "max_recorded_open_width_m": 0.06671491156175507,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1493,
+      "frames": 85,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 78,
+          "first_open_observation": 79,
+          "last_open_observation": 84,
+          "observations_after_open": 6,
+          "max_recorded_open_width_m": 0.03940319332385867,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1504,
+      "frames": 90,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": []
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1527,
+      "frames": 135,
+      "release_frames": [
+        100
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 89,
+          "first_open_observation": 90,
+          "last_open_observation": 134,
+          "observations_after_open": 45,
+          "max_recorded_open_width_m": 0.08004901650290862,
+          "release_frame": 100,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": true,
+          "support_lost_after_release": true,
+          "unconfirmed_reasons": [
+            "later_bowl_moved",
+            "later_plate_support_lost"
+          ],
+          "remaining_observations_after_withdrawal": 34,
+          "later_bowl_drift_m": 0.012848384488523315,
+          "later_all_supported": false,
+          "bowl_drift_from_release_through_end_m": 0.012848384488523315,
+          "supported_from_release_through_end": false,
+          "withdraw_candidate_frame": 100,
+          "withdraw_rejected_for_later_instability": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1532,
+      "frames": 97,
+      "release_frames": [
+        93
+      ],
+      "withdraw_frames": [
+        93
+      ],
+      "events": [
+        {
+          "open_action_index": 82,
+          "first_open_observation": 83,
+          "last_open_observation": 96,
+          "observations_after_open": 14,
+          "max_recorded_open_width_m": 0.07737917136461056,
+          "release_frame": 93,
+          "withdraw_frame": 93,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 3,
+          "later_bowl_drift_m": 2.17407350316558e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 2.17407350316558e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1563,
+      "frames": 152,
+      "release_frames": [
+        77
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 66,
+          "first_open_observation": 67,
+          "last_open_observation": 99,
+          "observations_after_open": 33,
+          "max_recorded_open_width_m": 0.07896212220946379,
+          "release_frame": 77,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        },
+        {
+          "open_action_index": 142,
+          "first_open_observation": 143,
+          "last_open_observation": 151,
+          "observations_after_open": 9,
+          "max_recorded_open_width_m": 0.06658607398488925,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1579,
+      "frames": 109,
+      "release_frames": [
+        108
+      ],
+      "withdraw_frames": [
+        108
+      ],
+      "events": [
+        {
+          "open_action_index": 97,
+          "first_open_observation": 98,
+          "last_open_observation": 108,
+          "observations_after_open": 11,
+          "max_recorded_open_width_m": 0.07445376707111812,
+          "release_frame": 108,
+          "withdraw_frame": 108,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 0,
+          "later_bowl_drift_m": 0.0,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 0.0,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1583,
+      "frames": 98,
+      "release_frames": [
+        95
+      ],
+      "withdraw_frames": [
+        95
+      ],
+      "events": [
+        {
+          "open_action_index": 84,
+          "first_open_observation": 85,
+          "last_open_observation": 97,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.0768903317981403,
+          "release_frame": 95,
+          "withdraw_frame": 95,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 2,
+          "later_bowl_drift_m": 2.7080909131604528e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 2.7080909131604528e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1617,
+      "frames": 93,
+      "release_frames": [
+        89
+      ],
+      "withdraw_frames": [
+        89
+      ],
+      "events": [
+        {
+          "open_action_index": 78,
+          "first_open_observation": 79,
+          "last_open_observation": 92,
+          "observations_after_open": 14,
+          "max_recorded_open_width_m": 0.07738316649341336,
+          "release_frame": 89,
+          "withdraw_frame": 89,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 3,
+          "later_bowl_drift_m": 3.673552460641928e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 3.673552460641928e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1642,
+      "frames": 91,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 83,
+          "first_open_observation": 84,
+          "last_open_observation": 90,
+          "observations_after_open": 7,
+          "max_recorded_open_width_m": 0.04880415305022141,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1660,
+      "frames": 93,
+      "release_frames": [
+        88
+      ],
+      "withdraw_frames": [
+        88
+      ],
+      "events": [
+        {
+          "open_action_index": 77,
+          "first_open_observation": 78,
+          "last_open_observation": 92,
+          "observations_after_open": 15,
+          "max_recorded_open_width_m": 0.07765366926358387,
+          "release_frame": 88,
+          "withdraw_frame": 88,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 4,
+          "later_bowl_drift_m": 4.791983829092861e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 4.791983829092861e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 34,
+      "episode": 1679,
+      "frames": 89,
+      "release_frames": [
+        85
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 73,
+          "first_open_observation": 74,
+          "last_open_observation": 88,
+          "observations_after_open": 15,
+          "max_recorded_open_width_m": 0.07676968303623417,
+          "release_frame": 85,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": true,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed",
+            "bowl_moved_after_release"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1283,
+      "frames": 136,
+      "release_frames": [
+        133
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 122,
+          "first_open_observation": 123,
+          "last_open_observation": 135,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07688923235003679,
+          "release_frame": 133,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1316,
+      "frames": 104,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 99,
+          "first_open_observation": 100,
+          "last_open_observation": 103,
+          "observations_after_open": 4,
+          "max_recorded_open_width_m": 0.023876770364030214,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": false,
+          "stationary_confirmed_somewhere": false,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed",
+            "plate_support_not_confirmed",
+            "bowl_stationarity_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1317,
+      "frames": 115,
+      "release_frames": [
+        113
+      ],
+      "withdraw_frames": [
+        113
+      ],
+      "events": [
+        {
+          "open_action_index": 102,
+          "first_open_observation": 103,
+          "last_open_observation": 114,
+          "observations_after_open": 12,
+          "max_recorded_open_width_m": 0.07602754886845468,
+          "release_frame": 113,
+          "withdraw_frame": 113,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 1,
+          "later_bowl_drift_m": 8.869294410683647e-09,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 8.869294410683647e-09,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1345,
+      "frames": 110,
+      "release_frames": [
+        107
+      ],
+      "withdraw_frames": [
+        107
+      ],
+      "events": [
+        {
+          "open_action_index": 96,
+          "first_open_observation": 97,
+          "last_open_observation": 109,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07689069333221106,
+          "release_frame": 107,
+          "withdraw_frame": 107,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 2,
+          "later_bowl_drift_m": 1.699195487682323e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 1.699195487682323e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1358,
+      "frames": 106,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 97,
+          "first_open_observation": 98,
+          "last_open_observation": 105,
+          "observations_after_open": 8,
+          "max_recorded_open_width_m": 0.058377682979012926,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1377,
+      "frames": 135,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 125,
+          "first_open_observation": 126,
+          "last_open_observation": 134,
+          "observations_after_open": 9,
+          "max_recorded_open_width_m": 0.0667181136188469,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1380,
+      "frames": 111,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 104,
+          "first_open_observation": 105,
+          "last_open_observation": 110,
+          "observations_after_open": 6,
+          "max_recorded_open_width_m": 0.03952595000167825,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1383,
+      "frames": 115,
+      "release_frames": [
+        112
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 101,
+          "first_open_observation": 102,
+          "last_open_observation": 114,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07689626757300082,
+          "release_frame": 112,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1385,
+      "frames": 109,
+      "release_frames": [
+        106
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 95,
+          "first_open_observation": 96,
+          "last_open_observation": 108,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07688812940818954,
+          "release_frame": 106,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1440,
+      "frames": 130,
+      "release_frames": [
+        127
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 116,
+          "first_open_observation": 117,
+          "last_open_observation": 129,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07688661411776773,
+          "release_frame": 127,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1442,
+      "frames": 125,
+      "release_frames": [
+        117
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 106,
+          "first_open_observation": 107,
+          "last_open_observation": 124,
+          "observations_after_open": 18,
+          "max_recorded_open_width_m": 0.07799616857746487,
+          "release_frame": 117,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": true,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "later_bowl_moved"
+          ],
+          "remaining_observations_after_withdrawal": 6,
+          "later_bowl_drift_m": 0.004728072185151971,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 0.006296449046323233,
+          "supported_from_release_through_end": true,
+          "withdraw_candidate_frame": 118,
+          "withdraw_rejected_for_later_instability": true
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1445,
+      "frames": 110,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 99,
+          "first_open_observation": 100,
+          "last_open_observation": 109,
+          "observations_after_open": 10,
+          "max_recorded_open_width_m": 0.0717105392907608,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1510,
+      "frames": 115,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 111,
+          "first_open_observation": 112,
+          "last_open_observation": 114,
+          "observations_after_open": 3,
+          "max_recorded_open_width_m": 0.014621454936473138,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1514,
+      "frames": 120,
+      "release_frames": [
+        116
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 105,
+          "first_open_observation": 106,
+          "last_open_observation": 119,
+          "observations_after_open": 14,
+          "max_recorded_open_width_m": 0.07738607027104528,
+          "release_frame": 116,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1549,
+      "frames": 126,
+      "release_frames": [
+        124
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 113,
+          "first_open_observation": 114,
+          "last_open_observation": 125,
+          "observations_after_open": 12,
+          "max_recorded_open_width_m": 0.07600885586013484,
+          "release_frame": 124,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1556,
+      "frames": 111,
+      "release_frames": [
+        110
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 99,
+          "first_open_observation": 100,
+          "last_open_observation": 110,
+          "observations_after_open": 11,
+          "max_recorded_open_width_m": 0.07443389686081764,
+          "release_frame": 110,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1557,
+      "frames": 99,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 92,
+          "first_open_observation": 93,
+          "last_open_observation": 98,
+          "observations_after_open": 6,
+          "max_recorded_open_width_m": 0.03866403783548071,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1573,
+      "frames": 118,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 107,
+          "first_open_observation": 108,
+          "last_open_observation": 117,
+          "observations_after_open": 10,
+          "max_recorded_open_width_m": 0.07171726347719046,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1603,
+      "frames": 123,
+      "release_frames": [
+        120
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 109,
+          "first_open_observation": 110,
+          "last_open_observation": 122,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07688613386162016,
+          "release_frame": 120,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1622,
+      "frames": 132,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 128,
+          "first_open_observation": 129,
+          "last_open_observation": 131,
+          "observations_after_open": 3,
+          "max_recorded_open_width_m": 0.01940551223828984,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1665,
+      "frames": 118,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 110,
+          "first_open_observation": 111,
+          "last_open_observation": 117,
+          "observations_after_open": 7,
+          "max_recorded_open_width_m": 0.048447348478225655,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1668,
+      "frames": 103,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 96,
+          "first_open_observation": 97,
+          "last_open_observation": 102,
+          "observations_after_open": 6,
+          "max_recorded_open_width_m": 0.03937929523930266,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "train",
+      "task": 38,
+      "episode": 1686,
+      "frames": 118,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 107,
+          "first_open_observation": 108,
+          "last_open_observation": 117,
+          "observations_after_open": 10,
+          "max_recorded_open_width_m": 0.07167559771917188,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 34,
+      "episode": 1300,
+      "frames": 103,
+      "release_frames": [
+        99
+      ],
+      "withdraw_frames": [
+        100
+      ],
+      "events": [
+        {
+          "open_action_index": 88,
+          "first_open_observation": 89,
+          "last_open_observation": 102,
+          "observations_after_open": 14,
+          "max_recorded_open_width_m": 0.07737173028228905,
+          "release_frame": 99,
+          "withdraw_frame": 100,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 2,
+          "later_bowl_drift_m": 2.1142847526907063e-08,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 2.952209794568754e-08,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 34,
+      "episode": 1330,
+      "frames": 169,
+      "release_frames": [
+        91,
+        168
+      ],
+      "withdraw_frames": [
+        168
+      ],
+      "events": [
+        {
+          "open_action_index": 79,
+          "first_open_observation": 80,
+          "last_open_observation": 102,
+          "observations_after_open": 23,
+          "max_recorded_open_width_m": 0.07826119766399875,
+          "release_frame": 91,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "later_bowl_moved",
+            "later_plate_support_lost"
+          ],
+          "remaining_observations_after_withdrawal": 75,
+          "later_bowl_drift_m": 0.009965444946917897,
+          "later_all_supported": false,
+          "bowl_drift_from_release_through_end_m": 0.009961826276877526,
+          "supported_from_release_through_end": false,
+          "withdraw_candidate_frame": 93,
+          "withdraw_rejected_for_later_instability": true
+        },
+        {
+          "open_action_index": 157,
+          "first_open_observation": 158,
+          "last_open_observation": 168,
+          "observations_after_open": 11,
+          "max_recorded_open_width_m": 0.0743955990714825,
+          "release_frame": 168,
+          "withdraw_frame": 168,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": true,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [],
+          "remaining_observations_after_withdrawal": 0,
+          "later_bowl_drift_m": 0.0,
+          "later_all_supported": true,
+          "bowl_drift_from_release_through_end_m": 0.0,
+          "supported_from_release_through_end": true
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 34,
+      "episode": 1589,
+      "frames": 94,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 84,
+          "first_open_observation": 85,
+          "last_open_observation": 93,
+          "observations_after_open": 9,
+          "max_recorded_open_width_m": 0.06672091840158825,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 38,
+      "episode": 1287,
+      "frames": 101,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 92,
+          "first_open_observation": 93,
+          "last_open_observation": 100,
+          "observations_after_open": 8,
+          "max_recorded_open_width_m": 0.05831500644603162,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 38,
+      "episode": 1289,
+      "frames": 121,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 112,
+          "first_open_observation": 113,
+          "last_open_observation": 120,
+          "observations_after_open": 8,
+          "max_recorded_open_width_m": 0.057281854654999353,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 38,
+      "episode": 1353,
+      "frames": 108,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 98,
+          "first_open_observation": 99,
+          "last_open_observation": 107,
+          "observations_after_open": 9,
+          "max_recorded_open_width_m": 0.06667647919336679,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 38,
+      "episode": 1354,
+      "frames": 139,
+      "release_frames": [
+        136
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 125,
+          "first_open_observation": 126,
+          "last_open_observation": 138,
+          "observations_after_open": 13,
+          "max_recorded_open_width_m": 0.07688265888251389,
+          "release_frame": 136,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 38,
+      "episode": 1432,
+      "frames": 132,
+      "release_frames": [
+        128
+      ],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 117,
+          "first_open_observation": 118,
+          "last_open_observation": 131,
+          "observations_after_open": 14,
+          "max_recorded_open_width_m": 0.07737713840768215,
+          "release_frame": 128,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": true,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "hand_withdrawal_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 38,
+      "episode": 1460,
+      "frames": 110,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 103,
+          "first_open_observation": 104,
+          "last_open_observation": 109,
+          "observations_after_open": 6,
+          "max_recorded_open_width_m": 0.039670357436293144,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    },
+    {
+      "split": "val",
+      "task": 38,
+      "episode": 1652,
+      "frames": 121,
+      "release_frames": [],
+      "withdraw_frames": [],
+      "events": [
+        {
+          "open_action_index": 95,
+          "first_open_observation": 96,
+          "last_open_observation": 98,
+          "observations_after_open": 3,
+          "max_recorded_open_width_m": 0.01737724355135182,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": false,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed",
+            "plate_support_not_confirmed"
+          ]
+        },
+        {
+          "open_action_index": 110,
+          "first_open_observation": 111,
+          "last_open_observation": 120,
+          "observations_after_open": 10,
+          "max_recorded_open_width_m": 0.07135456515631643,
+          "release_frame": null,
+          "withdraw_frame": null,
+          "opening_confirmed_somewhere": false,
+          "support_confirmed_somewhere": true,
+          "stationary_confirmed_somewhere": true,
+          "withdraw_distance_confirmed_somewhere": false,
+          "bowl_moved_after_release": false,
+          "support_lost_after_release": false,
+          "unconfirmed_reasons": [
+            "actual_opening_not_confirmed"
+          ]
+        }
+      ]
+    }
+  ]
+}

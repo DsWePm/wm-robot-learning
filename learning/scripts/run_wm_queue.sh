@@ -1,4 +1,5 @@
 #!/bin/bash
+# 历史 WM v1 训练队列，仅供复现旧实验；当前路线一使用 train_route_one.py。
 # WM 第一版的训练队列（进度可在监视网页 http://localhost:8765 查看）：一次只训一个（实测两个并行合计 17.4 步/秒，
 # 单独一个 20.8 步/秒，并行反而慢），每个训完立刻评估（评估不与训练同时跑，避免显存溢出拖慢）；最后评估 3 个种子的集成（W9）。
 #   cd ~/Job/wm-robot-lab && nohup bash ~/Job/learning/scripts/run_wm_queue.sh >> outputs/wm-v1/queue.log 2>&1 &
@@ -17,11 +18,13 @@ PAUSED=75
 JOBS=("mse 1" "mse 2" "demo_only 0" "demo_only 1" "demo_only 2" "diffusion 0" "diffusion 1" "diffusion 2" "delta 0" "delta 1" "delta 2")
 EV="bash scripts/run.sh python $HOME/Job/learning/scripts/eval_wm.py"
 
+# 将历史 WM v1 队列标为暂停后结束队列进程，不终止其他独立任务。
 stop_paused() {                                               # 标为已暂停并退出
   echo "$(date +%H:%M) 已暂停：$1"
   $MON mark-paused $QNAME "$1"
   exit 0
 }
+# 在已约定的任务边界检查暂停请求，并按请求模式结束队列。
 pause_point() {                                               # $1 = all：两种暂停请求都在这里停；now：只有“立即暂停”在这里停
   local mode
   mode=$($MON pause-mode $QNAME)
@@ -29,6 +32,7 @@ pause_point() {                                               # $1 = all：两�
     stop_paused "$2"
   fi
 }
+# 跳过已有评估产物，或执行指定历史模型的离线评估并处理暂停退出码。
 evaluate() {                                                  # $1 = 结果名，其余参数原样交给 eval_wm.py
   if [ -f "$REP/eval_$1.json" ]; then echo "跳过评估 $1（已有）"; return; fi
   pause_point now "评估 $1 之前（还没评估）"

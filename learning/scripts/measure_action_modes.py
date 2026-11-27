@@ -1,6 +1,6 @@
-"""W5：示教动作“多不多峰”——同一个局面下，示教者是不是有几种明显不同的做法？决定意图头用均方误差还是多峰的输出。
+"""分析历史意图动作是否存在多种合理模式，对比简单回归与多峰输出的拟合表现。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/measure_action_modes.py
 
 做法（判定规则在看结果之前定好，写在 logbook）：
@@ -17,8 +17,7 @@
      ③ 用 k5 权重最大的那个峰当预测，误差是否明显小于 reg 的平均预测（真多峰时平均会落在两峰之间，误差更大）。
   判定：输入 obs+prev 下，② ≥ 10% 且 ③ 峰预测误差比平均预测低 ≥ 10% → 多峰；否则单峰（意图头用均方误差）。
   3 个种子；每 200 步在验证集上评估一次，取验证负对数似然（reg 取验证均方误差）最好的那一次。
-输出：learning/reports/wm-v1/action_modes.json。
-"""
+输出：learning/reports/wm-v1/action_modes.json。"""
 import json
 import math
 import sys
@@ -38,6 +37,7 @@ K, NC, STEPS, BS, LR = 5, 6, 4000, 256, 3e-4
 
 
 def build(table, eps):
+    """从训练示教构建观测、历史动作和当前动作标签，供多峰性对照使用。"""
     X, Xp, Y, G, near = [], [], [], [], []
     for e in eps:
         r0, L = table.first_row[e], table.length[e]
@@ -54,12 +54,14 @@ def build(table, eps):
 
 class Net(nn.Module):
     def __init__(self, d_in, mode):
+        """按回归或混合分布模式构建历史动作预测网络。"""
         super().__init__()
         self.mode = mode
         out = NC if mode == "reg" else (1 if mode == "k1" else K) * (1 + 2 * NC)
         self.f = nn.Sequential(nn.Linear(d_in, 256), nn.ReLU(), nn.Linear(256, 256), nn.ReLU(), nn.Linear(256, out))
 
     def forward(self, x):
+        """输出动作回归值，或混合高斯的权重、均值和尺度。"""
         o = self.f(x)
         if self.mode == "reg":
             return o
@@ -69,12 +71,14 @@ class Net(nn.Module):
 
 
 def nll(out, y):
+    """计算混合高斯对真实动作的负对数似然。"""
     logw, mu, ls = out
     lp = -0.5 * (((y[:, None] - mu) / ls.exp()) ** 2 + 2 * ls + math.log(2 * math.pi)).sum(-1)    # (B,k)
     return -(torch.logsumexp(logw + lp, -1))
 
 
 def train(mode, X, Y, Xv, Yv, seed, dev):
+    """固定种子训练一种动作输出方式，并返回验证指标及分布参数。"""
     torch.manual_seed(seed)
     net = Net(X.shape[1], mode).to(dev)
     opt = torch.optim.AdamW(net.parameters(), lr=LR, weight_decay=1e-4)
@@ -98,6 +102,7 @@ def train(mode, X, Y, Xv, Yv, seed, dev):
 
 
 def separated(logw, mu, ls, wmin=0.2, dmin=2.0):
+    """检查混合分量的距离相对方差是否足够分离，避免把重叠成分当成多峰。"""
     w, var = logw.exp(), (2 * ls).exp()
     B = w.shape[0]
     flag = torch.zeros(B, dtype=torch.bool, device=w.device)
@@ -112,6 +117,7 @@ def separated(logw, mu, ls, wmin=0.2, dmin=2.0):
 
 
 def main():
+    """组织本文件执行流程：分析历史意图动作是否存在多种合理模式，对比简单回归与多峰输出的拟合表现。"""
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     table = dw.load_table()
     sp = json.loads((ROOT / "learning/data/manifests/splits.json").read_text(encoding="utf-8"))["tasks"]

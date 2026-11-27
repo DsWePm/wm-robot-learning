@@ -1,6 +1,6 @@
-"""E1：BC 基线的闭环成功率（池化特征 vs 1×1 卷积空间头）。
+"""在 LIBERO 中运行历史 BC 策略，记录动作、成功率、轨迹和可选录像。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     # 1) 训练并保存模型（每个变体 3 个种子，各约 3 秒）
     bash scripts/run.sh python ~/Job/learning/scripts/run_spatial_bc.py --variants pooled,conv1x1 --save-dir ~/Job/wm-robot-lab/outputs/closed-loop-bc/ckpt
     # 2) 冒烟测试：核对状态约定 + 每个任务 2 个初始状态
@@ -13,8 +13,7 @@ E1 协议（2026-11-11 用户同意）：每个任务用 LIBERO 的 50 个官方
 策略的输入与训练时一致：第三人称相机画面旋转 180°，渲染 256×256 再按缓存特征的预处理缩到 128；状态 8 维。
 夹爪：网络输出连续值，> 0 视为闭合（+1），否则张开（−1）。
 固定物体（柜子、炉子）的摆放：每个 (任务, 初始状态) 用固定种子（--layout-base，默认 0），所有变体和种子看到同一个场景，结果可复现。
-输出：learning/reports/closed-loop-bc[-tag]/（metrics.json、episodes.csv），视频在 wm-robot-lab/outputs/closed-loop-bc/videos/。
-"""
+输出：learning/reports/closed-loop-bc[-tag]/（metrics.json、episodes.csv），视频在 wm-robot-lab/outputs/closed-loop-bc/videos/。"""
 import argparse
 import csv
 import json
@@ -43,6 +42,7 @@ class BCRunner:
     """把保存的 BC 模型包装成闭环策略：画面 → 冻结 ResNet18（池化或空间）→ 拼上状态 → 标准化 → 网络 → 还原动作。"""
 
     def __init__(self, ckpt_path, encoders, dev):
+        """加载历史 BC 权重和标准化器，选择匹配的池化或空间视觉编码器。"""
         ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
         self.variant, self.dev = ck["variant"], dev
         self.spatial = self.variant in ("flat", "conv1x1", "flat_perdim")
@@ -54,10 +54,12 @@ class BCRunner:
         self.best_val, self.best_step = ck["best_val"], ck["best_step"]
 
     def reset(self):
+        """提供公共策略接口需要的复位钩子；该无记忆 BC 没有待清空状态。"""
         pass
 
     @torch.no_grad()
     def act(self, obs):
+        """编码当前真实画面和机械臂状态，输出还原并裁剪后的七维动作。"""
         x = torch.as_tensor(cl.obs_image(obs)[None]).permute(0, 3, 1, 2)
         z = self.encoder(ef.preprocess(x, ef.DEFAULT_SIZE).to(self.dev)).flatten(1).cpu().double()
         s = torch.as_tensor(cl.state_from_obs(obs))[None]
@@ -68,6 +70,7 @@ class BCRunner:
 
 
 def build_encoders(dev):
+    """构造冻结的池化与空间编码器，供不同历史策略共用。"""
     pooled = ef.build_visual_encoder().to(dev)
     spatial = ef.build_visual_encoder()
     spatial.avgpool = torch.nn.Identity()                      # 与 run_spatial_bc.py 缓存空间特征时一致
@@ -104,6 +107,7 @@ def check_state(table, splits):
 
 
 def main():
+    """组织本文件执行流程：在 LIBERO 中运行历史 BC 策略，记录动作、成功率、轨迹和可选录像。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--variants", default="pooled,conv1x1")
     ap.add_argument("--seeds", default="7,8,9")

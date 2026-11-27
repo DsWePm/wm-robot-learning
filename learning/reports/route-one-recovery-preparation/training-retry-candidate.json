@@ -1,0 +1,63 @@
+{
+  "source": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1275/replay.npz",
+  "split": "train",
+  "task": 34,
+  "episode": 1275,
+  "status": "candidate_not_new_training_labels",
+  "frames": [
+    {
+      "frame": 58,
+      "next_command": 1.0,
+      "gripper_width_cm": 0.19166126037415376,
+      "bowl_height_cm": 89.84070750980835
+    },
+    {
+      "frame": 59,
+      "next_command": -1.0,
+      "gripper_width_cm": 0.18344131415996834,
+      "bowl_height_cm": 89.84070750980835
+    },
+    {
+      "frame": 65,
+      "next_command": -1.0,
+      "gripper_width_cm": 3.8726376459079996,
+      "bowl_height_cm": 89.84070750980835
+    },
+    {
+      "frame": 70,
+      "next_command": -1.0,
+      "gripper_width_cm": 7.4425526907540425,
+      "bowl_height_cm": 89.84070750980835
+    },
+    {
+      "frame": 71,
+      "next_command": 1.0,
+      "gripper_width_cm": 7.6003496351804225,
+      "bowl_height_cm": 89.99267529801128
+    },
+    {
+      "frame": 77,
+      "next_command": 1.0,
+      "gripper_width_cm": 4.714427528046072,
+      "bowl_height_cm": 90.05200412973893
+    },
+    {
+      "frame": 88,
+      "next_command": 1.0,
+      "gripper_width_cm": 0.3968937180472053,
+      "bowl_height_cm": 95.23225157032672
+    },
+    {
+      "frame": 93,
+      "next_command": 1.0,
+      "gripper_width_cm": 0.3972272127180211,
+      "bowl_height_cm": 100.35244497117344
+    },
+    {
+      "frame": 110,
+      "next_command": 1.0,
+      "gripper_width_cm": 0.4850810027135797,
+      "bowl_height_cm": 91.14388348469217
+    }
+  ]
+}

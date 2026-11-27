@@ -1,0 +1,49 @@
+{
+  "samples": [
+    {
+      "task": 34,
+      "accepted": true,
+      "frames": 265,
+      "context_actions": 86,
+      "supervised_teacher_actions": 178,
+      "first_holding": 227,
+      "first_environment_success": 250,
+      "release": 261,
+      "withdraw": 261,
+      "tail_frames": 3,
+      "bowl_drift_since_release_mm": 2.1879112259198636e-05,
+      "min_actual_separation_gain_cm": 3.289256356389225,
+      "min_hand_only_gain_cm": 2.69409002932256,
+      "minimum_open_width_cm": 6.670696439320755
+    },
+    {
+      "task": 38,
+      "accepted": true,
+      "frames": 282,
+      "context_actions": 70,
+      "supervised_teacher_actions": 211,
+      "first_holding": 180,
+      "first_environment_success": 218,
+      "release": 234,
+      "withdraw": 278,
+      "tail_frames": 3,
+      "bowl_drift_since_release_mm": 7.967446343786647e-06,
+      "min_actual_separation_gain_cm": 2.5173627025530045,
+      "min_hand_only_gain_cm": 2.017018846868574,
+      "minimum_open_width_cm": 7.95675905441798
+    }
+  ],
+  "task38_original_prefix_exact": {
+    "states": true,
+    "objects": true,
+    "success": true,
+    "actions": true
+  },
+  "task38_additional_goal_holding_control_steps": 42,
+  "frozen_weights_unchanged": true,
+  "training_started": false,
+  "formal_training_manifest_unchanged": true,
+  "unique_failure_origins": 2,
+  "teacher_executions": 3,
+  "task34_reused_without_rerun": true
+}

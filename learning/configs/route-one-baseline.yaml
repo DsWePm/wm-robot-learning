@@ -1,0 +1,20 @@
+# 用户于2026-11-25确认：后续路线一以9000次权重为唯一当前基线。
+# 这里只登记已选权重，不授权新训练、RL或新的失效判据。
+checkpoint: /home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt
+optimizer_updates: 9000
+sha256: 5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8
+training_run: route-one/release-withdraw-seed7-20261125
+validation_report: learning/reports/route-one-complete-tasks-validation.md
+retired_checkpoint_record: wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/retired-13000.json
+rl_post_training: deferred
+
+# 用户随后确认：失跟检查跨短块累计，数值沿用既有训练／标注配置。
+carry_check: segment
+candidate_carry_check: continuous
+candidate_status: diagnostic_only_until_holding_evidence_is_validated
+carry_comparison_steps: 8
+carry_confirmation_steps: 3
+carry_hand_lift_m: 0.03
+carry_allowed_lag_m: 0.015
+
+# 8/10属于原控制；连续诊断离线有4次相机误报，不把新增报警数当恢复成功率。

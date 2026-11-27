@@ -1,6 +1,6 @@
-"""D4：在仿真里收集扰动分支数据（同一个状态、不同的动作块 → 各自的真实后果）。
+"""从示教或历史 BC 起点在仿真中采集 D4 动作扰动及对应真实后果。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     # 冒烟：任务 34 训练分区的第 1 条示教
     bash scripts/run.sh python ~/Job/learning/scripts/collect_branches.py --tasks 34 --splits train --max-demos 1 --out /tmp/d4-smoke
     # 正式：按 (任务, 示教) 列表拆成 4 片并行
@@ -13,8 +13,7 @@
   4. 让 BC 策略（conv1x1，种子轮换）从同一初始状态跑一段，在其中均匀取 1 个分支点。
   5. 每个分支点 4 条分支：control、translate、gripper、其他一种；每条 = reset → 重放前缀 → 16 步动作块 → BC 接着跑 32 步。
      每条分支开始时核对：重放到分支点的状态与第 2 步记录的状态是否逐位相同（确定性检查）。
-输出：<out>/<任务>/ep<示教>/{replay.npz, bc_prefix.npz, b<点>_<k>.npz}；<out>/manifest_shard<i>.csv。
-"""
+输出：<out>/<任务>/ep<示教>/{replay.npz, bc_prefix.npz, b<点>_<k>.npz}；<out>/manifest_shard<i>.csv。"""
 import argparse
 import csv
 import json
@@ -40,6 +39,7 @@ BC_T_RANGE = (10, 100)         # BC 分支点在 BC 轨迹的第 10..100 步里�
 
 
 def step(env, a):
+    """执行一个动作并解除环境结束标记，使固定长度分支能完整记录。"""
     obs, _, _, _ = env.step(np.asarray(a, dtype=np.float64))
     env.env.done = False       # LIBERO 在成功时把回合标成结束；分支要继续记录到 48 步，所以清掉
     return obs
@@ -47,9 +47,11 @@ def step(env, a):
 
 class Recorder:
     def __init__(self):
+        """建立相机、机械臂、物体、成功标记和动作的轨迹缓冲。"""
         self.img, self.state, self.obj, self.succ, self.act = [], [], [], [], []
 
     def add(self, env, obs, a=None):
+        """保存一次真实观测和对应动作，保持所有轨迹字段同步。"""
         self.img.append(cl.obs_image(obs))
         self.state.append(cl.state_from_obs(obs))
         self.obj.append(np.stack([obs[k] for k in OBJ_KEYS]))
@@ -58,15 +60,18 @@ class Recorder:
             self.act.append(np.asarray(a, dtype=np.float64))
 
     def save(self, path, **extra):
+        """将已记录分支压缩保存为 NumPy 文件。"""
         np.savez_compressed(path, images=np.array(self.img, dtype=np.uint8), states=np.array(self.state),
                             objects=np.array(self.obj), success=np.array(self.succ), actions=np.array(self.act).reshape(-1, 7),
                             obj_keys=np.array(OBJ_KEYS), **extra)
 
     def arrays(self):
+        """导出状态、物体位置和成功轨迹，供分支后果判定。"""
         return np.array(self.state), np.array(self.obj), np.array(self.succ)
 
 
 def match_inits(env, task, inits):
+    """重置各候选初始状态，返回其末端位置供匹配示教起点。"""
     return np.array([cl.reset_to(env, x, cl.layout_seed(task, k))["robot0_eef_pos"].copy() for k, x in enumerate(inits)])
 
 
@@ -93,6 +98,7 @@ def run_branch(env, init, layout, prefix, chunk, policy, ref_state, n_cont=br.CO
 
 
 def main():
+    """组织本文件执行流程：从示教或历史 BC 起点在仿真中采集 D4 动作扰动及对应真实后果。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--tasks", default="34,38")
     ap.add_argument("--splits", default="train,val,test")

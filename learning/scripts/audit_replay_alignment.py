@@ -1,6 +1,6 @@
-"""D1：示教与仿真的时间对齐、示教是否从官方初始状态出发、在仿真里重放示教动作能否复现示教。
+"""逐步重放示教并比较状态、图像及时间对齐，验证一个数据帧对应一个控制步。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/audit_replay_alignment.py --per-task 10
 
 只读训练和验证分区（测试分区不碰）。输出 learning/reports/replay-alignment.json。
@@ -11,8 +11,7 @@
        H2：数据集一帧 = 仿真两个控制步（每个动作执行 2 次，对应“20 Hz 仿真、10 fps 数据”）
      误差小、能复现成功的那个假设就是对的。同时比较重放画面与示教画面的特征相似度。
   3. 确定性：同一条示教用 H1 重放两次，看末端轨迹是否完全一样。
-  4. 仿真速度：记录每秒能执行多少个控制步（含 256×256 渲染），用于估算扰动数据和强化学习的耗时。
-"""
+  4. 仿真速度：记录每秒能执行多少个控制步（含 256×256 渲染），用于估算扰动数据和强化学习的耗时。"""
 import argparse
 import json
 import sys
@@ -32,6 +31,7 @@ SUITE_ID = {34: 0, 38: 2}          # 数据集任务号 → LIBERO-Spatial 里�
 
 
 def make_env(suite_task_id, size):
+    """创建用于对齐审计的双相机 LIBERO 仿真环境。"""
     from libero.libero import benchmark
     from libero.libero.envs import OffScreenRenderEnv
     suite = benchmark.get_benchmark_dict()["libero_spatial"](task_order_index=0)
@@ -46,6 +46,7 @@ def make_env(suite_task_id, size):
 
 
 def reset_to(env, init):
+    """设置指定初始状态并清零回合计数，返回审计起点观测。"""
     obs = env.set_init_state(init)
     env.env.timestep, env.env.done = 0, False
     if obs is None:
@@ -54,6 +55,7 @@ def reset_to(env, init):
 
 
 def success(env):
+    """读取环境任务判定，旧接口不可用时按未成功处理。"""
     try:
         return bool(env.env._check_success())
     except Exception:
@@ -61,16 +63,19 @@ def success(env):
 
 
 def img(obs):
+    """将固定相机像素翻转到与示教缓存一致的方向。"""
     return np.ascontiguousarray(obs["agentview_image"][::-1, ::-1])   # 旋转 180°，与示教画面方向一致
 
 
 @torch.no_grad()
 def encode(imgs, net, dev):
+    """分批预处理并编码真实相机帧，返回 CPU 特征。"""
     x = torch.as_tensor(np.stack(imgs)).permute(0, 3, 1, 2)
     return torch.cat([net(ef.preprocess(x[i:i + 64], ef.DEFAULT_SIZE).to(dev)).cpu() for i in range(0, len(x), 64)]).numpy()
 
 
 def replay(env, init, actions, repeat):
+    """执行指定动作展开方式，收集位置、夹爪、画面及首次成功步。"""
     obs = reset_to(env, init)
     pos, grip, frames, done_at, steps = [obs["robot0_eef_pos"].copy()], [obs["robot0_gripper_qpos"].copy()], [img(obs)], None, 0
     t0 = time.perf_counter()
@@ -88,6 +93,7 @@ def replay(env, init, actions, repeat):
 
 
 def main():
+    """组织本文件执行流程：逐步重放示教并比较状态、图像及时间对齐，验证一个数据帧对应一个控制步。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-task", type=int, default=10, help="每个任务重放多少条（取训练分区的前几条）")
     a = ap.parse_args()

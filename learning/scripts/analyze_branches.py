@@ -1,13 +1,12 @@
-"""D4 分支数据的统计：合并各分片的 manifest，统计分支点、丢弃原因、确定性、各类扰动的后果、与对照分支的差别。
+"""汇总 D4 扰动分支的覆盖、起点和后果，生成数据质量报告。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/analyze_branches.py
     bash scripts/run.sh python ~/Job/learning/scripts/analyze_branches.py --rerun 15     # 另外抽 15 条开环分支在仿真里重跑，核对逐位一致
 
 输出：learning/reports/d4-branches/{manifest.csv, stats.json}。
 “与对照的差别”：同一个分支点上，每条扰动分支和 control 分支比较——
-  后果类别（抬起、到盘子上方、成功）是否不同；48 步结束时碗的位置、末端的位置相差多少厘米。
-"""
+  后果类别（抬起、到盘子上方、成功）是否不同；48 步结束时碗的位置、末端的位置相差多少厘米。"""
 import argparse
 import csv
 import json
@@ -23,10 +22,12 @@ REP = ROOT / "learning/reports/d4-branches"
 
 
 def b(x):
+    """把 CSV 中的布尔字符串或数字标记转换为布尔值。"""
     return str(x) in ("True", "1")
 
 
 def main():
+    """组织本文件执行流程：汇总 D4 扰动分支的覆盖、起点和后果，生成数据质量报告。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(DATA))
     ap.add_argument("--rerun", type=int, default=0, help="抽多少条开环分支（control／translate／gripper）在仿真里重跑核对")

@@ -1,10 +1,9 @@
-"""d2-h2：审计一条示教 episode（字段形状/类型、时间与索引、有限值、动作/状态含义、对齐、图像对应）。
+"""审计示教帧、动作、时间戳、数值范围和状态动作关系，检查训练数据基础约定。
 
 在 wm-robot-lab 环境里运行：
     bash scripts/run.sh python /home/denni/Job/learning/scripts/audit_episode.py [episode_index]
 输出：learning/reports/data-audit/ 下的图（action_curves.png、state_curves.png、frames.png）、audit.json、sample_table.md。
-前置：meta/ 与 data/ 已下载；该 episode 所在的 mp4 已下载（见 verify_episode_video.py），缺失时跳过图像检查。
-"""
+前置：meta/ 与 data/ 已下载；该 episode 所在的 mp4 已下载（见 verify_episode_video.py），缺失时跳过图像检查。"""
 import json
 import sys
 from pathlib import Path
@@ -29,6 +28,7 @@ results, checks = {}, []
 
 
 def check(name, ok, detail=""):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     checks.append({"check": name, "pass": bool(ok), "detail": detail})
     print(f"[{'PASS' if ok else 'FAIL'}] {name}  {detail}")
 
@@ -102,6 +102,7 @@ dpos = S[1:, :3] - S[:-1, :3]
 
 
 def diag_corr(a, b):
+    """逐位置轴计算两组向量的相关系数，检查动作与位移对应关系。"""
     return np.array([np.corrcoef(a[:, i], b[:, i])[0, 1] for i in range(3)])
 
 

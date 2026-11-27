@@ -1,6 +1,6 @@
-"""物体位置探针：冻结 ResNet18 的视觉特征里，能不能读出碗的位置？读得多准？
+"""训练线性位置探针，检查冻结视觉特征中能否读出碗的位置；物体坐标仅作诊断标签。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/probe_object_position.py --n 1200
 
 做法（诊断用，用到了仿真里的物体真值，只作标签，不进入任何策略）：
@@ -10,8 +10,7 @@
        pooled  = 全局平均池化后的 512 维（我们现在用的 z）
        spatial = 池化前的 layer4 特征图 4×4×512 = 8192 维（保留空间布局）
   3. 线性探针（岭回归，λ 用训练集内 5 折交叉验证选），预测碗的 (x, y, z)，在留出的 20% 样本上算误差（厘米）。
-输出：learning/reports/object-probe/（metrics.json、若干样本图）与 wm-robot-lab/outputs/object-probe/（原始数据 npz）。
-"""
+输出：learning/reports/object-probe/（metrics.json、若干样本图）与 wm-robot-lab/outputs/object-probe/（原始数据 npz）。"""
 import argparse
 import json
 import sys
@@ -30,6 +29,7 @@ REP = Path("/home/denni/Job/learning/reports/object-probe")
 
 
 def generate(n, seed, shift):
+    """在既有配置的仿真状态中采样画面与物体位置，仅制作诊断数据。"""
     from libero.libero import benchmark
     from libero.libero.envs import OffScreenRenderEnv
     suite = benchmark.get_benchmark_dict()["libero_spatial"](task_order_index=0)
@@ -65,6 +65,7 @@ def generate(n, seed, shift):
 
 @torch.no_grad()
 def encode(imgs, spatial, device):
+    """用冻结 ResNet18 提取池化或空间特征，供位置探针比较。"""
     net = ef.build_visual_encoder()
     if spatial:
         net.avgpool = torch.nn.Identity()                                      # 去掉全局池化：输出 layer4 的 512×4×4，展平成 8192
@@ -90,6 +91,7 @@ def ridge_fit_predict(Xtr, Ytr, Xte, lam):
 
 
 def probe(F, P, tr, te, lams, folds=5, seed=0, per_dim_scale=True):
+    """由训练分区拟合视觉到物体位置的岭回归，再预测留出样本。"""
     mu, sd = F[tr].mean(0), F[tr].std(0) + 1e-6                               # 标准化只用训练集
     X = (F - mu) / sd if per_dim_scale else F - mu                            # per_dim_scale=False：调用方已按通道标准化，这里只去均值
     idx = np.random.default_rng(seed).permutation(tr)
@@ -108,6 +110,7 @@ def probe(F, P, tr, te, lams, folds=5, seed=0, per_dim_scale=True):
 
 
 def summarize(e, P_te):
+    """把位置误差转换为厘米并汇总逐轴和水平面指标。"""
     rmse = np.sqrt((e ** 2).mean(0)) * 100
     planar = np.linalg.norm(e[:, :2], axis=1) * 100
     base = np.sqrt(((P_te - P_te.mean(0)) ** 2).mean(0)) * 100
@@ -119,6 +122,7 @@ def summarize(e, P_te):
 
 
 def main():
+    """组织本文件执行流程：训练线性位置探针，检查冻结视觉特征中能否读出碗的位置；物体坐标仅作诊断标签。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=1200)
     ap.add_argument("--seed", type=int, default=7)

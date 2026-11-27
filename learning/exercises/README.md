@@ -13,6 +13,12 @@
 
 > **复习、面试前先看总结**：[knowledge-summary.md](notes/knowledge-summary.md)（按主题整理全部知识点、我们的数字、经验和坑、面试速答；截至 2026-11-20）。项目进度见 [progress.md](../progress.md)。
 
+## 联合生成与关键点
+
+- [Flow Matching 从噪声到动作块](notes/concept-flow-matching.md) 从一个数字学速度目标、Euler 更新和扩散的关系。
+- [DreamZero、动作块和关键点](notes/concept-dreamzero-keypoints.md) 读两条路线、时序、关键点和相关工作的策略输入。
+- [六题代码练习](flow_matching_basics.py)、[检查器](check_flow_matching_basics.py)、[参考答案](flow_matching_basics_answers.py) 对应 F01–F03、D01–D03。用下文的统一运行方式，或在笔记里直接复制对应题号的命令。
+
 ## 学习地图
 
 > 概念笔记（不对应某一个任务）也登记在下表里，按需要阅读。

@@ -1,0 +1,4 @@
+﻿split,task,episode,release_frame,rejected_withdraw_frame,max_drift_from_release_m,supported_through_end,original_actions_preserved
+train,34,1527,100,100,0.012848384488523315,False,True
+train,38,1442,117,118,0.006296449046323233,True,True
+val,34,1330,91,93,0.009961826276877526,False,True

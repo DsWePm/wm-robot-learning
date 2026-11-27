@@ -1,6 +1,6 @@
-"""训练 WM 第一版（教师强制，W8）。
+"""复现历史 WM v1 的教师强制训练、各变体和验证早停流程。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/train_wm.py --variant mse --seed 0
     bash scripts/run.sh python ~/Job/learning/scripts/train_wm.py --variant mse --seed 0 --max-steps 200   # 冒烟
 
@@ -14,8 +14,7 @@ demo_only（只用示教重放训练，回答“分支数据有没有用”）�
 暂停与续训：监视网页按“立即暂停”（或对进程发 SIGTERM）后，每 25 步检查一次，把续训需要的全部东西存到
 outputs/wm-v1/resume/<名字>.pt（当前权重、AdamW 的动量、学习率进度、混合精度的缩放因子、三个随机数发生器的状态、
 早停计数、最好的两份权重、曲线、已用时间），以退出码 75 退出。下次用同样的参数启动会自动从那一步接着训，
-结果与不暂停时一致（见 check_wm_resume.py）；正常训完后删掉续训文件。
-"""
+结果与不暂停时一致（见 check_wm_resume.py）；正常训完后删掉续训文件。"""
 import argparse
 import copy
 import csv
@@ -43,6 +42,7 @@ STOP = {"signal": False}                                                        
 
 
 def merge(a, b):
+    """递归合并基础配置与变体覆盖项，返回独立副本。"""
     out = copy.deepcopy(a)
     for k, v in b.items():
         out[k] = merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
@@ -50,11 +50,13 @@ def merge(a, b):
 
 
 def load_cfg(variant):
+    """读取历史 WM 配置并应用指定变体的覆盖参数。"""
     raw = yaml.safe_load(CFG.read_text(encoding="utf-8"))
     return merge({k: raw[k] for k in ("model", "data", "train", "eval")}, raw["variants"][variant])
 
 
 def build_model(cfg, norm):
+    """按历史配置构造世界模型及可选的位置读出探针。"""
     m = cfg["model"]
     model = wmm.WorldModel(d=m["d"], layers=m["layers"], heads=m["heads"], dropout=m["dropout"], max_steps=cfg["data"]["T"],
                            img_head=m["img_head"], target=m["target"])
@@ -64,6 +66,7 @@ def build_model(cfg, norm):
 
 @torch.no_grad()
 def evaluate(model, sampler, vidx, cfg, bs=64):
+    """用固定随机流评估历史模型的验证损失和动作识别指标。"""
     model.eval()
     gen = torch.Generator(device=sampler.dev).manual_seed(1234)                       # 扩散的验证损失用固定噪声，早停不被噪声左右
     tot = {"total": 0.0, "img": 0.0, "state": 0.0, "intent": 0.0}
@@ -82,6 +85,7 @@ def evaluate(model, sampler, vidx, cfg, bs=64):
 
 
 def main():
+    """组织本文件执行流程：复现历史 WM v1 的教师强制训练、各变体和验证早停流程。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--variant", default="mse")
     ap.add_argument("--seed", type=int, default=0)
@@ -174,6 +178,7 @@ def save_resume(path, cfg, model, opt, sched, scaler, g, step, loop, elapsed):
 
 
 def copy_baseline(va, vidx, bs=64):
+    """计算复制当前帧作为未来预测的验证误差，作为历史模型参照。"""
     tot, n = 0.0, 0
     for i in range(0, len(vidx), bs):
         b = va.batch(vidx[i:i + bs])
@@ -247,6 +252,7 @@ def train_loop(model, tr, va, vidx, cfg, opt, sched, scaler, g, mon, copy_img, t
 
 
 def save_outputs(a, cfg, norm, n_par, t0, step, best, best_state, best_step, best_int, best_int_state, best_int_step, curve, name):
+    """保存历史权重、曲线和训练状态，保持既有实验产物格式。"""
     (OUT / "ckpt").mkdir(parents=True, exist_ok=True); (OUT / "curves").mkdir(parents=True, exist_ok=True)
     meta = {"cfg": cfg, "variant": a.variant, "seed": a.seed, "norm": norm.state_dict(), "steps_run": step, "params": n_par,
             "minutes": (time.perf_counter() - t0) / 60, "best_val": best, "best_step": best_step,

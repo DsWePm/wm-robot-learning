@@ -1,6 +1,6 @@
-"""d3-h2 核对：行为克隆策略的接口、数据对齐、统计来源、编码器冻结、checkpoint。
+"""验证行为克隆模型、标准化、损失、训练步骤与权重保存加载。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python /home/denni/Job/learning/scripts/check_bc.py
 
 检查内容（对应路线图 d3-h2 的"检查"，另加几项我认为必要的）：
@@ -9,8 +9,7 @@
   C. 统计只来自训练分区；
   D. 编码器冻结：模型里没有编码器参数，训练前后特征文件不变；
   E. checkpoint：字段齐全；重载后同样输入预测一致；优化器状态也被恢复（续训一步与不中断一致）；缺字段会被拒绝；
-  F. 训练循环：同一批上能降低损失；固定种子可复现；评估函数与整批一次算一致。
-"""
+  F. 训练循环：同一批上能降低损失；固定种子可复现；评估函数与整批一次算一致。"""
 import copy
 import hashlib
 import json
@@ -32,6 +31,7 @@ results = []
 
 
 def check(name, ok, detail=""):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     results.append(bool(ok))
     print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f"  —  {detail}" if detail else ""))
 
@@ -134,7 +134,7 @@ tb.train_loop(m_tmp, o_tmp, loader, cfg, dev, 5, log=None)
 check("训练若干步之后，缓存的特征文件逐字节不变", h0 == hash_files())
 check("特征张量本身不需要梯度（是固定输入）", not Xtr.requires_grad and not Ytr.requires_grad)
 
-# ---------------------------------------------------------------- E. checkpoint
+# 权重保存与恢复检查。
 print("\n== E. checkpoint")
 cpu_model = tb.build_model(cfg)
 cpu_opt = tb.build_optimizer(cfg, cpu_model)

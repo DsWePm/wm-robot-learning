@@ -1,9 +1,8 @@
-"""在 LIBERO 真实场景里测一步的耗时（含物理、控制器、渲染两路相机），看 CPU / GPU 渲染的差别。
+"""测量真实 LIBERO 场景在不同分辨率下的控制与双相机渲染耗时，用于排查仿真性能。
 
-    bash scripts/run.sh python /home/denni/Job/learning/scripts/bench_render.py
+bash scripts/run.sh python /home/denni/Job/learning/scripts/bench_render.py
     bash scripts/run.sh env GALLIUM_DRIVER=d3d12 python /home/denni/Job/learning/scripts/bench_render.py
-只测速度，不保存任何文件。每个分辨率：先空跑 20 步预热，再计时 100 步。
-"""
+只测速度，不保存任何文件。每个分辨率：先空跑 20 步预热，再计时 100 步。"""
 import os
 import time
 

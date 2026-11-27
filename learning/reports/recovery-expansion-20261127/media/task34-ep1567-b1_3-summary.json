@@ -1,0 +1,297 @@
+{
+  "case": {
+    "task": 34,
+    "failure_file": "34/ep1567/b1_3.npz",
+    "branch_frame": 27,
+    "template_episode": 1282
+  },
+  "origin": {
+    "split": "train",
+    "init": "9",
+    "layout_seed": "34009",
+    "t": "25",
+    "kind": "corr_noise"
+  },
+  "handoff_control_step": 52,
+  "failure_evidence": {
+    "hand_lift_confirmed": true,
+    "bowl_lagging": true,
+    "hand_rise_cm": 4.423226169290551,
+    "bowl_rise_cm": -1.9918445408074192,
+    "evidence_start_step": 44,
+    "evidence_end_step": 52,
+    "holding_label_at_handoff": 0,
+    "alignment": "exact_every_physical_frame"
+  },
+  "teacher": {
+    "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1282/replay.npz",
+    "sha256": "655fcbab0013358c333c9a4e2e64c86c1f11d877794b537c9c6164cc79c4aaa9",
+    "label_file": "/home/denni/Job/wm-robot-lab/outputs/holding-judge/20261126-labels/task34-ep1282.npz",
+    "label_sha256": "d8c2344a2eb8ddc2e6b697548a55496b723bfc59c7629ac2981d8fafa1a0c55c",
+    "first_held_frame": 49,
+    "final_open_action": 73,
+    "release_events": [
+      {
+        "open_action_index": 73,
+        "first_open_observation": 74,
+        "last_open_observation": 84,
+        "observations_after_open": 11,
+        "max_recorded_open_width_m": 0.07447118318543797,
+        "release_frame": 84,
+        "withdraw_frame": 84,
+        "opening_confirmed_somewhere": true,
+        "support_confirmed_somewhere": true,
+        "stationary_confirmed_somewhere": true,
+        "withdraw_distance_confirmed_somewhere": true,
+        "bowl_moved_after_release": false,
+        "support_lost_after_release": false,
+        "unconfirmed_reasons": [],
+        "remaining_observations_after_withdrawal": 0,
+        "later_bowl_drift_m": 0.0,
+        "later_all_supported": true,
+        "bowl_drift_from_release_through_end_m": 0.0,
+        "supported_from_release_through_end": true
+      }
+    ],
+    "scaling": {
+      "input_min": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "input_max": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "output_min": [
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "output_max": [
+        0.05,
+        0.05,
+        0.05,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "reference_start": 5,
+    "translation_per_step_m": 0.011305673877782939,
+    "rotation_per_step_rad": 0.008716325994327843,
+    "bowl_offset_m": [
+      0.018857432480510708,
+      0.0004731576746209165,
+      0.010109215929123394
+    ],
+    "plate_offset_m": [
+      0.006624166908732292,
+      0.014009502233998467,
+      2.4880714787345326e-06
+    ],
+    "reference_first_action_step": 110,
+    "post_reference_goal_hold_steps": 3
+  },
+  "accepted": true,
+  "training_started": false,
+  "promoted_to_training": false,
+  "observations": 193,
+  "actions": 192,
+  "context_actions": 52,
+  "teacher_actions": 140,
+  "eligible_teacher_action_labels": 140,
+  "supervised_context_actions": 0,
+  "first_teacher_held_frame": 155,
+  "transport_empty_frames": [],
+  "release_events": [
+    {
+      "open_action_index": 52,
+      "first_open_observation": 53,
+      "last_open_observation": 140,
+      "observations_after_open": 88,
+      "max_recorded_open_width_m": 0.07990676176325093,
+      "release_frame": null,
+      "withdraw_frame": null,
+      "opening_confirmed_somewhere": true,
+      "support_confirmed_somewhere": false,
+      "stationary_confirmed_somewhere": true,
+      "withdraw_distance_confirmed_somewhere": false,
+      "bowl_moved_after_release": false,
+      "support_lost_after_release": false,
+      "unconfirmed_reasons": [
+        "plate_support_not_confirmed"
+      ]
+    },
+    {
+      "open_action_index": 178,
+      "first_open_observation": 179,
+      "last_open_observation": 192,
+      "observations_after_open": 14,
+      "max_recorded_open_width_m": 0.07737872295011296,
+      "release_frame": 189,
+      "withdraw_frame": 189,
+      "opening_confirmed_somewhere": true,
+      "support_confirmed_somewhere": true,
+      "stationary_confirmed_somewhere": true,
+      "withdraw_distance_confirmed_somewhere": true,
+      "bowl_moved_after_release": false,
+      "support_lost_after_release": false,
+      "unconfirmed_reasons": [],
+      "remaining_observations_after_withdrawal": 3,
+      "later_bowl_drift_m": 1.2496961373438178e-06,
+      "later_all_supported": true,
+      "bowl_drift_from_release_through_end_m": 1.2496961373438178e-06,
+      "supported_from_release_through_end": true
+    }
+  ],
+  "confirmed_release_frame": 189,
+  "accepted_release_frame": 189,
+  "accepted_withdraw_frame": 189,
+  "final_env_success": true,
+  "error": "",
+  "geometry": {
+    "geometry_groups": {
+      "target": [
+        "akita_black_bowl_1_g1",
+        "akita_black_bowl_1_g2",
+        "akita_black_bowl_1_g3",
+        "akita_black_bowl_1_g4",
+        "akita_black_bowl_1_g5",
+        "akita_black_bowl_1_g6",
+        "akita_black_bowl_1_g7",
+        "akita_black_bowl_1_g8",
+        "akita_black_bowl_1_g9",
+        "akita_black_bowl_1_g10",
+        "akita_black_bowl_1_g11",
+        "akita_black_bowl_1_g12",
+        "akita_black_bowl_1_g13",
+        "akita_black_bowl_1_g14",
+        "akita_black_bowl_1_g15",
+        "akita_black_bowl_1_g16",
+        "akita_black_bowl_1_g17",
+        "akita_black_bowl_1_g18",
+        "akita_black_bowl_1_g19",
+        "akita_black_bowl_1_g20",
+        "akita_black_bowl_1_g21",
+        "akita_black_bowl_1_g22",
+        "akita_black_bowl_1_g23",
+        "akita_black_bowl_1_g24",
+        "akita_black_bowl_1_g25",
+        "akita_black_bowl_1_g26",
+        "akita_black_bowl_1_g27",
+        "akita_black_bowl_1_g28",
+        "akita_black_bowl_1_g29",
+        "akita_black_bowl_1_g30",
+        "akita_black_bowl_1_g31",
+        "akita_black_bowl_1_g32",
+        "akita_black_bowl_1_g33",
+        "akita_black_bowl_1_g34",
+        "akita_black_bowl_1_g35",
+        "akita_black_bowl_1_g36",
+        "akita_black_bowl_1_g37",
+        "akita_black_bowl_1_g38",
+        "akita_black_bowl_1_g39",
+        "akita_black_bowl_1_g40"
+      ],
+      "left_pad": [
+        "gripper0_finger1_pad_collision"
+      ],
+      "right_pad": [
+        "gripper0_finger2_pad_collision"
+      ],
+      "left_finger": [
+        "gripper0_finger1_collision",
+        "gripper0_finger1_pad_collision"
+      ],
+      "right_finger": [
+        "gripper0_finger2_collision",
+        "gripper0_finger2_pad_collision"
+      ]
+    },
+    "geometry_ids": {
+      "target": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123
+      ],
+      "left_pad": [
+        74
+      ],
+      "right_pad": [
+        77
+      ],
+      "left_finger": [
+        73,
+        74
+      ],
+      "right_finger": [
+        76,
+        77
+      ]
+    }
+  },
+  "privileged_data_file": "audit.npz",
+  "model_candidate_file": "observations.npz",
+  "alignment": "观测t在actions[t]之前；动作数=观测数-1；前段只作历史，不作正确动作标签。",
+  "task_instruction": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+  "files": {
+    "observations.npz": "d49bed9ef1e407a60484621df08aa3579ba808f47ff8e507e5ceed021b9c638b",
+    "audit.npz": "609113fe8bf40ee3933841c65e33462d519f26f3b6b8db60d6dbdec869800699"
+  },
+  "case_id": "task34-ep1567-b1_3",
+  "failure_type": "no_prior_confirmed_hold",
+  "source_kind": "corr_noise",
+  "data_directory": "/home/denni/Job/wm-robot-lab/outputs/recovery-teacher/expansion-20261127/task34/task34-ep1567-b1_3",
+  "reused_pilot": false,
+  "new_this_batch": true,
+  "split": "train",
+  "contact_audit_file": "task34-ep1567-b1_3.npz"
+}

@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 显示训练队列、运行状态和曲线；本机允许既有训练控制，远程代理展示只读页面。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -61,6 +62,7 @@
 <main>
   <h1>训练监视</h1>
   <div class="sub" id="sub">正在连接……</div>
+  <div class="sub" id="monitor-mode" hidden><a href="/">返回学习手册</a> · 只读监视<span id="local-controls" hidden> · <a href="http://127.0.0.1:8765/">本机训练控制台</a></span></div>
 
   <h2>I. 队列</h2>
   <div id="queues"></div>
@@ -86,8 +88,8 @@
   <div id="cmp" class="grid"></div>
   <p class="note">说明：画面误差在标准化后的 PCA 空间里算（单位与训练损失相同）；“copy”是“复制当前帧”的一步误差，模型的验证曲线要低于它才有意义。
     剩余时间按最近一次评估区间的速度估算；“若早停最早”假设之后每次评估都不再变好。队列的剩余时间是粗估（按已完成任务的平均用时、当前并行数）。
-    暂停：“立即暂停”时正在训练的模型约 1 秒内存好进度后停下，按“继续”从同一步接着训，结果与不暂停一致；正在评估的直接停，恢复后重跑这一项（几分钟）。
-    “当前模型跑完再暂停”在当前模型训练和评估都完成后、开始下一个之前停。暂停期间不计入已用时间。</p>
+    <span id="control-note">暂停：“立即暂停”时正在训练的模型约 1 秒内存好进度后停下，按“继续”从同一步接着训，结果与不暂停一致；正在评估的直接停，恢复后重跑这一项（几分钟）。
+    “当前模型跑完再暂停”在当前模型训练和评估都完成后、开始下一个之前停。暂停期间不计入已用时间。</span></p>
 </main>
 
 <script>
@@ -101,6 +103,10 @@ const STATUS = { running: "运行中", done: "完成", early_stopped: "早停", 
 let ST = null, SEL = null, METRICS = {}, CMP = {};
 const $ = (id) => document.getElementById(id);
 let TOKEN = (document.querySelector('meta[name="monitor-token"]') || {}).content || "";
+const READ_ONLY = !TOKEN;
+$("monitor-mode").hidden = !READ_ONLY;
+$("control-note").hidden = READ_ONLY;
+$("local-controls").hidden = !["localhost", "127.0.0.1"].includes(location.hostname);
 // 确认写在页面里，不用浏览器的 confirm()：有的浏览器（例如嵌在应用里的）会屏蔽这类弹窗、直接当成“取消”
 const ASK = {
   pause_now: "立即暂停：正在训练的约 1 秒内存好进度后停，之后从同一步接着训；正在评估的几秒内停，恢复后重跑这一项。",
@@ -112,16 +118,19 @@ let QHTML = "", Q_POINTER_DOWN = false;
 $("queues").addEventListener("pointerdown", () => { Q_POINTER_DOWN = true; });
 window.addEventListener("pointerup", () => { Q_POINTER_DOWN = false; });   // 松开后紧接着的 click 处理里要能重画（显示确认）
 
+/** 向本机控制接口提交请求；令牌失效时获取新令牌并重试一次。 */
 async function post(queue, action) {
-  const send = () => fetch("/api/control", { method: "POST", headers: { "Content-Type": "application/json", "X-Monitor-Token": TOKEN },
+  /** 按当前令牌发送同一条队列控制请求。 */
+  const send = () => fetch("api/control", { method: "POST", headers: { "Content-Type": "application/json", "X-Monitor-Token": TOKEN },
                                              body: JSON.stringify({ queue, action }) });
   let r = await send();
   if (r.status === 403) {                               // 服务重启过、口令换了：取新口令再试一次
-    TOKEN = (await (await fetch("/api/token")).json()).token;
+    TOKEN = (await (await fetch("api/token")).json()).token;
     r = await send();
   }
   return r.json();
 }
+/** 发送已确认的训练控制操作，显示返回结果并刷新状态。 */
 async function ctl(queue, action) {
   $("ctl-msg").textContent = "正在发送……";
   try {
@@ -141,9 +150,15 @@ $("queues").addEventListener("click", (ev) => {
   if (ASK[act]) { PENDING = { q, act, until: Date.now() + 15000 }; renderQueues(); return; }
   ctl(q, act);
 });
-const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-                set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+/** 读取或写入浏览器设置；本地存储不可用时保持页面可操作。 */
+const store = {
+  /** 读取浏览器保存的界面设置；存储不可用时返回空值。 */
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  /** 保存界面设置；存储不可用时保留当前页面操作结果。 */
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
 
+/** 把有限数值格式化为易读精度，缺失或非法值显示占位符。 */
 function fmt(v) {
   if (v === null || v === undefined || !isFinite(v)) return "—";
   const a = Math.abs(v);
@@ -152,15 +167,18 @@ function fmt(v) {
   if (a >= 100) return v.toFixed(0);
   return Number(v.toPrecision(3)).toString();
 }
+/** 把非负秒数转换为时、分、秒说明。 */
 function dur(s) {
   if (s === null || !isFinite(s) || s < 0) return "—";
   s = Math.round(s);
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
   return h ? `${h} 时 ${m} 分` : m ? `${m} 分 ${sec} 秒` : `${sec} 秒`;
 }
+/** 将秒级时间戳显示为本地二十四小时制时间。 */
 function clock(t) { return new Date(t * 1000).toLocaleTimeString("zh-CN", { hour12: false }); }
 
 // ---------------------------------------------------------------- 估计速度与剩余时间
+/** 由当前进度、运行状态和耗时估计速度与剩余时间。 */
 function runEta(r, now) {
   const elapsed = ((r.status === "running" ? now : (r.end_time || r.heartbeat)) - r.start_time);
   const span = (r.heartbeat - r.start_time);
@@ -181,17 +199,19 @@ function runEta(r, now) {
 }
 
 // ---------------------------------------------------------------- 表格
+/** 绘制队列进度和允许的控制按钮，避免刷新期间吞掉点击。 */
 function renderQueues() {
   const qs = ST.queues || [];
   if (!qs.length) { $("queues").innerHTML = '<div class="empty">没有登记的队列。</div>'; return; }
   const byId = Object.fromEntries(ST.runs.map((r) => [r.run_id, r]));
-  let h = '<table class="booktabs"><tr><th>队列</th><th>状态与控制</th><th class="num">完成</th><th class="num">运行中</th><th class="num">排队</th><th>进度</th><th class="num">预计剩余（粗估）</th><th class="hide-s">任务</th></tr>';
+  let h = '<table class="booktabs"><tr><th>队列</th><th>' + (READ_ONLY ? '状态' : '状态与控制') + '</th><th class="num">完成</th><th class="num">运行中</th><th class="num">排队</th><th>进度</th><th class="num">预计剩余（粗估）</th><th class="hide-s">任务</th></tr>';
   for (const q of qs) {
     const rs = q.runs.map((id) => byId[id] || { run_id: id, status: "pending" });
     const done = rs.filter((r) => ["done", "early_stopped"].includes(r.status));
     const run = rs.filter((r) => r.status === "running");
     const pend = rs.filter((r) => ["pending", "interrupted", "failed", "paused"].includes(r.status));   // 队列会重跑没有结果的任务
-    const btn = (act, txt) => `<button class="ctl" data-q="${q.name}" data-act="${act}">${txt}</button>`;
+    /** 为允许控制的页面生成队列按钮，只读页面返回空内容。 */
+    const btn = (act, txt) => READ_ONLY ? "" : `<button class="ctl" data-q="${q.name}" data-act="${act}">${txt}</button>`;
     let ctlTxt;
     if (PENDING && PENDING.until < Date.now()) PENDING = null;
     if (PENDING && PENDING.q === q.name) {
@@ -204,7 +224,7 @@ function renderQueues() {
       ctlTxt = `<span class="qstate s-done">全部完成</span>`;
     } else {
       const label = q.paused ? `<span class="qstate s-paused">已暂停</span>` : `<span class="qstate s-interrupted">没在跑（中断）</span>`;
-      ctlTxt = label + "<br>" + (q.can_resume ? btn("resume", "继续") : `<span class="qstate">（没有登记启动命令，需在终端里启动）</span>`);
+      ctlTxt = label + (READ_ONLY ? "" : "<br>" + (q.can_resume ? btn("resume", "继续") : `<span class="qstate">（没有登记启动命令，需在终端里启动）</span>`));
     }
     const etas = run.map((r) => runEta(r, ST.now));
     const durs = done.map((r) => (r.end_time || r.heartbeat) - r.start_time)
@@ -225,6 +245,7 @@ function renderQueues() {
   if (h !== QHTML && !Q_POINTER_DOWN) { $("queues").innerHTML = h; QHTML = h; }
 }
 
+/** 按运行状态和开始时间绘制各次训练或评估记录。 */
 function renderRuns() {
   const runs = [...ST.runs].sort((a, b) => (a.status === "running" ? 0 : 1) - (b.status === "running" ? 0 : 1) || b.start_time - a.start_time);
   if (!runs.length) { $("runs").innerHTML = '<div class="empty">还没有运行。训练脚本接入 run_monitor.RunLogger 后会出现在这里。</div>'; return; }
@@ -247,6 +268,7 @@ function renderRuns() {
   for (const tr of $("runs").querySelectorAll("tr.click")) tr.onclick = () => select(tr.dataset.id);
 }
 
+/** 展示选中运行的附加元信息及最新指标。 */
 function renderKV(r) {
   const e = runEta(r, ST.now), m = r.meta || {};
   const items = [["状态", STATUS[r.status] || r.status], ["开始", new Date(r.start_time * 1000).toLocaleString("zh-CN", { hour12: false })],
@@ -262,6 +284,7 @@ function renderKV(r) {
 }
 
 // ---------------------------------------------------------------- SVG 画图
+/** 为线性坐标轴计算便于阅读的刻度间隔和边界。 */
 function niceTicks(lo, hi, n) {
   if (!(hi > lo)) { const d = Math.abs(lo) || 1; lo -= d * 0.5; hi += d * 0.5; }
   const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -270,6 +293,7 @@ function niceTicks(lo, hi, n) {
   for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) t.push(+v.toPrecision(12));
   return { lo: Math.min(lo, t[0]), hi: Math.max(hi, t[t.length - 1]), ticks: t };
 }
+/** 为对数坐标轴生成刻度及显示边界。 */
 function logTicks(lo, hi) {
   const a = Math.floor(Math.log10(lo)), b = Math.ceil(Math.log10(hi));
   for (const fs of [[1], [1, 3], [1, 2, 5], [1, 1.5, 2, 3, 5, 7]]) {          // 刻度不少于 3 个时用最稀的一套
@@ -279,10 +303,12 @@ function logTicks(lo, hi) {
   }
   return { ticks: [lo, hi] };
 }
+/** 用既有窗口对曲线求移动平均，只影响显示。 */
 function smoothPts(p, k) {
   return p.map((q, i) => { const s = p.slice(Math.max(0, i - k + 1), i + 1); return [q[0], s.reduce((a, b) => a + b[1], 0) / s.length]; });
 }
 
+/** 绘制多条训练曲线、坐标轴、图例和指针读数。 */
 function plot(el, series, opt) {
   const W = opt.W || 460, H = opt.H || 270, L = 62, R = 12, T = 10, B = 42;
   const pts = series.flatMap((s) => s.pts);
@@ -301,6 +327,7 @@ function plot(el, series, opt) {
     yt = niceTicks(Math.min(...ys), Math.max(...ys), 5);
     ymap = (v) => T + (H - T - B) * (1 - (v - yt.lo) / (yt.hi - yt.lo));
   }
+  /** 把训练横轴数值换算成绘图坐标。 */
   const xmap = (v) => L + (W - L - R) * (v - xt.lo) / (xt.hi - xt.lo || 1);
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="12">`;
   for (const v of yt.ticks) { const y = ymap(v); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#e6e6e6" stroke-width="0.8"/>`
@@ -345,6 +372,7 @@ function plot(el, series, opt) {
   svg.querySelector(".hit").addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
 }
 
+/** 把指标按训练／验证及同类名称分组，供图表并排比较。 */
 function families(rows) {
   const fam = {};
   for (const r of rows) for (const [k, v] of Object.entries(r.metrics)) {
@@ -353,8 +381,10 @@ function families(rows) {
   }
   return fam;
 }
+/** 按预定指标族顺序排序，未登记名称放在后面。 */
 function famOrder(names) { return names.sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b)); }
 
+/** 为当前选中运行绘制各组指标曲线。 */
 function renderFigs() {
   const r = ST.runs.find((x) => x.run_id === SEL);
   const rows = METRICS[SEL] || [];
@@ -380,13 +410,14 @@ function renderFigs() {
 }
 
 // ---------------------------------------------------------------- 组内对比
+/** 读取同组运行的曲线并绘制配对比较。 */
 async function renderCompare() {
   const r = ST.runs.find((x) => x.run_id === SEL);
   if (!r) { $("cmp").innerHTML = ""; return; }
   const group = ST.runs.filter((x) => x.group === r.group);
   await Promise.all(group.map(async (g) => {
     const key = g.run_id;
-    if (!CMP[key] || CMP[key].n !== g.n_records) CMP[key] = { n: g.n_records, rows: await (await fetch("/api/metrics?run=" + encodeURIComponent(key))).json() };
+    if (!CMP[key] || CMP[key].n !== g.n_records) CMP[key] = { n: g.n_records, rows: await (await fetch("api/metrics?run=" + encodeURIComponent(key))).json() };
   }));
   const names = new Set();
   for (const g of group) for (const row of CMP[g.run_id].rows) for (const k of Object.keys(row.metrics)) names.add(k);
@@ -402,25 +433,29 @@ async function renderCompare() {
 }
 
 // ---------------------------------------------------------------- 刷新
+/** 切换选中运行，获取指标并更新页面与地址锚点。 */
 async function select(id) {
   SEL = id; store.set("sel", id); location.hash = "run=" + encodeURIComponent(id);
   delete METRICS.__n;
   await refreshMetrics(true);
   renderRuns(); renderAll();
 }
+/** 在需要时获取选中运行的指标，缓存已读取结果。 */
 async function refreshMetrics(force) {
   const r = ST && ST.runs.find((x) => x.run_id === SEL);
   if (!r) return;
   if (force || !METRICS[SEL] || METRICS[SEL].length !== r.n_records)
-    METRICS[SEL] = await (await fetch("/api/metrics?run=" + encodeURIComponent(SEL))).json();
+    METRICS[SEL] = await (await fetch("api/metrics?run=" + encodeURIComponent(SEL))).json();
 }
+/** 根据当前选择刷新指标、图表与运行详情。 */
 function renderAll() {
   const r = ST.runs.find((x) => x.run_id === SEL);
   if (r) { renderKV(r); renderFigs(); renderCompare(); }
 }
+/** 轮询监视状态，更新运行列表并维持当前选择。 */
 async function tick() {
   try {
-    ST = await (await fetch("/api/state")).json();
+    ST = await (await fetch("api/state")).json();
     const g = ST.gpu;
     $("sub").innerHTML = `更新于 ${clock(ST.now)} · 每 5 秒刷新` + (g ? ` · ${g.name}：利用率 ${g.util}%，显存 ${(g.mem_used / 1024).toFixed(1)}/${(g.mem_total / 1024).toFixed(1)} GB，${g.temp} °C` : " · 读不到显卡信息");
     if (!SEL || !ST.runs.find((x) => x.run_id === SEL)) {

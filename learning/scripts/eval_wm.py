@@ -1,6 +1,6 @@
-"""评估 WM 第一版：预测误差随步数的曲线（W3、W8）、反事实测试（WM 是否学会“动作 → 后果”）、可信度校准（W9）。
+"""评估历史 WM v1 的多步误差、动作反事实、集成预测和可信度校准。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/eval_wm.py --ckpt mse_seed0 [--ckpt mse_seed1 ...]
     bash scripts/run.sh python ~/Job/learning/scripts/eval_wm.py --ensemble mse_seed0,mse_seed1,mse_seed2      # W9 的集成版本
 
@@ -20,8 +20,7 @@
      - 敏感度：块末（第 16 步），扰动分支与对照分支的“预测差别”和“真实差别”的长度之比与夹角余弦。只用示教训练、不看动作的 WM 比值接近 0。
   D. 可信度（W9）：扩散变体对同一历史采样 n_samples 次，或集成的几个模型各预测一次；离散程度与实际误差的秩相关。
 输出：learning/reports/wm-v1/eval_<名字>.json。
-暂停：在队列里跑时，网页按“立即暂停”后，评估在几秒内以退出码 75 退出，不写结果（恢复后整段重跑，评估只要几分钟）。
-"""
+暂停：在队列里跑时，网页按“立即暂停”后，评估在几秒内以退出码 75 退出，不写结果（恢复后整段重跑，评估只要几分钟）。"""
 import argparse
 import json
 import sys
@@ -61,6 +60,7 @@ H, K, K_LONG, LIFT_CM = 8, 16, 48, 3.0
 
 
 def load(name, dev):
+    """读取历史世界模型、标准化器及配置，并恢复为评估模式。"""
     ck = torch.load(CK / f"{name}.pt", map_location="cpu", weights_only=False)
     norm = wd.Normalizer.from_state_dict(ck["norm"])
     model = build_model(ck["cfg"], norm)
@@ -69,6 +69,7 @@ def load(name, dev):
 
 
 def spearman(a, b):
+    """按秩计算两组后果得分的相关程度。"""
     ra, rb = np.argsort(np.argsort(a)), np.argsort(np.argsort(b))
     return float(np.corrcoef(ra, rb)[0, 1])
 
@@ -77,6 +78,7 @@ class Data:
     """测试分区的序列 + 标准化后的整表（GPU）。"""
 
     def __init__(self, store, idx, norm, dev):
+        """加载测试序列及采样器，准备误差还原所需的标准化参数。"""
         self.dev, self.store, self.idx = dev, store, idx
         self.seqs = wd.build_sequences(idx, {"test"}, ("replay", "bc_prefix", "branch"))
         self.samp = wd.WindowSampler(store, self.seqs, norm, 24, H, dev)
@@ -84,14 +86,17 @@ class Data:
         self.s_mean, self.s_std = torch.as_tensor(norm.s_mean, device=dev), torch.as_tensor(norm.s_std, device=dev)
 
     def frames(self, rows):
+        """按缓存行号返回标准化视觉、状态和动作。"""
         r = torch.as_tensor(rows, device=self.dev)
         return self.samp.feats[r].float() / self.samp.img_scale, self.samp.states[r], self.samp.actions[r]
 
     def eef_cm(self, s):
+        """将标准化状态还原成末端位置，并从米转换为厘米。"""
         return (s * self.s_std + self.s_mean)[..., :3] * 100
 
 
 def img_err(p, t):
+    """对空间格子及特征维求视觉预测均方误差。"""
     return ((p - t) ** 2).mean((-1, -2))
 
 
@@ -113,6 +118,7 @@ def predict(models, D, ctx_rows, fut_rows, task, k, path_a=False, n_samples=1, d
 def bowl_probe(store, idx, norm):
     """线性探针：标准化画面特征 (2048) → 碗的位置 (3)。训练分区拟合，验证分区选岭回归系数，返回 (W, b, 测试误差)。"""
     def rows(split):
+        """合并满足指定分区条件的真实回放行号，供位置探针取样。"""
         return np.concatenate([np.arange(r["row"], r["row"] + r["length"]) for r in idx if r["split"] == split])
     X = {s: store["feats"][rows(s)].reshape(-1, 16 * 128).astype(np.float32) / norm.img_scale for s in ("train", "val", "test")}
     Y = {s: store["objects"][rows(s), 0].astype(np.float64) for s in ("train", "val", "test")}
@@ -134,6 +140,7 @@ def bowl_probe(store, idx, norm):
 
 
 def probe_z(P, feats):
+    """把空间视觉特征输入已拟合的位置探针，返回以厘米表示的碗高度。"""
     x = feats.reshape(*feats.shape[:-2], 16 * 128) - P["xm"]
     return (x @ P["W"] + P["ym"])[..., 2] * 100                                            # cm
 
@@ -325,6 +332,7 @@ def branch_tests(models, D, P, cfg, n_samples):
 
 
 def main():
+    """组织本文件执行流程：评估历史 WM v1 的多步误差、动作反事实、集成预测和可信度校准。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", action="append", default=[])
     ap.add_argument("--ensemble", default="", help="逗号分隔的几个 ckpt，当作一个集成评估（W9）")

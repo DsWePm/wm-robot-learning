@@ -1,0 +1,165 @@
+# 本轮完整待确认方案；准备不等于开训授权。
+approval:
+  status: pending_user_confirmation
+  data: true
+  holding_condition: true
+  recovery_data: false
+  recovery_sampling: false
+  recovery_evaluation: false
+  training_recipe: false
+  instruction: 2026-11-27 用户授权接入数据与准备输入；整套比例、评估范围和训练参数一并确认后才开训。
+baseline:
+  checkpoint: /home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt
+  sha256: 5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8
+holding:
+  checkpoint: /home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt
+  frozen: true
+  lower: 0.1
+  upper: 0.9
+  inputs:
+  - holding_probability
+  - threshold_confident
+  placement: zero_initialized_residual_on_robot_state_token
+  sha256: 6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368
+data:
+  replays: /home/denni/Job/learning/data/manifests/route-three-replays.csv
+  subgoals: /home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/subgoals.csv
+  expected_train_episodes: 43
+  expected_development_episodes: 10
+  expected_train_windows: 4627
+  expected_development_windows: 1188
+  new_d4_action_labels: false
+  recovery_prepared: /home/denni/Job/wm-robot-lab/data/recovery-training/combined-20261127
+  expected_combined_train_windows: 8361
+  sampling: uniform_over_eligible_windows
+  recovery_episodes: 22
+  recovery_windows: 3734
+  teacher_action_labels_only: true
+model:
+  width: 256
+  layers: 4
+  heads: 4
+  dropout: 0.1
+train:
+  seed: 7
+  amp: true
+  microbatch: 32
+  effective_batch: 32
+  validation_batch: 16
+  group_by_length: true
+  lr: 3.0e-05
+  lr_schedule: constant
+  lr_warmup: 0
+  weight_decay: 0.05
+  grad_clip: 1.0
+  goal_only_steps: 0
+  max_additional_steps: 5000
+  eval_every: 500
+  patience: 8
+  evaluate_initial_baseline: true
+  joint_weights:
+    goal: 0.5
+    steps: 0.5
+    visual: 1.0
+    actions: 1.0
+  early_stopping_enabled: false
+  save_each_validation: true
+selection:
+  score: normal_development_flow_loss_for_candidate_only
+  save_best_and_latest: true
+  allow_initial_baseline_as_best: true
+  final_selection: paired_closed_loop_recovery_development_then_normal_regression
+  test_used_for_selection: false
+completion:
+  shutdown_windows_after_success: false
+  shutdown_arguments: []
+  shutdown_cancelled_by_user: true
+  shutdown_cancellation_reason: 用户白天要使用电脑，撤销本轮训练后关机要求
+  require_saved_best_latest_logs_and_report: true
+  shutdown_after_preparation_or_failure: false
+evaluation:
+  status: proposal_not_executed
+  recovery_development_source: existing_D4_val_replay_branches
+  max_cases_per_origin_per_type: 1
+  development_types:
+  - no_prior_confirmed_hold
+  - held_lost_while_close_command
+  strict_test_origins:
+    34:
+    - 29
+    - 48
+    38:
+    - 42
+    - 49
+  development_excludes_all_test_origins: true
+  test_max_cases_per_origin_per_type: 1
+  test_used_once_after_selection: true
+  verify_empty_by_existing_contact_labels: true
+  candidate_checkpoints:
+  - additional_0
+  - normal_development_best
+  - additional_5000
+  normal_regression_starts:
+    34:
+    - 10
+    - 11
+    - 13
+    - 14
+    - 17
+    38:
+    - 11
+    - 13
+    - 16
+    - 17
+    - 19
+  flow_iterations: 10
+  control_steps_per_check: 8
+  max_steps_after_failure_handoff: 300
+  seed: 7
+  holding_score_does_not_force_stop: true
+  new_perturbations: false
+  recovery_teacher_labels_for_evaluation: false
+  development_origins:
+    34:
+    - 0
+    - 16
+    - 24
+    - 43
+    38:
+    - 6
+    - 14
+    - 34
+  development_candidate_branches: 104
+  test_candidate_branches: 36
+  development_maximum_qualified_cases: 14
+  test_maximum_qualified_cases: 8
+  qualification_order:
+  - task
+  - initial_state
+  - failure_type
+  - episode
+  - failure_file
+  - frame
+  normal_final_test_starts:
+    34:
+    - 29
+    - 48
+    38:
+    - 42
+    - 49
+  final_selection_order:
+  - recovery_completion_macroaverage_over_present_failure_types
+  - normal_success_count
+  - lower_normal_development_flow_loss
+  - earlier_additional_step
+  normal_regression_constraint: normal_success_count_not_lower_than_additional_0_on_same_10_starts
+  minimum_coverage: each_task_has_at_least_one_qualified_recovery_development_case
+  coverage_shortfall_action: if_a_task_has_no_development_case_wait_do_not_auto_extend_or_train
+  qualification_before_training: true
+  qualified_case_list_frozen_before_any_policy_comparison: true
+  trajectory_files_on_windows: true
+  final_test_baseline_and_selected_only: true
+  normal_regression_max_steps: 300
+  missing_failure_type_action: report_missing_type_and_do_not_claim_its_recovery_generalization
+  qualified_manifest: /home/denni/Job/learning/reports/recovery-training-inputs-20261127/qualified-evaluation.json
+  qualified_manifest_sha256: null

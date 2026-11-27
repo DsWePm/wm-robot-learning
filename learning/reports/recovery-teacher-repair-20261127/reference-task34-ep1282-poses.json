@@ -1,0 +1,12 @@
+{
+  "source": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1282/replay.npz",
+  "source_sha256": "655fcbab0013358c333c9a4e2e64c86c1f11d877794b537c9c6164cc79c4aaa9",
+  "initial_state": 39,
+  "layout_seed": 34039,
+  "pose_file": "/home/denni/Job/learning/reports/recovery-teacher-repair-20261127/reference-task34-ep1282-poses.npz",
+  "pose_sha256": "d57774488abc063acdbd4c448934dfee8650aa4d73154eee21d98694fe74e4aa",
+  "frames": 85,
+  "alignment": "逐观测机械臂、所有物体和环境标记与原成功录制精确一致",
+  "quaternion_order": "xyzw",
+  "origin": "本轮只读补采原成功示教的物体朝向，未生成新动作或改变轨迹"
+}

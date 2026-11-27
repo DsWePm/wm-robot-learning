@@ -1,0 +1,144 @@
+[
+  {
+    "file": "34/ep1344/b1_0.npz",
+    "handoff_branch_frame": 46,
+    "task": 34,
+    "init": 30,
+    "layout_seed": 34030,
+    "contacts": [
+      {
+        "frame": 44,
+        "any_contact": false,
+        "left": false,
+        "right": false
+      },
+      {
+        "frame": 45,
+        "any_contact": false,
+        "left": false,
+        "right": false
+      },
+      {
+        "frame": 46,
+        "any_contact": false,
+        "left": false,
+        "right": false
+      }
+    ],
+    "controller": {
+      "input_max": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "input_min": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "output_max": [
+        0.05,
+        0.05,
+        0.05,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "output_min": [
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.5,
+        -0.5,
+        -0.5
+      ]
+    },
+    "eef": [
+      -0.007455633823938546,
+      0.15310204277814699,
+      1.0026794217862238
+    ],
+    "bowl": [
+      -0.0624581430860221,
+      0.20500420677569645,
+      0.8984070750980777
+    ]
+  },
+  {
+    "file": "38/ep1657/b1_0.npz",
+    "handoff_branch_frame": 35,
+    "task": 38,
+    "init": 18,
+    "layout_seed": 38018,
+    "contacts": [
+      {
+        "frame": 33,
+        "any_contact": false,
+        "left": false,
+        "right": false
+      },
+      {
+        "frame": 34,
+        "any_contact": false,
+        "left": false,
+        "right": false
+      },
+      {
+        "frame": 35,
+        "any_contact": false,
+        "left": false,
+        "right": false
+      }
+    ],
+    "controller": {
+      "input_max": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "input_min": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "output_max": [
+        0.05,
+        0.05,
+        0.05,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "output_min": [
+        -0.05,
+        -0.05,
+        -0.05,
+        -0.5,
+        -0.5,
+        -0.5
+      ]
+    },
+    "eef": [
+      -0.059052181500526386,
+      0.06047243148913205,
+      0.9841037502042115
+    ],
+    "bowl": [
+      -0.0729106033079561,
+      0.0007528287332836036,
+      0.8984069444911846
+    ]
+  }
+]

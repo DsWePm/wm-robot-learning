@@ -30,24 +30,29 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 # ---------------------------------------------------------------- R01 - R06
 @exercise(1, "轨迹误差（厘米）")
 def _():
+    """检查第 1 题：轨迹误差（厘米），包含既有的边界和反向用例。"""
     sim = np.array([[0, 0, 0], [0.03, 0.04, 0]], float)
     demo = np.array([[0, 0, 0.01], [0, 0, 0], [1, 1, 1]], float)
     r = np.asarray(mod.r01_traj_error_cm(sim, demo))
@@ -63,6 +68,7 @@ def _():
 
 @exercise(2, "按时间对齐假设展开动作")
 def _():
+    """检查第 2 题：按时间对齐假设展开动作，包含既有的边界和反向用例。"""
     A = np.arange(6, dtype=float).reshape(3, 2)
     r = np.asarray(mod.r02_expand_actions(A, 2))
     check("repeat=2 → a0,a0,a1,a1,a2,a2", r.shape == (6, 2) and np.array_equal(r, A[[0, 0, 1, 1, 2, 2]]),
@@ -73,6 +79,7 @@ def _():
 
 @exercise(3, "把仿真轨迹按帧对齐")
 def _():
+    """检查第 3 题：把仿真轨迹按帧对齐，包含既有的边界和反向用例。"""
     S = np.arange(7, dtype=float)[:, None] * np.ones((1, 2))
     r = np.asarray(mod.r03_frames_from_sim(S, 2, 3))
     check("repeat=2、取 3 帧 → 第 0、2、4 行", r.shape == (3, 2) and np.array_equal(r[:, 0], [0, 2, 4]), f"实际 {r[:, 0].tolist() if r.ndim == 2 else r}；第 t 帧 = 第 t*repeat 行")
@@ -84,6 +91,7 @@ def _():
 
 @exercise(4, "最近邻与模糊度")
 def _():
+    """检查第 4 题：最近邻与模糊度，包含既有的边界和反向用例。"""
     r = mod.r04_nearest_with_ratio([3.0, 1.0, 2.0])
     check("例子 → (1, 1.0, 2.0, 0.5)", tuple(r) == (1, 1.0, 2.0, 0.5), f"实际 {r!r}；用 argsort 保留原下标")
     check("返回 Python 类型", type(r[0]) is int and all(type(x) is float for x in r[1:]), f"类型 {[type(x).__name__ for x in r]}；用 int()、float() 转")
@@ -93,6 +101,7 @@ def _():
 
 @exercise(5, "多次重放的最大差")
 def _():
+    """检查第 5 题：多次重放的最大差，包含既有的边界和反向用例。"""
     runs = [np.zeros((2, 3)), np.array([[0, 0, 0], [0, 0.01, 0], [9, 9, 9]], float)]
     r = mod.r05_max_pairwise_gap_cm(runs)
     check("例子 → 1.0（只比共同长度）", isinstance(r, float) and abs(r - 1.0) < 1e-9, f"实际 {r!r}")
@@ -106,6 +115,7 @@ def _():
 
 @exercise(6, "分支数据的耗时估算")
 def _():
+    """检查第 6 题：分支数据的耗时估算，包含既有的边界和反向用例。"""
     r = mod.r06_branch_hours(500, 50, 16, 12.4)
     check("例子 → 约 0.739 小时", isinstance(r, float) and abs(r - 500 * 66 / 12.4 / 3600) < 1e-9, f"实际 {r!r}；每条 = 前缀 + 块，再除以速度，秒换小时")
     check("前缀为 0 时只算块", abs(mod.r06_branch_hours(3600, 0, 10, 10.0) - 1.0) < 1e-12, "")
@@ -136,6 +146,7 @@ _WHY = {
 
 @exercise(7, "选择题：D1 的结论与“不能这么说”（填 QUIZ_ALIGN）")
 def _():
+    """检查第 7 题：选择题：D1 的结论与“不能这么说”（填 QUIZ_ALIGN），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_ALIGN
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

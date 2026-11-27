@@ -1,0 +1,77 @@
+{
+  "status": "proposed_scope_not_executed",
+  "candidate_branches": {
+    "development": 104,
+    "test": 36
+  },
+  "origins": {
+    "development": [
+      [
+        34,
+        0
+      ],
+      [
+        34,
+        16
+      ],
+      [
+        34,
+        24
+      ],
+      [
+        34,
+        43
+      ],
+      [
+        38,
+        6
+      ],
+      [
+        38,
+        14
+      ],
+      [
+        38,
+        34
+      ]
+    ],
+    "test": [
+      [
+        34,
+        29
+      ],
+      [
+        34,
+        48
+      ],
+      [
+        38,
+        42
+      ],
+      [
+        38,
+        49
+      ]
+    ]
+  },
+  "maximum_qualified_cases": {
+    "development": 14,
+    "test": 8
+  },
+  "failure_types": [
+    "no_prior_confirmed_hold",
+    "held_lost_while_close_command"
+  ],
+  "selection_rule": "按(task,init,failure_type)各取文件名／帧号排序第一条物理确认失败；筛选不读取待测策略表现",
+  "qualification": "沿用最近8步、手抬3cm、碗相对落后1.5cm及3帧无夹爪接触；历史未曾环境成功",
+  "insufficient_coverage": "如某任务或失效类型缺合格案例，明确报告缺口，不临时加扰动、放宽阈值或移动测试分区",
+  "development_scene_is_new_to_all_training": false,
+  "development_scope_note": "7个初始摆放未进入22条恢复教材；其中6个在旧正常训练出现过，不能称全部未见摆放",
+  "strict_test_disjoint_from_raw_training_and_old_challenge": true,
+  "recovery_test_counts_not_claimed_as_observed": true,
+  "new_simulation_executed": false,
+  "training_started": false,
+  "source_manifest_sha256": "e4a3e4771e6669fcd327ce7a8f7d4c84ffde88a2852eb0f79cf08627759678a9",
+  "candidate_csv_sha256": "86c4d7c1f47b7c903cde72f6dc60d48f2581261a21daee1b7f0357e14af95411",
+  "source_sha256": "9de09877d39f56ad458ef87b4896efa4422656d7fc1a62f34046ea518f743d94"
+}

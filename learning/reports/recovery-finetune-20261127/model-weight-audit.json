@@ -1,0 +1,18 @@
+{
+  "selected_step": 0,
+  "zero_shared_model_weights_bitexact_to_original_9000": true,
+  "zero_holding_projection_is_zero": true,
+  "normalizer_unchanged": true,
+  "projection_norms": {
+    "best.pt": {
+      "step": 500,
+      "weight_l2": 0.03641820326447487,
+      "bias_l2": 0.017478078603744507
+    },
+    "latest.pt": {
+      "step": 5000,
+      "weight_l2": 0.09259846061468124,
+      "bias_l2": 0.035022538155317307
+    }
+  }
+}

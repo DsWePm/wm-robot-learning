@@ -1,0 +1,106 @@
+{
+  "camera_warning_count": 12,
+  "matching_geometry_truth": 8,
+  "camera_warnings_not_confirmed_by_truth": 4,
+  "truly_new_interruptions_on_old_recorded_decisions": [],
+  "alarms": [
+    {
+      "task": 34,
+      "init": 10,
+      "end_step": 57,
+      "truth_confirms_original_geometry": false,
+      "original_decision": "block_complete",
+      "original_episode_success": true
+    },
+    {
+      "task": 34,
+      "init": 11,
+      "end_step": 64,
+      "truth_confirms_original_geometry": false,
+      "original_decision": "block_complete",
+      "original_episode_success": true
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "end_step": 55,
+      "truth_confirms_original_geometry": true,
+      "original_decision": "block_complete",
+      "original_episode_success": false
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "end_step": 57,
+      "truth_confirms_original_geometry": true,
+      "original_decision": "block_complete",
+      "original_episode_success": false
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "end_step": 59,
+      "truth_confirms_original_geometry": true,
+      "original_decision": "block_complete",
+      "original_episode_success": false
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "end_step": 109,
+      "truth_confirms_original_geometry": true,
+      "original_decision": "block_complete",
+      "original_episode_success": false
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "end_step": 160,
+      "truth_confirms_original_geometry": true,
+      "original_decision": "block_complete",
+      "original_episode_success": false
+    },
+    {
+      "task": 34,
+      "init": 14,
+      "end_step": 57,
+      "truth_confirms_original_geometry": false,
+      "original_decision": "block_complete",
+      "original_episode_success": true
+    },
+    {
+      "task": 34,
+      "init": 14,
+      "end_step": 63,
+      "truth_confirms_original_geometry": false,
+      "original_decision": "block_complete",
+      "original_episode_success": true
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "end_step": 61,
+      "truth_confirms_original_geometry": true,
+      "original_decision": "block_complete",
+      "original_episode_success": false
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "end_step": 63,
+      "truth_confirms_original_geometry": true,
+      "original_decision": "block_complete",
+      "original_episode_success": false
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "end_step": 71,
+      "truth_confirms_original_geometry": true,
+      "original_decision": "camera_bowl_not_following",
+      "original_episode_success": false
+    }
+  ],
+  "new_rollout_performed": false,
+  "holding_state_reliably_confirmed": false
+}

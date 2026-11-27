@@ -36,31 +36,38 @@ torch.set_num_threads(1)
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 def small_net(seed=0):
+    """固定随机种子构造检查用的小网络，保证不同实现输入相同。"""
     torch.manual_seed(seed)
     return nn.Sequential(nn.Linear(4, 8), nn.ReLU(), nn.Linear(8, 3))
 
 
 def close_params(a, b, tol=1e-7):
+    """比较两个网络所有参数是否在既有误差容限内一致。"""
     return max((p - q).abs().max().item() for p, q in zip(a.parameters(), b.parameters())) < tol
 
 
 def ref_step(model, opt, x, y, max_norm):
+    """计算参考训练一步的损失与裁剪前梯度范数，供练习结果核对。"""
     model.train()
     loss = F.mse_loss(model(x), y)
     opt.zero_grad(set_to_none=True)
@@ -74,6 +81,7 @@ def ref_step(model, opt, x, y, max_norm):
 # ---------------------------------------------------------------- C01 - C09
 @exercise(1, "MLP 的参数个数")
 def _():
+    """检查第 1 题：MLP 的参数个数，包含既有的边界和反向用例。"""
     for args_, want in (((520, 256, 2, 7), 200967), ((10, 4, 1, 3), 59), ((5, 8, 0, 2), 12), ((3, 3, 3, 1), 40)):
         r = mod.c01_mlp_param_count(*args_)
         check(f"input={args_[0]}, hidden={args_[1]}, 隐藏层数={args_[2]}, out={args_[3]} → {want}", r == want and isinstance(r, (int, np.integer)),
@@ -82,6 +90,7 @@ def _():
 
 @exercise(2, "用 nn.Sequential 搭 MLP")
 def _():
+    """检查第 2 题：用 nn.Sequential 搭 MLP，包含既有的边界和反向用例。"""
     for (d, h, n, o) in ((520, 256, 2, 7), (6, 5, 1, 3), (6, 5, 0, 2)):
         net = mod.c02_build_mlp(d, h, n, o)
         ok_type = isinstance(net, nn.Sequential)
@@ -99,6 +108,7 @@ def _():
 
 @exercise(3, "连续动作与夹爪分开的损失")
 def _():
+    """检查第 3 题：连续动作与夹爪分开的损失，包含既有的边界和反向用例。"""
     torch.manual_seed(0)
     pred = torch.randn(8, 7, requires_grad=True)
     target = torch.randn(8, 7)
@@ -119,6 +129,7 @@ def _():
 
 @exercise(4, "动作标准化的参数（夹爪原样）")
 def _():
+    """检查第 4 题：动作标准化的参数（夹爪原样），包含既有的边界和反向用例。"""
     mean = np.array([0.1, -0.2, 0.3, 0.0, 0.05, -0.1, 0.4])
     std = np.array([0.5, 0.6, 0.7, 0.05, 0.08, 0.09, 0.99])
     km, ks = mean.copy(), std.copy()
@@ -137,6 +148,7 @@ def _():
 
 @exercise(5, "一次训练更新")
 def _():
+    """检查第 5 题：一次训练更新，包含既有的边界和反向用例。"""
     torch.manual_seed(1)
     batches = [(torch.randn(16, 4), torch.randn(16, 3)) for _ in range(3)]
     ma, mb = small_net(), small_net()
@@ -160,6 +172,7 @@ def _():
 
 @exercise(6, "评估：eval、不记梯度、按样本数加权")
 def _():
+    """检查第 6 题：评估：eval、不记梯度、按样本数加权，包含既有的边界和反向用例。"""
     torch.manual_seed(2)
     model = nn.Linear(3, 1)
     batches = [(torch.randn(100, 3), torch.randn(100, 1)), (torch.randn(100, 3), torch.randn(100, 1)), (torch.randn(7, 3), torch.randn(7, 1) + 10.0)]   # 最后一小批的误差很大
@@ -182,6 +195,7 @@ def _():
 
 @exercise(7, "checkpoint 的保存与重载")
 def _():
+    """检查第 7 题：checkpoint 的保存与重载，包含既有的边界和反向用例。"""
     torch.manual_seed(3)
     batches = [(torch.randn(16, 4), torch.randn(16, 3)) for _ in range(3)]
     m1 = small_net(0)
@@ -219,10 +233,12 @@ def _():
 
 @exercise(8, "固定种子、可复现的 DataLoader")
 def _():
+    """检查第 8 题：固定种子、可复现的 DataLoader，包含既有的边界和反向用例。"""
     X = torch.arange(10, dtype=torch.float32)[:, None]
     Y = X * 2
 
     def epochs(loader, n=2):
+        """执行连续或分段训练的检查流程，返回用于对比的模型与优化器状态。"""
         return [[b[0].flatten().tolist() for b in loader] for _ in range(n)]
 
     torch.manual_seed(1)
@@ -240,6 +256,7 @@ def _():
 
 @exercise(9, "推理：标准化 → 网络 → 还原 → 裁剪")
 def _():
+    """检查第 9 题：推理：标准化 → 网络 → 还原 → 裁剪，包含既有的边界和反向用例。"""
     torch.manual_seed(4)
     model = nn.Linear(3, 2)
     obs = torch.randn(5, 3) * 5
@@ -278,6 +295,7 @@ _WHY = {
 
 @exercise(10, "选择题：最容易判断错的地方（填 QUIZ_BC）")
 def _():
+    """检查第 10 题：选择题：最容易判断错的地方（填 QUIZ_BC），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_BC
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

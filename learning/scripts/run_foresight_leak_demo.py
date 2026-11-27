@@ -1,6 +1,6 @@
-"""前瞻泄漏演示：同一个 BC 动作预测器，喂不同来源的"前瞻"，看验证损失怎么变，以及部署时换成诚实的前瞻会怎样。
+"""复现不同前瞻来源导致的验证与部署差异，作为历史数据泄露诊断。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/run_foresight_leak_demo.py
 
 这是一个教学性的诊断实验（单种子、训练步数同 d3-h4），不是研究结论。输出：learning/reports/foresight-leak-demo.json 与 .csv。
@@ -13,8 +13,7 @@
   leaky_wm        线性动作条件 WM（d2-h6 的岭回归）用**真实动作**预测的下一帧 —— 看起来像"WM 的预测"，其实带着动作信息
   honest_wm       线性**无动作** WM 预测的下一帧 —— 部署时拿得到，没有泄漏
   shuffled        honest_wm 的前瞻在样本间随机打乱 —— 对照：策略有没有真的用前瞻
-评估两次：val_same = 验证集的前瞻与训练时同样的方式构造；val_deploy = 部署时能拿到的前瞻（诚实的 WM 预测）。
-"""
+评估两次：val_same = 验证集的前瞻与训练时同样的方式构造；val_deploy = 部署时能拿到的前瞻（诚实的 WM 预测）。"""
 import csv
 import json
 import sys
@@ -35,6 +34,7 @@ LAM = {"act": (1000.0, 100.0), "noact": (1000.0, 1000.0)}          # d2-h6 里�
 
 
 def main():
+    """组织本文件执行流程：复现不同前瞻来源导致的验证与部署差异，作为历史数据泄露诊断。"""
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     cfg = tb.load_config()
     tb.set_seed(SEED)
@@ -50,6 +50,7 @@ def main():
     print(f"转移：训练 {len(T['train'])}、验证 {len(T['val'])}；线性 WM（d2-h6）：动作条件 λ={LAM['act']}，无动作 λ={LAM['noact']}")
 
     def obs(z, s):
+        """将指定视觉与机械臂状态拼接并按历史训练统计标准化。"""
         return norm.norm_obs(torch.as_tensor(np.concatenate([z, s], axis=1), dtype=torch.float32))
 
     data = {}
@@ -71,6 +72,7 @@ def main():
     }
 
     def build(part, fore):
+        """为某一分区组装当前观测及指定来源的前瞻，保持对照接口一致。"""
         d = data[part]
         return d["X"] if fore is None else torch.cat([d["X"], fore(d, part)], dim=1)
 

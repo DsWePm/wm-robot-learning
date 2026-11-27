@@ -1,0 +1,280 @@
+{
+  "checkpoints": [
+    "mse_seed0",
+    "mse_seed1",
+    "mse_seed2",
+    "diffusion_seed0",
+    "diffusion_seed1",
+    "diffusion_seed2"
+  ],
+  "horizon": 16,
+  "lift_cm": 3.0,
+  "excluded": "BC feedback candidates and starts with fewer than 8 observed frames",
+  "n_by_split": {
+    "train": 455,
+    "val": 101,
+    "test": 101
+  },
+  "n_test_points": 28,
+  "n_test_episodes": 14,
+  "true_frame_probe_rmse_xyz_cm": [
+    1.91,
+    1.24,
+    1.31
+  ],
+  "outcomes": {
+    "16": {
+      "lift_counts_by_split": {
+        "train": 4,
+        "val": 3,
+        "test": 0
+      },
+      "models": {},
+      "reason": "No positive or no negative examples in the validation or held-out test split."
+    },
+    "48": {
+      "lift_counts_by_split": {
+        "train": 302,
+        "val": 58,
+        "test": 57
+      },
+      "random_choice_rate": 0.5773809523809523,
+      "oracle_choice_rate": 0.8214285714285714,
+      "models": {
+        "true_image_probe16_peak": {
+          "auc": 0.5925039649009705,
+          "balanced_accuracy_validation_threshold": 0.5,
+          "accuracy_validation_threshold": 0.43564356435643564,
+          "threshold": 3.2494430541992188,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.54347825050354,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.5555555555555556,
+          "choice_lift_rate": 0.5714285714285714
+        },
+        "mse_seed0_peak": {
+          "auc": 0.5023923516273499,
+          "balanced_accuracy_validation_threshold": 0.4633173843700159,
+          "accuracy_validation_threshold": 0.40594059405940597,
+          "threshold": 3.490966796875,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.47826087474823,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.3333333333333333,
+          "choice_lift_rate": 0.5357142857142857
+        },
+        "mse_seed1_peak": {
+          "auc": 0.4146730601787567,
+          "balanced_accuracy_validation_threshold": 0.45633971291866027,
+          "accuracy_validation_threshold": 0.46534653465346537,
+          "threshold": 1.199554443359375,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.3913043439388275,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.2222222222222222,
+          "choice_lift_rate": 0.5535714285714286
+        },
+        "mse_seed2_peak": {
+          "auc": 0.384569376707077,
+          "balanced_accuracy_validation_threshold": 0.4274322169059011,
+          "accuracy_validation_threshold": 0.43564356435643564,
+          "threshold": 1.30072021484375,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.6413043737411499,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.3888888888888889,
+          "choice_lift_rate": 0.6964285714285714
+        },
+        "diffusion_seed0_peak": {
+          "auc": 0.6020733714103699,
+          "balanced_accuracy_validation_threshold": 0.6174242424242424,
+          "accuracy_validation_threshold": 0.6237623762376238,
+          "threshold": 4.146858215332031,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.54347825050354,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.6666666666666666,
+          "choice_lift_rate": 0.5714285714285714
+        },
+        "diffusion_seed1_peak": {
+          "auc": 0.5522328615188599,
+          "balanced_accuracy_validation_threshold": 0.5354864433811802,
+          "accuracy_validation_threshold": 0.504950495049505,
+          "threshold": 4.334999084472656,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.41304346919059753,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.5555555555555556,
+          "choice_lift_rate": 0.5714285714285714
+        },
+        "diffusion_seed2_peak": {
+          "auc": 0.520733654499054,
+          "balanced_accuracy_validation_threshold": 0.4647129186602871,
+          "accuracy_validation_threshold": 0.44554455445544555,
+          "threshold": 4.374076843261719,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.54347825050354,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.7777777777777778,
+          "choice_lift_rate": 0.6071428571428571
+        },
+        "mse_peak": {
+          "auc": 0.43421053886413574,
+          "balanced_accuracy_validation_threshold": 0.4677033492822966,
+          "accuracy_validation_threshold": 0.4752475247524752,
+          "threshold": 0.7868296504020691,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.5652173757553101,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.2222222222222222,
+          "choice_lift_rate": 0.6071428571428571
+        },
+        "diffusion_peak": {
+          "auc": 0.5610047578811646,
+          "balanced_accuracy_validation_threshold": 0.5436602870813397,
+          "accuracy_validation_threshold": 0.5346534653465347,
+          "threshold": 3.761723756790161,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.52173912525177,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.7777777777777778,
+          "choice_lift_rate": 0.6071428571428571
+        },
+        "mse_intent_after16_k32_peak": {
+          "auc": 0.5354864433811802,
+          "balanced_accuracy_validation_threshold": 0.5416666666666666,
+          "accuracy_validation_threshold": 0.5148514851485149,
+          "threshold": 7.424611568450928,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.5869565217391305,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.5555555555555556,
+          "choice_lift_rate": 0.6428571428571429
+        },
+        "mse_intent_after16_k48_peak": {
+          "auc": 0.7890749601275917,
+          "balanced_accuracy_validation_threshold": 0.697567783094099,
+          "accuracy_validation_threshold": 0.6732673267326733,
+          "threshold": 12.549369812011719,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.6739130434782609,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.3333333333333333,
+          "choice_lift_rate": 0.6428571428571429
+        },
+        "mse_recorded_continuation_k48_peak": {
+          "auc": 0.8070175438596491,
+          "balanced_accuracy_validation_threshold": 0.7398325358851674,
+          "accuracy_validation_threshold": 0.7326732673267327,
+          "threshold": 5.911104679107666,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.7391304347826086,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.5555555555555556,
+          "choice_lift_rate": 0.7142857142857143
+        },
+        "control": {
+          "auc": 0.5442583732057417,
+          "balanced_accuracy_validation_threshold": 0.5442583732057416,
+          "accuracy_validation_threshold": 0.5148514851485149,
+          "threshold": 1.0,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.5652173913043478,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.6666666666666666,
+          "choice_lift_rate": 0.6428571428571429
+        },
+        "action_only": {
+          "auc": 0.6152312599681021,
+          "balanced_accuracy_validation_threshold": 0.5305023923444976,
+          "accuracy_validation_threshold": 0.5841584158415841,
+          "threshold": 0.4509132642688924,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.3695652173913043,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.5555555555555556,
+          "choice_lift_rate": 0.4642857142857143
+        },
+        "mse_timeline_readout": {
+          "auc": 0.5039872408293461,
+          "balanced_accuracy_validation_threshold": 0.5105661881977672,
+          "accuracy_validation_threshold": 0.5148514851485149,
+          "threshold": 0.7059984741131363,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.4782608695652174,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.6666666666666666,
+          "choice_lift_rate": 0.5357142857142857
+        },
+        "mse_key_readout": {
+          "auc": 0.5741626794258373,
+          "balanced_accuracy_validation_threshold": 0.578548644338118,
+          "accuracy_validation_threshold": 0.6237623762376238,
+          "threshold": 0.6232453740323854,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.4782608695652174,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.8888888888888888,
+          "choice_lift_rate": 0.5714285714285714
+        },
+        "diffusion_timeline_readout": {
+          "auc": 0.46411483253588515,
+          "balanced_accuracy_validation_threshold": 0.44716905901116427,
+          "accuracy_validation_threshold": 0.42574257425742573,
+          "threshold": 0.7192664517934259,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.45652173913043476,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.3333333333333333,
+          "choice_lift_rate": 0.5714285714285714
+        },
+        "diffusion_key_readout": {
+          "auc": 0.48564593301435405,
+          "balanced_accuracy_validation_threshold": 0.5420653907496013,
+          "accuracy_validation_threshold": 0.5445544554455446,
+          "threshold": 0.6578551749886493,
+          "mixed_pairs": 46,
+          "pair_win_rate": 0.45652173913043476,
+          "control_vs_flip_mixed": 9,
+          "control_vs_flip_win_rate": 0.2222222222222222,
+          "choice_lift_rate": 0.5357142857142857
+        }
+      },
+      "choice_diff_cluster_bootstrap_95": {
+        "mse_key_readout_minus_mse_timeline_readout": [
+          -0.07142857142857142,
+          0.14285714285714285
+        ],
+        "mse_peak_minus_random": [
+          -0.07440476190476189,
+          0.1340029761904765
+        ],
+        "mse_key_readout_minus_action_only": [
+          -0.07142857142857142,
+          0.2857142857142857
+        ]
+      }
+    }
+  },
+  "observed_lift_by_step_test": {
+    "8": 0,
+    "16": 0,
+    "24": 12,
+    "32": 35,
+    "40": 49,
+    "48": 57
+  },
+  "timing_test": {
+    "lift_step_quartiles": [
+      17.0,
+      25.0,
+      29.0,
+      37.0,
+      48.0
+    ],
+    "close_in_first_16": 76,
+    "lift_by_16_from_original_start_on_same_candidates": 0,
+    "lift_by_16_from_first_close_on_same_candidates": 8,
+    "lift_by_48_from_original_start_on_same_candidates": 44
+  }
+}

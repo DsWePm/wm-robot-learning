@@ -1,0 +1,18 @@
+{
+  "processed": 53,
+  "expected": 53,
+  "aligned_replays": 53,
+  "quarantined_replays": 0,
+  "aligned_frames": 5868,
+  "aligned_actions": 5815,
+  "split_replays": {
+    "train": 43,
+    "val": 10
+  },
+  "labels_generated": false,
+  "training_started": false,
+  "seconds": 629.9058528220048,
+  "errors": [],
+  "completed_at": "2026-11-26T00:45:20.434846+08:00",
+  "total_both_pad_observations": 2081
+}

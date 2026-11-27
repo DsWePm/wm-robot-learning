@@ -1,8 +1,7 @@
-"""d2-h4：生成 data/manifests/splits.json 与 train_stats.json。
+"""生成冻结的按回合数据划分及训练统计量，供后续特征与模型实验复用。
 
-    bash scripts/run.sh python /home/denni/Job/learning/scripts/make_splits.py
-再运行 check_splits.py 做断言。种子与分区 ID 一旦写入就冻结，不要为了让验证/测试结果更好看而重新划分。
-"""
+bash scripts/run.sh python /home/denni/Job/learning/scripts/make_splits.py
+再运行 check_splits.py 做断言。种子与分区 ID 一旦写入就冻结，不要为了让验证/测试结果更好看而重新划分。"""
 import json
 import sys
 from datetime import date

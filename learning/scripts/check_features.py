@@ -1,8 +1,7 @@
-"""d2-h5：检查你写的三个 ★ 函数（build_visual_encoder、preprocess、encode_frames）是否正确，并给出错在哪的提示。
+"""验证冻结视觉编码器、图像预处理、分批编码及真实特征缓存的一致性。
 
-    bash scripts/run.sh python /home/denni/Job/learning/scripts/check_features.py
-还没写的函数会显示"尚未实现"，不影响其他检查。全部通过退出码为 0。
-"""
+bash scripts/run.sh python /home/denni/Job/learning/scripts/check_features.py
+还没写的函数会显示"尚未实现"，不影响其他检查。全部通过退出码为 0。"""
 import os
 import sys
 import tempfile
@@ -18,11 +17,13 @@ results = []
 
 
 def check(name, ok, hint=""):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     results.append(bool(ok))
     print(f"[{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n        提示：{hint}"))
 
 
 def section(title, fn):
+    """执行一个编码检查分组，记录通过、未实现或异常并继续其他分组。"""
     print(f"\n== {title}")
     try:
         fn()
@@ -42,6 +43,7 @@ state = {}
 
 
 def t_encoder():
+    """检查视觉编码器的输出形状、权重冻结及评估模式。"""
     net = ef.build_visual_encoder()
     state["net"] = net
     check("返回的是一个 torch.nn.Module", isinstance(net, torch.nn.Module))
@@ -58,6 +60,7 @@ def t_encoder():
 
 
 def t_preprocess():
+    """检查图像尺寸变换、数值类型和通道标准化。"""
     x = torch.zeros(2, 3, 40, 60, dtype=torch.uint8)
     x[0] = 255
     orig = x.clone()
@@ -74,6 +77,7 @@ def t_preprocess():
 
 
 def t_encode():
+    """检查分批编码是否保持顺序、梯度关闭及批量大小约定。"""
     net = state.get("net") or ef.build_visual_encoder()
     seen = []
     hook = net.register_forward_pre_hook(lambda m, i: seen.append(torch.is_grad_enabled()))   # 记录网络前向时是否开着梯度
@@ -99,6 +103,7 @@ def t_encode():
 
 
 def t_real():
+    """用真实示教帧核对缓存的帧数、特征维度与编码一致性。"""
     net = state.get("net") or ef.build_visual_encoder()
     frames = ef.decode_episode(1272, "image")
     check("读出 episode 1272：84 帧，(84,3,256,256) uint8", tuple(frames.shape) == (84, 3, 256, 256) and frames.dtype == torch.uint8)

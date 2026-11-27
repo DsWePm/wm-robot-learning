@@ -1,0 +1,952 @@
+[
+  {
+    "path": "learning/exercises/alignment_basics.py",
+    "group": "exercises",
+    "purpose": "配套练习：D1 示教与仿真的对齐审计（重放、时间对齐、初始状态匹配、确定性、耗时估算）——6 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/alignment_basics_answers.py",
+    "group": "exercises",
+    "purpose": "alignment_basics.py 的参考答案。先自己做，做不出再看。每题的注释写了为什么这样写。"
+  },
+  {
+    "path": "learning/exercises/baselines_basics.py",
+    "group": "exercises",
+    "purpose": "d2-h6 配套练习：一步预测基线（复制 / 线性残差回归）里的核心知识点，拆成 14 道代码小题 + 10 道选择题。"
+  },
+  {
+    "path": "learning/exercises/baselines_basics_answers.py",
+    "group": "exercises",
+    "purpose": "baselines_basics.py 的参考答案。先自己做，再来对照。"
+  },
+  {
+    "path": "learning/exercises/bc_basics.py",
+    "group": "exercises",
+    "purpose": "d3-h2 配套练习：行为克隆（BC）策略的核心写法，拆成 9 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/bc_basics_answers.py",
+    "group": "exercises",
+    "purpose": "bc_basics.py 的参考答案。先自己做，再来对照。"
+  },
+  {
+    "path": "learning/exercises/branching_basics.py",
+    "group": "exercises",
+    "purpose": "配套练习：D4 扰动分支（关键时刻、平移偏置、夹爪翻转、噪声的累积、前缀检查、抬起高度的基准）——6 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/branching_basics_answers.py",
+    "group": "exercises",
+    "purpose": "branching_basics.py 的参考答案。先自己做，做不出再看。每题的注释写了为什么这样写。"
+  },
+  {
+    "path": "learning/exercises/check_alignment_basics.py",
+    "group": "exercises",
+    "purpose": "检查 alignment_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_baselines_basics.py",
+    "group": "exercises",
+    "purpose": "检查 baselines_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_bc_basics.py",
+    "group": "exercises",
+    "purpose": "检查 bc_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_branching_basics.py",
+    "group": "exercises",
+    "purpose": "检查 branching_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_closed_loop_basics.py",
+    "group": "exercises",
+    "purpose": "检查 closed_loop_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_data_audit_basics.py",
+    "group": "exercises",
+    "purpose": "检查 data_audit_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_encoder_probe_basics.py",
+    "group": "exercises",
+    "purpose": "检查 encoder_probe_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_flow_matching_basics.py",
+    "group": "exercises",
+    "purpose": "检查 Flow Matching 与 DreamZero 练习，支持按题号和 --file 选择。"
+  },
+  {
+    "path": "learning/exercises/check_latent_basics.py",
+    "group": "exercises",
+    "purpose": "检查 latent_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_overfit_basics.py",
+    "group": "exercises",
+    "purpose": "检查 overfit_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_splits_basics.py",
+    "group": "exercises",
+    "purpose": "检查 splits_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_torch_basics.py",
+    "group": "exercises",
+    "purpose": "检查 torch_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_training_basics.py",
+    "group": "exercises",
+    "purpose": "检查 training_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/check_wm_basics.py",
+    "group": "exercises",
+    "purpose": "检查 wm_basics.py 里的练习题，并告诉你没过的原因。"
+  },
+  {
+    "path": "learning/exercises/closed_loop_basics.py",
+    "group": "exercises",
+    "purpose": "配套练习：E1 闭环评估（状态约定、夹爪二值化、成功率的置信区间、种子间的均值与标准差、成功步数、配对比较）——6 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/closed_loop_basics_answers.py",
+    "group": "exercises",
+    "purpose": "closed_loop_basics.py 的参考答案。先自己做，做不出再看。每题的注释写了为什么这样写。"
+  },
+  {
+    "path": "learning/exercises/data_audit_basics.py",
+    "group": "exercises",
+    "purpose": "d2-h2 配套练习：示教数据审计里用到的核心写法，拆成 7 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/data_audit_basics_answers.py",
+    "group": "exercises",
+    "purpose": "data_audit_basics.py 的参考答案。先自己做，再来对照。"
+  },
+  {
+    "path": "learning/exercises/encoder_probe_basics.py",
+    "group": "exercises",
+    "purpose": "配套练习：物体位置探针、空间特征、按通道标准化、微调 layer4、显存估算——拆成 7 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/encoder_probe_basics_answers.py",
+    "group": "exercises",
+    "purpose": "encoder_probe_basics.py 的参考答案。先自己做，做不出再看。每题的注释写了为什么这样写。"
+  },
+  {
+    "path": "learning/exercises/flow_matching_basics.py",
+    "group": "exercises",
+    "purpose": "Flow Matching 与 DreamZero 练习。从线性路径到机器人动作块。"
+  },
+  {
+    "path": "learning/exercises/flow_matching_basics_answers.py",
+    "group": "exercises",
+    "purpose": "Flow Matching 与 DreamZero 练习的参考答案。"
+  },
+  {
+    "path": "learning/exercises/latent_basics.py",
+    "group": "exercises",
+    "purpose": "概念配套练习：编码器／解码器／隐状态，以及\"在世界模型想象里训练策略\"，拆成 5 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/latent_basics_answers.py",
+    "group": "exercises",
+    "purpose": "latent_basics.py 的参考答案。先自己做，再来对照。"
+  },
+  {
+    "path": "learning/exercises/overfit_basics.py",
+    "group": "exercises",
+    "purpose": "d3-h3 配套练习：BC 过拟合小实验里用到的核心写法，拆成 8 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/overfit_basics_answers.py",
+    "group": "exercises",
+    "purpose": "overfit_basics.py 的参考答案。先自己做，再来对照。"
+  },
+  {
+    "path": "learning/exercises/splits_basics.py",
+    "group": "exercises",
+    "purpose": "d2-h4 配套练习：按 episode 划分、窗口索引、只用训练集的统计量，拆成 7 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/splits_basics_answers.py",
+    "group": "exercises",
+    "purpose": "splits_basics.py 的参考答案。先自己做，再来对照。"
+  },
+  {
+    "path": "learning/exercises/torch_basics.py",
+    "group": "exercises",
+    "purpose": "d2-h5 配套练习：把\"提取特征\"这条流程里用到的 PyTorch / torchvision / NumPy 基本功拆成 19 道小题，每题只练一个点。"
+  },
+  {
+    "path": "learning/exercises/torch_basics_answers.py",
+    "group": "exercises",
+    "purpose": "torch_basics.py 的参考答案。请先自己做、自己用检查器检查，做完或卡住很久了再来对照。"
+  },
+  {
+    "path": "learning/exercises/training_basics.py",
+    "group": "exercises",
+    "purpose": "d3-h4 配套练习：短训练里的\"选 best、早停、吞吐记录、基线参照\"，拆成 7 道代码小题 + 1 组选择题。"
+  },
+  {
+    "path": "learning/exercises/training_basics_answers.py",
+    "group": "exercises",
+    "purpose": "training_basics.py 的参考答案。先自己做，再来对照。"
+  },
+  {
+    "path": "learning/exercises/wm_basics.py",
+    "group": "exercises",
+    "purpose": "配套练习：WM 第一版（交错序列、块因果注意力、意图标签掩码、分支窗口、“未来 = 现在”基线、反事实测试的两个指标）"
+  },
+  {
+    "path": "learning/exercises/wm_basics_answers.py",
+    "group": "exercises",
+    "purpose": "wm_basics.py 的参考答案。先自己做，做完再对照。"
+  },
+  {
+    "path": "learning/scripts/analyze_action_effect.py",
+    "group": "diagnostics",
+    "purpose": "分析 D4 真实分支中动作差异与后果差异的关系，检查动作信息能否解释后果。"
+  },
+  {
+    "path": "learning/scripts/analyze_branches.py",
+    "group": "diagnostics",
+    "purpose": "汇总 D4 扰动分支的覆盖、起点和后果，生成数据质量报告。"
+  },
+  {
+    "path": "learning/scripts/analyze_closed_loop.py",
+    "group": "diagnostics",
+    "purpose": "比较历史闭环策略的成功率、配对差异和失败阶段。"
+  },
+  {
+    "path": "learning/scripts/analyze_route_one_failures.py",
+    "group": "diagnostics",
+    "purpose": "只读既有路线一放盘对照，分析 7500 与 11500 次权重的失败过程。"
+  },
+  {
+    "path": "learning/scripts/audit_episode.py",
+    "group": "diagnostics",
+    "purpose": "审计示教帧、动作、时间戳、数值范围和状态动作关系，检查训练数据基础约定。"
+  },
+  {
+    "path": "learning/scripts/audit_holding_contacts.py",
+    "group": "diagnostics",
+    "purpose": "独立核对接触补采的完整覆盖、原轨迹对齐、稀疏接触索引与源文件摘要；不制作持物标签或训练。"
+  },
+  {
+    "path": "learning/scripts/audit_holding_wrist_data.py",
+    "group": "diagnostics",
+    "purpose": "独立核对腕部与固定相机的53条示教、标签、状态、动作和标准化完全相同，只允许视觉特征变化。"
+  },
+  {
+    "path": "learning/scripts/audit_init_match_determinism.py",
+    "group": "diagnostics",
+    "purpose": "核对示教初始状态匹配与仿真重放的确定性，比较重复重放的位置差异。"
+  },
+  {
+    "path": "learning/scripts/audit_recovery_expansion.py",
+    "group": "diagnostics",
+    "purpose": "重放已批准的73个训练区候选，核对真实空手与先前持物证据；不生成新老师动作、不训练。"
+  },
+  {
+    "path": "learning/scripts/audit_recovery_sources.py",
+    "group": "diagnostics",
+    "purpose": "只读排查既有D4训练记录的重新合爪与完整松爪撤离证据，列出待复查教材，不生成动作标签或开训。"
+  },
+  {
+    "path": "learning/scripts/audit_replay_alignment.py",
+    "group": "diagnostics",
+    "purpose": "逐步重放示教并比较状态、图像及时间对齐，验证一个数据帧对应一个控制步。"
+  },
+  {
+    "path": "learning/scripts/bench_render.py",
+    "group": "diagnostics",
+    "purpose": "测量真实 LIBERO 场景在不同分辨率下的控制与双相机渲染耗时，用于排查仿真性能。"
+  },
+  {
+    "path": "learning/scripts/build_code_guide.py",
+    "group": "website",
+    "purpose": "生成学习网站的代码导览，列出用途、依赖、函数入口和清理记录。"
+  },
+  {
+    "path": "learning/scripts/build_holding_judge_report.py",
+    "group": "current",
+    "purpose": "汇总固定／腕部持物判断器已完成结果、误判区间与实际检查点，更新学习报告和Windows查阅材料。"
+  },
+  {
+    "path": "learning/scripts/build_task_manifest.py",
+    "group": "diagnostics",
+    "purpose": "读取任务描述和官方初始状态，为目标任务生成可复现的任务清单。"
+  },
+  {
+    "path": "learning/scripts/check_baselines.py",
+    "group": "diagnostics",
+    "purpose": "验证一步预测基线的数据划分、岭回归、误差计算和统计接口。"
+  },
+  {
+    "path": "learning/scripts/check_bc.py",
+    "group": "diagnostics",
+    "purpose": "验证行为克隆模型、标准化、损失、训练步骤与权重保存加载。"
+  },
+  {
+    "path": "learning/scripts/check_bc_baseline.py",
+    "group": "diagnostics",
+    "purpose": "检查历史 BC 短训练产物、验证集选模、训练上限和结果记录。"
+  },
+  {
+    "path": "learning/scripts/check_bc_overfit.py",
+    "group": "diagnostics",
+    "purpose": "检查历史小样本 BC 过拟合实验及错位／乱序标签对照的产物与约束。"
+  },
+  {
+    "path": "learning/scripts/check_diffusion_sampler.py",
+    "group": "diagnostics",
+    "purpose": "检查历史扩散采样器在不同噪声起点的重建误差，定位接近纯噪声时的采样退化。"
+  },
+  {
+    "path": "learning/scripts/check_features.py",
+    "group": "diagnostics",
+    "purpose": "验证冻结视觉编码器、图像预处理、分批编码及真实特征缓存的一致性。"
+  },
+  {
+    "path": "learning/scripts/check_holding_conditioned_transformer.py",
+    "group": "diagnostics",
+    "purpose": "核验新增持物输入兼容9000次主模型，覆盖目标／步数／联合流等价、梯度隔离和输入时间布局。"
+  },
+  {
+    "path": "learning/scripts/check_holding_contact.py",
+    "group": "diagnostics",
+    "purpose": "核对接触证据的对象隔离、左右区分与接触方向，不训练模型或执行仿真。"
+  },
+  {
+    "path": "learning/scripts/check_holding_joint_data.py",
+    "group": "diagnostics",
+    "purpose": "核验联合主模型新增持物历史与原目标／动作窗口对齐，验证标签范围不变和未来分数不泄漏。"
+  },
+  {
+    "path": "learning/scripts/check_holding_judge.py",
+    "group": "diagnostics",
+    "purpose": "检查独立判断器的因果标签、掌部接触、动作对齐、补齐掩码、参数量及训练开发隔离。"
+  },
+  {
+    "path": "learning/scripts/check_holding_observation.py",
+    "group": "diagnostics",
+    "purpose": "核对独立持物观测接口隔离未来与真值输入，并确保复用视觉和主模型保持冻结。"
+  },
+  {
+    "path": "learning/scripts/check_holding_runtime.py",
+    "group": "diagnostics",
+    "purpose": "核验腕部持物判断器在线接口与原离线输入一致，覆盖逐步对齐、滚动缓存、冻结及缺失观测处理。"
+  },
+  {
+    "path": "learning/scripts/check_recovery_execution.py",
+    "group": "diagnostics",
+    "purpose": "核验恢复接管时的双相机真实历史、因果持物分数与首个计划；只重放既有前缀，不执行新策略动作。"
+  },
+  {
+    "path": "learning/scripts/check_recovery_teacher.py",
+    "group": "diagnostics",
+    "purpose": "核对补抓老师的位姿缩放、原生旋转约定、时间对齐及错误动作屏蔽；不运行仿真或训练。"
+  },
+  {
+    "path": "learning/scripts/check_recovery_training.py",
+    "group": "diagnostics",
+    "purpose": "核对补抓数据接入、掩码、因果持物输入与真实最大批次反向；不执行优化器更新或启动仿真。"
+  },
+  {
+    "path": "learning/scripts/check_route_one_complete_execution.py",
+    "group": "diagnostics",
+    "purpose": "核对完整任务验收接入真实闭环入口：环境放盘不截断、实际松爪撤离才结束、旧评估仍可复现。"
+  },
+  {
+    "path": "learning/scripts/check_route_one_release_subgoals.py",
+    "group": "diagnostics",
+    "purpose": "验证实际松爪与安全撤离关键点，防止命令、物体移动或短尾段伪造完成。"
+  },
+  {
+    "path": "learning/scripts/check_route_one_subgoal_coverage.py",
+    "group": "diagnostics",
+    "purpose": "检查完整示教的目标索引，防止环境成功后丢失松爪和撤手动作。"
+  },
+  {
+    "path": "learning/scripts/check_splits.py",
+    "group": "diagnostics",
+    "purpose": "检查训练、验证和测试回合互斥、窗口边界及统计量只来自训练分区。"
+  },
+  {
+    "path": "learning/scripts/check_wm.py",
+    "group": "diagnostics",
+    "purpose": "检查历史 WM v1 的因果掩码、窗口、教师强制、各输出头及损失接口。"
+  },
+  {
+    "path": "learning/scripts/check_wm_resume.py",
+    "group": "diagnostics",
+    "purpose": "对比历史世界模型连续训练与暂停续训，检查参数和曲线是否一致。"
+  },
+  {
+    "path": "learning/scripts/collect_branches.py",
+    "group": "history",
+    "purpose": "从示教或历史 BC 起点在仿真中采集 D4 动作扰动及对应真实后果。"
+  },
+  {
+    "path": "learning/scripts/collect_holding_challenge.py",
+    "group": "current",
+    "purpose": "仅重放既有9000次10个执行回合补接触；不重跑策略、不读取13000权重、不训练或更改动作。"
+  },
+  {
+    "path": "learning/scripts/collect_holding_contacts.py",
+    "group": "current",
+    "purpose": "按原动作完整重放既有43条训练与10条验证示教，逐帧补采手指接触；不标持物类别、不生成策略动作或训练模型。"
+  },
+  {
+    "path": "learning/scripts/collect_holding_wrist_views.py",
+    "group": "current",
+    "purpose": "按原53条示教和9000次10回合的保存动作补采腕部相机，逐帧核对物理轨迹，只改变观察视角。"
+  },
+  {
+    "path": "learning/scripts/collect_recovery_expansion.py",
+    "group": "current",
+    "purpose": "对用户批准的73分支审计结果逐个采集补抓老师动作；只扩充教材，不训练或新造扰动。"
+  },
+  {
+    "path": "learning/scripts/collect_recovery_teacher_pilot.py",
+    "group": "current",
+    "purpose": "为任务34、38各验证一条自动补抓老师样片，完整保存双相机、接触取证和监督掩码。"
+  },
+  {
+    "path": "learning/scripts/compare_render.py",
+    "group": "diagnostics",
+    "purpose": "从相同仿真状态比较 CPU、GPU 和示教图像，输出画面差异与拼图，辅助检查视觉输入。"
+  },
+  {
+    "path": "learning/scripts/diag_diffusion_rollout.py",
+    "group": "diagnostics",
+    "purpose": "诊断历史扩散动力学的教师强制与滚动误差，区分采样问题和误差累积。"
+  },
+  {
+    "path": "learning/scripts/diagnose_closed_loop_failures.py",
+    "group": "diagnostics",
+    "purpose": "为历史 BC 闭环失败分类，记录接近、抓取和搬运阶段的真实位置与接触证据。"
+  },
+  {
+    "path": "learning/scripts/download_assets.py",
+    "group": "diagnostics",
+    "purpose": "按固定数据版本下载目标任务所需的示教表和视频，并校验下载内容。"
+  },
+  {
+    "path": "learning/scripts/encode_wm_features.py",
+    "group": "current",
+    "purpose": "编码 D4 回放的空间视觉网格并拟合训练集 PCA，缓存当前模型复用的空间特征。"
+  },
+  {
+    "path": "learning/scripts/eval_bc_closed_loop.py",
+    "group": "history",
+    "purpose": "在 LIBERO 中运行历史 BC 策略，记录动作、成功率、轨迹和可选录像。"
+  },
+  {
+    "path": "learning/scripts/eval_grasp_keypoints.py",
+    "group": "history",
+    "purpose": "评估历史 WM 在抓取关键时刻的视觉预测与后果读出，检查关键摘要是否有预测价值。"
+  },
+  {
+    "path": "learning/scripts/eval_holding_judge.py",
+    "group": "current",
+    "purpose": "在模型选择完成后检查既有9000次10回合，冻结相机编码并保存逐帧判断，不重训、不调门槛或接管控制。"
+  },
+  {
+    "path": "learning/scripts/eval_recovery_finetune.py",
+    "group": "current",
+    "purpose": "执行已批准补抓微调的开发选权重与一次最终测试，保存完整轨迹及Windows视频；不更新任何模型权重。"
+  },
+  {
+    "path": "learning/scripts/eval_route_one_closed_loop.py",
+    "group": "current",
+    "purpose": "运行路线一闭环并保存完整计划与实际轨迹；可显式选择原放盘验收或用户确认的松爪撤离验收。"
+  },
+  {
+    "path": "learning/scripts/eval_route_one_complete_tasks.py",
+    "group": "history",
+    "purpose": "从训练未见的完整任务起点对比9000与13000次权重，验收实际松爪撤离并保存Windows并排录像。"
+  },
+  {
+    "path": "learning/scripts/eval_route_one_grasp_hold.py",
+    "group": "history",
+    "purpose": "复查抓取动作块结尾的抬起证据，在末端姿态保持期间确认碗是否持续抬起。"
+  },
+  {
+    "path": "learning/scripts/eval_route_one_paired_grasp.py",
+    "group": "history",
+    "purpose": "从相同抓取起点配对比较两份权重和不同步数来源，保存动作与真实抬起证据。"
+  },
+  {
+    "path": "learning/scripts/eval_route_one_placement_duration.py",
+    "group": "history",
+    "purpose": "固定已有目标并复用噪声，比较示教步数和模型自估步数生成的单个放盘动作块。"
+  },
+  {
+    "path": "learning/scripts/eval_route_one_placement_goals.py",
+    "group": "history",
+    "purpose": "固定示教步数，对比真实目标帧和模型自产目标帧对放盘动作生成的影响。"
+  },
+  {
+    "path": "learning/scripts/eval_route_one_placement_loop.py",
+    "group": "history",
+    "purpose": "从相同放盘起点接续已有首块，再用新观测连续规划，对比 7500 与 11500 步权重并输出 Windows 录像。"
+  },
+  {
+    "path": "learning/scripts/eval_wm.py",
+    "group": "history",
+    "purpose": "评估历史 WM v1 的多步误差、动作反事实、集成预测和可信度校准。"
+  },
+  {
+    "path": "learning/scripts/fetch_meta.py",
+    "group": "diagnostics",
+    "purpose": "按固定数据版本下载示教元数据，列出目标任务的回合信息，避免提前下载全部视频。"
+  },
+  {
+    "path": "learning/scripts/finetune_route_one_holding.py",
+    "group": "current",
+    "purpose": "按已确认配置微调读取持物判断的联合主模型；冻结判断器与视觉缓存，保存完整状态，准备阶段绝不触发关机。"
+  },
+  {
+    "path": "learning/scripts/gl_probe.py",
+    "group": "diagnostics",
+    "purpose": "用最小 MuJoCo 场景检查 OpenGL 渲染器和渲染速度，辅助隔离 WSL 图形后端问题。"
+  },
+  {
+    "path": "learning/scripts/make_splits.py",
+    "group": "diagnostics",
+    "purpose": "生成冻结的按回合数据划分及训练统计量，供后续特征与模型实验复用。"
+  },
+  {
+    "path": "learning/scripts/measure_action_modes.py",
+    "group": "history",
+    "purpose": "分析历史意图动作是否存在多种合理模式，对比简单回归与多峰输出的拟合表现。"
+  },
+  {
+    "path": "learning/scripts/monitor.sh",
+    "group": "environment",
+    "purpose": "启动训练监视网页（已经在跑就不重复启动），然后在 Windows 的浏览器里打开 http://localhost:8765"
+  },
+  {
+    "path": "learning/scripts/monitor_page.html",
+    "group": "website",
+    "purpose": "显示训练队列、运行状态和曲线；本机允许既有训练控制，远程代理展示只读页面。"
+  },
+  {
+    "path": "learning/scripts/monitor_server.py",
+    "group": "website",
+    "purpose": "提供本机训练监视接口，读取指标、检查进程并处理已有的暂停与恢复控制。"
+  },
+  {
+    "path": "learning/scripts/plot_wm_early_stop.py",
+    "group": "history",
+    "purpose": "只读历史训练曲线，比较不同验证指标作为早停依据时会保留的权重位置。"
+  },
+  {
+    "path": "learning/scripts/preflight_route_one_holding.py",
+    "group": "diagnostics",
+    "purpose": "对已确认的持物接入微调做一次最大长度批次的显存／反向检查，不执行优化器更新或改写模型。"
+  },
+  {
+    "path": "learning/scripts/prepare_holding_labels.py",
+    "group": "current",
+    "purpose": "按已批准因果规则为53条原示教制作独立判断器标签，核对摘要并保存覆盖统计，不删任何原动作。"
+  },
+  {
+    "path": "learning/scripts/prepare_holding_wrist_features.py",
+    "group": "current",
+    "purpose": "用冻结ResNet18与原PCA编码已对齐腕部画面，构建同53条示教的紧凑缓存，保持标签、动作和标准化不变。"
+  },
+  {
+    "path": "learning/scripts/prepare_recovery_evaluation.py",
+    "group": "diagnostics",
+    "purpose": "只读生成恢复开发／测试候选清单，核对初始场景隔离；不运行仿真、筛选模型结果或启动训练。"
+  },
+  {
+    "path": "learning/scripts/prepare_recovery_training.py",
+    "group": "current",
+    "purpose": "汇合22条已通过补抓示教，冻结编码相机与持物分数并制作完整老师动作标签；不创建优化器或启动训练。"
+  },
+  {
+    "path": "learning/scripts/prepare_route_one_recovery_review.py",
+    "group": "current",
+    "purpose": "只读整理既有示教的重抓线索与模型输入证据，核对连续检测；不生成正式训练配方、不启动训练或仿真。"
+  },
+  {
+    "path": "learning/scripts/prepare_route_one_subgoals.py",
+    "group": "current",
+    "purpose": "读取已批准的完整示教回放，生成覆盖全部有效动作的目标与步数标签，以及可选的选帧预览。"
+  },
+  {
+    "path": "learning/scripts/prepare_route_three_data.py",
+    "group": "current",
+    "purpose": "筛出末帧仍满足任务成功条件的原始完整示教，生成当前联合监督训练白名单；文件名沿用旧称路线三。"
+  },
+  {
+    "path": "learning/scripts/probe_object_position.py",
+    "group": "diagnostics",
+    "purpose": "训练线性位置探针，检查冻结视觉特征中能否读出碗的位置；物体坐标仅作诊断标签。"
+  },
+  {
+    "path": "learning/scripts/qualify_recovery_evaluation.py",
+    "group": "diagnostics",
+    "purpose": "按用户已确认范围补接触核验恢复评估现场，固定案例并保存双相机真实历史；不生成老师动作或训练标签。"
+  },
+  {
+    "path": "learning/scripts/render_holding_contact_evidence.py",
+    "group": "current",
+    "purpose": "把逐帧对齐的原示教与新接触证据绘成时间图和Windows录像；不执行仿真或训练。"
+  },
+  {
+    "path": "learning/scripts/render_holding_judge_report.py",
+    "group": "current",
+    "purpose": "把已完成的小判断器首训与挑战结果绘成曲线和Windows核验录像，不运行仿真、优化或更改分类门槛。"
+  },
+  {
+    "path": "learning/scripts/render_recovery_expansion.py",
+    "group": "current",
+    "purpose": "把补抓扩充数据逐条导出Windows双视角录像和可筛选审阅页；可随采集增量导出，不运行仿真或训练。"
+  },
+  {
+    "path": "learning/scripts/render_recovery_teacher_pilot.py",
+    "group": "current",
+    "purpose": "把两条自动补抓老师样片导出为Windows双视角录像和中文审阅页；只读已采集结果，不运行仿真或训练。"
+  },
+  {
+    "path": "learning/scripts/retest_recovery_teacher.py",
+    "group": "current",
+    "purpose": "只在原三条失物现场复验修复后的离线老师，保留旧版对照并导出Windows审阅；不训练或扩量。"
+  },
+  {
+    "path": "learning/scripts/route_one_holding_runner.py",
+    "group": "current",
+    "purpose": "把冻结腕部持物判断与新增持物输入的联合主模型接进现有闭环，保留原控制与完整松爪撤离规则。"
+  },
+  {
+    "path": "learning/scripts/run_baselines.py",
+    "group": "history",
+    "purpose": "运行历史复制与线性残差预测基线，保存逐任务误差与统计区间。"
+  },
+  {
+    "path": "learning/scripts/run_bc_baseline.py",
+    "group": "history",
+    "purpose": "运行历史 BC 短训练基线，按验证误差选模并记录吞吐、显存和停止原因。"
+  },
+  {
+    "path": "learning/scripts/run_bc_overfit.py",
+    "group": "history",
+    "purpose": "运行历史单回合小样本 BC 拟合及标签错位／乱序对照，检查基础训练链路。"
+  },
+  {
+    "path": "learning/scripts/run_finetune_layer4.py",
+    "group": "history",
+    "purpose": "对比冻结与微调 ResNet18 最后一个残差块的历史 BC 和位置读出结果。"
+  },
+  {
+    "path": "learning/scripts/run_foresight_leak_demo.py",
+    "group": "history",
+    "purpose": "复现不同前瞻来源导致的验证与部署差异，作为历史数据泄露诊断。"
+  },
+  {
+    "path": "learning/scripts/run_grasp_policy_pilot.py",
+    "group": "history",
+    "purpose": "复现历史路线 A 的三种抓取策略输入对照；它不是当前联合生成策略。"
+  },
+  {
+    "path": "learning/scripts/run_spatial_bc.py",
+    "group": "history",
+    "purpose": "复现池化视觉向量与空间视觉网格的历史 BC 对照，检查保留位置结构的效果。"
+  },
+  {
+    "path": "learning/scripts/run_wm_queue.sh",
+    "group": "environment",
+    "purpose": "历史 WM v1 训练队列，仅供复现旧实验；当前路线一使用 train_route_one.py。"
+  },
+  {
+    "path": "learning/scripts/summarize_holding_finetune.py",
+    "group": "current",
+    "purpose": "核对已结束的持物接入微调，导出真实损失曲线与Windows报告，更新学习记录；不追加训练或仿真。"
+  },
+  {
+    "path": "learning/scripts/summarize_wm_v1.py",
+    "group": "history",
+    "purpose": "汇总历史 WM v1 的多种变体与随机种子结果，生成误差表和预测曲线。"
+  },
+  {
+    "path": "learning/scripts/sweep_diffusion_tmax.py",
+    "group": "history",
+    "purpose": "在验证集上分析历史扩散采样的噪声起点，输出不同设置的误差对照。"
+  },
+  {
+    "path": "learning/scripts/train_holding_judge.py",
+    "group": "current",
+    "purpose": "执行用户批准的独立持物小判断器首训，冻结主系统，以逐示教开发BCE选权重并记录明确早停原因。"
+  },
+  {
+    "path": "learning/scripts/train_route_one.py",
+    "group": "current",
+    "purpose": "训练当前路线一的目标头、步数头及视觉动作联合流匹配，并保存验证指标与续训状态。"
+  },
+  {
+    "path": "learning/scripts/train_wm.py",
+    "group": "history",
+    "purpose": "复现历史 WM v1 的教师强制训练、各变体和验证早停流程。"
+  },
+  {
+    "path": "learning/scripts/verify_episode_video.py",
+    "group": "diagnostics",
+    "purpose": "下载并解码指定示教的两路视频，核对回合帧数并输出预览图。"
+  },
+  {
+    "path": "learning/scripts/verify_recovery_expansion.py",
+    "group": "diagnostics",
+    "purpose": "合并两个任务的补抓采集结果，按原物理规则逐条独立核验并输出单独训练教材清单；不训练。"
+  },
+  {
+    "path": "learning/scripts/view_live.py",
+    "group": "diagnostics",
+    "purpose": "在 WSL 图形窗口中逐步重放示教动作，供人工检查机械臂和物体运动。"
+  },
+  {
+    "path": "learning/scripts/view_tasks.py",
+    "group": "diagnostics",
+    "purpose": "生成目标任务的官方初始状态图和双视角示教视频，方便人工查看任务。"
+  },
+  {
+    "path": "learning/site/curves.js",
+    "group": "website",
+    "purpose": "读取历史扩散训练曲线，绘制种子切换、全程与末段放大视图。"
+  },
+  {
+    "path": "learning/site/graph-data.js",
+    "group": "website",
+    "purpose": "保存两条当前路线的节点、连线、布局和说明文字，供架构交互页面读取。"
+  },
+  {
+    "path": "learning/site/index.html",
+    "group": "website",
+    "purpose": "架构总览的页面片段，提供路线切换、节点图画布、播放按钮和说明区域。"
+  },
+  {
+    "path": "learning/site/lan-proxy.mjs",
+    "group": "website",
+    "purpose": "在 Windows 上把指定局域网地址的只读请求转发给 WSL 学习网站，限制来源子网。"
+  },
+  {
+    "path": "learning/site/layout.html",
+    "group": "website",
+    "purpose": "学习网站的公共页面模板，由服务端填入标题、侧栏、正文和脚本。"
+  },
+  {
+    "path": "learning/site/navigation.js",
+    "group": "website",
+    "purpose": "管理响应式侧栏的展开状态，并兼容旧页面锚点。"
+  },
+  {
+    "path": "learning/site/serve.py",
+    "group": "website",
+    "purpose": "提供学习网站、Markdown 文档、代码原文和只读训练监视代理。"
+  },
+  {
+    "path": "learning/site/site.css",
+    "group": "website",
+    "purpose": "定义学习网站的统一配色、侧栏、文档、架构图与移动端布局。"
+  },
+  {
+    "path": "learning/site/site.js",
+    "group": "website",
+    "purpose": "绘制学习网站的架构节点与连线，控制逐步播放、路线切换和节点详情。"
+  },
+  {
+    "path": "learning/site/svg.js",
+    "group": "website",
+    "purpose": "创建带命名空间和属性的 SVG 元素，供架构图与训练曲线共用。"
+  },
+  {
+    "path": "learning/src/bc_policy.py",
+    "group": "history",
+    "purpose": "定义历史单步行为克隆策略、观测与动作标准化、监督损失及推理接口。"
+  },
+  {
+    "path": "learning/src/branching.py",
+    "group": "history",
+    "purpose": "生成 D4 扰动动作块、检查分支起点并统计真实后果；扰动动作不作为当前联合生成的模仿标签。"
+  },
+  {
+    "path": "learning/src/closed_loop.py",
+    "group": "current",
+    "purpose": "封装 LIBERO 环境创建、初始状态恢复、相机与机械臂观测转换和公共闭环执行。"
+  },
+  {
+    "path": "learning/src/data_windows.py",
+    "group": "history",
+    "purpose": "读取示教表，按完整回合划分数据，建立不跨回合的窗口并计算训练集统计量。"
+  },
+  {
+    "path": "learning/src/encode_features.py",
+    "group": "current",
+    "purpose": "用冻结的 ResNet18 编码示教视频并缓存视觉特征，同时缓存任务文本特征。"
+  },
+  {
+    "path": "learning/src/holding_conditioned_transformer.py",
+    "group": "current",
+    "purpose": "让联合生成主模型读取冻结判断器的持物分数和确定标记；新增投影零初始化以兼容9000次基线。"
+  },
+  {
+    "path": "learning/src/holding_contact.py",
+    "group": "current",
+    "purpose": "从仿真几何接触对提取左右手指原始证据；不定义持物标签，不供部署模型读取真值。"
+  },
+  {
+    "path": "learning/src/holding_data.py",
+    "group": "current",
+    "purpose": "为持物判断器读取已隔离的缓存与标签，按八帧真实历史组装输入，标准化直接复用9000次权重。"
+  },
+  {
+    "path": "learning/src/holding_joint_data.py",
+    "group": "current",
+    "purpose": "将冻结腕部判断器在原53条示教上的因果分数接入联合训练窗口，不新增动作标签或拟合标准化。"
+  },
+  {
+    "path": "learning/src/holding_judge.py",
+    "group": "current",
+    "purpose": "独立持物判断网络：只读冻结的真实观测历史，预测持物分数，不接触仿真真值或控制动作。"
+  },
+  {
+    "path": "learning/src/holding_labels.py",
+    "group": "current",
+    "purpose": "用已批准的过去三帧接触与局部相对运动制作离线标签，物体真值绝不作为判断器输入。"
+  },
+  {
+    "path": "learning/src/holding_metrics.py",
+    "group": "current",
+    "purpose": "离线统计持物判断误差、拒判覆盖和分数校准；示例门槛不写入运行控制器。"
+  },
+  {
+    "path": "learning/src/holding_observation.py",
+    "group": "current",
+    "purpose": "定义独立持物判断器的观测接口和冻结保护，不构建判断网络或选择尚未确认的标签与置信门槛。"
+  },
+  {
+    "path": "learning/src/holding_runtime.py",
+    "group": "current",
+    "purpose": "将冻结腕部持物判断器接到真实观测流，显式对齐图像、机械臂和已执行动作；本模块不决定控制分支。"
+  },
+  {
+    "path": "learning/src/instruction.py",
+    "group": "current",
+    "purpose": "用本地冻结文本编码器生成指令词向量、有效词掩码及策略所需的汇总向量。"
+  },
+  {
+    "path": "learning/src/joint_data.py",
+    "group": "current",
+    "purpose": "从已批准的成功示教建立联合生成样本，对齐历史、未来动作、目标帧和剩余步数。"
+  },
+  {
+    "path": "learning/src/joint_transformer.py",
+    "group": "current",
+    "purpose": "实现当前路线一的共享 Transformer，通过文本交叉注意力预测目标、步数和视觉动作联合流。"
+  },
+  {
+    "path": "learning/src/prediction_baselines.py",
+    "group": "history",
+    "purpose": "实现复制与岭回归的一步预测基线，包括训练集标准化、按回合交叉验证和误差统计。"
+  },
+  {
+    "path": "learning/src/reactive_recovery_teacher.py",
+    "group": "current",
+    "purpose": "修复离线补抓老师的物体位姿更新与真实持物门控；不训练、不读取未来模型预测。"
+  },
+  {
+    "path": "learning/src/recovery_joint_data.py",
+    "group": "current",
+    "purpose": "接入经过验收的补抓教材：旧错误动作只保留为历史，只有老师动作参与目标、步数与联合流监督。"
+  },
+  {
+    "path": "learning/src/recovery_teacher.py",
+    "group": "current",
+    "purpose": "将完整成功示教的末端目标位姿移到补抓现场，严格分离老师动作标签与离线物体真值。"
+  },
+  {
+    "path": "learning/src/route_one_flow.py",
+    "group": "current",
+    "purpose": "计算路线一目标、步数和联合流匹配损失，并从噪声联合采样未来视觉特征与动作。"
+  },
+  {
+    "path": "learning/src/route_one_subgoals.py",
+    "group": "current",
+    "purpose": "从完整示教标记中间目标、实际松爪和安全撤离，并保证监督延伸到末帧。"
+  },
+  {
+    "path": "learning/src/run_monitor.py",
+    "group": "current",
+    "purpose": "记录训练与评估指标、运行状态和队列控制请求，供监视服务读取。"
+  },
+  {
+    "path": "learning/src/train_bc.py",
+    "group": "history",
+    "purpose": "提供历史行为克隆训练的数据加载、模型构建、优化器、训练步骤及续训接口。"
+  },
+  {
+    "path": "learning/src/wm_data.py",
+    "group": "current",
+    "purpose": "加载 D4 空间特征缓存，组装回放序列、标准化数据并采样带有效掩码的时间窗口。"
+  },
+  {
+    "path": "learning/src/world_model.py",
+    "group": "current",
+    "purpose": "实现历史 WM v1 的空间视觉编码、因果 Transformer 和意图／动力学头；当前路线一复用其维度约定与空间编码器。"
+  },
+  {
+    "path": "start-wm-lab.ps1",
+    "group": "environment",
+    "purpose": "从 Windows 把命令转交给 Ubuntu-24.04 中的项目启动脚本，并传回退出码。"
+  },
+  {
+    "path": "wm-robot-lab/scripts/check_libero.py",
+    "group": "environment",
+    "purpose": "检查 LIBERO 重置、动作控制、双相机渲染和视频解码，确认仿真工具链可用。"
+  },
+  {
+    "path": "wm-robot-lab/scripts/check_training.py",
+    "group": "environment",
+    "purpose": "检查 CUDA、ACT 小规模优化、动作推理与本地权重保存加载，确认训练工具链可用。"
+  },
+  {
+    "path": "wm-robot-lab/scripts/job-env.sh",
+    "group": "environment",
+    "purpose": "设置项目虚拟环境、缓存和渲染后端，并切换到仿真与训练目录。"
+  },
+  {
+    "path": "wm-robot-lab/scripts/prepare_libero.py",
+    "group": "environment",
+    "purpose": "准备项目本地的 LIBERO 配置和官方仿真资源，并建立依赖所需的资源链接。"
+  },
+  {
+    "path": "wm-robot-lab/scripts/run.sh",
+    "group": "environment",
+    "purpose": "加载项目环境后运行指定命令；无参数时进入已激活虚拟环境的交互终端。"
+  },
+  {
+    "path": "wm-robot-lab/scripts/setup.sh",
+    "group": "environment",
+    "purpose": "按锁定版本建立 Python 环境，检查依赖与 CUDA 可用性；重建环境时手动运行。"
+  },
+  {
+    "path": "wm-robot-lab/scripts/verify.sh",
+    "group": "environment",
+    "purpose": "依次检查依赖、训练命令和 LIBERO 仿真工具链，把结果保存到 smoke 输出目录。"
+  },
+  {
+    "path": "world-model-roadmap.html",
+    "group": "history",
+    "purpose": "历史学习计划的独立网页，保存个人完成进度并导出计划；不作为当前模型架构或训练配置。"
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "authorization": "用户选择：先准备自动老师，两个任务各验证1条样片。后续批量和训练须另行确认。",
+  "started_at": "2026-11-26T23:30:24.969732+08:00",
+  "cases": [
+    {
+      "task": 34,
+      "failure_file": "34/ep1344/b1_0.npz",
+      "branch_frame": 46,
+      "template_episode": 1282
+    },
+    {
+      "task": 38,
+      "failure_file": "38/ep1657/b1_0.npz",
+      "branch_frame": 35,
+      "template_episode": 1345
+    }
+  ],
+  "max_total_control_steps": 300,
+  "release_criteria": {
+    "confirmation_steps": 3,
+    "open_width_m": 0.06,
+    "stationary_bowl_m": 0.003,
+    "withdraw_gain_m": 0.02,
+    "require_stable_tail": true
+  },
+  "existing_check_steps": 8,
+  "no_new_perturbations": true,
+  "training_started": false,
+  "rl_started": false,
+  "bulk_collection_started": false,
+  "shutdown_requested": false,
+  "frozen_weights_sha256": {
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8",
+    "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368"
+  },
+  "teacher": "完整成功示教的目标位姿移植，使用原生OSC缩放和物体偏移",
+  "privileged_data": "老师和离线验收读物体真值；模型候选数据按白名单另存，不包含真值",
+  "sources": {
+    "/home/denni/Job/learning/scripts/collect_recovery_teacher_pilot.py": "fceb2f37b39e23691e3b5582ddaeb315443d750b183f7bd748c0cb3a03e20be7",
+    "/home/denni/Job/learning/src/recovery_teacher.py": "b7ac33af17ffcfec7b340afb5172cf06285da1a7ce38b1122f27e8d70c434ef9",
+    "/home/denni/Job/learning/reports/d4-branches/manifest.csv": "e4a3e4771e6669fcd327ce7a8f7d4c84ffde88a2852eb0f79cf08627759678a9",
+    "/home/denni/Job/learning/data/manifests/route-three-replays.csv": "eb023a3b733317c03d9947592746ce0dc275c88b8a8c0ebb47420e88c5701ff2"
+  }
+}

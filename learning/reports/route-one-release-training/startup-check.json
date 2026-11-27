@@ -1,0 +1,83 @@
+{
+  "run_id": "route-one/release-withdraw-seed7-20261125",
+  "first_validations": [
+    {
+      "step": 500,
+      "time": 42.090782165527344,
+      "metrics": {
+        "train/goal": 0.5978034138679504,
+        "train/steps": 2.871615171432495,
+        "val/goal": 0.28886622190475464,
+        "val/steps": 2.946894884109497,
+        "val/steps_within_2": 0.4629080118694362,
+        "val/over_32_accuracy": 0.559322033898305,
+        "lr": 0.00029999814945340256,
+        "steps_per_sec": 12.068376321173927
+      },
+      "note": ""
+    },
+    {
+      "step": 1000,
+      "time": 81.22495222091675,
+      "metrics": {
+        "train/goal": 0.24411454796791077,
+        "train/steps": 2.3678975105285645,
+        "val/goal": 0.24172185361385345,
+        "val/steps": 2.850362539291382,
+        "val/steps_within_2": 0.49258160237388726,
+        "val/over_32_accuracy": 0.5932203389830508,
+        "lr": 0.00029999259786434414,
+        "steps_per_sec": 13.023073951171163
+      },
+      "note": ""
+    },
+    {
+      "step": 1500,
+      "time": 120.49258208274841,
+      "metrics": {
+        "train/goal": 0.21280351281166077,
+        "train/steps": 2.0187857151031494,
+        "val/goal": 0.23199830949306488,
+        "val/steps": 3.0051651000976562,
+        "val/steps_within_2": 0.5341246290801187,
+        "val/over_32_accuracy": 0.559322033898305,
+        "lr": 0.00029998334538502416,
+        "steps_per_sec": 12.872412849714832
+      },
+      "note": ""
+    }
+  ],
+  "all_live_sources_match_start": true,
+  "labels_sha256": "0866eecce9a012a1f7dabe77696e9a8344029fd5e65e09b5f36f67c85b7e3c02",
+  "current_when_checked": 2988,
+  "phase": "joint_flow",
+  "status": "running",
+  "checked_at": "2026-11-25T19:06:54+08:00",
+  "first_joint_validation": {
+    "step": 2500,
+    "time": 237.5253348350525,
+    "metrics": {
+      "train/goal": 0.19774344563484192,
+      "train/steps": 1.4160399436950684,
+      "train/visual": 1.3333210945129395,
+      "train/actions": 1.054001808166504,
+      "val/goal": 0.2232043594121933,
+      "val/steps": 3.698629140853882,
+      "val/visual": 1.1653616428375244,
+      "val/actions": 0.8352134227752686,
+      "val/steps_within_2": 0.5835806132542037,
+      "val/over_32_accuracy": 0.4350282485875706,
+      "val/joint_selection": 1.0002875328063965,
+      "lr": 0.0002999537388717002,
+      "steps_per_sec": 7.077913671344445
+    },
+    "note": ""
+  },
+  "latest_and_best_saved": true,
+  "windows_and_label_digest_verified": true,
+  "windows_http": {
+    "local_monitor": 200,
+    "lan_report": 200,
+    "tailscale_report": 200
+  }
+}

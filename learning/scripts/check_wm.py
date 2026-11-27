@@ -1,15 +1,14 @@
-"""WM 第一版的正确性核对（训练前跑一遍）：
+"""检查历史 WM v1 的因果掩码、窗口、教师强制、各输出头及损失接口。
 
-    cd ~/Job/wm-robot-lab
-    bash scripts/run.sh python ~/Job/learning/scripts/check_wm.py
+cd ~/Job/wm-robot-lab
+  bash scripts/run.sh python ~/Job/learning/scripts/check_wm.py
 
-  1. 块因果掩码：同一步的画面、状态互相看得见；看不到同一步的动作（动作 token 自己除外）；看不到下一步的任何 token。
-  2. 因果性（随机初始化的模型上做）：改未来的帧或动作 → 第 i 步的意图、动力学输出都不变；
-     改第 i 步的动作 → 第 i 步的意图不变、动力学变；改第 i 步的画面 → 第 i 步的意图变。
-  3. 窗口与意图标签：分支窗口的起点 ≥ 分支点 − H；重放点的对照分支只有块内 16 步是示教动作；BC 前缀全部掩掉。
-  4. 标准化：夹爪动作原样 ±1；训练集上状态标准化后均值≈0、标准差≈1。
-  5. 滚动预测的第 1 步 = 教师强制下同一位置的预测（同一个模型、同样的输入）。
-"""
+1. 块因果掩码：同一步的画面、状态互相看得见；看不到同一步的动作（动作 token 自己除外）；看不到下一步的任何 token。
+2. 因果性（随机初始化的模型上做）：改未来的帧或动作 → 第 i 步的意图、动力学输出都不变；
+   改第 i 步的动作 → 第 i 步的意图不变、动力学变；改第 i 步的画面 → 第 i 步的意图变。
+3. 窗口与意图标签：分支窗口的起点 ≥ 分支点 − H；重放点的对照分支只有块内 16 步是示教动作；BC 前缀全部掩掉。
+4. 标准化：夹爪动作原样 ±1；训练集上状态标准化后均值≈0、标准差≈1。
+5. 滚动预测的第 1 步 = 教师强制下同一位置的预测（同一个模型、同样的输入）。"""
 import sys
 
 import numpy as np
@@ -23,12 +22,14 @@ ok_all = True
 
 
 def check(name, cond, detail=""):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     global ok_all
     ok_all &= bool(cond)
     print(f"[{'通过' if cond else '失败'}] {name} {detail}")
 
 
 def main():
+    """组织本文件执行流程：检查历史 WM v1 的因果掩码、窗口、教师强制、各输出头及损失接口。"""
     torch.manual_seed(0)
     # 1. 掩码
     n = 3
@@ -52,6 +53,7 @@ def main():
         i = 2
 
         def out(f, s, a):
+            """取指定时间位置的编码、意图及动力学输出，用于检查未来输入是否影响过去预测。"""
             h = model.encode(f, s, a, task)
             it, cond, ns = model.heads(h, n)
             return it[:, i], cond[:, i], ns[:, i]

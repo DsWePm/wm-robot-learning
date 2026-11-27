@@ -3,7 +3,11 @@
 整个项目放在 WSL 本地磁盘 `/home/denni/Job`（2026-10-31 起，此前在 E 盘）。训练工具链与 LIBERO 仿真共用一个独立的 **WSL2 Ubuntu-24.04** 环境。
 Windows 资源管理器里的入口：`\\wsl.localhost\Ubuntu-24.04\home\denni\Job`。
 
-**当前进度**（WM 第一版已训完，等用户决定下一步）：[learning/progress.md](learning/progress.md)。每天的记录与决策：[learning/logbook.md](learning/logbook.md)。知识点与经验总结：[learning/exercises/notes/knowledge-summary.md](learning/exercises/notes/knowledge-summary.md)。
+**当前进度**（联合生成与 RL 策略回填）：[learning/progress.md](learning/progress.md)。每天的记录与决策：[learning/logbook.md](learning/logbook.md)。知识点与经验总结：[learning/exercises/notes/knowledge-summary.md](learning/exercises/notes/knowledge-summary.md)。
+
+**学习网站**：[本机打开](http://127.0.0.1:8767) · [启动与维护](learning/site/readme.md)。交互节点图展示联合生成和 RL 策略回填，也可查阅历史实验、训练监视与学习笔记。
+
+代码用途与依赖见学习网站侧栏「代码导览」，也可直接看 [代码目录总览](learning/site/code/overview.md) 和 [本轮删除与保留](learning/site/code/cleanup.md)。
 
 ## 进入环境
 
@@ -57,6 +61,14 @@ bash scripts/run.sh bash scripts/verify.sh
 RTX 2080 实测不支持原生 BF16。后续混合精度实验使用 FP16，并检查梯度是否有限；也可以使用 FP32。
 
 完整记录：`wm-robot-lab/outputs/smoke/training_check.json`、`libero_check.json`。图像为 `libero_agentview.png` 和 `libero_wrist.png`，预览视频为 `libero_preview.mp4`。
+
+## Git 同步与本地产物
+
+当前源码仓库是 WSL 中的 `/home/denni/Job`，远端为 [wm-robot-learning](https://github.com/DsWePm/wm-robot-learning)。每次完成一项工作后，检查改动、提交，再推送到 `origin`；本地提交与远端同步是两个步骤，完成后需要核对远端分支。
+
+代码、配置、学习网站、研究记录、报告图表和数据清单纳入版本管理。模型权重、原始训练数据、特征缓存、运行日志和新生成录像保留本机；从 Git 重新检出源码不会自动得到这些实验资产。已有历史文件不因新增忽略规则被删除。
+
+`E:/Research/Job` 保留旧源码及 Windows 审阅产物，不作为当前源码入口。用户手写的 `learning/ros2_ws/src` 可以原样备份到 Git；其中未完成的草稿不属于已验证的训练代码，不由 agent 代写。ROS2 的 build、install、log 目录不提交。
 
 ## 目录和版本
 

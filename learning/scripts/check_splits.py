@@ -1,8 +1,7 @@
-"""d2-h4：对划分、窗口、统计量做断言，并用故意制造的错误验证这些断言真的能抓住问题。
+"""检查训练、验证和测试回合互斥、窗口边界及统计量只来自训练分区。
 
-    bash scripts/run.sh python /home/denni/Job/learning/scripts/check_splits.py
-有任何一项失败，退出码为 1。
-"""
+bash scripts/run.sh python /home/denni/Job/learning/scripts/check_splits.py
+有任何一项失败，退出码为 1。"""
 import copy
 import json
 import sys
@@ -22,15 +21,18 @@ results = []
 
 
 def check(name, ok, detail=""):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     results.append(bool(ok))
     print(f"[{'PASS' if ok else 'FAIL'}] {name}  {detail}")
 
 
 def parts_of(sp):
+    """把按任务保存的划分合并为训练、验证和测试回合集合。"""
     return {k: {e for t in sp.values() for e in t[k]} for k in ("train", "val", "test")}
 
 
 def disjoint_and_complete(sp):
+    """核对各分区互不重叠，且合并后覆盖原有全部回合。"""
     p = parts_of(sp)
     all_eps = {e for v in by_task.values() for e in v}
     ok_disjoint = not (p["train"] & p["val"]) and not (p["train"] & p["test"]) and not (p["val"] & p["test"])

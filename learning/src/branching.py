@@ -1,12 +1,11 @@
-"""D4 扰动分支：关键时刻、分支点、扰动动作块、后果阶段（纯 numpy，不依赖仿真，便于测试和练习）。
+"""生成 D4 扰动动作块、检查分支起点并统计真实后果；扰动动作不作为当前联合生成的模仿标签。
 
 术语（见 exercises/notes/concept-branch-design-issues.md）：
 - 分支点 t：轨迹上的第 t 个状态（已执行了动作 0..t-1）。从这里执行不同的动作块，得到不同的真实后果。
 - 动作块：16 步 × 7 维连续动作（位置增量 3、姿态增量 3、夹爪 1）。
 - 每个分支点 4 条分支：control（不扰动）、translate（整块平移偏置）、gripper（夹爪翻转一个窗口）、其他一种。
 
-所有数值常量都在这里，取值与理由记在 logbook 的 D4 决策表里。
-"""
+所有数值常量都在这里，取值与理由记在 logbook 的 D4 决策表里。"""
 import numpy as np
 
 CHUNK = 16                     # 动作块长度 n（与策略输出的动作块一致）
@@ -94,6 +93,7 @@ PERTURB = {"translate": translate_chunk, "gripper": flip_gripper_chunk, "corr_no
 
 
 def choose_other(rng, from_bc):
+    """按起点策略来源选择一种已配置的非示教扰动，返回扰动名称。"""
     kinds = OTHER_KINDS_BC if from_bc else OTHER_KINDS_REPLAY
     names, p = zip(*kinds)
     return str(rng.choice(names, p=np.array(p) / np.sum(p)))

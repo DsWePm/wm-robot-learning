@@ -1,4 +1,5 @@
-"""训练／评估的通用记录接口：任何脚本把进度和指标写到 wm-robot-lab/outputs/monitor/<run_id>/，
+"""记录训练与评估指标、运行状态和队列控制请求，供监视服务读取。
+
 监视网页（learning/scripts/monitor_server.py）读这些文件画图、估计剩余时间。以后的训练、复训、闭环评估都用这一个接口。
 
 用法：
@@ -22,8 +23,7 @@
   - "now"：正在训练的脚本每隔几十步调用 pause_requested()，看到 "now" 就把续训需要的东西存盘、以退出码 75（PAUSE_EXIT）退出；
     评估脚本看到 "now" 直接以 75 退出（结果没写，恢复后重跑，评估只要几分钟）。
   - "after_current"：训练、评估都不管，队列脚本在开始下一个模型之前停。
-  队列脚本由环境变量 RUN_MONITOR_QUEUE 告诉子进程自己属于哪个队列；不在队列里跑的脚本 pause_requested() 永远是 None。
-"""
+  队列脚本由环境变量 RUN_MONITOR_QUEUE 告诉子进程自己属于哪个队列；不在队列里跑的脚本 pause_requested() 永远是 None。"""
 import json
 import os
 import time
@@ -35,6 +35,7 @@ PAUSE_MODES = ("now", "after_current")
 
 
 def _write_json(path, obj):
+    """先写临时 JSON 再替换目标文件，避免监视服务读到不完整状态。"""
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(path)                                           # 先写临时文件再改名：网页读到的永远是完整文件
@@ -58,12 +59,14 @@ class RunLogger:
         _write_json(self.meta_path, self.meta)
 
     def progress(self, current, force=False):
+        """记录当前进度、总步数及可选的运行说明。"""
         self.meta["current"], self.meta["heartbeat"] = current, time.time()
         if force or self.meta["heartbeat"] - self._last_write > 5:
             _write_json(self.meta_path, self.meta)
             self._last_write = self.meta["heartbeat"]
 
     def log(self, step, metrics, note=""):
+        """追加一条带时间和训练步数的指标记录，供网页绘制曲线。"""
         row = {"step": step, "time": time.time() - self.meta["start_time"],
                "metrics": {k: float(v) for k, v in metrics.items() if v is not None}, "note": note}
         with open(self.metrics_path, "a", encoding="utf-8") as fh:
@@ -71,10 +74,12 @@ class RunLogger:
         self.progress(step, force=True)
 
     def update_meta(self, **kv):
+        """合并运行元信息并写回监视文件。"""
         self.meta["meta"].update(kv)
         _write_json(self.meta_path, self.meta)
 
     def finish(self, status="done", summary=None):
+        """记录结束状态与结果字段，标明本次运行已结束。"""
         self.meta["status"], self.meta["end_time"] = status, time.time()
         self.meta["summary"] = summary or {}
         self.progress(self.meta["current"], force=True)
@@ -88,6 +93,7 @@ def register_queue(name, run_ids, root=MONITOR_DIR, note="", pid=None, cmd=None,
 
 
 def update_queue(name, root=MONITOR_DIR, **kv):
+    """更新指定训练队列的运行状态和附加字段。"""
     p = Path(root) / f"queue_{name}.json"
     q = json.loads(p.read_text(encoding="utf-8"))
     q.update(kv)
@@ -95,15 +101,18 @@ def update_queue(name, root=MONITOR_DIR, **kv):
 
 
 def control_path(queue, root=MONITOR_DIR):
+    """返回指定队列的控制请求文件位置。"""
     return Path(root) / f"control_{queue}.json"
 
 
 def request_pause(queue, mode, root=MONITOR_DIR):
+    """写入立即暂停或当前任务后暂停的请求，供训练进程轮询。"""
     assert mode in PAUSE_MODES, mode
     _write_json(control_path(queue, root), {"pause": mode, "time": time.time()})
 
 
 def clear_pause(queue, root=MONITOR_DIR):
+    """清除指定队列已有的暂停请求。"""
     control_path(queue, root).unlink(missing_ok=True)
 
 

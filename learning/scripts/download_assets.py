@@ -1,8 +1,8 @@
-"""d2-h5 需要的全部下载：示教视频（两个任务的全部 episode，两路相机）、ResNet18 预训练权重、小型文本编码器。
+"""按固定数据版本下载目标任务所需的示教表和视频，并校验下载内容。
+
 全部固定版本，下载后校验大小或哈希，并写出 configs/assets.yaml。可重复运行：已下载且大小一致的文件会跳过。
 
-    bash scripts/run.sh python -u /home/denni/Job/learning/scripts/download_assets.py
-"""
+    bash scripts/run.sh python -u /home/denni/Job/learning/scripts/download_assets.py"""
 import hashlib
 import os
 import sys
@@ -27,6 +27,7 @@ manifest = {"created": str(date.today()), "note": "d2-h5 下载清单；脚本 l
 
 
 def sha256(path):
+    """分块读取文件并计算 SHA-256，校验下载文件完整性。"""
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):

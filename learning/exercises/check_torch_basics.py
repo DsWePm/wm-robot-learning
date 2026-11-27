@@ -34,24 +34,29 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def close(a, b, tol=1e-5):
+    """按指定绝对和相对容差比较结果与参考值。"""
     return a.shape == b.shape and (a.float() - b.float()).abs().max().item() < tol
 
 
 # ---------------------------------------------------------------- A. 调用函数、改网络
 @exercise(1, "调用，不是别名：造一个 ResNet18")
 def _():
+    """检查第 1 题：调用，不是别名：造一个 ResNet18，包含既有的边界和反向用例。"""
     import inspect
     net = mod.e01_build_plain_resnet18()
     if inspect.isfunction(net):
@@ -65,6 +70,7 @@ def _():
 
 @exercise(2, "换掉网络的最后一层")
 def _():
+    """检查第 2 题：换掉网络的最后一层，包含既有的边界和反向用例。"""
     net = resnet18(weights=None).eval()
     net = mod.e02_replace_head(net, 7)
     check("net.fc 是 Linear(512 → 7)", isinstance(net.fc, torch.nn.Linear) and net.fc.in_features == 512 and net.fc.out_features == 7,
@@ -76,6 +82,7 @@ def _():
 
 @exercise(3, "取特征：fc 换成 Identity")
 def _():
+    """检查第 3 题：取特征：fc 换成 Identity，包含既有的边界和反向用例。"""
     net = mod.e03_make_feature_extractor()
     check("返回的是 torch.nn.Module", isinstance(net, torch.nn.Module), "要返回网络对象（resnet18(weights=None) 之后改过 fc 的那个）")
     check("net.fc 是 Identity", isinstance(net.fc, torch.nn.Identity), "net.fc = torch.nn.Identity()")
@@ -88,6 +95,7 @@ def _():
 # ---------------------------------------------------------------- B. 推理模式、冻结、不记梯度
 @exercise(4, "冻结：eval + 参数不可训练")
 def _():
+    """检查第 4 题：冻结：eval + 参数不可训练，包含既有的边界和反向用例。"""
     net = resnet18(weights=None)
     ret = mod.e04_freeze(net)
     check("返回的是传入的那个网络", ret is net, "最后要 return net")
@@ -99,6 +107,7 @@ def _():
 
 @exercise(5, "数可训练参数的个数")
 def _():
+    """检查第 5 题：数可训练参数的个数，包含既有的边界和反向用例。"""
     net = resnet18(weights=None)
     n = mod.e05_count_trainable(net)
     check("刚造好的 resnet18 有 11689512 个", n == 11689512, f"得到 {n}。要加的是每个参数张量的元素个数 p.numel()，不是张量的个数")
@@ -114,6 +123,7 @@ def _():
 
 @exercise(6, "不记梯度地前向")
 def _():
+    """检查第 6 题：不记梯度地前向，包含既有的边界和反向用例。"""
     net = resnet18(weights=None).eval()                       # 参数是可训练的，所以不关梯度的话输出会带梯度
     x = torch.randn(2, 3, 64, 64)
     out = mod.e06_forward_without_grad(net, x)
@@ -127,6 +137,7 @@ def _():
 
 @exercise(7, "BatchNorm 为什么依赖批")
 def _():
+    """检查第 7 题：BatchNorm 为什么依赖批，包含既有的边界和反向用例。"""
     torch.manual_seed(0)
     x = torch.randn(4, 3, 64, 64)
     net_eval = resnet18(weights=None).eval()
@@ -143,6 +154,7 @@ def _():
 # ---------------------------------------------------------------- C. 数据类型、维度、广播、缩放
 @exercise(8, "整数图变小数图")
 def _():
+    """检查第 8 题：整数图变小数图，包含既有的边界和反向用例。"""
     img = torch.randint(0, 256, (2, 3, 4, 4), dtype=torch.uint8)
     keep = img.clone()
     out = mod.e08_to_float01(img)
@@ -155,6 +167,7 @@ def _():
 
 @exercise(9, "维度换位 HWC → NCHW")
 def _():
+    """检查第 9 题：维度换位 HWC → NCHW，包含既有的边界和反向用例。"""
     img = torch.randint(0, 256, (4, 5, 3), dtype=torch.uint8)
     out = mod.e09_hwc_to_nchw(img)
     check("形状 (1,3,4,5)", tuple(out.shape) == (1, 3, 4, 5), f"实际 {tuple(out.shape)}；permute(2,0,1) 之后还要 unsqueeze(0)")
@@ -165,6 +178,7 @@ def _():
 
 @exercise(10, "逐通道归一化与广播")
 def _():
+    """检查第 10 题：逐通道归一化与广播，包含既有的边界和反向用例。"""
     torch.manual_seed(1)
     x = torch.randn(2, 3, 3, 3)                              # 注意：宽度恰好是 3，专门用来抓"没有变形成 (1,3,1,1)"的错误
     keep = x.clone()
@@ -179,6 +193,7 @@ def _():
 
 @exercise(11, "缩放")
 def _():
+    """检查第 11 题：缩放，包含既有的边界和反向用例。"""
     torch.manual_seed(2)
     x = torch.rand(2, 3, 32, 32)
     out = mod.e11_resize(x, 8)
@@ -191,6 +206,7 @@ def _():
 
 @exercise(12, "广播选择题（不用写代码，填 QUIZ_BROADCAST）")
 def _():
+    """检查第 12 题：广播选择题（不用写代码，填 QUIZ_BROADCAST），包含既有的边界和反向用例。"""
     why = {
         "q1": "(1,3,1,1) 里的 1 被拉长到 4、8、8，3 与 3 相等 → (4,3,8,8)",
         "q2": "(3,) 从最后一维对齐：3 对 8，不相等也不是 1 → 报错",
@@ -218,6 +234,7 @@ def _():
 # ---------------------------------------------------------------- D. 分批处理
 @exercise(13, "分批的起止下标")
 def _():
+    """检查第 13 题：分批的起止下标，包含既有的边界和反向用例。"""
     cases = [((10, 4), [(0, 4), (4, 8), (8, 10)]), ((8, 4), [(0, 4), (4, 8)]), ((3, 10), [(0, 3)]), ((0, 4), []), ((5, 1), [(i, i + 1) for i in range(5)])]
     for (n, bs), want in cases:
         got = [tuple(p) for p in mod.e13_batch_ranges(n, bs)]
@@ -226,9 +243,11 @@ def _():
 
 @exercise(14, "分批处理再拼回去")
 def _():
+    """检查第 14 题：分批处理再拼回去，包含既有的边界和反向用例。"""
     calls = []
 
     def fn(t):
+        """记录检查器收到的批量输入，验证分批调用方式。"""
         calls.append(t.shape[0])
         return t * 2 + 1
 
@@ -249,6 +268,7 @@ def _():
 # ---------------------------------------------------------------- E. 帧号与浮点数
 @exercise(15, "浮点数与帧号")
 def _():
+    """检查第 15 题：浮点数与帧号，包含既有的边界和反向用例。"""
     cases = [((607.9, 84, 10), (6079, 6163)), ((49.99999999999999, 135, 10), (500, 635)),
              ((335.90000000000003, 100, 10), (3359, 3459)), ((0.0, 10, 10), (0, 10)), ((757.6999999999999, 120, 10), (7577, 7697))]
     for (t0, n, fps), want in cases:
@@ -261,6 +281,7 @@ def _():
 # ---------------------------------------------------------------- F. 特征比较、转 numpy、存取
 @exercise(16, "余弦相似度")
 def _():
+    """检查第 16 题：余弦相似度，包含既有的边界和反向用例。"""
     one = lambda v: torch.tensor(v, dtype=torch.float32)
     for a, b, want in [([1, 0], [2, 0], 1.0), ([1, 0], [0, 3], 0.0), ([1, 0], [-1, 0], -1.0), ([3, 4], [4, 3], 24 / 25)]:
         got = mod.e16_cosine(one(a), one(b))
@@ -275,6 +296,7 @@ def _():
 
 @exercise(17, "两两余弦相似度")
 def _():
+    """检查第 17 题：两两余弦相似度，包含既有的边界和反向用例。"""
     torch.manual_seed(4)
     f = torch.randn(6, 16)
     m = mod.e17_cosine_matrix(f)
@@ -287,6 +309,7 @@ def _():
 
 @exercise(18, "张量转 numpy")
 def _():
+    """检查第 18 题：张量转 numpy，包含既有的边界和反向用例。"""
     t = torch.randn(3, 4, requires_grad=True) * 2           # 带梯度
     out = mod.e18_to_numpy_safe(t)
     check("返回 numpy 数组，类型 float32", isinstance(out, np.ndarray) and out.dtype == np.float32, f"实际 {type(out).__name__}，{getattr(out, 'dtype', None)}")
@@ -302,6 +325,7 @@ def _():
 
 @exercise(19, "存取 npz")
 def _():
+    """检查第 19 题：存取 npz，包含既有的边界和反向用例。"""
     torch.manual_seed(5)
     feats = torch.randn(6, 512)
     idx = np.arange(6)

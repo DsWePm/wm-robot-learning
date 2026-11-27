@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自动补抓老师：两条样片</title><style>
+body{background:#f1f0eb;color:#28342f;font:17px/1.75 system-ui;margin:0}main{max-width:1120px;margin:40px auto;padding:0 22px}
+h1{font-size:30px}h2{font-size:23px}article{border-top:1px solid #c9ccc4;padding:25px 0}video{width:100%;background:#222;border-radius:6px}
+a{color:#276c5c}p{margin:.6em 0}.note{padding:16px;background:#e4e7df}
+</style><main><h1>自动补抓老师：两个任务各一条样片</h1>
+<p class="note">这是离线老师的能力验证，不是主模型补抓成功率。尚未批量采集、并入训练或重新训练。相机、机械臂与动作候选数据另存；物体坐标、接触和成功条件存放在审计文件。</p>
+<article><h2>任务34：通过</h2><p>起点 30；固定相机与腕部相机同帧并排，录像半速。</p><video controls preload="metadata" src="task34.mp4" poster="task34-overview.png"></video><p>老师接管前86条动作：只作历史，正确动作标签为0条。</p><p>老师执行178条动作，可用候选标签178条。</p><p>重新拿起确认帧：227；实际松爪帧：261；稳定撤离帧：261。</p><p>物体真值只给离线老师与验收，未进入候选模型观测；本轮未训练。</p><p><a href="task34-overview.png">六个关键时刻</a> · <a href="task34-summary.json">完整证据与来源</a></p></article><article><h2>任务38：通过</h2><p>起点 18；固定相机与腕部相机同帧并排，录像半速。</p><video controls preload="metadata" src="task38.mp4" poster="task38-overview.png"></video><p>老师接管前70条动作：只作历史，正确动作标签为0条。</p><p>老师执行211条动作，可用候选标签211条。</p><p>重新拿起确认帧：180；实际松爪帧：234；稳定撤离帧：278。</p><p>物体真值只给离线老师与验收，未进入候选模型观测；本轮未训练。</p><p><a href="task38-overview.png">六个关键时刻</a> · <a href="task38-summary.json">完整证据与来源</a></p></article></main></html>

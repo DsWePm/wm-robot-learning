@@ -1,1 +1,23 @@
 .vscode/
+
+# 本地解释器、缓存和环境口令不进入源码仓库。
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.env
+.env.*
+!.env.example
+
+# 训练录像和 Windows 审阅产物保存在本机；报告中的图表和指标仍提交。
+*.mp4
+*.webm
+*.mov
+/videos/
+/training-results/
+/service-logs/
+
+# 用户手写的 ROS2 源码保留，构建产物不提交。
+/learning/ros2_ws/build/
+/learning/ros2_ws/install/
+/learning/ros2_ws/log/

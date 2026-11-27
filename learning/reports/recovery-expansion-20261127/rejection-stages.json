@@ -1,0 +1,80 @@
+{
+  "counts": {
+    "未重新确认拿稳": 5,
+    "已确认实际松爪，未确认稳定撤离": 3
+  },
+  "records": [
+    {
+      "case_id": "task34-ep1583-b1_2",
+      "failure_type": "no_prior_confirmed_hold",
+      "stage": "未重新确认拿稳",
+      "first_teacher_held_frame": null,
+      "release_frame": null,
+      "withdraw_frame": null,
+      "error": "EpisodeBudgetExceeded: 原300控制步总上限已到，未改变上限。"
+    },
+    {
+      "case_id": "task34-ep1567-b1_0",
+      "failure_type": "no_prior_confirmed_hold",
+      "stage": "未重新确认拿稳",
+      "first_teacher_held_frame": null,
+      "release_frame": null,
+      "withdraw_frame": null,
+      "error": "EpisodeBudgetExceeded: 原300控制步总上限已到，未改变上限。"
+    },
+    {
+      "case_id": "task34-ep1491-b1_0",
+      "failure_type": "held_lost_while_close_command",
+      "stage": "未重新确认拿稳",
+      "first_teacher_held_frame": null,
+      "release_frame": null,
+      "withdraw_frame": null,
+      "error": "EpisodeBudgetExceeded: 原300控制步总上限已到，未改变上限。"
+    },
+    {
+      "case_id": "task34-ep1617-b0_3",
+      "failure_type": "held_lost_while_close_command",
+      "stage": "未重新确认拿稳",
+      "first_teacher_held_frame": null,
+      "release_frame": null,
+      "withdraw_frame": null,
+      "error": "EpisodeBudgetExceeded: 原300控制步总上限已到，未改变上限。"
+    },
+    {
+      "case_id": "task34-ep1617-b1_1",
+      "failure_type": "held_lost_while_close_command",
+      "stage": "未重新确认拿稳",
+      "first_teacher_held_frame": null,
+      "release_frame": null,
+      "withdraw_frame": null,
+      "error": "EpisodeBudgetExceeded: 原300控制步总上限已到，未改变上限。"
+    },
+    {
+      "case_id": "task38-ep1657-b1_1",
+      "failure_type": "no_prior_confirmed_hold",
+      "stage": "已确认实际松爪，未确认稳定撤离",
+      "first_teacher_held_frame": 176,
+      "release_frame": 230,
+      "withdraw_frame": null,
+      "error": "EpisodeBudgetExceeded: 原300控制步总上限已到，未改变上限。"
+    },
+    {
+      "case_id": "task38-ep1657-b1_2",
+      "failure_type": "no_prior_confirmed_hold",
+      "stage": "已确认实际松爪，未确认稳定撤离",
+      "first_teacher_held_frame": 173,
+      "release_frame": 227,
+      "withdraw_frame": null,
+      "error": "EpisodeBudgetExceeded: 原300控制步总上限已到，未改变上限。"
+    },
+    {
+      "case_id": "task38-ep1358-b1_2",
+      "failure_type": "no_prior_confirmed_hold",
+      "stage": "已确认实际松爪，未确认稳定撤离",
+      "first_teacher_held_frame": 177,
+      "release_frame": 231,
+      "withdraw_frame": null,
+      "error": "EpisodeBudgetExceeded: 原300控制步总上限已到，未改变上限。"
+    }
+  ]
+}

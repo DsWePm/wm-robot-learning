@@ -1,0 +1,106 @@
+{
+  "authorization": "用户确认20回合完整任务对照，并确认替换4个训练重叠起点。",
+  "cases": [
+    {
+      "task": 34,
+      "init": 10,
+      "layout_seed": 34010,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 34,
+      "init": 11,
+      "layout_seed": 34011,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "layout_seed": 34013,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 34,
+      "init": 14,
+      "layout_seed": 34014,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 34,
+      "init": 17,
+      "layout_seed": 34017,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 38,
+      "init": 11,
+      "layout_seed": 38011,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 38,
+      "init": 13,
+      "layout_seed": 38013,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 38,
+      "init": 16,
+      "layout_seed": 38016,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 38,
+      "init": 17,
+      "layout_seed": 38017,
+      "init_seen_in_training": false
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "layout_seed": 38019,
+      "init_seen_in_training": false
+    }
+  ],
+  "checkpoints": {
+    "9000": {
+      "path": "/home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt",
+      "sha256": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8"
+    },
+    "13000": {
+      "path": "/home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/latest.pt",
+      "sha256": "a3d6c273aa4c4f85e2bb4bbb8e458c7a4efc8256bf8d553b6563a03a200fd8db"
+    }
+  },
+  "labels_sha256": "0866eecce9a012a1f7dabe77696e9a8344029fd5e65e09b5f36f67c85b7e3c02",
+  "manifest_sha256": "eb023a3b733317c03d9947592746ce0dc275c88b8a8c0ebb47420e88c5701ff2",
+  "instructions": {
+    "34": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "38": "pick up the black bowl from table center and place it on the plate"
+  },
+  "release_criteria": {
+    "confirmation_steps": 3,
+    "open_width_m": 0.06,
+    "stationary_bowl_m": 0.003,
+    "withdraw_gain_m": 0.02,
+    "require_stable_tail": true
+  },
+  "release_criteria_sha256": "2fd892ceab5405f5b2da8f4e5aeb09dc98e51b98081ba7be4326e9f8880a25fb",
+  "generation_and_control": {
+    "flow_iterations": 10,
+    "control_steps_per_check": 8,
+    "max_steps_per_episode": 300
+  },
+  "seed": 7,
+  "start": "完整环境初始状态；没有示教前缀、真实未来目标、真实未来步数或真实动作。",
+  "over_32": "先生成前32步，仍最多执行8步后读新观测。",
+  "completion": "每个实际控制步核验已确认的松爪撤离条件；首次环境放盘不终止；完整完成或300步上限终止。",
+  "privileged_state": "仅用于验收和记录；不进入目标、长度、动作模型或相机重算判断。",
+  "paired_noise": "每回合从相同seed7噪声流开始；两模型自行选长度，形状分歧后不声称逐次噪声完全相同。",
+  "later_stability": "核对截至回合终点已观测轨迹，不额外保持、不预测未观测未来。",
+  "camera_probe": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/bowl_probe.npz",
+  "probe_reference": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed0.pt",
+  "video_fps": 10,
+  "simulation_hz": 20,
+  "playback_speed": 0.5
+}

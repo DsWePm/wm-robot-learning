@@ -1,0 +1,162 @@
+{
+  "checkpoint": "mse_seed0",
+  "foresight_steps": 16,
+  "chunk_steps": 8,
+  "simulation_steps": 48,
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "paired_starts": 28,
+  "episodes": 14,
+  "starts_with_init_seen_in_train": 20,
+  "train_val": {
+    "none-7": {
+      "val_loss": 0.36852063746065705,
+      "epoch": 8
+    },
+    "dense-7": {
+      "val_loss": 0.46740868284895615,
+      "epoch": 3
+    },
+    "key-7": {
+      "val_loss": 0.3822468158361074,
+      "epoch": 7
+    },
+    "none-8": {
+      "val_loss": 0.3759426692047635,
+      "epoch": 7
+    },
+    "dense-8": {
+      "val_loss": 0.460873286788528,
+      "epoch": 3
+    },
+    "key-8": {
+      "val_loss": 0.3944468725372005,
+      "epoch": 7
+    },
+    "none-9": {
+      "val_loss": 0.3662438376529797,
+      "epoch": 11
+    },
+    "dense-9": {
+      "val_loss": 0.4599209627589664,
+      "epoch": 3
+    },
+    "key-9": {
+      "val_loss": 0.3893537624462231,
+      "epoch": 7
+    }
+  },
+  "modes": {
+    "none": {
+      "n": 84,
+      "lift16": 2,
+      "lift48": 75,
+      "held_three_steps": 75,
+      "mean_max_lift_cm": 11.787362438224548,
+      "lift48_by_task": {
+        "34": [
+          38,
+          42
+        ],
+        "38": [
+          37,
+          42
+        ]
+      },
+      "lift48_by_seed": {
+        "7": [
+          24,
+          28
+        ],
+        "8": [
+          25,
+          28
+        ],
+        "9": [
+          26,
+          28
+        ]
+      }
+    },
+    "dense": {
+      "n": 84,
+      "lift16": 4,
+      "lift48": 79,
+      "held_three_steps": 79,
+      "mean_max_lift_cm": 11.279249018690663,
+      "lift48_by_task": {
+        "34": [
+          40,
+          42
+        ],
+        "38": [
+          39,
+          42
+        ]
+      },
+      "lift48_by_seed": {
+        "7": [
+          24,
+          28
+        ],
+        "8": [
+          28,
+          28
+        ],
+        "9": [
+          27,
+          28
+        ]
+      }
+    },
+    "key": {
+      "n": 84,
+      "lift16": 2,
+      "lift48": 72,
+      "held_three_steps": 70,
+      "mean_max_lift_cm": 10.178027947958656,
+      "lift48_by_task": {
+        "34": [
+          39,
+          42
+        ],
+        "38": [
+          33,
+          42
+        ]
+      },
+      "lift48_by_seed": {
+        "7": [
+          25,
+          28
+        ],
+        "8": [
+          22,
+          28
+        ],
+        "9": [
+          25,
+          28
+        ]
+      }
+    }
+  },
+  "paired_lift48_cluster_bootstrap_95": {
+    "key_minus_dense": [
+      -0.19047619047619047,
+      0.023809523809523808
+    ],
+    "key_minus_none": [
+      -0.13095238095238096,
+      0.047619047619047616
+    ],
+    "dense_minus_none": [
+      -0.047619047619047616,
+      0.16666666666666666
+    ]
+  },
+  "reused_unchanged_control_trials": 46
+}

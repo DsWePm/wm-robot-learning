@@ -1,0 +1,11 @@
+{
+  "source_evidence": "/home/denni/Job/wm-robot-lab/outputs/holding-contact-evidence/20261126-original-replays/task34-ep1275.npz",
+  "source_demo": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1275/replay.npz",
+  "task": 34,
+  "episode": 1275,
+  "original_observation_count": 129,
+  "video_frames": 149,
+  "video_fps": 10,
+  "video_seconds": 14.9,
+  "labels_generated": false
+}

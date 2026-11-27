@@ -1,0 +1,30 @@
+{
+  "authorization": "2026-11-26用户明确批准重放原53条示教补采接触；主模型和判断器均不训练。",
+  "created_at": "2026-11-26T00:34:23.668702+08:00",
+  "manifest": "/home/denni/Job/learning/data/manifests/route-three-replays.csv",
+  "manifest_sha256": "eb023a3b733317c03d9947592746ce0dc275c88b8a8c0ebb47420e88c5701ff2",
+  "origins": "/home/denni/Job/learning/reports/d4-branches/manifest.csv",
+  "origins_sha256": "e4a3e4771e6669fcd327ce7a8f7d4c84ffde88a2852eb0f79cf08627759678a9",
+  "counts": {
+    "train": 43,
+    "val": 10
+  },
+  "target_by_task": {
+    "34": "akita_black_bowl_1",
+    "38": "akita_black_bowl_1"
+  },
+  "versions": {
+    "robosuite": "1.4.0",
+    "mujoco": "3.8.1",
+    "numpy": "2.2.6"
+  },
+  "alignment": "every observation robot, objects, success must be exactly equal; no relaxed tolerance",
+  "scope": "same original actions, same initial state and layout, full recorded tail, no new rollout policy",
+  "labels_generated": false,
+  "training_started": false,
+  "source_sha256": {
+    "learning/scripts/collect_holding_contacts.py": "dccecb01bf90bb1773276fc330daf32b16f83f11d5dfd07d7248c492500f8ee9",
+    "learning/src/holding_contact.py": "461f6e284914693b79654477bed1b324a7e6ee686839ddb05f117fd770a4b6c7",
+    "learning/src/closed_loop.py": "01f5c9b7409b46e5524ff926459783e3d4c3cb8acb3ba54c52c8b012d611461d"
+  }
+}

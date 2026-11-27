@@ -32,23 +32,28 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 # ---------------------------------------------------------------- 参考实现（只在检查器内部用，与参考答案文件互相独立）
 def ref_ridge(X, Y, lam):
+    """用不惩罚截距的岭回归计算检查器参考解。"""
     xm, ym = X.mean(0), Y.mean(0)
     Xc, Yc = X - xm, Y - ym
     aug_X = np.vstack([Xc, np.sqrt(lam) * np.eye(X.shape[1])])                 # 岭回归 = 在数据下面叠上 √λ·I 行再做最小二乘
@@ -57,10 +62,12 @@ def ref_ridge(X, Y, lam):
 
 
 def ref_predict(m, X):
+    """把参考线性系数应用到带截距的输入矩阵。"""
     return (X - m["xm"]) @ m["W"] + m["ym"]
 
 
 def ref_pipeline(cur_tr, a_tr, nxt_tr, cur_va, a_va, nxt_va, lam, eps=1e-6):
+    """按训练分区标准化、拟合并预测，作为完整练习流程的参考。"""
     sc = lambda tr, va: ((tr - tr.mean(0)) / (tr.std(0) + eps), (va - tr.mean(0)) / (tr.std(0) + eps))
     (c_tr, c_va), (a_tr_s, a_va_s) = sc(cur_tr, cur_va), sc(a_tr, a_va)
     X_tr, X_va = np.hstack([c_tr, a_tr_s]), np.hstack([c_va, a_va_s])
@@ -75,12 +82,14 @@ def ref_pipeline(cur_tr, a_tr, nxt_tr, cur_va, a_va, nxt_va, lam, eps=1e-6):
 
 
 def isint_array(a):
+    """检查返回数组是否使用整数数据类型。"""
     return isinstance(a, np.ndarray) and np.issubdtype(a.dtype, np.integer)
 
 
 # ---------------------------------------------------------------- A. 数据：转移、标准化、分组
 @exercise(1, "单步转移的行号，不跨 episode")
 def _():
+    """检查第 1 题：单步转移的行号，不跨 episode，包含既有的边界和反向用例。"""
     cases = [([3, 2], [0, 1, 3]), ([1, 4, 1, 2], [1, 2, 3, 6]), ([5], [0, 1, 2, 3]), ([1], []), ([], []), ([2, 2, 2], [0, 2, 4])]
     for lengths, want in cases:
         got = mod.b01_transition_rows(lengths)
@@ -94,6 +103,7 @@ def _():
 
 @exercise(2, "只用训练集的统计量做标准化")
 def _():
+    """检查第 2 题：只用训练集的统计量做标准化，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(0)
     train = np.hstack([rng.normal(5, 2, (500, 3)), np.full((500, 1), 7.0)])          # 最后一列是常数（标准差为 0）
     other = np.hstack([rng.normal(50, 10, (200, 3)), np.full((200, 1), 7.0)])
@@ -110,6 +120,7 @@ def _():
 
 @exercise(3, "标准化的逆运算（别漏 eps）")
 def _():
+    """检查第 3 题：标准化的逆运算（别漏 eps），包含既有的边界和反向用例。"""
     rng = np.random.default_rng(1)
     x = rng.normal(0, [1e-3, 1.0, 100.0], (60, 3)) + np.array([3.0, -2.0, 1000.0])    # 第一列标准差很小，漏掉 eps 会被放大成可见的误差
     mean, std = x.mean(0), x.std(0)
@@ -122,6 +133,7 @@ def _():
 
 @exercise(4, "按 episode 分组的 K 折")
 def _():
+    """检查第 4 题：按 episode 分组的 K 折，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(2)
     lens = rng.integers(5, 30, 23)
     ep = rng.permutation(np.repeat(np.arange(1272, 1272 + 23), lens))                  # 编号不从 0 开始，行顺序也是乱的
@@ -140,6 +152,7 @@ def _():
 # ---------------------------------------------------------------- B. 预测目标与评估口径
 @exercise(5, "变化量目标")
 def _():
+    """检查第 5 题：变化量目标，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(3)
     cur, nxt = rng.normal(size=(5, 3)), rng.normal(size=(5, 3))
     kc, kn = cur.copy(), nxt.copy()
@@ -150,6 +163,7 @@ def _():
 
 @exercise(6, "把预测的变化量加回去")
 def _():
+    """检查第 6 题：把预测的变化量加回去，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(4)
     cur, d = rng.normal(size=(5, 3)), rng.normal(size=(5, 3))
     kc = cur.copy()
@@ -161,6 +175,7 @@ def _():
 
 @exercise(7, "σ 单位的逐维均方误差")
 def _():
+    """检查第 7 题：σ 单位的逐维均方误差，包含既有的边界和反向用例。"""
     n, D = 7, 3
     rng = np.random.default_rng(5)
     pred, true = rng.normal(size=(n, D)), rng.normal(size=(n, D))
@@ -176,6 +191,7 @@ def _():
 
 @exercise(8, "“比复制低多少”：均值之比")
 def _():
+    """检查第 8 题：“比复制低多少”：均值之比，包含既有的边界和反向用例。"""
     got = mod.b08_ratio_of_means(np.array([0.1, 0.001]), np.array([0.2, 0.004]))
     check("返回 Python 浮点数", isinstance(got, float), f"实际类型 {type(got).__name__}；末尾 float(...)")
     check("= 0.101 / 0.204 ≈ 0.4951（不是逐维比值的平均 0.375）", isinstance(got, float) and abs(got - 0.101 / 0.204) < 1e-9,
@@ -185,6 +201,7 @@ def _():
 # ---------------------------------------------------------------- C. 岭回归
 @exercise(9, "岭回归的闭式解（截距不惩罚）")
 def _():
+    """检查第 9 题：岭回归的闭式解（截距不惩罚），包含既有的边界和反向用例。"""
     rng = np.random.default_rng(6)
     X = rng.normal(size=(80, 6)) + 10.0                                              # X、Y 都带很大的偏移：不居中的实现会在这里露馅
     W0 = rng.normal(size=(6, 2))
@@ -212,6 +229,7 @@ def _():
 
 @exercise(10, "用岭回归模型预测")
 def _():
+    """检查第 10 题：用岭回归模型预测，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(7)
     X = rng.normal(size=(60, 5)) + 3.0
     Y = rng.normal(size=(60, 2)) + 20.0
@@ -226,6 +244,7 @@ def _():
 # ---------------------------------------------------------------- D. 选超参数与不确定性
 @exercise(11, "在训练集内部选 λ（按 episode 分组）")
 def _():
+    """检查第 11 题：在训练集内部选 λ（按 episode 分组），包含既有的边界和反向用例。"""
     lams = [0.01, 1.0, 100.0, 1e4]
     rng = np.random.default_rng(8)
     # 情形 1：信号强、噪声小 → 应选小 λ
@@ -247,6 +266,7 @@ def _():
 
 @exercise(12, "按 episode 重抽样的置信区间")
 def _():
+    """检查第 12 题：按 episode 重抽样的置信区间，包含既有的边界和反向用例。"""
     n_ep, per = 10, 40
     rng = np.random.default_rng(9)
     ep = np.repeat(np.arange(n_ep), per)
@@ -306,6 +326,7 @@ _WHY = {
 
 @exercise(13, "选择题：最容易判断错的地方（填 QUIZ_PITFALLS）")
 def _():
+    """检查第 13 题：选择题：最容易判断错的地方（填 QUIZ_PITFALLS），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_PITFALLS
     if all(v is None for v in quiz.values()):
         raise NotImplementedError
@@ -326,11 +347,13 @@ def _():
 # ---------------------------------------------------------------- F. 串起来
 @exercise(14, "迷你完整流程（把零件串起来）")
 def _():
+    """检查第 14 题：迷你完整流程（把零件串起来），包含既有的边界和反向用例。"""
     rng = np.random.default_rng(10)
     D, A = 3, 2
     M = rng.normal(size=(A, D))
 
     def make(n, shift):
+        """构造分组交叉验证或流程测试所需的可复现数据。"""
         cur = rng.normal(0, [1.0, 5.0, 0.2], (n, D)) + shift
         a = rng.normal(size=(n, A))
         nxt = cur + 0.3 * a @ M + np.array([0.05, 0.0, -0.01]) + 0.01 * rng.normal(size=(n, D))

@@ -1,11 +1,11 @@
-"""让人眼直接看到两个目标任务：
-  A. 仿真里每个任务的几个官方初始状态（测试池 / 验证池 / 备用池各取样）→ reports/task-views/<任务>_inits.png
+"""生成目标任务的官方初始状态图和双视角示教视频，方便人工查看任务。
+
+A. 仿真里每个任务的几个官方初始状态（测试池 / 验证池 / 备用池各取样）→ reports/task-views/<任务>_inits.png
   B. 示教数据里每个任务的一条真人演示 → reports/task-views/demo_<task_index>_ep<episode>.mp4（左 agentview，右 wrist；10 fps）
 
 在 wm-robot-lab 环境里运行（CPU 渲染，约 1 分钟）：
     bash scripts/run.sh python /home/denni/Job/learning/scripts/view_tasks.py
-示教视频只处理已经下载的 mp4；缺失的会提示，不会自动下载。
-"""
+示教视频只处理已经下载的 mp4；缺失的会提示，不会自动下载。"""
 from pathlib import Path
 
 import av
@@ -30,6 +30,7 @@ SIZE = 256
 
 
 def label(img, text):
+    """在任务图像顶部绘制可读标签，返回带标注的图像。"""
     im = Image.fromarray(img)
     ImageDraw.Draw(im).rectangle([0, 0, SIZE, 14], fill=(0, 0, 0))
     ImageDraw.Draw(im).text((3, 1), text, fill=(255, 255, 255))
@@ -80,6 +81,7 @@ for tk, (name, short) in TASKS.items():
     t0, n = float(row["videos/observation.images.image/from_timestamp"]), int(row["length"])
 
     def decode(p):   # 按帧号取：元数据起点有浮点误差（如 49.99999999999999），按时间区间取会多拿到上一个 episode 的最后一帧
+        """按元数据换算出的起始帧和长度解码示教视频，返回按时间排列的彩色像素。"""
         dec = VideoDecoder(str(p))
         first = round(t0 * dec.metadata.average_fps)
         return dec.get_frames_in_range(first, first + n).data.permute(0, 2, 3, 1).numpy()

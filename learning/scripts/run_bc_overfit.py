@@ -1,13 +1,12 @@
-"""d3-h3：BC 过拟合小实验——只拿 1–2 条训练 episode，固定顺序、不加随机增广，最多 200 次更新，看策略能不能把它们"背下来"。
+"""运行历史单回合小样本 BC 拟合及标签错位／乱序对照，检查基础训练链路。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/run_bc_overfit.py                       # 主实验：配置里的学习率，200 次更新
     bash scripts/run.sh python ~/Job/learning/scripts/run_bc_overfit.py --steps 1000 --lr 1e-3 --tag diag   # 补充诊断（超过 200 步的上限，只用来排除"实现有 bug"的怀疑）
 
 为什么要做：一个正确的学习流程，应当能在极小的数据上把损失降得很低。降不下去，说明标签、归一化、梯度、学习率里有问题；
 降下去了，只说明"流程是通的"，**不说明策略有用**——它背下的是训练数据，没有任何闭环成功率。
-只加载训练分区；验证、测试分区不参与，也不用验证结果调参。
-"""
+只加载训练分区；验证、测试分区不参与，也不用验证结果调参。"""
 import argparse
 import csv
 import json
@@ -43,6 +42,7 @@ def pick_episodes(parts, table):
 
 
 def main():
+    """组织本文件执行流程：运行历史单回合小样本 BC 拟合及标签错位／乱序对照，检查基础训练链路。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=200)
     ap.add_argument("--lr", type=float, default=None, help="不写则用 configs/bc.yaml 里的学习率")

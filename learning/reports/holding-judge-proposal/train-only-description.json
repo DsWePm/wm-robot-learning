@@ -1,0 +1,20 @@
+{
+  "status": "descriptive_analysis_only_not_holding_labels",
+  "split_used": "train",
+  "training_replays": 43,
+  "condition": "three past/current frames with both whole fingers touching target and no non-gripper target contact",
+  "windows": 1440,
+  "hand_local_position_span_mm": {
+    "p50": 0.03588322224316817,
+    "p90": 0.7852414891065997,
+    "p95": 1.5318645826047168,
+    "p99": 6.759993263605223,
+    "max": 16.38951828605992
+  },
+  "candidate_positive_span_m": 0.003,
+  "candidate_approved": false,
+  "validation_used_for_this_descriptive_threshold_basis": false,
+  "model_instantiated": false,
+  "labels_generated": false,
+  "training_started": false
+}

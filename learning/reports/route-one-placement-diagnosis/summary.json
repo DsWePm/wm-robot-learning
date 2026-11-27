@@ -1,0 +1,74 @@
+{
+  "supervision": {
+    "labels_sha256": "b796123f77ce6628574802e9cb6f5330fa1f1b0280cff8c7ddefcea898625aec",
+    "checkpoint_labels_verified": true,
+    "splits": {
+      "train": {
+        "episodes": 43,
+        "supervised_windows": 4133,
+        "with_recorded_open_after_close": 42,
+        "all_open_after_close_excluded": 22,
+        "last_supervised_command_closed": 24,
+        "excluded_tail_steps": 494,
+        "recorded_open_after_close_steps": 524,
+        "supervised_open_after_close_steps": 144
+      },
+      "val": {
+        "episodes": 10,
+        "supervised_windows": 1112,
+        "with_recorded_open_after_close": 10,
+        "all_open_after_close_excluded": 1,
+        "last_supervised_command_closed": 1,
+        "excluded_tail_steps": 76,
+        "recorded_open_after_close_steps": 128,
+        "supervised_open_after_close_steps": 52
+      }
+    }
+  },
+  "successful_with_closed_last_command": 16,
+  "successful_episodes": 16,
+  "paired_checks": {
+    "1300_same_goal": true,
+    "1300_same_start_state": true,
+    "1300_same_start_objects": true,
+    "1287_same_start_state": true,
+    "1287_same_start_objects": true,
+    "1300_same_noise_prefix_initial_visual_noise": true,
+    "1287_same_noise_initial_visual_noise": true,
+    "1300_same_noise_prefix_initial_action_noise": true,
+    "1287_same_noise_initial_action_noise": true
+  },
+  "training_metrics": {
+    "7500": {
+      "train/goal": 0.15268142521381378,
+      "train/steps": 0.558710515499115,
+      "train/visual": 0.5582368969917297,
+      "train/actions": 0.3561137318611145,
+      "val/goal": 0.21350722014904022,
+      "val/steps": 5.678069114685059,
+      "val/visual": 0.5688638091087341,
+      "val/actions": 0.7071478962898254,
+      "val/steps_within_2": 0.5813186813186814,
+      "val/over_32_accuracy": 0.40594059405940597,
+      "val/joint_selection": 0.6380058526992798,
+      "lr": 0.00029958384005397226
+    },
+    "11500": {
+      "train/goal": 0.13693764805793762,
+      "train/steps": 0.3604801297187805,
+      "train/visual": 0.4793124198913574,
+      "train/actions": 0.29835963249206543,
+      "val/goal": 0.2105095535516739,
+      "val/steps": 6.466999053955078,
+      "val/visual": 0.48851823806762695,
+      "val/actions": 0.8432899117469788,
+      "val/steps_within_2": 0.5769230769230769,
+      "val/over_32_accuracy": 0.4306930693069307,
+      "val/joint_selection": 0.6659040749073029,
+      "lr": 0.00029902224116047513,
+      "steps_per_sec": 6.683478104452647
+    }
+  },
+  "source_loop": "/mnt/e/Research/Job/videos/2026-11-25_placement_closed_loop/data",
+  "new_simulation_or_training": false
+}

@@ -30,27 +30,33 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 def ref_kl(q, p, eps=1e-8):
+    """按离散概率分布计算参考 KL 散度，用于核对练习结果。"""
     q, p = np.asarray(q, float), np.asarray(p, float)
     return np.where(q > 0, q * (np.log(np.maximum(q, eps)) - np.log(np.maximum(p, eps))), 0.0).sum(axis=1)
 
 
 def ref_lambda(r, v, gamma, lam):
+    """从末尾向前计算参考的 λ 回报，核对终止和折扣处理。"""
     H = len(r)
     R = np.zeros(H)
     R[-1] = r[-1] + gamma * v[H]
@@ -62,6 +68,7 @@ def ref_lambda(r, v, gamma, lam):
 # ---------------------------------------------------------------- L01 - L05
 @exercise(1, "重建均方误差")
 def _():
+    """检查第 1 题：重建均方误差，包含既有的边界和反向用例。"""
     x = np.array([[1.0, 2.0], [3.0, 4.0]])
     xh = np.array([[1.0, 1.0], [5.0, 4.0]])
     keep = (x.copy(), xh.copy())
@@ -77,6 +84,7 @@ def _():
 
 @exercise(2, "死维度占比（坍塌检查）")
 def _():
+    """检查第 2 题：死维度占比（坍塌检查），包含既有的边界和反向用例。"""
     rng = np.random.default_rng(1)
     n = 100
     X = np.stack([np.full(n, 0.1), np.zeros(n), rng.normal(size=n), 1e-3 * rng.normal(size=n)], axis=1)
@@ -93,6 +101,7 @@ def _():
 
 @exercise(3, "类别分布的 KL 散度")
 def _():
+    """检查第 3 题：类别分布的 KL 散度，包含既有的边界和反向用例。"""
     q, p = np.array([[0.5, 0.5]]), np.array([[0.9, 0.1]])
     r = np.asarray(mod.l03_kl_categorical(q, p))
     want = 0.5 * np.log(0.5 / 0.9) + 0.5 * np.log(0.5 / 0.1)
@@ -113,13 +122,16 @@ def _():
 
 @exercise(4, "在模型里想象一条轨迹")
 def _():
+    """检查第 4 题：在模型里想象一条轨迹，包含既有的边界和反向用例。"""
     calls = {"dyn": 0, "pol": 0}
 
     def dynamics(s, a):
+        """用确定的简单状态转移检查想象轨迹的展开。"""
         calls["dyn"] += 1
         return s + a
 
     def policy(s):
+        """按检查状态返回固定动作，用于核对想象循环的数据传递。"""
         calls["pol"] += 1
         return -0.5 * s
 
@@ -143,6 +155,7 @@ def _():
 
 @exercise(5, "λ-回报")
 def _():
+    """检查第 5 题：λ-回报，包含既有的边界和反向用例。"""
     r, v = np.array([1.0, 2.0, 3.0]), np.array([0.5, 1.0, 1.5, 2.0])
     got = np.asarray(mod.l05_lambda_returns(r, v, 0.9, 0.8))
     want = ref_lambda(r, v, 0.9, 0.8)
@@ -192,6 +205,7 @@ _WHY = {
 
 @exercise(6, "选择题：最容易判断错的地方（填 QUIZ_LATENT）")
 def _():
+    """检查第 6 题：选择题：最容易判断错的地方（填 QUIZ_LATENT），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_LATENT
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

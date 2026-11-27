@@ -1,12 +1,11 @@
-"""d3-h4：BC 短训练——上限 500 次更新或 20 分钟，每隔固定次数在验证集上评估，只按验证损失选 best，另存 last，记录吞吐与显存。
+"""运行历史 BC 短训练基线，按验证误差选模并记录吞吐、显存和停止原因。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/run_bc_baseline.py
 
 读训练和验证分区；测试分区不加载。验证集只用来"选 best"和报告，不参与训练。
 输出：wm-robot-lab/outputs/bc-baseline/（best.pt、last.pt、train.csv、val.csv、resolved-config.yaml、val_batch_actions.csv）、
-      learning/reports/resource-log.csv（追加一行）、learning/reports/bc-baseline/（曲线图与同样的 csv）。
-"""
+      learning/reports/resource-log.csv（追加一行）、learning/reports/bc-baseline/（曲线图与同样的 csv）。"""
 import argparse
 import csv
 import json
@@ -38,11 +37,13 @@ LOG_FIELDS = ["date", "task", "device", "updates", "n_train_samples", "n_val_sam
 
 
 def sync(dev):
+    """在 CUDA 可用时等待设备计算完成，保证计时口径一致。"""
     if dev == "cuda":
         torch.cuda.synchronize()
 
 
 def write_csv(path, rows, fields):
+    """按指定字段顺序保存逐步训练与验证指标。"""
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
@@ -60,6 +61,7 @@ def raw_metrics(pred, true):
 
 
 def main():
+    """组织本文件执行流程：运行历史 BC 短训练基线，按验证误差选模并记录吞吐、显存和停止原因。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-updates", type=int, default=500)
     ap.add_argument("--max-minutes", type=float, default=20.0)

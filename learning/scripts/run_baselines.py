@@ -1,11 +1,10 @@
-"""d2-h6：运行两个一步预测基线（复制 / 线性残差回归），写出误差表。
+"""运行历史复制与线性残差预测基线，保存逐任务误差与统计区间。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python /home/denni/Job/learning/scripts/run_baselines.py
 
 输出：learning/reports/one-step-baselines.csv（汇总表）、one-step-baselines.json（每维明细、交叉验证曲线、清单与预算）。
-只读训练和验证分区；测试分区不加载。再运行 check_baselines.py 做核对。
-"""
+只读训练和验证分区；测试分区不加载。再运行 check_baselines.py 做核对。"""
 import csv
 import json
 import sys
@@ -27,6 +26,7 @@ METHODS = ("copy", "ridge_no_action", "ridge_with_action")
 
 
 def main():
+    """组织本文件执行流程：运行历史复制与线性残差预测基线，保存逐任务误差与统计区间。"""
     table = dw.load_table()
     doc = json.loads((LEARN / "data/manifests/splits.json").read_text(encoding="utf-8"))
     parts = {k: sorted(e for t in doc["tasks"].values() for e in t[k]) for k in ("train", "val", "test")}

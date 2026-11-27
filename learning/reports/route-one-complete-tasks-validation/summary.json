@@ -1,0 +1,35 @@
+{
+  "9000": {
+    "episodes": 10,
+    "full_successes": 8,
+    "environment_successes": 8,
+    "lifted": 7,
+    "actual_releases": 8,
+    "safe_withdrawals": 8,
+    "steps": 1602,
+    "camera_replans": 1,
+    "short_one_or_two_step_plans": 171
+  },
+  "13000": {
+    "episodes": 10,
+    "full_successes": 4,
+    "environment_successes": 5,
+    "lifted": 8,
+    "actual_releases": 4,
+    "safe_withdrawals": 4,
+    "steps": 2219,
+    "camera_replans": 2,
+    "short_one_or_two_step_plans": 350
+  },
+  "video": {
+    "file": "/mnt/e/Research/Job/videos/2026-11-25_route_one_9000_13000_full_tasks/comparison.mp4",
+    "frames": 2438,
+    "seconds": 243.8
+  },
+  "paired": {
+    "both_complete": 4,
+    "9000_only": 4,
+    "13000_only": 0,
+    "neither_complete": 2
+  }
+}

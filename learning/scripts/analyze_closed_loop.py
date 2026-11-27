@@ -1,11 +1,10 @@
-"""E1 闭环评估的统计分析：读 eval_bc_closed_loop.py 写出的 episodes.csv，算置信区间、配对检验、初始状态难度、成功步数分布。
+"""比较历史闭环策略的成功率、配对差异和失败阶段。
 
 用法（在 ~/Job/wm-robot-lab 下）：
     bash scripts/run.sh python ~/Job/learning/scripts/analyze_closed_loop.py
     bash scripts/run.sh python ~/Job/learning/scripts/analyze_closed_loop.py --dir ~/Job/learning/reports/closed-loop-bc --a pooled --b conv1x1
 
-输出：<dir>/stats.json，并在终端打印摘要。
-"""
+输出：<dir>/stats.json，并在终端打印摘要。"""
 import argparse
 import csv
 import json
@@ -17,6 +16,7 @@ import numpy as np
 
 
 def wilson(k, n, z=1.96):
+    """根据成功次数与总次数计算二项成功率的 Wilson 区间。"""
     p = k / n
     denom = 1 + z * z / n
     center = (p + z * z / (2 * n)) / denom
@@ -25,6 +25,7 @@ def wilson(k, n, z=1.96):
 
 
 def mcnemar(a, b):
+    """统计同起点两策略的不一致结果，计算配对成功差异的检验概率。"""
     a, b = np.asarray(a, bool), np.asarray(b, bool)
     n10 = int((a & ~b).sum())   # A 成功、B 失败
     n01 = int((~a & b).sum())   # A 失败、B 成功
@@ -36,6 +37,7 @@ def mcnemar(a, b):
 
 
 def main():
+    """组织本文件执行流程：比较历史闭环策略的成功率、配对差异和失败阶段。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(Path.home() / "Job/learning/reports/closed-loop-bc"))
     ap.add_argument("--a", default="pooled")
@@ -46,7 +48,7 @@ def main():
     d = Path(args.dir)
 
     rows = list(csv.DictReader(open(d / "episodes.csv", encoding="utf-8")))
-    res = {}                                   # (variant, seed, task, init) -> (success, steps)
+    res = {}                                   # 索引为变体、种子、任务和初始状态；值为成功标记与执行步数。
     for r in rows:
         res[(r["variant"], int(r["seed"]), int(r["task"]), int(r["init"]))] = (int(r["success"]), int(r["steps"]))
     variants = sorted({k[0] for k in res})

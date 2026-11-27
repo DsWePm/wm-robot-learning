@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- 学习网站的公共页面模板，由服务端填入标题、侧栏、正文和脚本。 -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LIBERO 机器人项目的架构图、设计章节与实验笔记。">
+  <meta name="theme-color" content="#f7f8fa">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/navigation.js"></script>
+  $scripts
+  <title>$title</title>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="/#architecture" aria-label="世界模型学习手册首页">
+        <img src="/assets/mark.svg" width="34" height="34" alt="">
+        <span>世界模型<span class="brand-secondary">学习手册</span></span>
+      </a>
+      <span class="project-context">LIBERO-Spatial <span aria-hidden="true">/</span> 任务 34、38</span>
+    </div>
+  </header>
+
+  <div class="frame study-shell">
+    <aside class="sidebar" aria-label="学习导航">
+      <details class="sidebar-frame" id="study-navigation" open>
+        <summary class="sidebar-toggle">章节与资料</summary>
+        <nav class="sidebar-nav" aria-label="章节与学习资料">
+          $sidebar
+        </nav>
+      </details>
+    </aside>
+    <main id="main" class="$page_class" tabindex="-1">
+      $content
+    </main>
+  </div>
+</body>
+</html>

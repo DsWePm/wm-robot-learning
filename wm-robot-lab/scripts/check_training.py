@@ -1,4 +1,4 @@
-"""Check CUDA, ACT optimization, inference, and local checkpoint reload."""
+"""检查 CUDA、ACT 小规模优化、动作推理与本地权重保存加载，确认训练工具链可用。"""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from lerobot.policies.act.modeling_act import ACTPolicy
 
 
 def main() -> None:
+    """组织本文件执行流程：检查 CUDA、ACT 小规模优化、动作推理与本地权重保存加载，确认训练工具链可用。"""
     assert torch.cuda.is_available(), "CUDA is unavailable in this WSL environment"
     torch.manual_seed(7)
     torch.set_num_threads(4)

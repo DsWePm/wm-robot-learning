@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- 历史学习计划的独立网页，保存个人完成进度并导出计划；不作为当前模型架构或训练配置。 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -97,7 +98,9 @@ const REF={libero:['LIBERO 官方指南','https://huggingface.co/docs/lerobot/li
 const P=[
  [1,1,'两数之和','two-sum','哈希','Easy','一次遍历为何不重复使用同一位置'],[2,20,'有效的括号','valid-parentheses','栈','Easy','匹配次序、空栈和剩余括号'],[3,206,'反转链表','reverse-linked-list','链表','Easy','指针更新顺序、空链表与单节点'],[4,704,'二分查找','binary-search','二分','Easy','闭区间不变式和终止条件'],[5,21,'合并两个有序链表','merge-two-sorted-lists','链表','Easy','哨兵、剩余尾链表与空间复杂度'],[7,121,'买卖股票的最佳时机','best-time-to-buy-and-sell-stock','数组','Easy','扫描时维护的最小值与最优收益'],[8,3,'无重复字符的最长子串','longest-substring-without-repeating-characters','滑窗','Medium','窗口边界只前进、重复字符处理'],[9,15,'三数之和','3sum','双指针','Medium','排序后去重规则与 O(n²)'],[10,102,'二叉树的层序遍历','binary-tree-level-order-traversal','BFS','Medium','一层节点数与队列空间'],[11,104,'二叉树的最大深度','maximum-depth-of-binary-tree','DFS','Easy','递归终止与退化树空间'],[12,200,'岛屿数量','number-of-islands','图搜索','Medium','访问标记、防重复和越界'],[14,215,'数组中的第K个最大元素','kth-largest-element-in-an-array','堆 / Top-K','Medium','小根堆大小、重复值与复杂度'],[15,56,'合并区间','merge-intervals','排序','Medium','按左端点排序和闭区间相交'],[16,46,'全排列','permutations','回溯','Medium','选择/撤销、结果深拷贝'],[17,70,'爬楼梯','climbing-stairs','DP','Easy','状态与递推、边界 n=1/2'],[18,198,'打家劫舍','house-robber','DP','Medium','选/不选状态与空间优化']
 ];
+/** 构造历史学习计划的一条任务数据。 */
 function T(c,title,work,accept,refs=[]){return {c,title,work,accept,refs}}
+/** 按日期生成算法练习任务及其学习预算。 */
 function A(day){const p=P.find(p=>p[0]===day);return T('algo',p?`LeetCode ${p[1]} · ${p[2]}`:`限时模拟 ${day===19?'①':'②'} + 错题复盘`,p?`按 10/20/20/10 分钟执行。主题：${p[4]}；复刷到期旧题。新题卡住 20 分钟后读题解并关页重写。`:`从已学题抽取一道，30 分钟无资料编码；再讲复杂度、边界与改进。优先 ${day===19?'三数之和 / 岛屿数量':'滑窗 / Top-K'}。`,'能从空白写出、运行边界样例、解释时间和空间复杂度；看题解完成登记为“辅助完成”。',[])}
 const DAYS=[
  {title:'资源门控与研究问题',tasks:[A(1),T('career','对照 5 份 JD，确定 WM 岗画像','读岗位页，登记毕业时间、实习期限、远程、课题、论文要求和职责。','岗位表至少 5 行；每条要求可回链，远程未知明确标记。'),T('vla','建立独立 WSL2 / uv 环境','按启动卡安装；不修改 Isaac Lab。检查 CUDA 矩阵运算、视频解码和 CLI。','版本清单、CUDA 输出、解码成功样例；安装超时进入故障记录。',['install']),T('eval','LIBERO 环境 smoke test','一个环境 reset/step/render；记录机器人动作维度、图像与控制步长。','现有报告确认30步、7维动作、双相机和视频解码；记录实际CPU渲染器与总耗时，不把CUDA训练显存当渲染显存。',['libero']),T('wm','写可证伪研究假设','定义动作条件 WM 是否提升候选排序；先定义对照和失败判据。','一页问题：输入、输出、假设、指标、最小对照、算力上限。'),T('eval','固定数据、版本和评测协议','选数据 repo/revision，冻结测试起始条件；建 configs、src、scripts、reports。','配置含 seed、revision、相机和环境版本；测试数据不可用于调参。',['libero'])]},
@@ -2288,18 +2291,31 @@ const CAPS=[
 let state={version:1,start:'2026-10-13',tasks:{},days:{},experiments:{},deliverables:{},problems:{},applications:'',capabilities:{},evidenceApplied:false},storageOK=true;
 try{const saved=localStorage.getItem(KEY);if(saved)state=validateState(JSON.parse(saved));}catch(e){storageOK=false;}
 let selected=0,week=0,currentView='schedule',expanded=true;
+/** 按编号获取 DOM 元素；将后续动态文本转义为可安全插入的 HTML。 */
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/** 验证导入进度的日期格式、范围和真实日历有效性。 */
 function validDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s&&s>='2020-01-01'&&s<='2099-11-30'}
+/** 校验导入的历史计划状态，只保留允许的字段和值。 */
 function validateState(x){if(!x||x.version!==1||!validDate(x.start))throw Error('进度文件版本或日期无效');const clean={version:1,start:x.start,tasks:{},days:{},experiments:{},deliverables:{},problems:{},applications:typeof x.applications==='string'?x.applications.slice(0,20000):'',capabilities:{},evidenceApplied:x.evidenceApplied===true};for(const t of ALL){const v=x.tasks?.[t.id];if(v){if(!['todo','active','blocked','done'].includes(v.status))throw Error('无效任务状态');clean.tasks[t.id]={status:v.status,note:typeof v.note==='string'?v.note.slice(0,10000):''};}}for(let i=0;i<21;i++)if(typeof x.days?.[i]==='string')clean.days[i]=x.days[i].slice(0,10000);for(let i=0;i<EXPS.length;i++){const row=x.experiments?.[i];if(Array.isArray(row))clean.experiments[i]=Array.from({length:4},(_,j)=>typeof row[j]==='string'?row[j].slice(0,2000):'');}for(let i=0;i<DEL.length;i++)clean.deliverables[i]=x.deliverables?.[i]===true;for(const p of P)if(['todo','assisted','independent','reviewed'].includes(x.problems?.[p[1]]))clean.problems[p[1]]=x.problems[p[1]];for(const c of CAPS)if(['todo','ready','external'].includes(x.capabilities?.[c.id]))clean.capabilities[c.id]=x.capabilities[c.id];return clean;}
+/** 将学习计划状态保存到浏览器本地存储并更新提示。 */
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;$('save-status').textContent='已保存 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});}catch(e){storageOK=false;$('save-status').textContent='保存不可用，请导出 JSON 保留进度';}$('storage-label').textContent=storageOK?'完成状态、备注与实验结果只保存在当前浏览器。离线文件与线上页面各自保存，请用 JSON 迁移；导出前检查私人内容。':'浏览器存储不可用，本次进度仅在内存；关闭前请导出 JSON。';}
+/** 显示短暂的操作提示，并在既定时间后隐藏。 */
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,3500)}
+/** 由计划开始日期计算第几个学习日的日期。 */
 function dateAt(i){const d=new Date(state.start+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d}
+/** 返回指定学习日的标准日期字符串。 */
 function isoAt(i){return dateAt(i).toISOString().slice(0,10)}
+/** 把学习日显示为中文月份、日期与星期。 */
 function fmtDate(i){return dateAt(i).toLocaleDateString('zh-CN',{month:'numeric',day:'numeric',weekday:'short',timeZone:'UTC'})}
+/** 读取一项计划任务的完成状态，未记录时视为待办。 */
 function status(t){return state.tasks[t.id]?.status||'todo'}
+/** 判断计划任务是否已经标记完成。 */
 function done(t){return status(t)==='done'}
+/** 统计历史学习计划的任务完成比例及各方向数量。 */
 function stats(){const completed=ALL.filter(done).length,wm=ALL.filter(t=>t.c==='wm').length;$('stats').innerHTML=`<div class="stat"><div class="value">114 <small>小时</small></div><div class="label">21 天 / 18 个训练日</div></div><div class="stat"><div class="value">${completed}<small> / 114</small></div><div class="progress-track"><span style="width:${completed/114*100}%"></span></div><div class="label">已完成任务 · 按验收勾选</div></div><div class="stat"><div class="value">${wm} <small>小时</small></div><div class="label">世界模型主线 · 直接工时</div></div><div class="stat"><div class="value">18 <small>小时</small></div><div class="label">16 道基础题 / 2 场模拟</div></div>`;}
+/** 绘制学习周和日期选择入口。 */
 function renderDays(){const goals=['W1 · 跑通数据与策略，建立动作条件预测','W2 · 验证多步模型、评分与短时规划','W3 · 配对消融、失败分析与求职交付'];$('weeks').innerHTML=goals.map((g,i)=>`<button class="${week===i?'active':''}" data-week="${i}" aria-pressed="${week===i}">${g}</button>`).join('');$('days').innerHTML=DAYS.slice(week*7,week*7+7).map((d,j)=>{const i=week*7+j,n=d.tasks.filter(done).length;return `<button class="day ${selected===i?'active':''}" data-day="${i}" aria-pressed="${selected===i}"><span class="day-number">DAY ${String(i+1).padStart(2,'0')} · ${d.tasks.length}h</span><strong>${dateAt(i).getUTCMonth()+1}.${String(dateAt(i).getUTCDate()).padStart(2,'0')}</strong><div class="day-topic">${esc(d.title)}</div><div class="progress-track"><span style="width:${n/d.tasks.length*100}%"></span></div></button>`}).join('');$('week-goal').textContent=goals[week]+'。训练超出当日人工工时可后台继续；排障占用时先取消可选扩展。';}
+/** 根据日期、方向、搜索词和完成状态筛选并绘制任务。 */
 function renderTasks(){
  const d=DAYS[selected],query=$('search').value.trim().toLowerCase(),cat=$('category').value,only=$('unfinished').checked;
  $('day-heading').innerHTML=`<div><h2>Day ${selected+1} · ${esc(d.title)}</h2><div class="muted small">${fmtDate(selected)} · ${d.tasks.length} 小时人工预算 · ${d.tasks.length===2?'轻量复盘日':'12:00—13:00 午休'}</div></div><span class="flag ok">${d.tasks.filter(done).length} / ${d.tasks.length} 完成</span>`;
@@ -2310,10 +2326,15 @@ function renderTasks(){
  }).join(''):'<div class="empty">当天没有符合筛选条件的任务。清空搜索或切换方向。</div>';
  $('day-note').value=state.days[selected]||'';
 }
+/** 把任务步骤、依赖和交付物转换为可复制的纯文本。 */
 function taskText(t){const x=t.detail;return `${t.id} · ${t.title}\n人工预算：60分钟\n目标：${t.work}\n输入/依赖：${x.depends}\n步骤：\n${x.steps.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n产物：\n${x.outputs.join('\n')}\n验收：\n${x.checks.join('\n')}\n成功退出/止损：${x.exit}`;}
+/** 切换到指定任务所在的日期和页面，并定位该任务。 */
 function jumpTask(id){const t=ALL.find(t=>t.id===id);if(!t)return;showView('schedule');selected=t.day-1;week=Math.floor(selected/7);$('search').value='';$('category').value='all';$('unfinished').checked=false;expanded=true;$('expand').textContent='收起任务详情';renderSchedule();document.querySelector(`[data-id="${t.id}"]`)?.scrollIntoView({behavior:'smooth',block:'start'});}
+/** 把已记录的历史完成证据初始化到计划状态，避免重复应用。 */
 function applyEvidenceDefaults(){if(state.evidenceApplied)return;const records={'d1-h3':'2026-10-12 已验证：Python3.12.15、torch2.10cu128、LeRobot0.6.1；CUDA FP16反传、精简ACT10次合成优化、7维动作与checkpoint重载一致；CLI通过。证据：outputs/smoke/training_check.json。真实数据200-step仍待D5。','d1-h4':'2026-10-12 已验证：LIBERO-Spatial reset/30step，7维动作，128×128双相机、MP4/TorchCodec30帧；LeRobot接口及初始状态通过。EGL llvmpipe为CPU渲染。证据：outputs/smoke/libero_check.json、libero_preview.mp4。'};for(const [id,note] of Object.entries(records)){state.tasks[id]={...state.tasks[id],status:'done',note:[state.tasks[id]?.note,note].filter(Boolean).join('\n')};}state.deliverables[0]=true;state.evidenceApplied=true;}
+/** 刷新历史计划的总览、日期和任务列表。 */
 function renderSchedule(){stats();renderDays();renderTasks()}
+/** 绘制历史实验、交付物和复盘表格。 */
 function renderTables(){$('experiments').querySelector('tbody').innerHTML=EXPS.map((n,i)=>`<tr><td>${esc(n)}</td>${Array.from({length:4},(_,j)=>`<td><input aria-label="${esc(n)} ${['成功数','预测误差','延迟','记录'][j]}" data-exp="${i},${j}" value="${esc(state.experiments[i]?.[j]||'')}" placeholder="未评测"></td>`).join('')}</tr>`).join('');$('deliverables').innerHTML=DEL.map((s,i)=>`<label><input type="checkbox" data-del="${i}" ${state.deliverables[i]?'checked':''}><span>${esc(s)}</span></label>`).join('');$('problem-table').querySelector('tbody').innerHTML=P.map(p=>`<tr><td>D${p[0]} · ${fmtDate(p[0]-1)}</td><td><a href="https://leetcode.cn/problems/${p[3]}/" target="_blank" rel="noopener">#${p[1]} ${p[2]}</a><div class="small muted">${p[4]} · ${p[5]}</div></td><td>${p[6]}</td><td><select data-problem="${p[1]}" aria-label="${p[2]}掌握状态">${[['todo','未开始'],['assisted','辅助完成'],['independent','独立完成'],['reviewed','复刷通过']].map(([v,l])=>`<option value="${v}" ${(state.problems[p[1]]||'todo')===v?'selected':''}>${l}</option>`).join('')}</select></td></tr>`).join('');$('application-note').value=state.applications;}
 const ROLES=[
  {type:'company',dirs:['wm'],stage:'intern',benchmark:true,req:['wm','gen','torch','research'],name:'字节 Seed · 多模态世界模型日常实习',url:'https://jobs.bytedance.com/campus/position/7215563256558537018/detail',evidence:'官方A171437，上海；明确日常实习。旧发布2023-03-29，2026-10-12核验正文与线上状态。',required:['本科及以上在读；CV/多模态/AIGC/ML/渲染生成任一有较深入研究。','自主分析、解决模型训练与应用问题，沟通协作。'],preferred:['顶会、优秀编程/竞赛，主导有影响力的WM/多模态/RL项目。'],links:[['Seed专项毕业窗口','https://seed.bytedance.com/zh/seedearlycareer'],['日常/ByteIntern说明','https://jobs.bytedance.com/campus/page-6272Gc']],time:'该JD面向全体在校生，至少3个月；周天数/远程未写。Seed专项2027-09以后覆盖2027年底；ByteIntern的2027-08上限不适用此日常JD。',need:'WM主投及高标准参照。“深入研究”尚需举证；交独立模型、动作消融、多步误差、失败分析和复现。小型项目不自动等于有影响力成果。'},
@@ -2353,9 +2374,13 @@ const ROLES=[
 ];
 const DIR_NAMES={wm:'WM',vla:'VLA/操作',robot:'RL/控制',deploy:'仿真/部署/评测'};
 const OLD_SKILLS={'上海 AI Lab · 物理智能 WM 训练实习':['wm','torch','eval'],'清华 AIR · 詹仙园团队':['wm','gen','torch','research'],'清华 AIR · 李航团队':['gen','vla','torch'],'复旦 · 可信具身智能研究院':['wm','sim','research'],'上海 AI Lab · 具身操作算法实习':['wm','vla','eval'],'自变量 · 模型实验实习':['vla','torch','eval'],'智平方 · VLA/WAM 实习':['vla','torch','eval'],'原力灵机 · VLA+RL 实习':['sim','torch','robot']};
+/** 从岗位标签推导适用能力方向。 */
 function roleDirs(r){return r.dirs||(r.match==='wm'?['wm']:r.match==='adjacent'?(r.name.includes('VLA+RL')?['vla','robot']:['vla','deploy']):['wm','vla']);}
+/** 读取岗位投递阶段，缺省时使用既有分类。 */
 function roleStage(r){return r.stage||(r.match==='inquiry'?'inquiry':'intern');}
+/** 绘制能力清单、证据说明和个人勾选状态。 */
 function renderCapabilities(){$('capabilities').innerHTML=CAPS.map(c=>`<label><span style="flex:1"><b>${esc(c.name)}</b><br><span class="small muted">${esc(c.proof)}<br>${esc(c.when)}</span></span><select data-capability="${c.id}" aria-label="${esc(c.name)}证据状态" style="max-width:130px;align-self:start">${[['todo','尚需举证'],['ready','已有证据'],['external','需外部条件']].map(([v,l])=>`<option value="${v}" ${(state.capabilities?.[c.id]||'todo')===v?'selected':''}>${l}</option>`).join('')}</select></label>`).join('');}
+/** 按岗位类型、匹配程度、用途和搜索条件筛选岗位资料。 */
 function renderRoles(){const type=$('role-type').value,match=$('role-match').value,use=$('role-use').value,q=$('role-search').value.trim().toLowerCase();const rows=ROLES.filter(r=>(type==='all'||r.type===type)&&(match==='all'||roleDirs(r).includes(match))&&(use==='all'||(use==='intern'? !['graduate','history'].includes(roleStage(r)) : ['graduate','history'].includes(roleStage(r))||r.benchmark))&&(!q||[r.name,r.evidence,r.time,r.need,...r.required||[],...r.preferred||[]].join(' ').toLowerCase().includes(q))).sort((a,b)=>Number(roleDirs(b).includes('wm'))-Number(roleDirs(a).includes('wm')));$('role-count').textContent=`显示 ${rows.length} / ${ROLES.length} 个岗位或团队条目 · 按 WM 优先排列 · ${rows.filter(r=>roleStage(r)==='intern').length} 条有实习接收证据，实际名额与周期需确认`;$('role-table').querySelector('tbody').innerHTML=rows.map(r=>{const req=r.req||OLD_SKILLS[r.name]||[],ready=req.filter(k=>state.capabilities?.[k]==='ready').length,stage=roleStage(r),gate=r.gate||(r.name.includes('王鹤团队')?'线下期限不匹配':'');return `<tr><td style="min-width:175px"><a href="${r.url}" target="_blank" rel="noopener">${esc(r.name)} ↗</a><div class="small">${roleDirs(r).map(k=>`<span class="tag" style="--tag-color:${k==='wm'?'#0d625a':'#4365a3'}">${DIR_NAMES[k]}</span>`).join(' ')}<br><span class="flag ${stage==='intern'?'ok':''}">${{intern:'实习接收已核实',graduate:'校招正式 / 能力参照',history:'历史 / 已下线',inquiry:'实习 JD 待核实'}[stage]}</span>${r.benchmark?'<span class="flag">高标准参照</span>':''}</div><p class="small muted">${esc(r.evidence)}</p>${(r.links||[]).map(([l,u])=>`<a class="small" href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a><br>`).join('')}</td><td style="min-width:265px">${r.required?`<b>基本 / 技术要求</b><ul>${r.required.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:`<b>已核实信息</b><p>${esc(r.evidence)}</p><p class="small muted">详细学历、技能或批次以原 JD 确认；未提供的条件不自动判为满足。</p>`}${r.preferred?`<details class="small"><summary>加分 / 优先项</summary><ul>${r.preferred.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`:''}</td><td style="min-width:180px">${gate?`<span class="flag danger">${esc(gate)}</span><br>`:''}<span class="flag">远程未确认</span><br>${esc(r.time)}</td><td style="min-width:235px">${req.length?`<span class="flag ${ready===req.length?'ok':''}">能力证据 ${ready}/${req.length} · 自评</span><p class="small muted">${req.map(k=>esc(CAPS.find(c=>c.id===k).name)).join(' / ')}</p>`:'<span class="flag">条件不完整，无法判断满足</span>'}<p>${esc(r.need)}</p><p class="small muted">此证据计数不包含学历/周期资格，也不代替招聘方要求。</p></td></tr>`}).join('')||'<tr><td colspan="4">当前筛选没有匹配条目。可切换用途查看正式或历史学习参照。</td></tr>';}
 const SOURCES=[
  ['官方具体实习 / 公开正文核验','字节 Seed · 多模态 WM 日常实习','https://jobs.bytedance.com/campus/position/7215563256558537018/detail','明确日常、全体在校生、至少3个月；深入相关领域和独立解决问题为要求，论文/竞赛/影响项目为优先。旧发布时间与本次线上核验分开。'],
@@ -2399,7 +2424,9 @@ const SOURCES=[
  ['论坛 / 相邻大模型方向','字节大模型算法实习面经','https://www.nowcoder.com/feed/main/detail/59b472d7ec6645cc95ac0735885234e3','03-19，未显年份，非确证VLA岗。记录算法题、QKV和MHA；仅作为复习参考，不统计具身岗位题频。'],
  ['企业公告 / 高校就业网','千寻智能2027校招公告','https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=0008fcf78e214b0c96ed29728e56bec7','2026-08-17，列多模态WM正式岗和海内外毕业时间范围；没有证明WM实习或远程许可。']
 ];
+/** 绘制历史任务方向占比与资料来源。 */
 function renderSources(){const totals=Object.entries(CATS).map(([k,v])=>({...v,n:ALL.filter(t=>t.c===k).length}));$('distribution').innerHTML=totals.map(v=>`<span title="${v.name} ${v.n}h" style="width:${v.n/114*100}%;background:${v.color}"></span>`).join('');$('legend').innerHTML=totals.map(v=>`<span><i class="dot" style="background:${v.color}"></i>${v.name} ${v.n}h (${(v.n/114*100).toFixed(1)}%)</span>`).join('');$('source-list').innerHTML=SOURCES.map(s=>`<article class="source"><div class="type">${s[0]}</div><a href="${s[2]}" target="_blank" rel="noopener">${s[1]} ↗</a><p class="muted">${s[3]}</p></article>`).join('');}
+/** 切换历史计划网页的页面区域，并更新导航选中状态。 */
 function showView(v){currentView=v;document.querySelectorAll('.section').forEach(el=>el.classList.toggle('active',el.id===v));document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-selected',String(el.dataset.view===v)));if(v==='roles'){renderCapabilities();renderRoles()}if(v==='interview'||v==='project')renderTables();}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 $('weeks').addEventListener('click',e=>{const b=e.target.closest('[data-week]');if(b){week=Number(b.dataset.week);selected=week*7;renderSchedule()}});
@@ -2407,6 +2434,7 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if
 ['search','category','unfinished'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderTasks));
 $('category').insertAdjacentHTML('beforeend',Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join(''));
 $('expand').addEventListener('click',()=>{expanded=!expanded;$('expand').textContent=expanded?'收起任务详情':'展开任务详情';renderTasks()});
+/** 更新某项计划任务的单个字段并保存进度。 */
 function taskUpdate(id,field,val){state.tasks[id]={status:'todo',note:'',...state.tasks[id],[field]:val};save();}
 $('tasks').addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(b){const t=ALL.find(t=>t.id===b.dataset.done);taskUpdate(t.id,'status',done(t)?'todo':'done');renderSchedule();toast(done(t)?'完成状态已记录；请保留验收产物。':'已撤销完成')}});
 $('tasks').addEventListener('click',async e=>{const jump=e.target.closest('[data-jump-task]');if(jump){jumpTask(jump.dataset.jumpTask);return}const copy=e.target.closest('[data-copy-task]');if(copy){const t=ALL.find(t=>t.id===copy.dataset.copyTask);try{await navigator.clipboard.writeText(taskText(t));toast('完整工单已复制')}catch(err){download(t.id+'.md',taskText(t),'text/markdown;charset=utf-8');toast('剪贴板不可用，已导出这张工单 Markdown')}}});
@@ -2424,13 +2452,17 @@ $('application-note').addEventListener('input',e=>{state.applications=e.target.v
 ['role-type','role-match','role-use'].forEach(id=>$(id).addEventListener('change',renderRoles));
 $('role-search').addEventListener('input',renderRoles);
 $('capabilities').addEventListener('change',e=>{const id=e.target.dataset.capability;if(id&&CAPS.some(c=>c.id===id)){state.capabilities??={};state.capabilities[id]=e.target.value;save();renderRoles()}});
+/** 创建临时下载链接，导出计划或进度数据后释放资源。 */
 function download(name,data,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 $('export-json').addEventListener('click',()=>download('wm-roadmap-progress.json',JSON.stringify(state,null,2),'application/json'));
 $('import-json').addEventListener('click',()=>$('import-file').click());
 $('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>2000000)throw Error('文件过大');const imported=validateState(JSON.parse(await file.text()));if(confirm('导入会替换当前进度，建议先导出备份。继续导入？')){state=imported;applyEvidenceDefaults();save();$('start-date').value=state.start;renderSchedule();renderTables();renderCapabilities();renderRoles();toast('进度已导入')}}catch(err){toast('导入失败：'+err.message)}finally{e.target.value=''}});
+/** 为 CSV 单元格转义双引号并添加字段引号。 */
 const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 $('export-csv').addEventListener('click',()=>{const rows=[['任务ID','日期','Day','开始','结束','方向','任务','目标','依赖','步骤与预算','交付物','验收标准','退出/止损','状态','记录'],...ALL.map(t=>[t.id,isoAt(t.day-1),t.day,`${t.hour}:00`,`${t.hour+1}:00`,CATS[t.c].name,t.title,t.work,t.detail.depends,t.detail.steps.join('\n'),t.detail.outputs.join('\n'),t.detail.checks.join('\n'),t.detail.exit,status(t),state.tasks[t.id]?.note||''])];download('wm-roadmap-tasks.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')});
+/** 转义日历文本的换行、逗号及分号。 */
 const icsEscape=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+/** 按 UTF-8 字节长度折行日历内容，保持导出格式合法。 */
 function foldICS(line){const enc=new TextEncoder();let out='',chunk='',size=0;for(const c of line){const n=enc.encode(c).length;if(size+n>73){out+=chunk+'\r\n ';chunk='';size=1;}chunk+=c;size+=n;}return out+chunk;}
 $('export-ics').addEventListener('click',()=>{const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Embodied Lab//WM Roadmap//ZH','CALSCALE:GREGORIAN'];for(const t of ALL){const date=isoAt(t.day-1).replace(/-/g,'');lines.push('BEGIN:VEVENT',`UID:${t.id}-${state.start}@wm-roadmap.local`,`DTSTAMP:${stamp}`,`DTSTART:${date}T${String(t.hour).padStart(2,'0')}0000`,`DTEND:${date}T${String(t.hour+1).padStart(2,'0')}0000`,`SUMMARY:${icsEscape(t.title)}`,`DESCRIPTION:${icsEscape(taskText(t)+'\n时间为浮动本地时间，导入后核对。')}`,'END:VEVENT')}lines.push('END:VCALENDAR');download('wm-roadmap.ics',lines.map(foldICS).join('\r\n')+'\r\n','text/calendar;charset=utf-8');toast('已导出 114 个时段；ICS 为本地浮动时间，导入后核对时区')});
 $('download-html').addEventListener('click',()=>{const doc=document.documentElement.cloneNode(true);for(const id of ['stats','weeks','days','day-heading','tasks','deliverables','questions','distribution','legend','source-list','capabilities','role-count'])doc.querySelector('#'+id).replaceChildren();for(const table of doc.querySelectorAll('tbody'))table.replaceChildren();for(const area of doc.querySelectorAll('textarea'))area.textContent='';doc.querySelector('#category').innerHTML='<option value="all">全部方向</option>';for(const field of doc.querySelectorAll('input[type=search]'))field.setAttribute('value','');doc.querySelector('#unfinished').removeAttribute('checked');doc.querySelector('#start-date').setAttribute('value','2026-10-13');doc.querySelector('#toast').hidden=true;doc.querySelector('#save-status').textContent='当前浏览器保存';for(const section of doc.querySelectorAll('.section'))section.classList.toggle('active',section.id==='schedule');for(const item of doc.querySelectorAll('[data-view]'))item.setAttribute('aria-selected',String(item.dataset.view==='schedule'));download('world-model-roadmap-v2.html','<!doctype html>\n'+doc.outerHTML,'text/html;charset=utf-8');toast('离线文件可直接打开；进度请另导出 JSON')});

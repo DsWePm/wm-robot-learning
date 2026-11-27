@@ -1,0 +1,32 @@
+# Route one supervised first run, as approved in the chat.
+model:
+  width: 256
+  layers: 4
+  heads: 4
+  dropout: 0.1
+labels:
+  comparison_steps: 8
+  confirmation_steps: 3
+  approach_gain_m: 0.02
+  stationary_bowl_m: 0.003
+  lift_gain_m: 0.02
+  carried_bowl_drift_m: 0.015
+  plate_gain_m: 0.03
+train:
+  seed: 7
+  amp: true
+  microbatch: 4
+  effective_batch: 32
+  lr: 0.0003
+  weight_decay: 0.05
+  lr_warmup: 500
+  grad_clip: 1.0
+  goal_only_steps: 2000
+  max_steps: 300000
+  eval_every: 500
+  patience: 8
+  joint_weights: {goal: 0.5, steps: 0.5, visual: 1.0, actions: 1.0}
+eval:
+  flow_iterations: 10
+  control_steps_per_check: 8
+  max_steps_per_episode: 300

@@ -1,4 +1,5 @@
-"""WM 第一版：状态、动作交错成一条序列的 Transformer，共享主干 + 两个头（动力学、意图）。用户的设计见
+"""实现历史 WM v1 的空间视觉编码、因果 Transformer 和意图／动力学头；当前路线一复用其维度约定与空间编码器。
+
 learning/reports/wm-design-overview.md（W1–W9 于 2026-11-19 按建议确定）。
 
 序列（W1）：[任务] + 每一步 i 的 [画面 16 个 token（4×4 格，每格 PCA 128 维）, 状态 1 个, 动作 1 个]，即每步 18 个 token。
@@ -11,8 +12,7 @@ learning/reports/wm-design-overview.md（W1–W9 于 2026-11-19 按建议确定�
             画面按格预测：第 j 格 = 解码器([动作位置的隐向量, 第 i 步第 j 格的隐向量])——前者带着动作和全局信息，
             后者带着这一格现在的样子，空间细节不必挤进一个向量。状态 = 解码器([动作位置, 状态位置])。
   画面的解码器两种（W6）：mse（直接回归）或 diffusion（以上面的拼接为条件、16 格一起去噪的小 Transformer）。
-数值约定：输入和目标都已标准化（见 wm_data.Normalizer）；动作第 7 维夹爪是 ±1，不标准化。
-"""
+数值约定：输入和目标都已标准化（见 wm_data.Normalizer）；动作第 7 维夹爪是 ±1，不标准化。"""
 import math
 
 import torch
@@ -46,6 +46,7 @@ def positions(n_steps):
 
 
 def mlp(d_in, d_hid, d_out):
+    """按输入、隐藏和输出维度构建两层感知机。"""
     return nn.Sequential(nn.Linear(d_in, d_hid), nn.GELU(), nn.Linear(d_hid, d_out))
 
 
@@ -63,6 +64,7 @@ def cosine_alpha_bar(t):
 
 
 def timestep_embedding(t, dim):
+    """将扩散时间编码成正余弦向量，作为动力学头的时间条件。"""
     half = dim // 2
     freqs = torch.exp(-math.log(10000) * torch.arange(half, device=t.device) / half)
     a = t[:, None].float() * 1000 * freqs[None]
@@ -73,6 +75,7 @@ class FrameDenoiser(nn.Module):
     """16 格一起去噪：输入带噪的 (B,16,128) + 条件 (B,16,cond) + 噪声时刻 → 预测噪声 ε。2 层、宽 256 的小 Transformer。"""
 
     def __init__(self, cond_dim, d=256, layers=2, heads=4):
+        """构建逐空间格子的条件去噪网络及扩散时间投影。"""
         super().__init__()
         self.x_in, self.c_in = nn.Linear(F_DIM, d), nn.Linear(cond_dim, d)
         self.cell = nn.Parameter(torch.zeros(N_CELLS, d))
@@ -83,10 +86,12 @@ class FrameDenoiser(nn.Module):
         nn.init.normal_(self.cell, std=0.02)
 
     def forward(self, x_t, cond, t):
+        """把带噪视觉、条件表示和时间嵌入相加，预测每个格子的噪声分量。"""
         h = self.x_in(x_t) + self.c_in(cond) + self.cell + self.t_mlp(timestep_embedding(t, self.cell.shape[1]))[:, None]
         return self.out(self.body(h))
 
     def loss(self, x0, cond, gen=None):
+        """采样扩散噪声层级并计算噪声预测损失，保持历史训练的加权约定。"""
         t = torch.rand(x0.shape[0], device=x0.device, generator=gen)
         ab = cosine_alpha_bar(t).clamp(1e-5, 1.0)[:, None, None]
         eps = torch.randn(x0.shape, device=x0.device, generator=gen)
@@ -112,6 +117,7 @@ class FrameDenoiser(nn.Module):
 # ------------------------------------------------------------------ WM
 class WorldModel(nn.Module):
     def __init__(self, d=256, layers=4, heads=4, dropout=0.1, max_steps=24, n_tasks=2, img_head="mse", target="abs"):
+        """按历史变体建立空间位置编码、因果 Transformer、意图和动力学输出头。"""
         super().__init__()
         assert img_head in ("mse", "diffusion") and target in ("abs", "delta")
         self.d, self.max_steps, self.img_head, self.target = d, max_steps, img_head, target

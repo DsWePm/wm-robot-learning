@@ -1,6 +1,6 @@
-"""训练监视网页的本地服务（只用 Python 标准库）。读 run_monitor.RunLogger 写的文件，给网页提供数据。
+"""提供本机训练监视接口，读取指标、检查进程并处理已有的暂停与恢复控制。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     nohup bash scripts/run.sh python ~/Job/learning/scripts/monitor_server.py > outputs/monitor/server.log 2>&1 &
     # 然后在 Windows 的浏览器里打开 http://localhost:8765
 
@@ -18,8 +18,7 @@
         resume         继续：队列脚本不在跑就按登记的命令重新启动它（已完成的会跳过，暂停的训练从暂停处接着训）
 只监听本机（127.0.0.1）；WSL2 会把端口转发到 Windows 的 localhost。
 控制接口能启动进程，所以多两道防护：只接受 Host 是 localhost / 127.0.0.1 的请求（防 DNS 重绑定），
-并且要带服务启动时随机生成、嵌在网页里的口令（别的网站的页面拿不到，也就没法替你点按钮）。
-"""
+并且要带服务启动时随机生成、嵌在网页里的口令（别的网站的页面拿不到，也就没法替你点按钮）。"""
 import argparse
 import json
 import os
@@ -45,6 +44,7 @@ QNAME = re.compile(r"^[\w.-]+$")
 
 
 def pid_alive(pid):
+    """回收已结束子进程，并检查给定进程编号是否仍存在。"""
     for p in CHILDREN[:]:
         if p.poll() is not None:                                # 回收已经退出的子进程
             CHILDREN.remove(p)
@@ -56,6 +56,7 @@ def pid_alive(pid):
 
 
 def read_metrics(run_dir):
+    """读取某次运行的 JSONL 曲线，忽略尚未写完整的记录。"""
     p = run_dir / "metrics.jsonl"
     if not p.exists():
         return []
@@ -69,6 +70,7 @@ def read_metrics(run_dir):
 
 
 def gpu_info():
+    """读取显卡名称、利用率和显存信息，失败时返回可展示的缺省状态。"""
     try:
         out = subprocess.run(["nvidia-smi", "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu",
                               "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=5).stdout.strip()
@@ -79,6 +81,7 @@ def gpu_info():
 
 
 def state():
+    """汇总现有运行、队列、进程和 GPU 信息为监视页面的数据响应。"""
     runs = []
     for meta_path in sorted(MONITOR_DIR.glob("**/meta.json")):
         try:
@@ -145,6 +148,7 @@ def control(name, action):
 
 class Handler(BaseHTTPRequestHandler):
     def _send(self, body, ctype, code=200):
+        """编码并发送指定状态码与内容类型的监视服务响应。"""
         data = body.encode("utf-8") if isinstance(body, str) else body
         self.send_response(code)
         self.send_header("Content-Type", ctype)
@@ -154,10 +158,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _host_ok(self):
+        """限制训练控制服务只接受本机主机名或回环地址。"""
         host = (self.headers.get("Host") or "").lower()
         return host in (f"localhost:{PORT[0]}", f"127.0.0.1:{PORT[0]}", "localhost", "127.0.0.1")
 
     def do_POST(self):
+        """校验本机控制请求及令牌，执行既有暂停或恢复操作。"""
         u = urlparse(self.path)
         if u.path != "/api/control":
             self._send("not found", "text/plain", 404)
@@ -175,6 +181,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(json.dumps({"ok": code == 200, "msg": msg}, ensure_ascii=False), "application/json; charset=utf-8", code)
 
     def do_GET(self):
+        """提供监视页面、运行状态和单次运行曲线。"""
         u = urlparse(self.path)
         if u.path in ("/", "/index.html"):
             self._send(PAGE.read_text(encoding="utf-8").replace("__MONITOR_TOKEN__", TOKEN), "text/html; charset=utf-8")
@@ -198,6 +205,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send("not found", "text/plain", 404)
 
     def log_message(self, *args):
+        """抑制高频轮询产生的默认 HTTP 访问日志。"""
         pass                                                    # 不刷屏
 
 
@@ -238,6 +246,7 @@ def import_wm_log(log_path, run_id, total=30000, copy_img=None):
 
 
 def main():
+    """组织本文件执行流程：提供本机训练监视接口，读取指标、检查进程并处理已有的暂停与恢复控制。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--import-wm-log", nargs=2, metavar=("LOG", "RUN_ID"))

@@ -31,18 +31,22 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
@@ -55,6 +59,7 @@ def _quat(axis, angle):
 # ---------------------------------------------------------------- V01 - V06
 @exercise(1, "四元数 → 轴角（robosuite 约定）")
 def _():
+    """检查第 1 题：四元数 → 轴角（robosuite 约定），包含既有的边界和反向用例。"""
     r = np.asarray(mod.v01_quat_to_axisangle([0, 0, 0, 1.0]), float)
     check("不旋转 (0,0,0,1) → [0,0,0]", r.shape == (3,) and np.allclose(r, 0), f"实际 {r!r}；den≈0 时返回零向量")
     r = np.asarray(mod.v01_quat_to_axisangle(_quat([0, 0, 1], math.pi / 2)), float)
@@ -82,6 +87,7 @@ def _():
 
 @exercise(2, "夹爪二值化")
 def _():
+    """检查第 2 题：夹爪二值化，包含既有的边界和反向用例。"""
     r = np.asarray(mod.v02_binarize_gripper([0.3, -0.2, 0.0, 1e-9]))
     check("[0.3, -0.2, 0.0, 1e-9] → [1, -1, -1, 1]", r.shape == (4,) and np.array_equal(r, [1, -1, -1, 1]),
           f"实际 {r!r}；> 0 才是 +1，0 算张开（−1），不能用 np.sign")
@@ -92,6 +98,7 @@ def _():
 
 @exercise(3, "成功率的 Wilson 置信区间")
 def _():
+    """检查第 3 题：成功率的 Wilson 置信区间，包含既有的边界和反向用例。"""
     r = mod.v03_wilson_interval(50, 100)
     check("50/100 → (0.5, 约 0.4038, 约 0.5962)", len(r) == 3 and abs(r[0] - 0.5) < 1e-12 and abs(r[1] - 0.40383) < 1e-4 and abs(r[2] - 0.59617) < 1e-4,
           f"实际 {r!r}")
@@ -114,6 +121,7 @@ def _():
 
 @exercise(4, "种子间的均值与标准差")
 def _():
+    """检查第 4 题：种子间的均值与标准差，包含既有的边界和反向用例。"""
     r = mod.v04_mean_std_over_seeds([0.62, 0.55, 0.70])
     check("[0.62, 0.55, 0.70] → (0.6233, 0.0613)", abs(r[0] - 0.623333) < 1e-5 and abs(r[1] - np.std([0.62, 0.55, 0.70])) < 1e-9,
           f"实际 {r!r}；标准差用 ddof=0（总体标准差）；ddof=1 会得到 0.0751")
@@ -124,6 +132,7 @@ def _():
 
 @exercise(5, "成功所需步数：只在成功回合里算")
 def _():
+    """检查第 5 题：成功所需步数：只在成功回合里算，包含既有的边界和反向用例。"""
     r = mod.v05_median_steps_success([220, 90, 100, 220], [0, 1, 1, 0])
     check("[220,90,100,220] 与 [0,1,1,0] → 95.0", r == 95.0, f"实际 {r!r}；失败回合（停在上限 220）不能算进去")
     r = mod.v05_median_steps_success([80, 220, 120], [True, False, True])
@@ -135,6 +144,7 @@ def _():
 
 @exercise(6, "配对比较：McNemar 精确检验")
 def _():
+    """检查第 6 题：配对比较：McNemar 精确检验，包含既有的边界和反向用例。"""
     r = mod.v06_mcnemar_p([1, 1, 0, 0, 1], [1, 0, 1, 0, 0])
     check("例子 → (2, 1, 1.0)", tuple(r[:2]) == (2, 1) and abs(r[2] - 1.0) < 1e-12,
           f"实际 {r!r}；b = A 成功 B 失败 = 2，c = A 失败 B 成功 = 1；m=3，2·(C(3,0)+C(3,1))/8 = 1.0")
@@ -176,6 +186,7 @@ _WHY = {
 
 @exercise(7, "选择题：E1 的结论与“不能这么说”（填 QUIZ_CLOSED_LOOP）")
 def _():
+    """检查第 7 题：选择题：E1 的结论与“不能这么说”（填 QUIZ_CLOSED_LOOP），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_CLOSED_LOOP
     if not _KEYS or all(v is None for v in quiz.values()):
         raise NotImplementedError

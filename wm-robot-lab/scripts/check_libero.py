@@ -1,4 +1,4 @@
-"""Check LIBERO reset, control, two-camera rendering, and video decoding."""
+"""检查 LIBERO 重置、动作控制、双相机渲染和视频解码，确认仿真工具链可用。"""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from torchcodec.decoders import VideoDecoder
 
 
 def main() -> None:
+    """组织本文件执行流程：检查 LIBERO 重置、动作控制、双相机渲染和视频解码，确认仿真工具链可用。"""
     output = Path(__file__).resolve().parents[1] / "outputs" / "smoke"
     output.mkdir(parents=True, exist_ok=True)
     suite = benchmark.get_benchmark_dict()["libero_spatial"](task_order_index=0)

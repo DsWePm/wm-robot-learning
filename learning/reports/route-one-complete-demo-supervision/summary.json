@@ -1,0 +1,41 @@
+{
+  "old_labels": "/home/denni/Job/wm-robot-lab/outputs/route-one/supervised-seed7/subgoals.csv",
+  "old_labels_sha256": "b796123f77ce6628574802e9cb6f5330fa1f1b0280cff8c7ddefcea898625aec",
+  "old_labels_preserved": true,
+  "new_labels": "/home/denni/Job/learning/data/manifests/route-one-subgoals-complete-demo.csv",
+  "new_labels_sha256": "b4472bff56e5a1330f61658788c2e6a04f6903db227d8b5de6f47fd956c91733",
+  "original_samples_preserved": 5245,
+  "totals": {
+    "train": {
+      "episodes": 43,
+      "recorded_actions": 4627,
+      "old_supervised_actions": 4133,
+      "new_supervised_actions": 4627,
+      "restored_tail_actions": 494,
+      "recorded_open_after_close_steps": 524,
+      "covered_open_after_close_steps": 524
+    },
+    "val": {
+      "episodes": 10,
+      "recorded_actions": 1188,
+      "old_supervised_actions": 1112,
+      "new_supervised_actions": 1188,
+      "restored_tail_actions": 76,
+      "recorded_open_after_close_steps": 128,
+      "covered_open_after_close_steps": 128
+    }
+  },
+  "sampler_checks": {
+    "train": {
+      "all_windows": 4627,
+      "new_tail_windows_checked": 494
+    },
+    "val": {
+      "all_windows": 1188,
+      "new_tail_windows_checked": 76
+    }
+  },
+  "new_training_started": false,
+  "maximum_chunk_steps": 32,
+  "history_frames": 8
+}

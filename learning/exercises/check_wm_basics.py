@@ -31,24 +31,29 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 # ---------------------------------------------------------------- G01 - G07
 @exercise(1, "块因果注意力：谁能看谁")
 def _():
+    """检查第 1 题：块因果注意力：谁能看谁，包含既有的边界和反向用例。"""
     f = mod.g01_can_attend
     check("状态看得见同一步的画面格", bool(f(2, "state", 2, "img")),
           "同一时刻的观测是一起拿到的，状态 token 要能看到同一步的 16 个画面格")
@@ -66,6 +71,7 @@ def _():
 
 @exercise(2, "交错序列里各类 token 的下标")
 def _():
+    """检查第 2 题：交错序列里各类 token 的下标，包含既有的边界和反向用例。"""
     img, st, ac = mod.g02_token_positions(3)
     img, st, ac = np.asarray(img), np.asarray(st), np.asarray(ac)
     check("形状 (3,16)、(3,)、(3,)", img.shape == (3, 16) and st.shape == (3,) and ac.shape == (3,), f"实际 {img.shape} {st.shape} {ac.shape}")
@@ -80,6 +86,7 @@ def _():
 
 @exercise(3, "意图标签掩码")
 def _():
+    """检查第 3 题：意图标签掩码，包含既有的边界和反向用例。"""
     m = np.asarray(mod.g03_intent_mask(20, 48, "replay", "control"))
     check("长度 = t + 分支动作数", m.shape == (68,), f"实际 {m.shape}")
     check("重放点对照：前缀 20 步 + 块内 16 步是标签", m[:36].all() and not m[36:].any(),
@@ -95,6 +102,7 @@ def _():
 
 @exercise(4, "分支序列的窗口起点")
 def _():
+    """检查第 4 题：分支序列的窗口起点，包含既有的边界和反向用例。"""
     r = list(mod.g04_window_starts(69, 24, 8, branch_t=20))
     check("seq_len=69、T=24、H=8、t=20 → 12..45（34 个）", r == list(range(12, 46)), f"实际 {r[:2]}…{r[-2:]}（{len(r)} 个）")
     r = list(mod.g04_window_starts(100, 24, 8))
@@ -107,6 +115,7 @@ def _():
 
 @exercise(5, "“未来 = 现在”基线的误差曲线")
 def _():
+    """检查第 5 题：“未来 = 现在”基线的误差曲线，包含既有的边界和反向用例。"""
     r = np.asarray(mod.g05_copy_baseline(np.arange(30, dtype=float), 4), float)
     check("每步加 1 → [1, 4, 9, 16]", r.shape == (4,) and np.allclose(r, [1, 4, 9, 16]), f"实际 {r}；和 feats[t] 比，不是和 feats[t+k−1] 比")
     rng = np.random.default_rng(0)
@@ -123,6 +132,7 @@ def _():
 
 @exercise(6, "反事实测试：配对辨认")
 def _():
+    """检查第 6 题：反事实测试：配对辨认，包含既有的边界和反向用例。"""
     true = np.array([[0.0], [1.0], [2.0], [3.0], [10.0], [11.0]])
     group = np.array([0, 0, 0, 0, 1, 1])
     pred = true + 0.1
@@ -144,6 +154,7 @@ def _():
 
 @exercise(7, "反事实测试：成对排序正确率")
 def _():
+    """检查第 7 题：反事实测试：成对排序正确率，包含既有的边界和反向用例。"""
     s = np.array([5.0, 1.0, 4.0, 0.0]); y = np.array([1, 0, 1, 0]); g = np.array([0, 0, 1, 1])
     check("同组里抬起的那条分数更高 → 1.0", mod.g07_pair_rank_acc(s, y, g) == 1.0)
     s = np.array([5.0, 1.0, 0.5, 0.2]); y = np.array([1, 0, 1, 0]); g = np.array([0, 0, 1, 1])
@@ -189,6 +200,7 @@ _WHY = {
 
 @exercise(8, "选择题：WM 第一版的做法与理由（填 QUIZ_WM）")
 def _():
+    """检查第 8 题：选择题：WM 第一版的做法与理由（填 QUIZ_WM），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_WM
     if all(v is None for v in quiz.values()):
         raise NotImplementedError
@@ -208,6 +220,7 @@ def _():
 # ---------------------------------------------------------------- G09 - G10
 @exercise(9, "单次采样的误差 = 平均的误差 + 离散")
 def _():
+    """检查第 9 题：单次采样的误差 = 平均的误差 + 离散，包含既有的边界和反向用例。"""
     f = mod.g09_sample_error_split
     r = f(np.array([[0.0], [2.0]]), np.array([1.0]))
     check("例子：[[0],[2]] 对 [1] → (1, 0, 1)", np.allclose(r, (1.0, 0.0, 1.0)), f"实际 {r}")
@@ -224,6 +237,7 @@ def _():
 
 @exercise(10, "由预测的噪声反推画面：误差放大多少倍")
 def _():
+    """检查第 10 题：由预测的噪声反推画面：误差放大多少倍，包含既有的边界和反向用例。"""
     f = mod.g10_x0_error_gain
     check("ᾱ = 0.5 → 1", abs(float(f(0.5)) - 1.0) < 1e-9, f"实际 {f(0.5)}")
     g = float(f(1e-5))

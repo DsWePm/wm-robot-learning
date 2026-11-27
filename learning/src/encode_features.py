@@ -1,10 +1,8 @@
-"""d2-h5：用冻结的预训练 ResNet18 提取每一帧的视觉特征并缓存；文本指令用冻结的小型文本编码器按"唯一指令"缓存。
+"""用冻结的 ResNet18 编码示教视频并缓存视觉特征，同时缓存任务文本特征。
 
-分工（我们一起写）：
-  ★ 标记的三个函数由你来写：build_visual_encoder、preprocess、encode_frames，它们是"提取特征"最核心的部分；
-  其余（读视频、缓存、元数据、计时）由我写好。
-写完后运行 scripts/check_features.py，它会告诉你每个函数对不对、错在哪。
-"""
+输入是逐回合的视频及元数据；输出是冻结特征缓存和编码配置。
+图像按帧号读取以避免浮点时间误差；训练时不更新编码器权重。
+空间网格与 PCA 缓存由 scripts/encode_wm_features.py 生成。"""
 import argparse
 import json
 import os
@@ -16,6 +14,8 @@ from pathlib import Path
 import numpy as np
 import torch
 import yaml
+
+from instruction import encode_instructions
 
 PROJ = Path("/home/denni/Job/wm-robot-lab")
 LEARN = Path("/home/denni/Job/learning")
@@ -29,73 +29,43 @@ DEFAULT_SIZE = 128                            # 与仿真评测的 128×128 保�
 CAMERAS = {"image": "agentview", "image2": "wrist"}
 
 
-# =============================================================== ★ 你来写的部分
 def build_visual_encoder() -> torch.nn.Module:
-    """返回一个"冻结的 ResNet18 特征提取器"：输入 (N,3,H,W) 的图像，输出 (N,512) 的特征。
-
-    要做的事（每一步都有原因，写完请自己说得出来为什么）：
-      1. 创建 torchvision 的 resnet18，加载官方预训练权重 ResNet18_Weights.IMAGENET1K_V1；
-      2. 它原本最后有一个全连接层 net.fc（512 → 1000 类），我们只要它前面的 512 维特征，
-         所以把 net.fc 换成 torch.nn.Identity()（什么都不做，原样输出）；
-      3. 切到推理模式 net.eval()（BatchNorm 层改用固定统计量，否则同一张图在不同批次里特征不同）；
-      4. 冻结参数：对每个参数 p 调用 p.requires_grad_(False)（不让它被训练、也不记录梯度）；
-      5. 返回 net。
-    提示：from torchvision.models import resnet18, ResNet18_Weights
-    """
+    """加载 ImageNet 预训练 ResNet18，移除分类层并冻结参数；输出每帧 512 维特征。"""
     from torchvision.models import resnet18, ResNet18_Weights
-    
-    net = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)   # 带括号才是"调用"：造出网络并装上官方预训练参数
-    net.fc = torch.nn.Identity()                             # 把 512→1000 的分类层换成"原样输出"，网络就输出 512 维特征
+
+    net = resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)
+    net.fc = torch.nn.Identity()
     net.eval()                                               # 推理模式：BatchNorm 用固定统计量，同一张图在任何批次里特征都一样
     for p in net.parameters():
-        p.requires_grad_(False)                              # 冻结：参数不被训练，也不记录梯度
-    
+        p.requires_grad_(False)
+
     return net
 
 
 def preprocess(frames_uint8: torch.Tensor, size: int) -> torch.Tensor:
-    """把一批原始图像变成网络要的输入。
-
-    输入：frames_uint8，形状 (N,3,H,W)，类型 uint8，取值 0..255（这是视频解码出来的样子）。
-    输出：形状 (N,3,size,size)，类型 float32，已经按 ImageNet 的均值和标准差归一化。
-    要做的事：
-      1. 转成浮点并缩放到 0..1：frames_uint8.float() / 255
-      2. 缩放到 size×size：torch.nn.functional.interpolate(x, size=(size, size), mode="bilinear",
-         align_corners=False, antialias=True)   （antialias=True 缩小图像时更平滑，与常见做法一致）
-      3. 逐通道归一化：(x - mean) / std，mean 和 std 要变形成 (1,3,1,1) 才能和 (N,3,size,size) 相减（广播）。
-         用上面写好的常量 IMAGENET_MEAN、IMAGENET_STD，例如 torch.tensor(IMAGENET_MEAN).view(1, 3, 1, 1)
-    """
-    x = frames_uint8.float() / 255                           # 整数 0..255 → 小数 0..1
+    """将批量图像从 uint8 转为零到一浮点数，缩放尺寸并按 ImageNet 通道统计量标准化。"""
+    x = frames_uint8.float() / 255
     x = torch.nn.functional.interpolate(x, size=(size, size), mode="bilinear", align_corners=False, antialias=True)
-    mean = torch.tensor(IMAGENET_MEAN, dtype=x.dtype, device=x.device).view(1, 3, 1, 1)   # (3,) → (1,3,1,1)，才能和 (N,3,s,s) 广播
+    mean = torch.tensor(IMAGENET_MEAN, dtype=x.dtype, device=x.device).view(1, 3, 1, 1)
     std = torch.tensor(IMAGENET_STD, dtype=x.dtype, device=x.device).view(1, 3, 1, 1)
     return (x - mean) / std
 
 
 def encode_frames(encoder: torch.nn.Module, frames_uint8: torch.Tensor, size: int = DEFAULT_SIZE,
                   batch_size: int = 64, device: str = "cpu") -> torch.Tensor:
-    """把一整个 episode 的所有帧编码成特征。
-
-    输入：frames_uint8 形状 (L,3,H,W) uint8；输出：形状 (L,512) 的 float32 张量，放在 CPU 上，顺序与输入帧一致。
-    要做的事：
-      1. 把 encoder 放到 device 上（encoder.to(device)）；
-      2. 在 `with torch.no_grad():` 里，每次取 batch_size 帧（切片 frames_uint8[i:i+batch_size]），
-         用 preprocess 处理、放到 device、喂给 encoder，把结果 .cpu() 收集起来；
-         为什么要分批：整个 episode 一次塞进显卡可能超过 6GB；为什么 no_grad：不需要梯度，省显存和时间；
-      3. 用 torch.cat(..., dim=0) 把各批结果拼回 (L,512)。
-    """
-    encoder.to(device)                                       # 网络搬到 device（就地修改，不需要接收返回值）
+    """在评估模式且不记录梯度的条件下分批编码图像；按原帧顺序返回 CPU 上的特征。"""
+    encoder.to(device)
     outs = []
-    with torch.no_grad():                                    # 不记录梯度：省显存、省时间
+    with torch.no_grad():
         for i in range(0, frames_uint8.shape[0], batch_size):
-            x = preprocess(frames_uint8[i:i + batch_size], size).to(device)   # 切出一批 → 预处理 → 搬到 device
-            outs.append(encoder(x).cpu())                    # 编码后立刻搬回 CPU，显存里不堆积结果
-    return torch.cat(outs, dim=0)                            # 各批 (b,512) 在第 0 维拼回 (L,512)，顺序不变
+            x = preprocess(frames_uint8[i:i + batch_size], size).to(device)
+            outs.append(encoder(x).cpu())
+    return torch.cat(outs, dim=0)
 
 
-# =============================================================== 以下由我写好
 @lru_cache(maxsize=1)
 def _episode_meta():
+    """读取示教回合元数据，并以回合编号作为查询索引。"""
     import pandas as pd
     return pd.read_parquet(DATA / "meta/episodes/chunk-000/file-000.parquet").set_index("episode_index")
 
@@ -145,17 +115,8 @@ def initial_subset():
 
 
 def encode_texts(texts):
-    """用冻结的 MiniLM 编码指令：对最后一层隐状态按注意力掩码做平均池化，得到 (n,384)。"""
-    from transformers import AutoModel, AutoTokenizer
-    path = yaml.safe_load((LEARN / "configs/assets.yaml").read_text(encoding="utf-8"))["text_encoder"]["local_snapshot"]
-    tok, mdl = AutoTokenizer.from_pretrained(PROJ / path), AutoModel.from_pretrained(PROJ / path).eval()
-    for p in mdl.parameters():
-        p.requires_grad_(False)
-    with torch.no_grad():
-        enc = tok(list(texts), padding=True, return_tensors="pt")
-        h = mdl(**enc).last_hidden_state
-        m = enc["attention_mask"].unsqueeze(-1).float()
-        return ((h * m).sum(1) / m.sum(1)).numpy()
+    """调用共享文本编码器，保留历史接口所需的逐指令汇总特征。"""
+    return encode_instructions(texts).policy_vector().numpy()
 
 
 def cache_texts(out_dir=FEATURE_DIR):
@@ -170,6 +131,7 @@ def cache_texts(out_dir=FEATURE_DIR):
 
 
 def main():
+    """解析编码范围、图像尺寸和批量参数，缓存指定示教的视觉特征及任务文本。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true", help="缓存全部 episode（后台命令），否则只做初始小子集")
     ap.add_argument("--size", type=int, default=DEFAULT_SIZE)

@@ -1,7 +1,6 @@
-"""d1-h6：下载示例 episode 所在的两个 mp4（固定 revision），解码该 episode 的帧并保存几张预览图。
+"""下载并解码指定示教的两路视频，核对回合帧数并输出预览图。
 
-    bash scripts/run.sh python /home/denni/Job/learning/scripts/verify_episode_video.py
-"""
+bash scripts/run.sh python /home/denni/Job/learning/scripts/verify_episode_video.py"""
 from pathlib import Path
 
 import numpy as np
@@ -27,7 +26,7 @@ for key, name in CAMERAS.items():
     md = dec.metadata
     print(f"  视频总帧数 {md.num_frames}  fps {md.average_fps}  尺寸 {md.width}x{md.height}  时长 {md.duration_seconds:.1f}s")
     batch = dec.get_frames_played_in_range(T0, T1)
-    frames = batch.data                      # (N, C, H, W) uint8
+    frames = batch.data                      # 图像形状为批量、通道、高、宽，像素类型为 uint8。
     print(f"  episode {EPISODE} 解码帧数 {frames.shape[0]}（期望 {LENGTH}）  形状 {tuple(frames.shape[1:])}  均值 {frames.float().mean():.1f}")
     for tag, i in [("first", 0), ("mid", frames.shape[0] // 2), ("last", frames.shape[0] - 1)]:
         Image.fromarray(frames[i].permute(1, 2, 0).numpy()).save(OUT / f"ep{EPISODE}_{name}_{tag}.png")

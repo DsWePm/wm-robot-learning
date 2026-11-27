@@ -1,7 +1,6 @@
-"""d2-h3：建立 数据集任务编号 → LIBERO 任务 → BDDL → 语言 → episode 清单 的映射，写出 configs/tasks.yaml，并打印两个任务的场景差异。
+"""读取任务描述和官方初始状态，为目标任务生成可复现的任务清单。
 
-    bash scripts/run.sh python /home/denni/Job/learning/scripts/build_task_manifest.py
-"""
+bash scripts/run.sh python /home/denni/Job/learning/scripts/build_task_manifest.py"""
 import difflib
 import re
 from pathlib import Path
@@ -28,6 +27,7 @@ meta = meta.merge(ep_task.rename("task_index"), left_on="episode_index", right_i
 
 
 def parse_bddl(path):
+    """从任务描述提取物体初始区域和目标关系，供清单标注。"""
     s = Path(path).read_text()
     init = re.findall(r"\(On (\S+) main_table_(\S+)\)", s.split("(:init")[1].split("(:goal")[0])
     goal = re.search(r"\(:goal\s*(.*?)\n\s*\)\s*\n", s, re.S).group(1).strip()

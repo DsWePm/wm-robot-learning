@@ -1,11 +1,10 @@
-"""比较渲染结果：同一个仿真状态用 CPU 和 GPU 各渲染一次，再与示教数据里的画面对比。
+"""从相同仿真状态比较 CPU、GPU 和示教图像，输出画面差异与拼图，辅助检查视觉输入。
 
 分三步（每步一条命令，见 logbook 或对话中的教学）：
     GALLIUM_DRIVER=llvmpipe：python compare_render.py render cpu
     默认（GPU）            ：python compare_render.py render gpu
     python compare_render.py compare
-只读示教数据与写 outputs；对比图保存在 learning/reports/task-views/render_compare.png。
-"""
+只读示教数据与写 outputs；对比图保存在 learning/reports/task-views/render_compare.png。"""
 import sys
 from pathlib import Path
 
@@ -55,6 +54,7 @@ else:
         ds[name] = VideoDecoder(str(p)).get_frame_played_at(t0).data.permute(1, 2, 0).numpy()   # 示教第 0 帧
 
     def stats(a, b):
+        """计算两张图的平均像素差和超过既有阈值的像素比例。"""
         d = np.abs(a.astype(float) - b.astype(float))
         return f"平均绝对差 {d.mean():5.2f}/255  差>10 的像素占 {(d.max(-1) > 10).mean() * 100:5.1f}%"
 

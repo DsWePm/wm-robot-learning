@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "approval_guard_blocked": "本轮数据、持物输入与微调配方尚未全部确认，不能开训。",
+  "qualification_guard_blocked": "恢复开发／测试现场尚未按确认规则核验并锁定，不能抢先开训。",
+  "invalid_masks_rejected": 2,
+  "mixed_batch_rows_checked": 6,
+  "teacher_boundary_transitions_checked": 22,
+  "online_holding_comparison": {
+    "frames_compared": [
+      0,
+      7,
+      86,
+      264
+    ],
+    "maximum_absolute_probability_difference": 7.115304470062256e-07
+  },
+  "normal_train_windows": 4627,
+  "recovery_train_windows": 3734,
+  "combined_train_windows": 8361,
+  "ordinary_development_windows": 1188,
+  "normal_window_content_bitexact": true,
+  "normalizer_unchanged": true,
+  "optimizer_updates": 0,
+  "model_parameters_unchanged_after_backward": true,
+  "future_slots": 32,
+  "batch_size": 32,
+  "losses": {
+    "goal": 0.6193220615386963,
+    "steps": 5.5557637214660645,
+    "visual": 0.8466253280639648,
+    "actions": 1.1914646625518799
+  },
+  "gradient_norm_before_clip": 12.965921401977539,
+  "peak_allocated_bytes": 2224463872,
+  "peak_reserved_bytes": 2357198848,
+  "training_started": false,
+  "shutdown_requested": false,
+  "config_sha256": "f72cf360a2d6efdc53eb0ed53256b952497ebfa3d7e625f9de4d2d0e745e22a2",
+  "source_sha256": "6c82ceda166bc0d4e0e5aae8b622dd382c83206d541c1e673735250fa3ca8cfe"
+}

@@ -32,28 +32,34 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 def is_bool(x):
+    """检查结果是否为 Python 或 NumPy 布尔值。"""
     return isinstance(x, (bool, np.bool_))
 
 
 # ---------------------------------------------------------------- A01 - A07
 @exercise(1, "把“每格一个数组”的列叠成矩阵")
 def _():
+    """检查第 1 题：把“每格一个数组”的列叠成矩阵，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(0)
     cells = [rng.normal(size=8).astype(np.float32) for _ in range(6)]
     col = pd.Series(cells)
@@ -68,6 +74,7 @@ def _():
 
 @exercise(2, "时间戳检查（float32 要用容差）")
 def _():
+    """检查第 2 题：时间戳检查（float32 要用容差），包含既有的边界和反向用例。"""
     good = (np.arange(84, dtype=np.float32) / np.float32(10))
     r = mod.a02_timestamps_ok(good, 10)
     check("返回 Python bool", is_bool(r), f"实际类型 {type(r).__name__}；np.allclose 的结果外面包 bool(...)")
@@ -86,6 +93,7 @@ def _():
 
 @exercise(3, "有限值 + 范围检查（NaN 陷阱）")
 def _():
+    """检查第 3 题：有限值 + 范围检查（NaN 陷阱），包含既有的边界和反向用例。"""
     cases = [(np.array([0.5, 0.2, -1.0, 1.0]), True, "含端点 -1、1，全部在范围内"),
              (np.array([0.5, np.nan, 0.2]), False, "含 NaN（其余都在范围内）"),
              (np.array([0.5, np.inf]), False, "含 +inf"),
@@ -100,6 +108,7 @@ def _():
 
 @exercise(4, "夹爪取值统计与翻转次数")
 def _():
+    """检查第 4 题：夹爪取值统计与翻转次数，包含既有的边界和反向用例。"""
     r = mod.a04_gripper_summary(np.array([-1, -1, 1, 1, 1, -1], dtype=np.float32))
     ok_form = isinstance(r, dict) and set(r) >= {"counts", "flips", "only_pm1"}
     check("返回含 counts、flips、only_pm1 的字典", ok_form, "return {'counts': {...}, 'flips': int, 'only_pm1': bool}")
@@ -117,6 +126,7 @@ def _():
 
 @exercise(5, "逐维相关系数")
 def _():
+    """检查第 5 题：逐维相关系数，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(1)
     a = rng.normal(size=(200, 3))
     b = np.stack([2 * a[:, 0] + 0.1 * rng.normal(size=200), -a[:, 1], rng.normal(size=200)], axis=1)
@@ -128,6 +138,7 @@ def _():
 
 @exercise(6, "滞后配对（负下标陷阱）")
 def _():
+    """检查第 6 题：滞后配对（负下标陷阱），包含既有的边界和反向用例。"""
     L, D = 6, 2
     a = np.stack([np.arange(L) * 1.0, np.arange(L) * 10.0], axis=1)             # a[t] = [t, 10t]
     d = np.stack([100.0 + np.arange(L - 1), 200.0 + np.arange(L - 1)], axis=1)   # d[j] = [100+j, 200+j]
@@ -148,7 +159,9 @@ def _():
 
 @exercise(7, "动作是增量还是绝对位置")
 def _():
+    """检查第 7 题：动作是增量还是绝对位置，包含既有的边界和反向用例。"""
     def ar(n, rho, rng):
+        """构造具有指定形状和类型的审计检查数组。"""
         x = np.zeros((n, 3))
         for t in range(1, n):
             x[t] = rho * x[t - 1] + rng.normal(size=3) * np.sqrt(1 - rho ** 2)
@@ -181,6 +194,7 @@ _WHY = {
 
 @exercise(8, "选择题：结论怎么写、局限在哪（填 QUIZ_AUDIT）")
 def _():
+    """检查第 8 题：选择题：结论怎么写、局限在哪（填 QUIZ_AUDIT），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_AUDIT
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

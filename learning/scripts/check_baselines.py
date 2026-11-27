@@ -1,6 +1,6 @@
-"""d2-h6 核对：两个一步预测基线对不对。
+"""验证一步预测基线的数据划分、岭回归、误差计算和统计接口。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python /home/denni/Job/learning/scripts/check_baselines.py
 
 检查内容（对应路线图 d2-h6 的"检查"）：
@@ -9,8 +9,7 @@
   C. 训练统计只来自训练分区：与 d2-h4 的 train_stats.json 对得上，没有测试 episode 被加载；
   D. 零动作、重复状态、零方差维度时预测仍是有限值；
   E. 线性模型本身没写错：与独立实现（数据增广 + 最小二乘）一致；λ 极大时退化成复制；
-  F. 对照：把训练集的动作打乱后，"带动作"的优势应消失。
-"""
+  F. 对照：把训练集的动作打乱后，"带动作"的优势应消失。"""
 import json
 import sys
 from pathlib import Path
@@ -27,6 +26,7 @@ results = []
 
 
 def check(name, ok, detail=""):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     results.append(bool(ok))
     print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f"  —  {detail}" if detail else ""))
 

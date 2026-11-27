@@ -34,22 +34,27 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 def is_bool(x):
+    """检查结果是否为 Python 或 NumPy 布尔值。"""
     return isinstance(x, (bool, np.bool_))
 
 
@@ -65,6 +70,7 @@ def real_files():
 # ---------------------------------------------------------------- S01 - S07
 @exercise(1, "任务内按 episode 划分")
 def _():
+    """检查第 1 题：任务内按 episode 划分，包含既有的边界和反向用例。"""
     eps = list(range(100, 145))                                                    # 45 个 episode
     shuffled_in = list(np.random.default_rng(5).permutation(eps))
     out = mod.s01_split_by_episode(shuffled_in, 7)
@@ -99,6 +105,7 @@ def _():
 
 @exercise(2, "窗口是否合法")
 def _():
+    """检查第 2 题：窗口是否合法，包含既有的边界和反向用例。"""
     ep = np.array([0, 0, 0, 1, 1, 2])
     cases = [((0, 2), True), ((1, 2), False), ((2, 1), False), ((3, 1), True), ((4, 1), False), ((5, 1), False), ((0, 0), True), ((4, 0), True),
              ((-1, 1), False), ((-6, 2), False), ((0, 5), False), ((0, 6), False)]
@@ -110,6 +117,7 @@ def _():
 
 @exercise(3, "窗口总数")
 def _():
+    """检查第 3 题：窗口总数，包含既有的边界和反向用例。"""
     for lengths, H, want in (([84, 3, 5], 5, 79), ([10], 1, 9), ([], 3, 0), ([3, 3], 5, 0), ([6, 5, 4], 5, 1), ([84, 70], 1, 83 + 69)):
         r = mod.s03_n_windows(lengths, H)
         check(f"lengths={lengths}, H={H} → {want}", r == want and isinstance(r, (int, np.integer)),
@@ -131,6 +139,7 @@ def _():
 
 @exercise(4, "只用训练集的统计量")
 def _():
+    """检查第 4 题：只用训练集的统计量，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(0)
     ep = np.repeat(np.arange(10), 20)
     x = rng.normal(5, 2, (200, 3))
@@ -161,6 +170,7 @@ def _():
 
 @exercise(5, "零方差维度（浮点陷阱）")
 def _():
+    """检查第 5 题：零方差维度（浮点陷阱），包含既有的边界和反向用例。"""
     rng = np.random.default_rng(1)
     x = np.stack([np.full(100, 0.1), rng.normal(size=100), np.full(100, 3.0), 1e-6 * rng.normal(size=100)], axis=1)
     r = mod.s05_zero_variance_dims(x)
@@ -172,6 +182,7 @@ def _():
 
 @exercise(6, "同一个 episode 内的变化量")
 def _():
+    """检查第 6 题：同一个 episode 内的变化量，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(2)
     lengths = [4, 3, 5]
     ep = np.repeat(np.arange(3), lengths)
@@ -185,6 +196,7 @@ def _():
 
 @exercise(7, "分区检查：无交集、不遗漏")
 def _():
+    """检查第 7 题：分区检查：无交集、不遗漏，包含既有的边界和反向用例。"""
     allv = list(range(10))
     cases = [({"train": [0, 1, 2, 3, 4, 5], "val": [6, 7], "test": [8, 9]}, (True, True), "正常"),
              ({"train": [0, 1, 2, 3, 4, 5, 6], "val": [6, 7], "test": [8, 9]}, (False, True), "验证 episode 6 混进了训练集"),
@@ -216,6 +228,7 @@ _WHY = {
 
 @exercise(8, "选择题：划分与泄漏的判断（填 QUIZ_SPLITS）")
 def _():
+    """检查第 8 题：选择题：划分与泄漏的判断（填 QUIZ_SPLITS），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_SPLITS
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

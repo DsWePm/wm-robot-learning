@@ -1,6 +1,6 @@
-"""微调 ResNet18 的最后一块（layer4）vs 冻结：同一个 BC 设置、同一个空间头（1×1 卷积），验证损失和碗位置探针谁更好？
+"""对比冻结与微调 ResNet18 最后一个残差块的历史 BC 和位置读出结果。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/run_finetune_layer4.py
 
 做法：
@@ -14,8 +14,7 @@
        ft_lowlr_shift 同 ft_lowlr，另在 layer3 特征图上做随机平移 ±1 格（特征层面的增强，不是图像增强）
   4. 用种子 7 的模型，把物体位置探针的图片也过一遍（layer3 → 该模型的 layer4），用同样的岭回归探针读碗的位置，
      看微调后的特征里位置信息是变多还是变少。
-输出：learning/reports/finetune-layer4/（metrics.json、val_curves.csv）。只是离线验证损失，不代表闭环成功率。
-"""
+输出：learning/reports/finetune-layer4/（metrics.json、val_curves.csv）。只是离线验证损失，不代表闭环成功率。"""
 import argparse
 import copy
 import json
@@ -50,6 +49,7 @@ def stem(net):
 
 @torch.no_grad()
 def layer3_of(frames_uint8, st, device, bs=64):
+    """只计算冻结 ResNet18 的前三组残差块，并按输入顺序返回缓存特征。"""
     out = []
     for i in range(0, len(frames_uint8), bs):
         out.append(st(ef.preprocess(frames_uint8[i:i + bs], ef.DEFAULT_SIZE).to(device)).half().cpu())
@@ -57,6 +57,7 @@ def layer3_of(frames_uint8, st, device, bs=64):
 
 
 def cache_layer3(episodes, st, device):
+    """为已有训练与验证示教缓存第三组残差块的输出。"""
     L3_DIR.mkdir(parents=True, exist_ok=True)
     n, t0 = 0, time.perf_counter()
     for e in episodes:
@@ -75,6 +76,7 @@ class FTPolicy(nn.Module):
     """layer3 特征 → layer4（可冻结或可训练）→ 按通道标准化 → 1×1 卷积 512→32 → ReLU → 展平 + 状态 → MLP。"""
 
     def __init__(self, layer4, ch_mean, ch_std, state_dim=8, k=32):
+        """组装可选微调的最后残差块、空间压缩层和 BC 动作网络。"""
         super().__init__()
         self.layer4 = layer4
         self.register_buffer("ch_mean", torch.as_tensor(ch_mean, dtype=torch.float32).view(1, C, 1, 1))
@@ -83,9 +85,11 @@ class FTPolicy(nn.Module):
         self.mlp = bp.BCPolicy(k * G * G + state_dim)
 
     def spatial(self, l3):
+        """从缓存中间特征计算最后残差块的空间网格。"""
         return self.layer4(l3)                                   # (B,512,4,4)，未标准化
 
     def forward(self, l3, s_norm):
+        """标准化空间网格后压缩并拼接机械臂状态，输出动作。"""
         f = (self.spatial(l3) - self.ch_mean) / self.ch_std
         return self.mlp(torch.cat([torch.relu(self.reduce(f)).flatten(1), s_norm], 1))
 
@@ -105,6 +109,7 @@ def random_shift(x, pad=1):
 
 
 def run(variant, base_layer4, chm, chs, L3tr, Str, Ytr, L3va, Sva, Yva, seed, device, updates, eval_every=50, bs=256):
+    """在相同历史 BC 配置下训练冻结或微调变体并记录验证表现。"""
     torch.manual_seed(seed)
     l4 = copy.deepcopy(base_layer4)
     train_l4 = variant != "frozen"
@@ -119,10 +124,12 @@ def run(variant, base_layer4, chm, chs, L3tr, Str, Ytr, L3va, Sva, Yva, seed, de
     g = torch.Generator().manual_seed(seed)
 
     def set_mode():
+        """设置训练模式，同时固定视觉残差块中的批归一化统计。"""
         model.train()
         model.layer4.eval()                                      # BN 固定用预训练的统计量（批内统计会被单一场景带偏）
 
     def val():
+        """关闭梯度评估验证动作损失，按样本数累计。"""
         model.eval()
         tot = 0.0
         with torch.no_grad():
@@ -156,6 +163,7 @@ def run(variant, base_layer4, chm, chs, L3tr, Str, Ytr, L3va, Sva, Yva, seed, de
 
 
 def main():
+    """组织本文件执行流程：对比冻结与微调 ResNet18 最后一个残差块的历史 BC 和位置读出结果。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="7,8,9")
     ap.add_argument("--updates", type=int, default=500)
@@ -172,6 +180,7 @@ def main():
     table = dw.load_table()
 
     def load(eps, d, suffix):
+        """合并指定回合集合的缓存特征，保持回合和帧顺序。"""
         return np.concatenate([np.load(d / f"{CAM}_ep{e:04d}{suffix}")["features"] if suffix == ".npz" else np.load(d / f"{CAM}_ep{e:04d}{suffix}") for e in eps])
 
     rows = {k: np.concatenate([np.arange(table.first_row[e], table.first_row[e] + table.length[e]) for e in parts[k]]) for k in parts}

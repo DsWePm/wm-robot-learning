@@ -30,22 +30,27 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 def _acts(grip):
+    """按给定夹爪序列构造七维动作数组，其余控制量置零。"""
     A = np.zeros((len(grip), 7))
     A[:, 6] = grip
     return A
@@ -54,6 +59,7 @@ def _acts(grip):
 # ---------------------------------------------------------------- K01 - K06
 @exercise(1, "从示教动作里找抓取、松开时刻")
 def _():
+    """检查第 1 题：从示教动作里找抓取、松开时刻，包含既有的边界和反向用例。"""
     r = mod.k01_gripper_keypoints(_acts([-1, -1, 1, 1, -1]))
     check("[-1,-1,1,1,-1] → (2, 4)", tuple(r) == (2, 4), f"实际 {r!r}；np.diff 的结果比原数组短 1，下标要 +1")
     r = mod.k01_gripper_keypoints(_acts([-1, 1, -1, 1, 1, -1, -1]))
@@ -74,6 +80,7 @@ def _():
 
 @exercise(2, "平移偏置：动作要加多少")
 def _():
+    """检查第 2 题：平移偏置：动作要加多少，包含既有的边界和反向用例。"""
     r = np.asarray(mod.k02_translate_bias(1.78, (1, 0, 0)), float)
     check("1.78 cm 沿 x → [0.1, 0, 0]", r.shape == (3,) and np.allclose(r, [0.1, 0, 0]), f"实际 {r!r}；厘米 ÷ 增益（厘米/动作单位）")
     r = np.asarray(mod.k02_translate_bias(5.0, (3, 4, 0)), float)
@@ -87,6 +94,7 @@ def _():
 
 @exercise(3, "夹爪翻转窗口")
 def _():
+    """检查第 3 题：夹爪翻转窗口，包含既有的边界和反向用例。"""
     base = np.zeros((16, 7)); base[:, 6] = -1; base[:, 0] = 0.3
     keep = base.copy()
     r = np.asarray(mod.k03_flip_window(base, 4, 3), float)
@@ -99,6 +107,7 @@ def _():
 
 @exercise(4, "噪声累积：独立 vs 整块")
 def _():
+    """检查第 4 题：噪声累积：独立 vs 整块，包含既有的边界和反向用例。"""
     a, b = mod.k04_cumulative_std(0.1, 16, False), mod.k04_cumulative_std(0.1, 16, True)
     check("σ=0.1、n=16：独立 0.4、整块 1.6", abs(a - 0.4) < 1e-12 and abs(b - 1.6) < 1e-12, f"实际 {a!r}, {b!r}")
     check("返回 Python float", type(a) is float and type(b) is float, f"类型 {type(a).__name__}, {type(b).__name__}")
@@ -109,6 +118,7 @@ def _():
 
 @exercise(5, "分支点前缀检查（基准取落稳之后）")
 def _():
+    """检查第 5 题：分支点前缀检查（基准取落稳之后），包含既有的边界和反向用例。"""
     T = 40
     bowl = np.tile([0.0, 0.2, 0.898], (T, 1)); bowl[0, 2], bowl[1, 2], bowl[2, 2] = 0.970, 0.959, 0.925    # 开头下落约 7 cm
     eef = np.tile([0.0, 0.0, 1.10], (T, 1))
@@ -128,6 +138,7 @@ def _():
 
 @exercise(6, "抬起高度的基准")
 def _():
+    """检查第 6 题：抬起高度的基准，包含既有的边界和反向用例。"""
     z = np.array([0.968, 0.966, 0.950, 0.930, 0.905, 0.899])        # 松开前的分支：一开始就抬着，然后放下
     m, lifted = mod.k06_lift_outcome(z, 0.898)
     check("相对桌面（z_rest=0.898）：最大抬起 7.0 cm、lifted=True", abs(m - 7.0) < 1e-6 and lifted is True,
@@ -155,6 +166,7 @@ _WHY = {
 
 @exercise(7, "选择题：D4 的做法与理由（填 QUIZ_BRANCH）")
 def _():
+    """检查第 7 题：选择题：D4 的做法与理由（填 QUIZ_BRANCH），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_BRANCH
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

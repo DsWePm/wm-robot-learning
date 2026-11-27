@@ -35,28 +35,34 @@ current = {"ok": True}
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 def is_bool(x):
+    """检查结果是否为 Python 或 NumPy 布尔值。"""
     return isinstance(x, (bool, np.bool_))
 
 
 # ---------------------------------------------------------------- O01 - O08
 @exercise(1, "第几步降到初始的 frac 倍以下")
 def _():
+    """检查第 1 题：第几步降到初始的 frac 倍以下，包含既有的边界和反向用例。"""
     cases = [(([2.0, 1.5, 0.9, 0.4], 0.5), 3), (([2.0, 1.5, 0.9, 0.4], 0.1), None), (([1.0, 1.0, 0.5, 0.4], 0.5), 4), (([1.0], 0.5), None),
              ((np.array([4.0, 3.0, 0.3]), 0.1), 3), (([2.0, 0.1, 0.05], 0.01), None)]
     for (losses, frac), want in cases:
@@ -67,6 +73,7 @@ def _():
 
 @exercise(2, "损失曲线是否正常")
 def _():
+    """检查第 2 题：损失曲线是否正常，包含既有的边界和反向用例。"""
     cases = [([2.0, 1.0, 0.05], True, "正常下降"), ([2.0, float("nan"), 0.05], False, "中间有 NaN，之后又“恢复”了"), ([2.0, 1.5, 1.2], False, "没降够（只降到 60%）"),
              ([2.0, 1.0, float("nan")], False, "最后一个是 NaN"), ([2.0, float("inf"), 0.01], False, "中间有 inf"), ([2.0, 0.0999, 0.0999], True, "降到 5% 以下"),
              ([2.0, 0.1, 0.1], False, "恰好 5%（要严格小于）")]
@@ -78,6 +85,7 @@ def _():
 
 @exercise(3, "夹爪的符号准确率")
 def _():
+    """检查第 3 题：夹爪的符号准确率，包含既有的边界和反向用例。"""
     cases = [(([0.9, -0.3, 0.0, 0.2], [1, -1, 1, -1]), 0.5), (([0.97, -1.02, 0.98], [1, -1, 1]), 1.0), (([-0.5, 0.5], [1, -1]), 0.0), (([1.0, -1.0], [1, -1]), 1.0)]
     for (p, t), want in cases:
         r = mod.o03_sign_accuracy(np.array(p), np.array(t, dtype=float))
@@ -87,6 +95,7 @@ def _():
 
 @exercise(4, "裁剪报告")
 def _():
+    """检查第 4 题：裁剪报告，包含既有的边界和反向用例。"""
     pr = np.array([[1.04, 0.2], [0.5, -0.3], [-1.2, 0.9]])
     r = mod.o04_clip_report(pr, -1.0, 1.0)
     ok_form = isinstance(r, dict) and set(r) >= {"frac_outside", "max_change"}
@@ -105,6 +114,7 @@ def _():
 
 @exercise(5, "误差除以真实标准差")
 def _():
+    """检查第 5 题：误差除以真实标准差，包含既有的边界和反向用例。"""
     rng = np.random.default_rng(0)
     true = rng.normal(size=(50, 3)) * np.array([0.4, 0.04, 1.0])
     pred = 0.5 * true + 0.01 * rng.normal(size=(50, 3))                     # 预测整体偏小：除以 pred 的标准差会得到不同的数
@@ -117,6 +127,7 @@ def _():
 
 @exercise(6, "标签错位一帧（对照实验）")
 def _():
+    """检查第 6 题：标签错位一帧（对照实验），包含既有的边界和反向用例。"""
     Y = np.array([[0.0], [1.0], [2.0], [10.0], [11.0]])
     ep = np.array([0, 0, 0, 1, 1])
     keepY = Y.copy()
@@ -135,6 +146,7 @@ def _():
 
 @exercise(7, "挑出选定 episode 的行，保持原始顺序")
 def _():
+    """检查第 7 题：挑出选定 episode 的行，保持原始顺序，包含既有的边界和反向用例。"""
     ep = np.array([3, 1, 3, 2, 1])
     r = np.asarray(mod.o07_select_rows(ep, [1, 3]))
     check("例子：episode=[3,1,3,2,1]，chosen=[1,3] → [0,1,2,4]", r.tolist() == [0, 1, 2, 4], f"实际 {r.tolist()}。保持原来的行顺序，不要按 chosen 的顺序重排")
@@ -146,6 +158,7 @@ def _():
 
 @exercise(8, "能不能把一个小 batch 背下来")
 def _():
+    """检查第 8 题：能不能把一个小 batch 背下来，包含既有的边界和反向用例。"""
     torch.manual_seed(5)
     X = torch.randn(20, 4)
     Y = torch.tanh(X @ torch.randn(4, 2))
@@ -153,6 +166,7 @@ def _():
     make = lambda: nn.Sequential(nn.Linear(4, 32), nn.ReLU(), nn.Linear(32, 2))
 
     def ref(make_model, X, Y, steps, lr, seed):
+        """计算当前过拟合检查所需的独立参考结果。"""
         torch.manual_seed(seed)
         m = make_model()
         o = torch.optim.Adam(m.parameters(), lr)
@@ -200,6 +214,7 @@ _WHY = {
 
 @exercise(9, "选择题：最容易判断错的地方（填 QUIZ_OVERFIT）")
 def _():
+    """检查第 9 题：选择题：最容易判断错的地方（填 QUIZ_OVERFIT），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_OVERFIT
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

@@ -1,13 +1,12 @@
-"""检查扩散解码器的采样器没有回到“从 t = 1 起步”的老问题（2026-11-20 评估时发现，一步误差约 400）。
+"""检查历史扩散采样器在不同噪声起点的重建误差，定位接近纯噪声时的采样退化。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/check_diffusion_sampler.py
 
 用验证分区 128 个窗口、diffusion_seed0 的 ckpt，走评估用的同一条路（WorldModel.img_from_cond，默认起点）：
   1. 一步预测的单次采样误差 < 2 × 复制当前帧的误差（修好后约 1.5 倍；坏的时候约 1 万倍）；
   2. 自检：把起点强行设回 1.0，误差必须 > 10 × 复制当前帧，说明这个检查确实分得开好坏。
-WM_SRC_DIR 环境变量可指向另一份 src（改坏版本测试用）。
-"""
+WM_SRC_DIR 环境变量可指向另一份 src（改坏版本测试用）。"""
 import os
 import sys
 
@@ -22,6 +21,7 @@ from eval_wm import load
 
 
 def one_step_err(m, samp, sel, tmax=None):
+    """在指定扩散噪声起点下计算单步重建与复制基线误差。"""
     err = copy = 0.0
     n = 0
     with torch.no_grad():
@@ -41,6 +41,7 @@ def one_step_err(m, samp, sel, tmax=None):
 
 
 def main():
+    """组织本文件执行流程：检查历史扩散采样器在不同噪声起点的重建误差，定位接近纯噪声时的采样退化。"""
     print("world_model 来自", world_model.__file__, "；默认起点 DIFF_TMAX =", world_model.DIFF_TMAX)
     store, idx = wd.load_store()
     m, norm, _ = load("diffusion_seed0", "cuda")

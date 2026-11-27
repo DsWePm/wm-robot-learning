@@ -1,8 +1,7 @@
-"""d1-h6：只拉 lerobot/libero 的 meta 文件（固定 revision），并汇总两个目标任务的 episode 信息。
+"""按固定数据版本下载示教元数据，列出目标任务的回合信息，避免提前下载全部视频。
 
 不下载 data/ 与 videos/。在 wm-robot-lab 环境里运行：
-    bash scripts/run.sh python /home/denni/Job/learning/scripts/fetch_meta.py
-"""
+    bash scripts/run.sh python /home/denni/Job/learning/scripts/fetch_meta.py"""
 from pathlib import Path
 
 import pandas as pd

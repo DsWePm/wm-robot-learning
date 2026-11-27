@@ -1,4 +1,4 @@
-"""WM 第一版的数据：把 D4 的轨迹（示教重放、BC 前缀、分支）拼成序列，按窗口取样本；标准化；意图标签掩码。
+"""加载 D4 空间特征缓存，组装回放序列、标准化数据并采样带有效掩码的时间窗口。
 
 数据来源：wm-robot-lab/data/wm_features/（encode_wm_features.py 生成）：
   wm_store.npz        feats (N,16,128) float16（固定 PCA 后的空间特征）、states (N,8)、actions (N,7)（第 r 行 = 在第 r 帧执行的动作；
@@ -10,8 +10,7 @@
   branch      前缀（来源轨迹的第 0..t−1 帧）+ 分支的 49 帧（分支点 + 48 步）。前缀来自 replay 时意图有效；
               分支部分只有“重放点的对照分支”的前 16 步是示教动作（意图有效），其余（扰动块、BC 接续）都掩掉（U9）。
 窗口：长 T = H + k = 24 步。replay、bc_prefix 取全部起点（短于 T 的在末尾补齐并掩掉）；
-      branch 的起点限定在 [t − H, 末尾 − T]：窗口至少带着分支点前的 H 步历史，并且落在分支里——不重复取前缀那段。
-"""
+      branch 的起点限定在 [t − H, 末尾 − T]：窗口至少带着分支点前的 H 步历史，并且落在分支里——不重复取前缀那段。"""
 import csv
 from pathlib import Path
 
@@ -28,12 +27,14 @@ class Normalizer:
     delta_scale：target = delta 时，“下一帧 − 当前帧”（已标准化的画面）再除以它。全部只用训练分区的帧计算。"""
 
     def __init__(self, img_scale, s_mean, s_std, a_mean, a_std, delta_scale):
+        """保存视觉缩放系数和训练集状态／动作统计量，供统一归一化与还原使用。"""
         self.img_scale, self.delta_scale = float(img_scale), float(delta_scale)
         self.s_mean, self.s_std = np.asarray(s_mean, np.float32), np.asarray(s_std, np.float32)
         self.a_mean, self.a_std = np.asarray(a_mean, np.float32), np.asarray(a_std, np.float32)
 
     @classmethod
     def fit(cls, feats, states, actions, next_ok):
+        """只由指定训练序列拟合状态与动作统计量，夹爪维不做尺度标准化。"""
         f = feats.astype(np.float32)
         img_scale = float(np.sqrt((f ** 2).mean()))
         d = (f[1:][next_ok] - f[:-1][next_ok]) / img_scale
@@ -43,18 +44,22 @@ class Normalizer:
         return cls(img_scale, states.mean(0), states.std(0) + 1e-6, a_mean, a_std, float(np.sqrt((d ** 2).mean())))
 
     def state_dict(self):
+        """把标准化统计量导出为可保存和复用的状态字典。"""
         return {k: (v.tolist() if isinstance(v, np.ndarray) else v) for k, v in vars(self).items()}
 
     @classmethod
     def from_state_dict(cls, d):
+        """从权重文件中的标准化状态恢复配置。"""
         return cls(d["img_scale"], d["s_mean"], d["s_std"], d["a_mean"], d["a_std"], d["delta_scale"])
 
     def to_torch(self, dev):
+        """将标准化参数转换到指定设备的浮点张量。"""
         t = lambda x: torch.as_tensor(x, dtype=torch.float32, device=dev)
         return {"img_scale": self.img_scale, "s_mean": t(self.s_mean), "s_std": t(self.s_std), "a_mean": t(self.a_mean), "a_std": t(self.a_std)}
 
 
 def load_store(store=STORE):
+    """加载空间特征、状态、动作缓存与序列索引，返回数组及元数据。"""
     z = np.load(store / "wm_store.npz")
     idx = list(csv.DictReader(open(store / "wm_store_index.csv", encoding="utf-8")))
     for r in idx:
@@ -91,6 +96,7 @@ def build_sequences(idx, splits, kinds):
 
 
 def window_list(seqs, T, H):
+    """按序列长度和历史要求枚举窗口起点，禁止跨序列取样。"""
     out = []
     for si, s in enumerate(seqs):
         n = len(s["rows"])
@@ -104,6 +110,7 @@ class WindowSampler:
     """把序列放进 GPU 上的补齐矩阵，按 (序列, 起点) 一次取一批窗口。"""
 
     def __init__(self, store, seqs, norm, T=24, H=8, dev="cuda"):
+        """缓存序列数组、任务编号与采样起点，并准备设备上的标准化张量。"""
         self.T, self.H, self.dev, self.seqs = T, H, dev, seqs
         self.windows = window_list(seqs, T, H)
         maxlen = max(len(s["rows"]) for s in seqs) + T
@@ -123,12 +130,17 @@ class WindowSampler:
         self.actions = torch.nan_to_num((ac - nt["a_mean"]) / nt["a_std"], nan=0.0)
 
     def __len__(self):
+        """返回可供训练或验证的窗口数量。"""
         return len(self.windows)
 
-    def batch(self, widx):
+    def batch(self, widx, *, window_size=None):
+        """按窗口编号读取并标准化数据，同时提供帧、转移和历史的有效位置掩码。"""
         w = torch.as_tensor(self.windows[widx], device=self.dev)
-        cols = w[:, 1:2] + torch.arange(self.T, device=self.dev)[None]
-        rows = self.R[w[:, :1], cols]                                                   # (B,T)，−1 = 补齐
+        size = self.T if window_size is None else window_size
+        cols = w[:, 1:2] + torch.arange(size, device=self.dev)[None]
+        before_start = cols < 0
+        cols = cols.clamp_min(0)
+        rows = self.R[w[:, :1], cols].masked_fill(before_start, -1)                    # (B,T)，−1 = 补齐
         ok = rows >= 0
         r = rows.clamp(min=0)
         feats = self.feats[r].float() / self.img_scale * ok[..., None, None]

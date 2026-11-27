@@ -1,14 +1,13 @@
-"""d3-h2：单步行为克隆（BC）策略——输入当前观测，直接输出当前这一步的动作。
+"""定义历史单步行为克隆策略、观测与动作标准化、监督损失及推理接口。
 
-  观测 obs = 拼接 [z_t（冻结 ResNet18 的 512 维视觉特征，可多个相机）, s_t（8 维机器人状态）]，先按训练集统计量标准化；
+观测 obs = 拼接 [z_t（冻结 ResNet18 的 512 维视觉特征，可多个相机）, s_t（8 维机器人状态）]，先按训练集统计量标准化；
   策略 = MLP：obs → Linear → ReLU → Linear → ReLU → Linear → 7 维"标准化后的动作"；
   动作 7 维 = 前 6 维连续的末端增量（要标准化） + 第 7 维夹爪开关（±1，原样不标准化）。
 
 行为克隆 = 把"人在这个观测下做了什么动作"当成标签，用监督学习去拟合。它不会在仿真里试错，所以训练得再好也不等于任务成功
 （训练拟合 ≠ 闭环成功率，见 d3-h3）。
 
-这个文件只放"模型、标准化、损失、推理"；数据读取、训练循环、checkpoint 在 train_bc.py。
-"""
+这个文件只放"模型、标准化、损失、推理"；数据读取、训练循环、checkpoint 在 train_bc.py。"""
 import torch
 from torch import nn
 from torch.nn import functional as F
@@ -22,6 +21,7 @@ class BCPolicy(nn.Module):
     """obs(input_dim) → [Linear → ReLU] × n_hidden_layers → Linear → 7 维标准化动作。默认两个隐藏层、每层 256。"""
 
     def __init__(self, input_dim, hidden=256, n_hidden_layers=2, action_dim=ACTION_DIM):
+        """按输入维度、隐藏宽度和层数构造单步动作回归网络。"""
         super().__init__()
         assert hidden <= 256, "路线图限制 hidden ≤ 256"
         layers, d = [], input_dim
@@ -33,6 +33,7 @@ class BCPolicy(nn.Module):
         self.input_dim, self.action_dim = input_dim, action_dim
 
     def forward(self, obs):
+        """将标准化观测送入多层感知机，返回各动作维的回归值。"""
         return self.net(obs)
 
 
@@ -55,11 +56,13 @@ class Normalizer:
     """
 
     def __init__(self, obs_mean, obs_scale, act_mean, act_scale):
+        """保存观测和动作的均值、缩放系数，并转换成浮点张量。"""
         self.obs_mean, self.obs_scale = torch.as_tensor(obs_mean, dtype=torch.float32), torch.as_tensor(obs_scale, dtype=torch.float32)
         self.act_mean, self.act_scale = torch.as_tensor(act_mean, dtype=torch.float32), torch.as_tensor(act_scale, dtype=torch.float32)
 
     @classmethod
     def from_train_stats(cls, z_mean, z_std, s_mean, s_std, a_mean, a_std, eps=1e-6):
+        """由训练分区统计量构造标准化器；夹爪维保持原始的正负一语义。"""
         obs_mean = torch.as_tensor([*z_mean, *s_mean], dtype=torch.float64)
         obs_scale = torch.as_tensor([*z_std, *s_std], dtype=torch.float64) + eps
         act_mean, act_scale = torch.as_tensor(a_mean, dtype=torch.float64).clone(), torch.as_tensor(a_std, dtype=torch.float64) + eps
@@ -67,19 +70,24 @@ class Normalizer:
         return cls(obs_mean, obs_scale, act_mean, act_scale)
 
     def norm_obs(self, obs):
+        """按训练均值与尺度标准化观测，并与输入张量保持相同设备。"""
         return (obs - self.obs_mean.to(obs.device)) / self.obs_scale.to(obs.device)
 
     def norm_action(self, a):
+        """把原始动作转换为训练回归目标，夹爪维使用预设的恒等缩放。"""
         return (a - self.act_mean.to(a.device)) / self.act_scale.to(a.device)
 
     def denorm_action(self, y):
+        """把预测的标准化动作还原为环境接受的控制量。"""
         return y * self.act_scale.to(y.device) + self.act_mean.to(y.device)
 
     def state_dict(self):
+        """复制标准化张量为可保存的字典，避免后续修改影响已取出的状态。"""
         return {"obs_mean": self.obs_mean.clone(), "obs_scale": self.obs_scale.clone(), "act_mean": self.act_mean.clone(), "act_scale": self.act_scale.clone()}
 
     @classmethod
     def from_state_dict(cls, d):
+        """从权重文件保存的四组统计量恢复标准化器。"""
         return cls(d["obs_mean"], d["obs_scale"], d["act_mean"], d["act_scale"])
 
 

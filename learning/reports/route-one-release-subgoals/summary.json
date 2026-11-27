@@ -1,0 +1,52 @@
+{
+  "criteria": {
+    "confirmation_steps": 3,
+    "open_width_m": 0.06,
+    "stationary_bowl_m": 0.003,
+    "withdraw_gain_m": 0.02,
+    "require_stable_tail": true
+  },
+  "splits": {
+    "train": {
+      "replays": 43,
+      "windows": 4627,
+      "release_replays": 25,
+      "withdraw_replays": 12,
+      "release_event_frames": 25,
+      "withdraw_event_frames": 12,
+      "same_frame_confirmations": 12,
+      "rejected_later_unstable_targets": 2,
+      "changed_goal_and_duration_windows": 259,
+      "changed_visual_feature_windows": 259,
+      "added_distinct_target_frames": 21
+    },
+    "val": {
+      "replays": 10,
+      "windows": 1188,
+      "release_replays": 4,
+      "withdraw_replays": 2,
+      "release_event_frames": 5,
+      "withdraw_event_frames": 2,
+      "same_frame_confirmations": 1,
+      "rejected_later_unstable_targets": 1,
+      "changed_goal_and_duration_windows": 51,
+      "changed_visual_feature_windows": 51,
+      "added_distinct_target_frames": 5
+    }
+  },
+  "sampler_checks": {
+    "train": {
+      "sampler_windows_checked": 293,
+      "all_actions_covered": true
+    },
+    "val": {
+      "sampler_windows_checked": 58,
+      "all_actions_covered": true
+    }
+  },
+  "events_verified": 56,
+  "new_labels_sha256": "0866eecce9a012a1f7dabe77696e9a8344029fd5e65e09b5f36f67c85b7e3c02",
+  "all_53_replays_fully_covered": true,
+  "no_privileged_objects_in_model_batch": true,
+  "training_started": false
+}

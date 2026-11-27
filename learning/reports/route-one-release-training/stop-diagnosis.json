@@ -1,0 +1,614 @@
+{
+  "checked_at": "2026-11-25T20:21:39+08:00",
+  "run_id": "route-one/release-withdraw-seed7-20261125",
+  "status": "early_stopped",
+  "stop_time_china": "2026-11-25 19:30:40",
+  "wall_seconds": 1734.440595626831,
+  "training_updates": 13000,
+  "goal_only_updates": 2000,
+  "joint_updates": 11000,
+  "stop_rule": "S=(val/visual+val/actions)/2; strict historical best; 8 checks without improvement",
+  "best_step": 9000,
+  "best_score": 0.6186316311359406,
+  "final_metrics": {
+    "train/goal": 0.13641172647476196,
+    "train/steps": 0.3944324254989624,
+    "train/visual": 0.46246063709259033,
+    "train/actions": 0.29263705015182495,
+    "val/goal": 0.20728512108325958,
+    "val/steps": 6.273739814758301,
+    "val/visual": 0.4731079041957855,
+    "val/actions": 0.8259168863296509,
+    "val/steps_within_2": 0.6053412462908012,
+    "val/over_32_accuracy": 0.4689265536723164,
+    "val/joint_selection": 0.6495123952627182,
+    "lr": 0.00029875095846364485,
+    "steps_per_sec": 7.6027334975303935
+  },
+  "best_checkpoint_metrics": {
+    "train/goal": 0.1501338928937912,
+    "train/steps": 0.5364342331886292,
+    "train/visual": 0.5273469090461731,
+    "train/actions": 0.34373781085014343,
+    "val/goal": 0.20475879311561584,
+    "val/steps": 5.803445339202881,
+    "val/visual": 0.5375978946685791,
+    "val/actions": 0.699665367603302,
+    "val/steps_within_2": 0.6033630069238378,
+    "val/over_32_accuracy": 0.4519774011299435,
+    "val/joint_selection": 0.6186316311359406,
+    "lr": 0.0002994008652214158,
+    "steps_per_sec": 7.490882309557719
+  },
+  "post_best_checks": [
+    {
+      "step": 9500,
+      "score": 0.640915036201477,
+      "best_step": 9000,
+      "checks_without_improvement": 1
+    },
+    {
+      "step": 10000,
+      "score": 0.6390228569507599,
+      "best_step": 9000,
+      "checks_without_improvement": 2
+    },
+    {
+      "step": 10500,
+      "score": 0.6388958394527435,
+      "best_step": 9000,
+      "checks_without_improvement": 3
+    },
+    {
+      "step": 11000,
+      "score": 0.6406259834766388,
+      "best_step": 9000,
+      "checks_without_improvement": 4
+    },
+    {
+      "step": 11500,
+      "score": 0.6285648345947266,
+      "best_step": 9000,
+      "checks_without_improvement": 5
+    },
+    {
+      "step": 12000,
+      "score": 0.6412335485219955,
+      "best_step": 9000,
+      "checks_without_improvement": 6
+    },
+    {
+      "step": 12500,
+      "score": 0.665943369269371,
+      "best_step": 9000,
+      "checks_without_improvement": 7
+    },
+    {
+      "step": 13000,
+      "score": 0.6495123952627182,
+      "best_step": 9000,
+      "checks_without_improvement": 8
+    }
+  ],
+  "all_validation_metrics": [
+    {
+      "step": 500,
+      "time": 42.090782165527344,
+      "metrics": {
+        "train/goal": 0.5978034138679504,
+        "train/steps": 2.871615171432495,
+        "val/goal": 0.28886622190475464,
+        "val/steps": 2.946894884109497,
+        "val/steps_within_2": 0.4629080118694362,
+        "val/over_32_accuracy": 0.559322033898305,
+        "lr": 0.00029999814945340256,
+        "steps_per_sec": 12.068376321173927
+      },
+      "note": ""
+    },
+    {
+      "step": 1000,
+      "time": 81.22495222091675,
+      "metrics": {
+        "train/goal": 0.24411454796791077,
+        "train/steps": 2.3678975105285645,
+        "val/goal": 0.24172185361385345,
+        "val/steps": 2.850362539291382,
+        "val/steps_within_2": 0.49258160237388726,
+        "val/over_32_accuracy": 0.5932203389830508,
+        "lr": 0.00029999259786434414,
+        "steps_per_sec": 13.023073951171163
+      },
+      "note": ""
+    },
+    {
+      "step": 1500,
+      "time": 120.49258208274841,
+      "metrics": {
+        "train/goal": 0.21280351281166077,
+        "train/steps": 2.0187857151031494,
+        "val/goal": 0.23199830949306488,
+        "val/steps": 3.0051651000976562,
+        "val/steps_within_2": 0.5341246290801187,
+        "val/over_32_accuracy": 0.559322033898305,
+        "lr": 0.00029998334538502416,
+        "steps_per_sec": 12.872412849714832
+      },
+      "note": ""
+    },
+    {
+      "step": 2000,
+      "time": 165.54690432548523,
+      "metrics": {
+        "train/goal": 0.20008571445941925,
+        "train/steps": 1.6893442869186401,
+        "val/goal": 0.23242062330245972,
+        "val/steps": 3.6547651290893555,
+        "val/steps_within_2": 0.5548961424332344,
+        "val/over_32_accuracy": 0.4971751412429379,
+        "lr": 0.0002999703922691041,
+        "steps_per_sec": 11.470556105901883
+      },
+      "note": ""
+    },
+    {
+      "step": 2500,
+      "time": 237.5253348350525,
+      "metrics": {
+        "train/goal": 0.19774344563484192,
+        "train/steps": 1.4160399436950684,
+        "train/visual": 1.3333210945129395,
+        "train/actions": 1.054001808166504,
+        "val/goal": 0.2232043594121933,
+        "val/steps": 3.698629140853882,
+        "val/visual": 1.1653616428375244,
+        "val/actions": 0.8352134227752686,
+        "val/steps_within_2": 0.5835806132542037,
+        "val/over_32_accuracy": 0.4350282485875706,
+        "val/joint_selection": 1.0002875328063965,
+        "lr": 0.0002999537388717002,
+        "steps_per_sec": 7.077913671344445
+      },
+      "note": ""
+    },
+    {
+      "step": 3000,
+      "time": 309.09142994880676,
+      "metrics": {
+        "train/goal": 0.18810740113258362,
+        "train/steps": 1.2307628393173218,
+        "train/visual": 1.074109673500061,
+        "train/actions": 0.6572465896606445,
+        "val/goal": 0.2200004756450653,
+        "val/steps": 4.02139139175415,
+        "val/visual": 0.9990369081497192,
+        "val/actions": 0.7105917930603027,
+        "val/steps_within_2": 0.6063303659742829,
+        "val/over_32_accuracy": 0.4124293785310734,
+        "val/joint_selection": 0.854814350605011,
+        "lr": 0.0002999333856493737,
+        "steps_per_sec": 7.133945264950407
+      },
+      "note": ""
+    },
+    {
+      "step": 3500,
+      "time": 388.84427976608276,
+      "metrics": {
+        "train/goal": 0.18185453116893768,
+        "train/steps": 1.09255850315094,
+        "train/visual": 0.932307779788971,
+        "train/actions": 0.5769538283348083,
+        "val/goal": 0.21653251349925995,
+        "val/steps": 4.142860412597656,
+        "val/visual": 0.8773095011711121,
+        "val/actions": 0.6695243716239929,
+        "val/steps_within_2": 0.5865479723046488,
+        "val/over_32_accuracy": 0.4632768361581921,
+        "val/joint_selection": 0.7734169363975525,
+        "lr": 0.00029990933316011853,
+        "steps_per_sec": 6.411652438247982
+      },
+      "note": ""
+    },
+    {
+      "step": 4000,
+      "time": 464.6069173812866,
+      "metrics": {
+        "train/goal": 0.17823489010334015,
+        "train/steps": 0.9794291257858276,
+        "train/visual": 0.8358075022697449,
+        "train/actions": 0.5339213013648987,
+        "val/goal": 0.21504387259483337,
+        "val/steps": 4.54459810256958,
+        "val/visual": 0.7970784902572632,
+        "val/actions": 0.6495941877365112,
+        "val/steps_within_2": 0.6013847675568744,
+        "val/over_32_accuracy": 0.4180790960451977,
+        "val/joint_selection": 0.7233363389968872,
+        "lr": 0.00029988158206334587,
+        "steps_per_sec": 6.758408968923046
+      },
+      "note": ""
+    },
+    {
+      "step": 4500,
+      "time": 536.3450767993927,
+      "metrics": {
+        "train/goal": 0.17297375202178955,
+        "train/steps": 0.9130682945251465,
+        "train/visual": 0.7651375532150269,
+        "train/actions": 0.49173200130462646,
+        "val/goal": 0.21229027211666107,
+        "val/steps": 4.622640609741211,
+        "val/visual": 0.7419982552528381,
+        "val/actions": 0.6601685881614685,
+        "val/steps_within_2": 0.5964391691394659,
+        "val/over_32_accuracy": 0.4180790960451977,
+        "val/joint_selection": 0.7010834217071533,
+        "lr": 0.00029985013311986593,
+        "steps_per_sec": 7.121338016806997
+      },
+      "note": ""
+    },
+    {
+      "step": 5000,
+      "time": 610.466769695282,
+      "metrics": {
+        "train/goal": 0.17005464434623718,
+        "train/steps": 0.8499810099601746,
+        "train/visual": 0.7090984582901001,
+        "train/actions": 0.4624658226966858,
+        "val/goal": 0.2140447348356247,
+        "val/steps": 4.8686137199401855,
+        "val/visual": 0.6978855729103088,
+        "val/actions": 0.6384560465812683,
+        "val/steps_within_2": 0.6063303659742829,
+        "val/over_32_accuracy": 0.5084745762711864,
+        "val/joint_selection": 0.6681708097457886,
+        "lr": 0.00029981498719186745,
+        "steps_per_sec": 6.913402568275328
+      },
+      "note": ""
+    },
+    {
+      "step": 5500,
+      "time": 696.9044756889343,
+      "metrics": {
+        "train/goal": 0.16679538786411285,
+        "train/steps": 0.7866332530975342,
+        "train/visual": 0.6685499548912048,
+        "train/actions": 0.4391532838344574,
+        "val/goal": 0.20794518291950226,
+        "val/steps": 5.230972766876221,
+        "val/visual": 0.6613860130310059,
+        "val/actions": 0.6460241079330444,
+        "val/steps_within_2": 0.5845697329376854,
+        "val/over_32_accuracy": 0.4350282485875706,
+        "val/joint_selection": 0.6537050604820251,
+        "lr": 0.0002997761452428938,
+        "steps_per_sec": 5.985786989517639
+      },
+      "note": ""
+    },
+    {
+      "step": 6000,
+      "time": 775.10901927948,
+      "metrics": {
+        "train/goal": 0.1636214405298233,
+        "train/steps": 0.7336861491203308,
+        "train/visual": 0.6395947933197021,
+        "train/actions": 0.4226348102092743,
+        "val/goal": 0.20656411349773407,
+        "val/steps": 5.20721435546875,
+        "val/visual": 0.6355137825012207,
+        "val/actions": 0.6656328439712524,
+        "val/steps_within_2": 0.6172106824925816,
+        "val/over_32_accuracy": 0.4293785310734463,
+        "val/joint_selection": 0.6505733132362366,
+        "lr": 0.00029973360833781664,
+        "steps_per_sec": 6.561057860291492
+      },
+      "note": ""
+    },
+    {
+      "step": 6500,
+      "time": 844.7677993774414,
+      "metrics": {
+        "train/goal": 0.16140635311603546,
+        "train/steps": 0.7088117003440857,
+        "train/visual": 0.6087179780006409,
+        "train/actions": 0.4009397029876709,
+        "val/goal": 0.21010810136795044,
+        "val/steps": 5.01827335357666,
+        "val/visual": 0.6155589818954468,
+        "val/actions": 0.6610841751098633,
+        "val/steps_within_2": 0.6271018793273986,
+        "val/over_32_accuracy": 0.4463276836158192,
+        "val/joint_selection": 0.638321578502655,
+        "lr": 0.0002996873776428067,
+        "steps_per_sec": 7.409862628724246
+      },
+      "note": ""
+    },
+    {
+      "step": 7000,
+      "time": 914.1955060958862,
+      "metrics": {
+        "train/goal": 0.1584218293428421,
+        "train/steps": 0.6566224694252014,
+        "train/visual": 0.5912138819694519,
+        "train/actions": 0.39001911878585815,
+        "val/goal": 0.20592744648456573,
+        "val/steps": 5.6222615242004395,
+        "val/visual": 0.5966464281082153,
+        "val/actions": 0.645513653755188,
+        "val/steps_within_2": 0.5944609297725024,
+        "val/over_32_accuracy": 0.3389830508474576,
+        "val/joint_selection": 0.6210800409317017,
+        "lr": 0.0002996374544253018,
+        "steps_per_sec": 7.390187025378965
+      },
+      "note": ""
+    },
+    {
+      "step": 7500,
+      "time": 982.5325307846069,
+      "metrics": {
+        "train/goal": 0.15657486021518707,
+        "train/steps": 0.6344514489173889,
+        "train/visual": 0.570553719997406,
+        "train/actions": 0.375402569770813,
+        "val/goal": 0.20657123625278473,
+        "val/steps": 5.411195278167725,
+        "val/visual": 0.5801386833190918,
+        "val/actions": 0.6749152541160583,
+        "val/steps_within_2": 0.6083086053412463,
+        "val/over_32_accuracy": 0.4745762711864407,
+        "val/joint_selection": 0.6275269687175751,
+        "lr": 0.00029958384005397226,
+        "steps_per_sec": 7.512506784897487
+      },
+      "note": ""
+    },
+    {
+      "step": 8000,
+      "time": 1051.3203048706055,
+      "metrics": {
+        "train/goal": 0.15379072725772858,
+        "train/steps": 0.5807139873504639,
+        "train/visual": 0.5554574728012085,
+        "train/actions": 0.36319249868392944,
+        "val/goal": 0.20831957459449768,
+        "val/steps": 5.505558013916016,
+        "val/visual": 0.5633403062820435,
+        "val/actions": 0.6815475225448608,
+        "val/steps_within_2": 0.6152324431256182,
+        "val/over_32_accuracy": 0.4576271186440678,
+        "val/joint_selection": 0.6224439144134521,
+        "lr": 0.0002995265359986831,
+        "steps_per_sec": 7.4623954747098304
+      },
+      "note": ""
+    },
+    {
+      "step": 8500,
+      "time": 1118.985871553421,
+      "metrics": {
+        "train/goal": 0.1525276154279709,
+        "train/steps": 0.5576577186584473,
+        "train/visual": 0.5398654341697693,
+        "train/actions": 0.35177138447761536,
+        "val/goal": 0.205975741147995,
+        "val/steps": 5.797502517700195,
+        "val/visual": 0.5483021140098572,
+        "val/actions": 0.7112738490104675,
+        "val/steps_within_2": 0.6023738872403561,
+        "val/over_32_accuracy": 0.4067796610169492,
+        "val/joint_selection": 0.6297879815101624,
+        "lr": 0.0002994655438304539,
+        "steps_per_sec": 7.488527118269088
+      },
+      "note": ""
+    },
+    {
+      "step": 9000,
+      "time": 1187.9131407737732,
+      "metrics": {
+        "train/goal": 0.1501338928937912,
+        "train/steps": 0.5364342331886292,
+        "train/visual": 0.5273469090461731,
+        "train/actions": 0.34373781085014343,
+        "val/goal": 0.20475879311561584,
+        "val/steps": 5.803445339202881,
+        "val/visual": 0.5375978946685791,
+        "val/actions": 0.699665367603302,
+        "val/steps_within_2": 0.6033630069238378,
+        "val/over_32_accuracy": 0.4519774011299435,
+        "val/joint_selection": 0.6186316311359406,
+        "lr": 0.0002994008652214158,
+        "steps_per_sec": 7.490882309557719
+      },
+      "note": ""
+    },
+    {
+      "step": 9500,
+      "time": 1255.2584156990051,
+      "metrics": {
+        "train/goal": 0.14971329271793365,
+        "train/steps": 0.5259979367256165,
+        "train/visual": 0.517642617225647,
+        "train/actions": 0.33391207456588745,
+        "val/goal": 0.20501266419887543,
+        "val/steps": 6.041303634643555,
+        "val/visual": 0.5296676158905029,
+        "val/actions": 0.7521624565124512,
+        "val/steps_within_2": 0.6201780415430267,
+        "val/over_32_accuracy": 0.4011299435028249,
+        "val/joint_selection": 0.640915036201477,
+        "lr": 0.00029933250194476556,
+        "steps_per_sec": 7.642203726098731
+      },
+      "note": ""
+    },
+    {
+      "step": 10000,
+      "time": 1323.5201194286346,
+      "metrics": {
+        "train/goal": 0.14729642868041992,
+        "train/steps": 0.4777000844478607,
+        "train/visual": 0.5057753920555115,
+        "train/actions": 0.3266357183456421,
+        "val/goal": 0.2057265192270279,
+        "val/steps": 5.988554954528809,
+        "val/visual": 0.5181406140327454,
+        "val/actions": 0.7599050998687744,
+        "val/steps_within_2": 0.6231454005934718,
+        "val/over_32_accuracy": 0.4463276836158192,
+        "val/joint_selection": 0.6390228569507599,
+        "lr": 0.00029926045587471686,
+        "steps_per_sec": 7.400270652499603
+      },
+      "note": ""
+    },
+    {
+      "step": 10500,
+      "time": 1392.263062953949,
+      "metrics": {
+        "train/goal": 0.14476709067821503,
+        "train/steps": 0.497493714094162,
+        "train/visual": 0.49701666831970215,
+        "train/actions": 0.3192058205604553,
+        "val/goal": 0.2073572427034378,
+        "val/steps": 5.951308727264404,
+        "val/visual": 0.5073238611221313,
+        "val/actions": 0.7704678177833557,
+        "val/steps_within_2": 0.6102868447082097,
+        "val/over_32_accuracy": 0.519774011299435,
+        "val/joint_selection": 0.6388958394527435,
+        "lr": 0.00029918472898644925,
+        "steps_per_sec": 7.494692902430321
+      },
+      "note": ""
+    },
+    {
+      "step": 11000,
+      "time": 1461.390388250351,
+      "metrics": {
+        "train/goal": 0.14357642829418182,
+        "train/steps": 0.44084566831588745,
+        "train/visual": 0.4893074333667755,
+        "train/actions": 0.31462323665618896,
+        "val/goal": 0.2069360613822937,
+        "val/steps": 6.235625267028809,
+        "val/visual": 0.49986767768859863,
+        "val/actions": 0.781384289264679,
+        "val/steps_within_2": 0.619188921859545,
+        "val/over_32_accuracy": 0.3954802259887006,
+        "val/joint_selection": 0.6406259834766388,
+        "lr": 0.0002991053233560535,
+        "steps_per_sec": 7.3778955103571695
+      },
+      "note": ""
+    },
+    {
+      "step": 11500,
+      "time": 1529.6913785934448,
+      "metrics": {
+        "train/goal": 0.14223052561283112,
+        "train/steps": 0.42633578181266785,
+        "train/visual": 0.4783516526222229,
+        "train/actions": 0.3061543405056,
+        "val/goal": 0.2036704272031784,
+        "val/steps": 6.18491792678833,
+        "val/visual": 0.4903036952018738,
+        "val/actions": 0.7668259739875793,
+        "val/steps_within_2": 0.6102868447082097,
+        "val/over_32_accuracy": 0.3954802259887006,
+        "val/joint_selection": 0.6285648345947266,
+        "lr": 0.00029902224116047513,
+        "steps_per_sec": 7.491293860730699
+      },
+      "note": ""
+    },
+    {
+      "step": 12000,
+      "time": 1598.2380061149597,
+      "metrics": {
+        "train/goal": 0.14085382223129272,
+        "train/steps": 0.4234335124492645,
+        "train/visual": 0.4799772799015045,
+        "train/actions": 0.305575430393219,
+        "val/goal": 0.20478060841560364,
+        "val/steps": 6.268362045288086,
+        "val/visual": 0.4842146337032318,
+        "val/actions": 0.7982524633407593,
+        "val/steps_within_2": 0.6271018793273986,
+        "val/over_32_accuracy": 0.4915254237288136,
+        "val/joint_selection": 0.6412335485219955,
+        "lr": 0.0002989354846774545,
+        "steps_per_sec": 7.4642902080845985
+      },
+      "note": ""
+    },
+    {
+      "step": 12500,
+      "time": 1666.6535274982452,
+      "metrics": {
+        "train/goal": 0.13808272778987885,
+        "train/steps": 0.40734031796455383,
+        "train/visual": 0.47339922189712524,
+        "train/actions": 0.30342692136764526,
+        "val/goal": 0.20898373425006866,
+        "val/steps": 6.288144588470459,
+        "val/visual": 0.47947272658348083,
+        "val/actions": 0.8524140119552612,
+        "val/steps_within_2": 0.6112759643916914,
+        "val/over_32_accuracy": 0.4406779661016949,
+        "val/joint_selection": 0.665943369269371,
+        "lr": 0.0002988450562854644,
+        "steps_per_sec": 7.500067574933774
+      },
+      "note": ""
+    },
+    {
+      "step": 13000,
+      "time": 1734.3395946025848,
+      "metrics": {
+        "train/goal": 0.13641172647476196,
+        "train/steps": 0.3944324254989624,
+        "train/visual": 0.46246063709259033,
+        "train/actions": 0.29263705015182495,
+        "val/goal": 0.20728512108325958,
+        "val/steps": 6.273739814758301,
+        "val/visual": 0.4731079041957855,
+        "val/actions": 0.8259168863296509,
+        "val/steps_within_2": 0.6053412462908012,
+        "val/over_32_accuracy": 0.4689265536723164,
+        "val/joint_selection": 0.6495123952627182,
+        "lr": 0.00029875095846364485,
+        "steps_per_sec": 7.6027334975303935
+      },
+      "note": ""
+    }
+  ],
+  "checkpoint_checks": {
+    "best.pt": {
+      "step": 9000,
+      "all_model_tensors_finite": true,
+      "labels_match": true
+    },
+    "latest.pt": {
+      "step": 13000,
+      "bad": 8,
+      "best_step": 9000,
+      "optimizer_saved": true,
+      "all_model_tensors_finite": true,
+      "labels_match": true
+    }
+  },
+  "inspection_30000_exists": false,
+  "training_restarted": false,
+  "privileged_input_added": false,
+  "interpretation": "动作训练损失继续下降、验证损失上升，仍有过拟合迹象；尚未验证新权重真实放盘、松爪与撤离。"
+}

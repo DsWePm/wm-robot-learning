@@ -1,10 +1,9 @@
-"""把 WM 第一版全部评估结果汇总成报告用的表（每种设置 3 个种子的平均与范围），并画误差随步数的图。
+"""汇总历史 WM v1 的多种变体与随机种子结果，生成误差表和预测曲线。
 
-    python3 ~/Job/learning/scripts/summarize_wm_v1.py          # 系统 python3 + numpy + matplotlib 即可
+python3 ~/Job/learning/scripts/summarize_wm_v1.py          # 系统 python3 + numpy + matplotlib 即可
 
 读 learning/reports/wm-v1/eval_*.json（superseded/ 里的作废结果不读）；
-写 learning/reports/wm-v1/summary.json、summary.md（表）和 fig_*.png（图）。
-"""
+写 learning/reports/wm-v1/summary.json、summary.md（表）和 fig_*.png（图）。"""
 import json
 from pathlib import Path
 
@@ -20,17 +19,20 @@ GROUPS = [("mse", "均方误差（主模型）", [f"mse_seed{s}" for s in range(
 
 
 def load(name):
+    """读取指定历史评估 JSON，缺失结果返回空值供汇总跳过。"""
     p = REP / f"eval_{name}.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
 def get(d, path):
+    """按点分隔路径提取嵌套字典或列表中的结果。"""
     for k in path.split("."):
         d = d[k] if isinstance(k, str) and not k.lstrip("-").isdigit() else d[int(k)]
     return d
 
 
 def stat(vals, nd=3):
+    """计算不同种子的均值、最小值与最大值，并按指定精度呈现。"""
     v = np.array(vals, dtype=float)
     if len(v) == 1:
         return {"mean": round(float(v[0]), nd), "min": round(float(v[0]), nd), "max": round(float(v[0]), nd), "n": 1}
@@ -72,6 +74,7 @@ COPY = [("tf_replay", "teacher_forced.replay.copy_img"), ("tf_branch", "teacher_
 
 
 def main():
+    """组织本文件执行流程：汇总历史 WM v1 的多种变体与随机种子结果，生成误差表和预测曲线。"""
     res, curves = {}, {}
     ref = load("mse_seed0")
     res["copy"] = {k: round(float(get(ref, p)), 4) for k, p in COPY}
@@ -122,6 +125,7 @@ def main():
 
 
 def plot(curves, res):
+    """用无窗口绘图后端保存历史多步误差曲线。"""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

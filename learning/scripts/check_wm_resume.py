@@ -1,6 +1,6 @@
-"""核对“暂停 → 续训”和“一口气训完”结果一样（监视网页的暂停按钮靠这个保证不影响实验结果）。
+"""对比历史世界模型连续训练与暂停续训，检查参数和曲线是否一致。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/check_wm_resume.py [--variant mse] [--variant diffusion]
 
 做法（每个变体）：在临时目录里训 200 步（每 50 步验证一次）三次，都打开“确定性算法”（--deterministic）：
@@ -13,8 +13,7 @@
 并且退出码、续训文件的留与删、最好的步数、曲线的验证步都对。监视数据写到临时目录，不会出现在监视网页上。
 早停计数在 200 步内一直是 0，比结果看不出恢复没恢复，所以另做一份把计数改成 3 的续训文件（D），看续训时读到的是不是 3。
 本检查自己也核对过：故意改坏续训（每次少恢复一样：优化器、学习率进度、取样随机数、dropout 随机数、训练损失累加、早停计数），
-6 种都被抓到（见 logbook 2026-11-20）。
-"""
+6 种都被抓到（见 logbook 2026-11-20）。"""
 import argparse
 import os
 import subprocess
@@ -28,6 +27,7 @@ TRAIN = os.environ.get("WM_TRAIN_SCRIPT", "/home/denni/Job/learning/scripts/trai
 
 
 def run(args, out, mon, expect):
+    """在指定独立监视目录启动续训检查命令，并传入确定性环境设置。"""
     env = dict(os.environ, RUN_MONITOR_DIR=str(mon), CUBLAS_WORKSPACE_CONFIG=":4096:8")
     env.pop("RUN_MONITOR_QUEUE", None)
     p = subprocess.run([sys.executable, TRAIN, *args, "--max-steps", "200", "--out", str(out), "--deterministic"],
@@ -39,15 +39,18 @@ def run(args, out, mon, expect):
 
 
 def max_diff(a, b):
+    """返回两份模型状态逐参数的最大绝对差。"""
     return max(float((a[k].float() - b[k].float()).abs().max()) for k in a)
 
 
 def curve(path):
+    """读取 CSV 曲线的列名和数据行。"""
     rows = [line.split(",") for line in Path(path).read_text(encoding="utf-8").splitlines()]
     return rows[0], rows[1:]
 
 
 def check(variant, root):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     out, mon = root / variant, root / f"mon_{variant}"
     base = ["--variant", variant, "--seed", "0"]
     run(base + ["--tag", "_A"], out, mon, 0)
@@ -56,6 +59,7 @@ def check(variant, root):
     ok = True
 
     def say(cond, msg):
+        """记录一次续训一致性断言及其失败原因。"""
         nonlocal ok
         ok &= bool(cond)
         print(("  通过  " if cond else "  不通过") + msg)
@@ -76,6 +80,7 @@ def check(variant, root):
     cols = cv["A"][0]
 
     def col_diff(x, y, name):
+        """比较指定两份曲线在某个指标列上的最大绝对差。"""
         i = cols.index(name)
         return max(abs(float(r[i]) - float(q[i])) for r, q in zip(cv[x][1], cv[y][1]))
 
@@ -92,6 +97,7 @@ def check(variant, root):
 
 
 def main():
+    """组织本文件执行流程：对比历史世界模型连续训练与暂停续训，检查参数和曲线是否一致。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--variant", action="append", default=[])
     a = ap.parse_args()

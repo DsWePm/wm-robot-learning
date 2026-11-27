@@ -1,0 +1,15 @@
+{
+  "source": "按最新权重保存的numpy随机状态重建，未执行模型或优化器更新",
+  "draw_batches": 5001,
+  "applied_optimizer_steps": 5000,
+  "sampled_windows": 160032,
+  "normal_windows_drawn": 88216,
+  "recovery_windows_drawn": 71816,
+  "held_lost_windows_drawn": 9255,
+  "exact_handoff_start_windows_drawn": 418,
+  "matches_saved_rng_state": true,
+  "normal_sampling_fraction": 0.5512397520495901,
+  "recovery_sampling_fraction": 0.4487602479504099,
+  "seed": 7,
+  "weights_modified": false
+}

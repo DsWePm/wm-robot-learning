@@ -1,14 +1,13 @@
-"""D1 补充：用机械臂起始位置（而不是画面特征）匹配官方初始状态；查清重放为什么不确定。
+"""核对示教初始状态匹配与仿真重放的确定性，比较重复重放的位置差异。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/audit_init_match_determinism.py
 
 只读训练和验证分区。输出 learning/reports/init-match-determinism.json。
   1. 每个任务 50 个官方初始状态的末端位置 vs 每条示教第 0 帧记录的末端位置：最近距离若接近 0，说明示教从官方初始状态出发。
   2. 用这样匹配到的初始状态重放（每帧 = 一个控制步，D1 已验证），看误差和成功率是否比按画面匹配更好。
   3. 确定性：同一条示教连续重放 3 次，三种“回到初始状态”的方式：
-       A 只调用 set_init_state；B 先 env.reset() 再 set_init_state；C 同 A，另把 MuJoCo 的 qacc_warmstart 清零。
-"""
+       A 只调用 set_init_state；B 先 env.reset() 再 set_init_state；C 同 A，另把 MuJoCo 的 qacc_warmstart 清零。"""
 import json
 import sys
 from pathlib import Path
@@ -24,6 +23,7 @@ ROOT = Path("/home/denni/Job")
 
 
 def replay_pos(env, init, actions, mode):
+    """按指定复位方式恢复初始状态并重放动作，返回逐步末端位置。"""
     if mode == "B":
         env.reset()
     obs = reset_to(env, init)
@@ -40,6 +40,7 @@ def replay_pos(env, init, actions, mode):
 
 
 def main():
+    """组织本文件执行流程：核对示教初始状态匹配与仿真重放的确定性，比较重复重放的位置差异。"""
     table = dw.load_table()
     sp = json.loads((ROOT / "learning/data/manifests/splits.json").read_text(encoding="utf-8"))["tasks"]
     res = {}

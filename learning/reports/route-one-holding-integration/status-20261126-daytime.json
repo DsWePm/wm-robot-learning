@@ -1,0 +1,29 @@
+{
+  "review_date": "2026-11-26",
+  "timezone": "Asia/Shanghai",
+  "shutdown_authorization_cancelled": true,
+  "project_shutdown_enabled": false,
+  "windows_pending_shutdown_error_code": 1116,
+  "windows_pending_shutdown_meaning": "没有正在进行的关机",
+  "scheduled_shutdown_action_tasks_found": 0,
+  "main_finetune_started": false,
+  "main_finetune_approval": {
+    "status": "pending_user_decisions",
+    "data": null,
+    "holding_condition": null,
+    "training_recipe": null
+  },
+  "main_finetune_run_directory_exists": false,
+  "completed_training": "independent_wrist_holding_judge",
+  "completed_run": "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126",
+  "best_epoch": 9,
+  "last_epoch": 17,
+  "best_validation_bce": 0.07917242646217346,
+  "last_validation_bce": 0.09437333231326192,
+  "best_train_bce": 0.022138094594485538,
+  "last_train_bce": 0.004923605793264023,
+  "stop_reason": "development_bce_no_improvement_8_epochs",
+  "training_seconds": 35.258611846998974,
+  "main_baseline_sha256": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8",
+  "no_new_training_or_rollout_started_during_review": true
+}

@@ -32,28 +32,34 @@ NAN, INF = float("nan"), float("inf")
 
 
 def exercise(num, title):
+    """登记练习编号和标题，返回注册对应检查函数的装饰器。"""
     def deco(fn):
+        """把检查函数加入练习列表并原样返回，保持原函数行为。"""
         EXERCISES.append((num, title, fn))
         return fn
     return deco
 
 
 def check(name, ok, hint=""):
+    """记录当前题的一项检查及提示；失败会影响该题最终结果。"""
     current["ok"] = current["ok"] and bool(ok)
     print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + ("" if ok else f"\n          提示：{hint}"))
 
 
 def info(msg):
+    """打印辅助说明，不改变当前题的通过状态。"""
     print(f"  （信息）{msg}")
 
 
 def num_eq(a, b, tol=1e-9):
+    """在既有容差内比较两个数值。"""
     return isinstance(a, (float, int, np.floating)) and abs(a - b) < tol
 
 
 # ---------------------------------------------------------------- T01 - T08
 @exercise(1, "按验证损失选 best（含 NaN 陷阱）")
 def _():
+    """检查第 1 题：按验证损失选 best（含 NaN 陷阱），包含既有的边界和反向用例。"""
     cases = [({50: NAN, 100: 0.9, 150: 0.8, 200: 0.8}, 150, "含 NaN（排在最前），并列取更早的"), ({50: 0.9, 100: NAN, 150: 0.5}, 150, "NaN 在中间"),
              ({50: NAN, 100: NAN}, None, "全是 NaN"), ({}, None, "空字典"), ({50: INF, 100: 0.7}, 100, "含 inf"),
              ({200: 0.5, 100: 0.5, 300: 0.6}, 100, "并列时取步数最小的（与字典顺序无关）"), ({50: 1.0, 100: 0.4, 150: 0.9}, 100, "正常情形")]
@@ -64,6 +70,7 @@ def _():
 
 @exercise(2, "is_best 标记")
 def _():
+    """检查第 2 题：is_best 标记，包含既有的边界和反向用例。"""
     cases = [([1.0, 0.9, 0.95, 0.9, 0.8], [1, 1, 0, 0, 1]), ([NAN, 1.0, 0.5], [0, 1, 1]), ([1.0, NAN, 0.9], [1, 0, 1]), ([], []), ([1.0, 1.0, 1.0], [1, 0, 0]), ([0.5, 0.6, 0.7], [1, 0, 0])]
     for losses, want in cases:
         r = mod.t02_is_best_flags(losses)
@@ -73,6 +80,7 @@ def _():
 
 @exercise(3, "早停")
 def _():
+    """检查第 3 题：早停，包含既有的边界和反向用例。"""
     cases = [(([1.0, 0.9, 0.95, 0.93, 0.92, 0.91], 3), 5), (([1.0, 0.9, 0.8, 0.7], 2), None), (([1.0, 1.0, 1.0], 2), 3), (([1.0, NAN, NAN], 2), 3), (([1.0, 0.9, 0.95], 1), 3),
              (([1.0, 0.95, 0.96, 0.9, 0.97, 0.98, 0.99], 2), 6)]
     for (v, p), want in cases:
@@ -82,6 +90,7 @@ def _():
 
 @exercise(4, "更新次数与 epoch")
 def _():
+    """检查第 4 题：更新次数与 epoch，包含既有的边界和反向用例。"""
     cases = [((500, 256, 6758), (27, 500 * 256 / 6758)), ((100, 256, 100), (1, 256.0)), ((1000, 250, 1000), (4, 250.0)), ((10, 64, 640), (10, 1.0))]
     for (u, b, n), (want_u, want_e) in cases:
         r = mod.t04_epochs_covered(u, b, n)
@@ -91,6 +100,7 @@ def _():
 
 @exercise(5, "吞吐")
 def _():
+    """检查第 5 题：吞吐，包含既有的边界和反向用例。"""
     r = mod.t05_throughput(500, 256, 2.35)
     ok_form = isinstance(r, dict) and set(r) >= {"sec_per_update", "samples_per_sec"}
     check("返回含 sec_per_update、samples_per_sec 的字典", ok_form, "return {'sec_per_update': ..., 'samples_per_sec': ...}")
@@ -104,6 +114,7 @@ def _():
 
 @exercise(6, "“永远预测训练均值”的参照损失")
 def _():
+    """检查第 6 题：“永远预测训练均值”的参照损失，包含既有的边界和反向用例。"""
     Y = np.zeros((4, 7))
     Y[:, :6] = 0.5
     Y[:, 6] = [1, 1, -1, 1]
@@ -118,6 +129,7 @@ def _():
 
 @exercise(7, "相对基线降低了多少")
 def _():
+    """检查第 7 题：相对基线降低了多少，包含既有的边界和反向用例。"""
     for (m, b), want in (((0.8118, 2.0235), 1 - 0.8118 / 2.0235), ((3.0, 2.0), -0.5), ((2.0, 2.0), 0.0), ((0.5, 2.0), 0.75)):
         r = mod.t07_skill_score(m, b)
         check(f"model={m}, baseline={b} → {want:.4f}", isinstance(r, float) and num_eq(r, want, 1e-9), f"实际 {r!r}。公式 1 - model/baseline；别写成 baseline/model")
@@ -125,6 +137,7 @@ def _():
 
 @exercise(8, "先到哪个上限")
 def _():
+    """检查第 8 题：先到哪个上限，包含既有的边界和反向用例。"""
     cases = [((10, 500, 500, 20), "max_updates"), ((1300, 100, 500, 20), "max_minutes"), ((100, 100, 500, 20), None), ((1200, 100, 500, 20), "max_minutes"),
              ((1199.9, 10, 500, 20), None), ((5000, 500, 500, 20), "max_updates"), ((60, 5, 500, 1), "max_minutes"), ((59, 5, 500, 1), None)]
     for (el, up, mu, mm), want in cases:
@@ -149,6 +162,7 @@ _WHY = {
 
 @exercise(9, "选择题：最容易判断错的地方（填 QUIZ_TRAINING）")
 def _():
+    """检查第 9 题：选择题：最容易判断错的地方（填 QUIZ_TRAINING），包含既有的边界和反向用例。"""
     quiz = mod.QUIZ_TRAINING
     if all(v is None for v in quiz.values()):
         raise NotImplementedError

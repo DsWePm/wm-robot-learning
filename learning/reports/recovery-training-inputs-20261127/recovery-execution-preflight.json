@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "case_id": "development-task34-init16-no_prior_confirmed_hold",
+  "history_frames": 60,
+  "main_history_frames": 8,
+  "past_actions": 7,
+  "holding_history_frames": 8,
+  "absolute_handoff_step": 59,
+  "first_plan_steps": 11,
+  "holding_probability_max_abs_difference": 3.166496753692627e-07,
+  "locked_real_camera_history_reused": true,
+  "rerender_different_pixel_channels": {
+    "images": 0,
+    "wrist_images": 51
+  },
+  "physical_state_and_actions_bitexact": true,
+  "uninitialized_history_rejected": true,
+  "invalid_history_fields_or_alignment_rejected": 2,
+  "simulation_time_unchanged_during_planning": true,
+  "new_policy_actions_executed": 0,
+  "optimizer_updates": 0,
+  "qualified_manifest_sha256": "481cedd876d8d43cbf1136508d10b0b223c99152471f95f54a57fe1188d03157",
+  "baseline_sha256_unchanged": true,
+  "holding_sha256_unchanged": true,
+  "shutdown_requested": false,
+  "source_sha256": "dd9c51ee577a69e45dd25f0a4451497d370471c3376ae7d211ac0de3fef1a77f"
+}

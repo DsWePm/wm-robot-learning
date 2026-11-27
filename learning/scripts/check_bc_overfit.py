@@ -1,6 +1,6 @@
-"""d3-h3 核对：BC 过拟合实验的产物与结论是否站得住。
+"""检查历史小样本 BC 过拟合实验及错位／乱序标签对照的产物与约束。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python /home/denni/Job/learning/scripts/check_bc_overfit.py
 
 检查内容（对应路线图 d3-h3 的"检查"，另加几项）：
@@ -9,8 +9,7 @@
   C. 可复现：从头重跑前 30 步，损失与记录一致；
   D. checkpoint：能重载，重载后重新预测，与记录的指标一致；
   E. 动作单位：反标准化(标准化(a)) ≈ a；夹爪原样（均值 0、尺度 1）、标签只有 ±1、−1 对应更大的开度（是开关不是关节角）；裁剪只在 [-1,1]；
-  F. 对照实验的记录与报告里写的一致；报告里写明了"训练拟合 ≠ 闭环成功率"。
-"""
+  F. 对照实验的记录与报告里写的一致；报告里写明了"训练拟合 ≠ 闭环成功率"。"""
 import argparse
 import csv
 import json
@@ -37,11 +36,13 @@ results = []
 
 
 def check(name, ok, detail=""):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     results.append(bool(ok))
     print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f"  —  {detail}" if detail else ""))
 
 
 def read_loss(path):
+    """读取过拟合实验的损失曲线，转换为逐行数值字典。"""
     with open(path, encoding="utf-8") as f:
         return [{k: float(v) for k, v in r.items()} for r in csv.DictReader(f)]
 
@@ -91,7 +92,7 @@ check("从头重跑前 30 步，损失与 loss.csv 完全一致（相对差 < 1e
       f"第 30 步 {h2[-1]['loss']:.6f} vs {hist[29]['loss']:.6f}")
 check("梯度范数也一致", all(abs(a["grad_norm"] - b["grad_norm"]) < 1e-4 * max(1, b["grad_norm"]) for a, b in zip(h2, hist[:30])))
 
-# ---------------------------------------------------------------- D. checkpoint
+# 权重保存与恢复检查。
 print("\n== D. checkpoint 与指标")
 model_l, opt_l, norm, step, ck = tb.load_checkpoint(OUT / "ckpt.pt", "cpu")
 check("checkpoint 可重载，step=200，配置里学习率与记录一致", step == m["steps"] and ck["config"]["optim"]["lr"] == m["lr"])

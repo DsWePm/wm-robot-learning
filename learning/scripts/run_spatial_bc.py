@@ -1,6 +1,6 @@
-"""空间特征对比：同一个 BC 设置下，池化特征（512）与池化前的空间特征（512×4×4）谁的验证损失更低？
+"""复现池化视觉向量与空间视觉网格的历史 BC 对照，检查保留位置结构的效果。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/run_spatial_bc.py
 
 做法：
@@ -14,8 +14,7 @@
        conv1x1    空间特征先过一个可学习的 1×1 卷积把 512 通道压到 32，再展平（32×16=512）+ 状态 → 同样的 MLP
                   （1×1 卷积 = 每个格子共享的线性层，保留"哪个格子"的位置信息，参数很少）
   5. 每个变体记录最好的验证损失与第 300–500 步的平均验证损失（d3-h4 发现 best 的选择有噪声，后者更稳）。
-输出：learning/reports/spatial-bc/（metrics.json、val_curves.csv）。只是离线验证损失，不代表闭环成功率。
-"""
+输出：learning/reports/spatial-bc/（metrics.json、val_curves.csv）。只是离线验证损失，不代表闭环成功率。"""
 import argparse
 import json
 import sys
@@ -58,6 +57,7 @@ def cache_spatial(episodes, device):
 
 
 def load_spatial(table, episodes):
+    """按示教表行号加载空间特征，仅填指定分区的回合。"""
     rows = np.full((len(table.episode), C * G * G), np.nan, dtype=np.float32)
     for e in episodes:
         z = np.load(SP_DIR / f"{CAM}_ep{e:04d}.npz")["features"].astype(np.float32)
@@ -70,16 +70,19 @@ class Conv1x1Policy(nn.Module):
     """空间特征 (B,512,4,4) → 1×1 卷积压到 k 通道 → ReLU → 展平 (B,16k) 与状态拼接 → 与基线相同的 MLP。"""
 
     def __init__(self, k=32, state_dim=8):
+        """构造逐格子共享的通道压缩层和拼接机械臂状态的动作网络。"""
         super().__init__()
         self.reduce = nn.Conv2d(C, k, kernel_size=1)
         self.mlp = bp.BCPolicy(k * G * G + state_dim)
 
     def forward(self, obs):
+        """把展平的空间网格还原为二维格子，经通道压缩后输出动作。"""
         sp, s = obs[:, :C * G * G].view(-1, C, G, G), obs[:, C * G * G:]
         return self.mlp(torch.cat([torch.relu(self.reduce(sp)).flatten(1), s], 1))
 
 
 def run(variant, X, Y, Xv, Yv, seed, device, updates=500, eval_every=50, bs=256):
+    """固定种子运行池化或空间输入的历史 BC 对照。"""
     torch.manual_seed(seed)
     np.random.seed(seed)
     model = (Conv1x1Policy() if variant == "conv1x1" else bp.BCPolicy(X.shape[1])).to(device)
@@ -89,6 +92,7 @@ def run(variant, X, Y, Xv, Yv, seed, device, updates=500, eval_every=50, bs=256)
     curve, step, perm, pos = [], 0, torch.randperm(len(X), generator=g), 0
 
     def val():
+        """在评估模式下计算完整验证集的加权动作误差。"""
         model.eval()
         with torch.no_grad():
             tot = 0.0
@@ -120,6 +124,7 @@ def run(variant, X, Y, Xv, Yv, seed, device, updates=500, eval_every=50, bs=256)
 
 
 def main():
+    """组织本文件执行流程：复现池化视觉向量与空间视觉网格的历史 BC 对照，检查保留位置结构的效果。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="7,8,9")
     ap.add_argument("--updates", type=int, default=500)
@@ -162,6 +167,7 @@ def main():
     norms = {}
 
     def make(Z, name, per_channel=False):
+        """根据当前变体建立训练统计量、标准化观测和匹配的策略网络。"""
         if per_channel:
             zc = Z[tr].reshape(-1, C, G * G)
             z_mean, z_std = np.repeat(zc.mean((0, 2)), G * G), np.repeat(zc.std((0, 2)), G * G)   # 展平顺序是 通道×格子，所以每个通道重复 16 次

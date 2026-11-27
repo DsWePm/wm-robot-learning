@@ -1,4 +1,4 @@
-"""d2-h6：一步预测的两个基线——"复制"和"线性残差回归（岭回归）"。
+"""实现复制与岭回归的一步预测基线，包括训练集标准化、按回合交叉验证和误差统计。
 
 任务：已知 (z_t, s_t, a_t)，预测下一步的 (z_{t+1}, s_{t+1})。
   z = 冻结 ResNet18 的 512 维视觉特征（d2-h5 缓存），s = 8 维机器人状态，a = 7 维动作。
@@ -14,8 +14,7 @@
   - 同一批验证转移、同一套单位：误差除以训练分区里该量自己的标准差（z 的每一维除以训练 z 的标准差，状态同理）；
   - 所有均值/标准差只用训练分区的 episode 计算；测试分区在这一步完全不碰；
   - 岭回归的正则强度 λ 用"训练 episode 内部的分组交叉验证"选，不用验证集挑（验证集只用来报告）；
-  - 为了让"latent"和"state"分开报告，Δz 和 Δs 各拟合一个岭回归（输入相同，λ 各自选）。
-"""
+  - 为了让"latent"和"state"分开报告，Δz 和 Δs 各拟合一个岭回归（输入相同，λ 各自选）。"""
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -59,9 +58,11 @@ class Transitions:
     row: np.ndarray        # (n,)      t 在表里的行号
 
     def __len__(self):
+        """返回当前转移集合中的样本数。"""
         return len(self.row)
 
     def take(self, mask):
+        """按给定下标同步切分转移字段，保持状态、动作、特征和回合编号对应。"""
         return Transitions(**{k: v[mask] for k, v in self.__dict__.items()})
 
 
@@ -122,15 +123,18 @@ class Ridge:
     """闭式岭回归：W = (XᵀX + λI)⁻¹ XᵀY，X、Y 先各自减去训练均值，所以截距不被惩罚。"""
 
     def __init__(self, lam):
+        """保存岭回归正则系数。"""
         self.lam = float(lam)
 
     def fit(self, X, Y):
+        """中心化输入与标签后拟合岭回归，保存均值和回归系数。"""
         self.xm, self.ym = X.mean(0), Y.mean(0)
         Xc, Yc = X - self.xm, Y - self.ym
         self.W = np.linalg.solve(Xc.T @ Xc + self.lam * np.eye(X.shape[1]), Xc.T @ Yc)
         return self
 
     def predict(self, X):
+        """应用已拟合的中心化线性模型，返回原标签单位的预测。"""
         return (X - self.xm) @ self.W + self.ym
 
 
@@ -173,9 +177,11 @@ class LinearResidual:
     """用 [z, s, (a)] 线性预测 Δz 和 Δs 的模型（两个岭回归，输入相同，λ 各自选）。"""
 
     def __init__(self, lam_z, lam_s, use_action=True):
+        """保存视觉和状态各自的正则系数，以及是否使用动作条件。"""
         self.lam_z, self.lam_s, self.use_action = lam_z, lam_s, use_action
 
     def fit(self, T, sc):
+        """为视觉与机械臂状态分别拟合标准化变化量模型，并保存训练统计量。"""
         self.sc = sc
         X = design_matrix(T, sc, self.use_action)
         Yz, Ys = delta_targets(T, sc)
@@ -184,6 +190,7 @@ class LinearResidual:
         return self
 
     def predict(self, T):
+        """分别预测视觉与状态变化并还原尺度，返回下一帧特征和状态。"""
         sc = self.sc
         X = design_matrix(T, sc, self.use_action)
         dz = self.rz.predict(X) * (sc.dz_std + EPS) + sc.dz_mean        # 把标准化的变化量还原成原单位

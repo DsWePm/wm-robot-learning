@@ -1,4 +1,5 @@
-"""E1 失败阶段诊断：固定摆放种子后回合可以逐位复现，所以把正式评估的回合原样重放，同时记录碗、盘子、末端的位置，
+"""为历史 BC 闭环失败分类，记录接近、抓取和搬运阶段的真实位置与接触证据。
+
 把每个回合归到一个阶段；并核对重放结果（成功与否、步数）是否与正式评估的 episodes.csv 完全一致（跨进程可复现）。
 
 两个任务的目标都是 (On akita_black_bowl_1 plate_1)。阶段（按顺序判断，阈值是经验值，见 THRESH）：
@@ -10,8 +11,7 @@
 
 用法（在 ~/Job/wm-robot-lab 下）：
     bash scripts/run.sh python ~/Job/learning/scripts/diagnose_closed_loop_failures.py --tasks 38 --variants pooled --seeds 7 --out /tmp/x
-输出：<out>/stages.csv（每回合一行）与 <out>/summary.json。
-"""
+输出：<out>/stages.csv（每回合一行）与 <out>/summary.json。"""
 import argparse
 import csv
 import json
@@ -31,6 +31,7 @@ TARGET, OTHER, PLATE = "akita_black_bowl_1_pos", "akita_black_bowl_2_pos", "plat
 
 
 def classify(log, success):
+    """根据碗、手和其他物体的真实轨迹，为既有 BC 回合标注失败阶段。"""
     b = np.array(log["bowl"]); o = np.array(log["other"]); p = np.array(log["plate"])
     lift = b[:, 2] - b[0, 2]
     lift_other = o[:, 2] - o[0, 2]
@@ -50,6 +51,7 @@ def classify(log, success):
 
 
 def main():
+    """组织本文件执行流程：为历史 BC 闭环失败分类，记录接近、抓取和搬运阶段的真实位置与接触证据。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--variants", default="pooled,conv1x1")
     ap.add_argument("--seeds", default="7,8,9")
@@ -80,6 +82,7 @@ def main():
                     log = {"bowl": [], "other": [], "plate": []}
 
                     def on_step(t, obs, act):
+                        """逐控制步记录目标物体、干扰物体和末端位置及接触信息。"""
                         log["bowl"].append(obs[TARGET].copy()); log["other"].append(obs[OTHER].copy()); log["plate"].append(obs[PLATE].copy())
 
                     r = cl.run_episode(env, inits[i], runner, a.max_steps, a.settle, layout_seed=cl.layout_seed(task, i, a.layout_base),

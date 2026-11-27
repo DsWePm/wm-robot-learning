@@ -1,0 +1,23 @@
+{
+  "purpose": "人工优先审阅合辑；原始分条录像与数据保留，不计为新增示教",
+  "cases": [
+    {
+      "label": "task34-ep1491-b1_0修复后",
+      "case_id": "task34-ep1491-b1_0-repaired",
+      "frames": 236
+    },
+    {
+      "label": "task34-ep1617-b0_3修复后",
+      "case_id": "task34-ep1617-b0_3-repaired",
+      "frames": 209
+    },
+    {
+      "label": "task34-ep1617-b1_1修复后",
+      "case_id": "task34-ep1617-b1_1-repaired",
+      "frames": 215
+    }
+  ],
+  "frames": 660,
+  "seconds": 66.0,
+  "sha256": "cbbd1f70c5a78c2a6f7f9a65e2687b61e5efb69bb91a0524a76822bf21ac7ebe"
+}

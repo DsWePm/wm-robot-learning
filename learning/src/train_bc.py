@@ -1,11 +1,10 @@
-"""d3-h2：行为克隆的数据读取、训练循环、评估与 checkpoint。
+"""提供历史行为克隆训练的数据加载、模型构建、优化器、训练步骤及续训接口。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/src/train_bc.py --smoke       # d3-h2 验收：真实单 batch 前向/反向/更新 + 保存/重载比对
     bash scripts/run.sh python ~/Job/learning/src/train_bc.py --steps 200   # 训练循环（d3-h3 起使用，d3-h2 不跑真实训练）
 
-只读训练和验证分区；测试分区不加载。编码器不在这里：视觉特征是 d2-h5 缓存好的冻结特征，当作固定输入读进来。
-"""
+只读训练和验证分区；测试分区不加载。编码器不在这里：视觉特征是 d2-h5 缓存好的冻结特征，当作固定输入读进来。"""
 import argparse
 import hashlib
 import json
@@ -34,10 +33,12 @@ CKPT_KEYS = ("model", "optimizer", "step", "config", "normalizer", "stats_index"
 
 # ------------------------------------------------------------------ 配置与随机种子
 def load_config(path=CONFIG):
+    """读取 YAML 训练配置，返回参数字典。"""
     return yaml.safe_load(Path(path).read_text(encoding="utf-8"))
 
 
 def set_seed(seed):
+    """固定本次训练使用的随机状态。"""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -87,6 +88,7 @@ def make_loader(X, Y, batch_size, shuffle, seed):
 
 # ------------------------------------------------------------------ 模型、优化器
 def build_model(cfg, input_dim=None):
+    """按配置的输入维度和网络宽度构建历史 BC 策略。"""
     m = cfg["model"]
     input_dim = input_dim or m["input_dim"]
     assert input_dim == 512 * len(cfg["data"]["cameras"]) + 8, f"input_dim={input_dim} 与相机个数不符"
@@ -94,6 +96,7 @@ def build_model(cfg, input_dim=None):
 
 
 def build_optimizer(cfg, model):
+    """按训练配置构造优化器，保持续训所需的参数分组。"""
     o = cfg["optim"]
     assert o["name"] == "adamw"
     return torch.optim.AdamW(model.parameters(), lr=o["lr"], weight_decay=o["weight_decay"])
@@ -149,7 +152,7 @@ def train_loop(model, opt, loader, cfg, device, steps, step0=0, val_loader=None,
     return history
 
 
-# ------------------------------------------------------------------ checkpoint
+# 权重保存与恢复。
 def save_checkpoint(path, model, opt, step, cfg, normalizer, stats_index):
     """保存：权重、优化器状态（Adam 的动量等，续训要用）、更新步数、实际生效的配置、标准化参数、统计索引。"""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
@@ -173,6 +176,7 @@ def load_checkpoint(path, device="cpu"):
 
 # ------------------------------------------------------------------ d3-h2 验收：真实单 batch
 def smoke(cfg, device, out_dir=OUT_DIR):
+    """用少量合成样本检查 BC 前向、反向和保存加载接口。"""
     set_seed(cfg["seed"])
     t0 = time.perf_counter()
     bundle = build_data(cfg)
@@ -211,6 +215,7 @@ def smoke(cfg, device, out_dir=OUT_DIR):
 
 
 def main():
+    """读取命令行配置，执行历史 BC 接口的检查或训练入口。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--smoke", action="store_true", help="d3-h2 验收：真实单 batch 前向/反向/更新、保存与重载")
     ap.add_argument("--steps", type=int, default=0, help="训练的更新次数（d3-h3 起使用）")

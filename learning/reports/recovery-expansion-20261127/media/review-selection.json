@@ -1,0 +1,23 @@
+{
+  "purpose": "人工优先审阅合辑；原27条完整录像与数据保留，不计为新增示教",
+  "cases": [
+    {
+      "label": "先看完整的新补抓示教",
+      "case_id": "task34-ep1282-b0_1",
+      "frames": 183
+    },
+    {
+      "label": "再看先拿稳、后来失去接触的恢复",
+      "case_id": "task34-ep1491-b1_0",
+      "frames": 301
+    },
+    {
+      "label": "也看已松爪、撤离尚未达标的记录",
+      "case_id": "task38-ep1358-b1_2",
+      "frames": 301
+    }
+  ],
+  "frames": 785,
+  "seconds": 78.5,
+  "sha256": "6a7af987ba19fd51ffdd529b192a26f3144b3ad84aa01a60190d734f9c550ec0"
+}

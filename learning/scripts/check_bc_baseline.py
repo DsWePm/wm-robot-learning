@@ -1,6 +1,6 @@
-"""d3-h4 核对：BC 短训练的产物、划分、best 选择依据、checkpoint 重载、资源记录。
+"""检查历史 BC 短训练产物、验证集选模、训练上限和结果记录。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python /home/denni/Job/learning/scripts/check_bc_baseline.py
 
 检查内容（对应路线图 d3-h4 的"检查"）：
@@ -10,8 +10,7 @@
   D. 两个 checkpoint 都能重载，预测有限，归一化参数一致；用重载的模型重算验证损失与记录一致；
   E. 真实验证 batch 的动作输出：来自验证分区、与表中真实动作对得上、在 [-1,1] 内；
   F. 资源记录：步数、样本数、耗时、峰值显存，不超过 6GB 软上限；
-  G. 报告写明了关键的限定（验证集只用于选 best、没有测试、不代表闭环成功率、best 的选择有噪声）。
-"""
+  G. 报告写明了关键的限定（验证集只用于选 best、没有测试、不代表闭环成功率、best 的选择有噪声）。"""
 import argparse
 import csv
 import json
@@ -41,11 +40,13 @@ results = []
 
 
 def check(name, ok, detail=""):
+    """检查给定条件并记录结果；失败时保留诊断提示。"""
     results.append(bool(ok))
     print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f"  —  {detail}" if detail else ""))
 
 
 def read_csv(p):
+    """读取训练曲线并转换数值字段，空字段保留为空值。"""
     with open(p, encoding="utf-8") as f:
         return [{k: (float(v) if v not in ("",) else None) for k, v in r.items()} for r in csv.DictReader(f)]
 

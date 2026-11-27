@@ -1,6 +1,6 @@
-"""诊断：扩散变体在滚动预测里越滚越偏，是采样的问题还是误差累积？只用验证分区（测试分区不参与诊断）。
+"""诊断历史扩散动力学的教师强制与滚动误差，区分采样问题和误差累积。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/diag_diffusion_rollout.py               # 几种滚法 + 按 PCA 维度
     bash scripts/run.sh python ~/Job/learning/scripts/diag_diffusion_rollout.py --init-test   # 起点从当前帧加噪（检验偏差来源）
 
@@ -10,8 +10,7 @@
   diff_mean8     每一步采样 8 次取平均，平均值接着当输入（输入里没有采样的离散）
   diff_tf        每一步都用真实的历史当输入、只预测下一步（教师强制，没有累积）——只量“一步”的误差
 另外在第 1 步按 PCA 维度看：扩散样本的离散 vs 均方误差模型的残差，判断样本的“抖动”是否和真实的不确定差不多大。
-输出：learning/reports/wm-v1/diag_diffusion_rollout.json。
-"""
+输出：learning/reports/wm-v1/diag_diffusion_rollout.json。"""
 import json
 import sys
 from pathlib import Path
@@ -51,6 +50,7 @@ def rollout(m, F_, S_, A_, task, fut, n_avg=1, seed=0, tf_feats=None, tf_states=
 
 
 def main():
+    """组织本文件执行流程：诊断历史扩散动力学的教师强制与滚动误差，区分采样问题和误差累积。"""
     store, idx = wd.load_store()
     mse, norm, _ = load("mse_seed0", DEV)
     dif = load("diffusion_seed0", DEV)[0]
@@ -58,6 +58,7 @@ def main():
     samp = wd.WindowSampler(store, seqs, norm, 24, H, DEV)
 
     def frames(rows):
+        """按行号从缓存取出标准化视觉、状态和动作，用于相同输入的诊断。"""
         r = torch.as_tensor(rows, device=DEV)
         return samp.feats[r].float() / samp.img_scale, samp.states[r], samp.actions[r]
 
@@ -115,6 +116,7 @@ from world_model import F_DIM, N_CELLS, cosine_alpha_bar  # noqa: E402
 
 @torch.no_grad()
 def ddim_from(den, cond, x_init_clean, tmax, gen, steps=10):
+    """从指定噪声层级启动历史 DDIM 采样，保持条件及随机流可对照。"""
     ab0 = cosine_alpha_bar(torch.tensor(tmax, device=DEV)).clamp(1e-5, 1.0)
     eps = torch.randn(cond.shape[0], N_CELLS, F_DIM, device=DEV, generator=gen)
     x = ab0.sqrt() * x_init_clean + (1 - ab0).sqrt() * eps if x_init_clean is not None else eps
@@ -129,6 +131,7 @@ def ddim_from(den, cond, x_init_clean, tmax, gen, steps=10):
 
 @torch.no_grad()
 def extra():
+    """补充对比动力学误差与动作条件，读取既有缓存及权重后输出诊断。"""
     store, idx = wd.load_store()
     norm = load("mse_seed0", DEV)[1]
     dif = load("diffusion_seed0", DEV)[0]
@@ -136,6 +139,7 @@ def extra():
     samp = wd.WindowSampler(store, seqs, norm, 24, H, DEV)
 
     def frames(rows):
+        """按行号从缓存取出标准化视觉、状态和动作，用于相同输入的诊断。"""
         r = torch.as_tensor(rows, device=DEV)
         return samp.feats[r].float() / samp.img_scale, samp.states[r], samp.actions[r]
 

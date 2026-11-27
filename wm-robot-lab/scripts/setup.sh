@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 作用：按锁定版本建立 Python 环境，检查依赖与 CUDA 可用性；重建环境时手动运行。
 set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/job-env.sh"
 uv python install 3.12

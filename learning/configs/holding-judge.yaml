@@ -1,0 +1,50 @@
+# 独立持物判断器首版：2026-11-26用户批准；不修改主模型与控制器。
+version: 1
+baseline:
+  checkpoint: /home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt
+  sha256: 5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8
+data:
+  evidence: /home/denni/Job/wm-robot-lab/outputs/holding-contact-evidence/20261126-original-replays
+  manifest: /home/denni/Job/learning/data/manifests/route-three-replays.csv
+  features: /home/denni/Job/wm-robot-lab/data/wm_features
+  labels: /home/denni/Job/wm-robot-lab/outputs/holding-judge/20261126-labels
+labels:
+  confirmation_frames: 3
+  maximum_relative_span_m: 0.003
+  target: akita_black_bowl_1
+network:
+  history: 8
+  projection_width: 32
+  hidden_width: 64
+  classifier_width: 32
+  dropout: 0.1
+  expected_parameters: 120289
+train:
+  seed: 7
+  precision: float32
+  batch_size: 64
+  learning_rate: 0.0001
+  matrix_weight_decay: 0.01
+  bias_weight_decay: 0.0
+  gradient_clip: 1.0
+  maximum_epochs: 50
+  patience_epochs: 8
+  sampler: uniform_episode_then_uniform_eligible_window_with_replacement
+  selection: strictly_lower_equal_episode_development_bce
+  class_weighting: none
+report:
+  example_lower_threshold: 0.1
+  example_upper_threshold: 0.9
+  deployed_thresholds: null
+challenge:
+  source: /home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-validation-20261125
+  evidence: /home/denni/Job/wm-robot-lab/outputs/holding-contact-evidence/20261126-9000-challenge
+  starts:
+    34: [10, 11, 13, 14, 17]
+    38: [11, 13, 16, 17, 19]
+  checkpoint_update: 9000
+  use: development_challenge_only_no_training_selection_or_calibration
+control:
+  enabled: false
+  rl_training: false
+  main_model_finetuning: false

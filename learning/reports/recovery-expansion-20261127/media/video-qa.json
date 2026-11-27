@@ -1,0 +1,223 @@
+{
+  "videos": {
+    "task34-ep1282-b0_1": {
+      "sha256": "99c8bf1b0f4b3f5e31d7963449d360b32e3c89dfc1e0ba63c12f2ec616718fe6",
+      "frames": 183,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1282-b1_2": {
+      "sha256": "5e1a5ff45c6f1724515ef5c4d6a9f13d835f09e31aca4e543cd229d94fe9c0f6",
+      "frames": 192,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1344-b1_0": {
+      "sha256": "4ae5292f73c9fa276fe5e4e4e858993089075cac4a03b39ac41a721295e3a080",
+      "frames": 265,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1379-b0_3": {
+      "sha256": "2788e7b8bc5eb2cff29de8c40169e67280a2bc2f5b5b6d567528a45ec222495e",
+      "frames": 184,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1491-b1_0": {
+      "sha256": "d2becec6bb2bb52d66a86716bc1c1d0e54e30cba5032bd0957d2ce7670646d5d",
+      "frames": 301,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1491-b1_2": {
+      "sha256": "c9386f05769e94bda5029e326fc60cd6764501099b1c3761a3eb537792c33715",
+      "frames": 184,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1567-b1_0": {
+      "sha256": "d11003504fc8782d1b7b25ae3540f690d716df0a360459e20814241d32604fa9",
+      "frames": 301,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1567-b1_3": {
+      "sha256": "7d6b04af16ad41cdf20281dc7e27296b3d0114ecab4fb537b0e08dbb03c1c65b",
+      "frames": 193,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1583-b0_2": {
+      "sha256": "23a3d9aca77afcd70908a70061f6f8d91e7a997de728120b79450016526e8e98",
+      "frames": 190,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1583-b1_2": {
+      "sha256": "9ff5a683d74222ce3bcaf41d71b05381080f5575d6e62b24e64805fbcc1c3b87",
+      "frames": 301,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1617-b0_3": {
+      "sha256": "d68a9af94b303ec6cd0c4cc1ddd617eb94ae77f04826184886a877c562913a27",
+      "frames": 301,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task34-ep1617-b1_1": {
+      "sha256": "f51d1d52f1a0ad2288d4f6f3ea9ea292096a28b4ae90cb04a0bc08038eed910d",
+      "frames": 301,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1283-b0_2": {
+      "sha256": "05522d9deff724c3667571e7bcdbd107885d3bdaa3076a90e7d81b57885087dd",
+      "frames": 253,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1320-b0_2": {
+      "sha256": "88ea501ff790228e47630f5b19c230ec731eff6b315d0e14654b108e6be351fe",
+      "frames": 255,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1320-b1_1": {
+      "sha256": "564b77d555200e0f68bcd81f771d2143349fe5e9ac037c330e554c970121e64e",
+      "frames": 238,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1358-b0_2": {
+      "sha256": "c2fe0f6bd067ee93efd60d6f9de2944dcdb9e1a61b9a3faaf7834031eaaa1a7b",
+      "frames": 227,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1358-b1_2": {
+      "sha256": "aacaf5ea4cada32d39ac9887adb93d6b4d5f2a111fa86085602458f647231b2d",
+      "frames": 301,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1383-b0_2": {
+      "sha256": "54ec1ffe2b5085d1dfe6755cc641e10721c6f5a9ce85451983b042778305a538",
+      "frames": 210,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1442-b0_0": {
+      "sha256": "0012bb4a1bff4f5b1674c90aaef76e5c06de692b1dcff72b478c5dfd8f07de9a",
+      "frames": 243,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1442-b0_1": {
+      "sha256": "b146db54b73c1096df0c224a8a2fb84c86cbb62fa88ae2f74c41e31169387468",
+      "frames": 242,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1442-b1_2": {
+      "sha256": "710942c12183c5b677be4bade510cbc5c1a447a9ae662723c89da2b489d6de16",
+      "frames": 233,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1657-b1_0": {
+      "sha256": "c7d611ff560cf8efc489a7d6c8bc1b117d08f7c548717f3e2bee0b9b053dd632",
+      "frames": 282,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1657-b1_1": {
+      "sha256": "4201fb6997fbce4114728785a1b960f52c8a14cbe4f627428682f8774060a2a9",
+      "frames": 301,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1657-b1_2": {
+      "sha256": "e3aaf81539a159b5c09b2f1c1f84d9fae2c83d47d3ec5c5f71fe005cbfde441d",
+      "frames": 301,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1665-b0_1": {
+      "sha256": "d349c5f898d896c1f70a15987fbff04091675e60bab93df6347f34de35b8f0de",
+      "frames": 263,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1665-b0_2": {
+      "sha256": "b91a0476a35f3a12390268d4b61a732178c821d40b18fb0d63fac1a24748af40",
+      "frames": 269,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    },
+    "task38-ep1445-b1_3": {
+      "sha256": "f311a3394ad6d80250f1ccfd551ce5d948e0181c59e7209981a902f7f4265f75",
+      "frames": 262,
+      "fps": 10,
+      "width": 1152,
+      "height": 816,
+      "full_decode_ok": true
+    }
+  },
+  "all_27_videos_passed": true,
+  "total_video_frames": 6776,
+  "total_video_seconds": 677.6
+}

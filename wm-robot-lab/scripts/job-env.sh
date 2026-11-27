@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 作用：设置项目虚拟环境、缓存和渲染后端，并切换到仿真与训练目录。
 set -euo pipefail
 
 JOB_PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"

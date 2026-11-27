@@ -1,0 +1,236 @@
+{
+  "passed": true,
+  "episodes": 44,
+  "paired_initial_states_exact": true,
+  "executed_actions": 11786,
+  "stored_planned_actions": 12547,
+  "fully_decoded_video_frames": 11830,
+  "videos": [
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task34-init16-no_prior_confirmed_hold-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task34-init16-no_prior_confirmed_hold-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task34-init16-no_prior_confirmed_hold-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task34-init24-no_prior_confirmed_hold-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task34-init24-no_prior_confirmed_hold-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task34-init24-no_prior_confirmed_hold-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init10-add0.mp4",
+      "frames_decoded": 90,
+      "expected_frames": 90
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init10-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init10-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init11-add0.mp4",
+      "frames_decoded": 97,
+      "expected_frames": 97
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init11-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init11-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init13-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init13-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init13-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init14-add0.mp4",
+      "frames_decoded": 102,
+      "expected_frames": 102
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init14-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init14-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init17-add0.mp4",
+      "frames_decoded": 126,
+      "expected_frames": 126
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init17-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task34-init17-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task38-init14-no_prior_confirmed_hold-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task38-init14-no_prior_confirmed_hold-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_recovery-task38-init14-no_prior_confirmed_hold-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init11-add0.mp4",
+      "frames_decoded": 127,
+      "expected_frames": 127
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init11-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init11-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init13-add0.mp4",
+      "frames_decoded": 130,
+      "expected_frames": 130
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init13-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init13-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init16-add0.mp4",
+      "frames_decoded": 215,
+      "expected_frames": 215
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init16-add500.mp4",
+      "frames_decoded": 107,
+      "expected_frames": 107
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init16-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init17-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init17-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init17-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init19-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init19-add500.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/development_normal-task38-init19-add5000.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/test_recovery-task34-init48-no_prior_confirmed_hold-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/test_normal-task34-init29-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/test_normal-task34-init48-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/test_normal-task38-init42-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    },
+    {
+      "file": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval/test_normal-task38-init49-add0.mp4",
+      "frames_decoded": 301,
+      "expected_frames": 301
+    }
+  ],
+  "selection_written_before_test_traces": true,
+  "failed_episodes_all_reached_300_action_cap": true,
+  "baseline_and_holding_weights_unchanged": true,
+  "actual_execution_source_archived_and_matched": true,
+  "shutdown_requested": false,
+  "new_policy_runs_in_audit": 0
+}

@@ -1,11 +1,11 @@
-"""早停按哪个损失：在 3 个 mse 种子已记录的验证曲线上，模拟“按总损失早停”和“按动力学损失早停”各会留下哪一步的权重。
+"""只读历史训练曲线，比较不同验证指标作为早停依据时会保留的权重位置。
+
 只读训练时记下的曲线（每 500 步一次，固定的 2,048 个验证窗口），不重新训练。
 
     cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/plot_wm_early_stop.py
 
-输出：learning/reports/wm-v1/early_stop_rule.json、fig_early_stop.png。
-"""
+输出：learning/reports/wm-v1/early_stop_rule.json、fig_early_stop.png。"""
 import csv
 import json
 from pathlib import Path
@@ -19,6 +19,7 @@ RULES = {"total": lambda x: x["val_total"], "dyn": lambda x: x["val_img"] + x["v
 
 
 def load(name):
+    """读取指定历史模型每次验证的 CSV 指标。"""
     with open(CURVES / f"{name}.csv", encoding="utf-8") as fh:
         return [{k: float(v) for k, v in r.items()} for r in csv.DictReader(fh)]
 
@@ -38,6 +39,7 @@ def simulate(curve, key):
 
 
 def main():
+    """组织本文件执行流程：只读历史训练曲线，比较不同验证指标作为早停依据时会保留的权重位置。"""
     out = {}
     for seed in (0, 1, 2):
         name = f"mse_seed{seed}"
@@ -56,6 +58,7 @@ def main():
 
 
 def plot(c, res):
+    """使用无窗口绘图后端保存早停规则对照图。"""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

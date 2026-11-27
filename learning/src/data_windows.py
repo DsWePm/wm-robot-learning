@@ -1,11 +1,10 @@
-"""示教数据：episode 表、按 episode 划分、不跨 episode 的窗口索引、只用训练分区的统计量。
+"""读取示教表，按完整回合划分数据，建立不跨回合的窗口并计算训练集统计量。
 
 约定（与 reports/data-audit.md 一致）：
 - 每个 episode 的第 t 行 = (s_t, a_t)；单步转移是 (s_t, a_t) -> s_{t+1}，最后一行的动作没有下一个状态，不参与。
 - 长度为 H 的窗口从第 t 行开始：状态取 s_t .. s_{t+H}（H+1 个），动作取 a_t .. a_{t+H-1}（H 个）。
   所以窗口要求 t..t+H 这些行都在同一个 episode 里；H=1 即单步转移。
-- 划分以 episode 为单位，不以帧为单位。
-"""
+- 划分以 episode 为单位，不以帧为单位。"""
 import hashlib
 import json
 from dataclasses import dataclass
@@ -30,6 +29,7 @@ class EpisodeTable:
     length: dict            # episode_id -> 帧数
 
     def episodes_by_task(self):
+        """把表中回合按任务编号分组，返回各任务排序后的回合列表。"""
         out = {}
         for e in self.length:
             out.setdefault(int(self.task[self.first_row[e]]), []).append(int(e))
@@ -37,6 +37,7 @@ class EpisodeTable:
 
 
 def load_table(data_dir=DATA_DIR, task_ids=TASK_IDS):
+    """加载指定任务的示教表，按回合与帧排序并建立每个回合的行号索引。"""
     df = pd.concat([pd.read_parquet(p) for p in sorted((Path(data_dir) / "data").rglob("*.parquet"))], ignore_index=True)
     df = df[df.task_index.isin(task_ids)].sort_values(["episode_index", "frame_index"]).reset_index(drop=True)
     episode = df.episode_index.to_numpy()
@@ -89,6 +90,7 @@ def get_window(table, row, horizon):
 
 
 def episodes_digest(episodes):
+    """对排序后的回合编号计算摘要，用于检查数据划分是否发生变化。"""
     return hashlib.sha256(json.dumps(sorted(int(e) for e in episodes)).encode()).hexdigest()
 
 
@@ -109,4 +111,5 @@ def compute_stats(table, episodes):
 
 
 def normalize(x, mean, std, eps=EPS):
+    """按给定均值和标准差进行标准化，加入小量避免除零。"""
     return (x - np.asarray(mean)) / (np.asarray(std) + eps)

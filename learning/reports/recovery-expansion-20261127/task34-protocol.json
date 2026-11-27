@@ -1,0 +1,41 @@
+{
+  "authorization": "用户选择核对全部73候选，对合格现场全部补充示教。",
+  "created_at": "2026-11-27T00:12:59.436126+08:00",
+  "audit_directory": "/home/denni/Job/wm-robot-lab/outputs/recovery-teacher/expansion-20261127-contact-audit",
+  "audit_sha256": "f959dec6507ddeb780bb2fbfa6b0ba4193c1f4b53524c81375491d8cb165eb24",
+  "candidate_count": 73,
+  "eligible_contexts": 12,
+  "global_eligible_contexts": 27,
+  "selected_task": 34,
+  "reused_pilot_count": 1,
+  "max_total_control_steps": 300,
+  "release_criteria": {
+    "confirmation_steps": 3,
+    "open_width_m": 0.06,
+    "stationary_bowl_m": 0.003,
+    "withdraw_gain_m": 0.02,
+    "require_stable_tail": true
+  },
+  "templates": {
+    "34": 1282,
+    "38": 1345
+  },
+  "teacher_method": "复用样片已验证的末端目标位姿迁移和同目标撤离反馈",
+  "attempts_per_new_context": 1,
+  "new_perturbations": false,
+  "training_started": false,
+  "rl_started": false,
+  "shutdown_requested": false,
+  "frozen_weights_sha256": {
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8",
+    "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368"
+  },
+  "formal_manifest_sha256": "eb023a3b733317c03d9947592746ce0dc275c88b8a8c0ebb47420e88c5701ff2",
+  "files": {
+    "/home/denni/Job/learning/scripts/collect_recovery_expansion.py": "87c467eb7c375db739b78c116beb60c1115f6a91770b44044699a37cd0c4cf81",
+    "/home/denni/Job/learning/scripts/collect_recovery_teacher_pilot.py": "f68d22a81db513e1859f177dae4498eabe8ca852ec658d99e9ad88137d33bc22",
+    "/home/denni/Job/learning/src/recovery_teacher.py": "b7ac33af17ffcfec7b340afb5172cf06285da1a7ce38b1122f27e8d70c434ef9",
+    "/home/denni/Job/learning/reports/d4-branches/manifest.csv": "e4a3e4771e6669fcd327ce7a8f7d4c84ffde88a2852eb0f79cf08627759678a9",
+    "/home/denni/Job/learning/data/manifests/route-three-replays.csv": "eb023a3b733317c03d9947592746ce0dc275c88b8a8c0ebb47420e88c5701ff2"
+  }
+}

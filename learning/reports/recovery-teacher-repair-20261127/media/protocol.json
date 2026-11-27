@@ -1,0 +1,44 @@
+{
+  "authorization": "用户选择先修老师、复验原三例；不扩量、不训练。",
+  "created_at": "2026-11-27T01:17:09.540027+08:00",
+  "old_run": "/home/denni/Job/wm-robot-lab/outputs/recovery-teacher/expansion-20261127",
+  "cases": [
+    {
+      "task": 34,
+      "failure_file": "34/ep1491/b1_0.npz",
+      "branch_frame": 30,
+      "template_episode": 1282
+    },
+    {
+      "task": 34,
+      "failure_file": "34/ep1617/b0_3.npz",
+      "branch_frame": 29,
+      "template_episode": 1282
+    },
+    {
+      "task": 34,
+      "failure_file": "34/ep1617/b1_1.npz",
+      "branch_frame": 33,
+      "template_episode": 1282
+    }
+  ],
+  "trials_per_case": 1,
+  "max_total_control_steps": 300,
+  "reference_pose_cache": "/home/denni/Job/learning/reports/recovery-teacher-repair-20261127/reference-task34-ep1282-poses.npz",
+  "reference_pose_sha256": "d57774488abc063acdbd4c448934dfee8650aa4d73154eee21d98694fe74e4aa",
+  "old_formal_manifest_sha256": "eb023a3b733317c03d9947592746ce0dc275c88b8a8c0ebb47420e88c5701ff2",
+  "recovery19_manifest_sha256": "81a5ccf2adeb1bd11d7b12dca781dac9aa03a208a0e1e6d068255fe65a9d1954",
+  "frozen_weights_sha256": {
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8",
+    "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368"
+  },
+  "training_started": false,
+  "rl_started": false,
+  "shutdown_requested": false,
+  "sources": {
+    "/home/denni/Job/learning/scripts/retest_recovery_teacher.py": "883c3067eca8efb2eefbdf0a8b8b33f32f00fe03d5d4743cea461a1724c25095",
+    "/home/denni/Job/learning/src/reactive_recovery_teacher.py": "90eaaefb80aef67b89734c53563c6723fb937c5bfa0a033315b7e2489d2db3a1",
+    "/home/denni/Job/learning/src/recovery_teacher.py": "b7ac33af17ffcfec7b340afb5172cf06285da1a7ce38b1122f27e8d70c434ef9",
+    "/home/denni/Job/learning/scripts/collect_recovery_teacher_pilot.py": "9b3fa99ed5e7eb2432b24de15713d4d7c20f119527d3fea1fac8bf39621ea17f"
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "checked_at": "2026-11-25T20:47:24.838520+08:00",
+  "episodes_checked": 20,
+  "complete_conditions_checked": 12,
+  "case_audits": [
+    {
+      "task": 34,
+      "init": 10,
+      "checkpoint": 9000,
+      "complete": true,
+      "steps": 89,
+      "release_frame": 89,
+      "withdraw_frame": 89,
+      "min_gripper_cm": 6.675043291883459,
+      "bowl_drift_mm": 0.0,
+      "actual_gain_cm": 4.457218466437665,
+      "hand_only_gain_cm": 4.23113788360168
+    },
+    {
+      "task": 34,
+      "init": 10,
+      "checkpoint": 13000,
+      "complete": true,
+      "steps": 94,
+      "release_frame": 94,
+      "withdraw_frame": 94,
+      "min_gripper_cm": 6.682114070588146,
+      "bowl_drift_mm": 0.0,
+      "actual_gain_cm": 5.41531288929517,
+      "hand_only_gain_cm": 3.5331859846229614
+    },
+    {
+      "task": 34,
+      "init": 11,
+      "checkpoint": 9000,
+      "complete": true,
+      "steps": 96,
+      "release_frame": 96,
+      "withdraw_frame": 96,
+      "min_gripper_cm": 6.6723342335362315,
+      "bowl_drift_mm": 0.0,
+      "actual_gain_cm": 5.401232541753447,
+      "hand_only_gain_cm": 5.2214294208271665
+    },
+    {
+      "task": 34,
+      "init": 11,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "已出现环境放盘，但未确认实际松爪",
+      "final_gripper_cm": 5.25038564902101,
+      "final_command": -1.0,
+      "post_close_open_commands": 137,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 44,
+      "one_or_two_step_plans": 23
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "checkpoint": 9000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 7.881369913526368,
+      "final_command": -1.0,
+      "post_close_open_commands": 112,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 59,
+      "one_or_two_step_plans": 35
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 7.967657569800922,
+      "final_command": -1.0,
+      "post_close_open_commands": 175,
+      "unconfirmed_reasons": [
+        "plate_support_not_confirmed"
+      ],
+      "plans": 87,
+      "one_or_two_step_plans": 72
+    },
+    {
+      "task": 34,
+      "init": 14,
+      "checkpoint": 9000,
+      "complete": true,
+      "steps": 99,
+      "release_frame": 99,
+      "withdraw_frame": 99,
+      "min_gripper_cm": 6.674748209506784,
+      "bowl_drift_mm": 0.0,
+      "actual_gain_cm": 4.335584460737298,
+      "hand_only_gain_cm": 3.6311824825512637
+    },
+    {
+      "task": 34,
+      "init": 14,
+      "checkpoint": 13000,
+      "complete": true,
+      "steps": 105,
+      "release_frame": 105,
+      "withdraw_frame": 105,
+      "min_gripper_cm": 6.6709518058322566,
+      "bowl_drift_mm": 0.0,
+      "actual_gain_cm": 4.610523341211901,
+      "hand_only_gain_cm": 3.7457661016361694
+    },
+    {
+      "task": 34,
+      "init": 17,
+      "checkpoint": 9000,
+      "complete": true,
+      "steps": 123,
+      "release_frame": 123,
+      "withdraw_frame": 123,
+      "min_gripper_cm": 6.6738106287093615,
+      "bowl_drift_mm": 0.0,
+      "actual_gain_cm": 3.579518494520139,
+      "hand_only_gain_cm": 3.4217512807760286
+    },
+    {
+      "task": 34,
+      "init": 17,
+      "checkpoint": 13000,
+      "complete": true,
+      "steps": 108,
+      "release_frame": 108,
+      "withdraw_frame": 108,
+      "min_gripper_cm": 6.66796528323135,
+      "bowl_drift_mm": 0.0,
+      "actual_gain_cm": 6.642657303415869,
+      "hand_only_gain_cm": 5.4455566371440245
+    },
+    {
+      "task": 38,
+      "init": 11,
+      "checkpoint": 9000,
+      "complete": true,
+      "steps": 120,
+      "release_frame": 114,
+      "withdraw_frame": 120,
+      "min_gripper_cm": 7.765210333565017,
+      "bowl_drift_mm": 4.338455696285223e-05,
+      "actual_gain_cm": 2.0602665607342883,
+      "hand_only_gain_cm": 2.025360230836073
+    },
+    {
+      "task": 38,
+      "init": 11,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 5.189110153267963,
+      "final_command": -1.0,
+      "post_close_open_commands": 120,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 95,
+      "one_or_two_step_plans": 73
+    },
+    {
+      "task": 38,
+      "init": 13,
+      "checkpoint": 9000,
+      "complete": true,
+      "steps": 145,
+      "release_frame": 142,
+      "withdraw_frame": 145,
+      "min_gripper_cm": 7.5985648372944175,
+      "bowl_drift_mm": 2.899576953111673e-05,
+      "actual_gain_cm": 2.521091889453471,
+      "hand_only_gain_cm": 2.0261584453190555
+    },
+    {
+      "task": 38,
+      "init": 13,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 5.059785146199268,
+      "final_command": 1.0,
+      "post_close_open_commands": 164,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 96,
+      "one_or_two_step_plans": 73
+    },
+    {
+      "task": 38,
+      "init": 16,
+      "checkpoint": 9000,
+      "complete": true,
+      "steps": 214,
+      "release_frame": 213,
+      "withdraw_frame": 214,
+      "min_gripper_cm": 7.176162732026739,
+      "bowl_drift_mm": 0.00302889204510253,
+      "actual_gain_cm": 2.354120469761206,
+      "hand_only_gain_cm": 2.2764185635657546
+    },
+    {
+      "task": 38,
+      "init": 16,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 5.668309532800351,
+      "final_command": -1.0,
+      "post_close_open_commands": 130,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 81,
+      "one_or_two_step_plans": 50
+    },
+    {
+      "task": 38,
+      "init": 17,
+      "checkpoint": 9000,
+      "complete": true,
+      "steps": 116,
+      "release_frame": 112,
+      "withdraw_frame": 116,
+      "min_gripper_cm": 7.6889800951846805,
+      "bowl_drift_mm": 2.7138029185159403e-05,
+      "actual_gain_cm": 2.245055476941672,
+      "hand_only_gain_cm": 2.1569514436468844
+    },
+    {
+      "task": 38,
+      "init": 17,
+      "checkpoint": 13000,
+      "complete": true,
+      "steps": 112,
+      "release_frame": 105,
+      "withdraw_frame": 112,
+      "min_gripper_cm": 7.780525902899274,
+      "bowl_drift_mm": 0.009100102890809904,
+      "actual_gain_cm": 3.0214569237836693,
+      "hand_only_gain_cm": 2.216849195361674
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "checkpoint": 9000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 7.919506722664946,
+      "final_command": -1.0,
+      "post_close_open_commands": 191,
+      "unconfirmed_reasons": [
+        "plate_support_not_confirmed"
+      ],
+      "plans": 53,
+      "one_or_two_step_plans": 31
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 7.997920251658225,
+      "final_command": -1.0,
+      "post_close_open_commands": 149,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 68,
+      "one_or_two_step_plans": 46
+    }
+  ],
+  "failures": [
+    {
+      "task": 34,
+      "init": 11,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "已出现环境放盘，但未确认实际松爪",
+      "final_gripper_cm": 5.25038564902101,
+      "final_command": -1.0,
+      "post_close_open_commands": 137,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 44,
+      "one_or_two_step_plans": 23
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "checkpoint": 9000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 7.881369913526368,
+      "final_command": -1.0,
+      "post_close_open_commands": 112,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 59,
+      "one_or_two_step_plans": 35
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 7.967657569800922,
+      "final_command": -1.0,
+      "post_close_open_commands": 175,
+      "unconfirmed_reasons": [
+        "plate_support_not_confirmed"
+      ],
+      "plans": 87,
+      "one_or_two_step_plans": 72
+    },
+    {
+      "task": 38,
+      "init": 11,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 5.189110153267963,
+      "final_command": -1.0,
+      "post_close_open_commands": 120,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 95,
+      "one_or_two_step_plans": 73
+    },
+    {
+      "task": 38,
+      "init": 13,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 5.059785146199268,
+      "final_command": 1.0,
+      "post_close_open_commands": 164,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 96,
+      "one_or_two_step_plans": 73
+    },
+    {
+      "task": 38,
+      "init": 16,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 5.668309532800351,
+      "final_command": -1.0,
+      "post_close_open_commands": 130,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 81,
+      "one_or_two_step_plans": 50
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "checkpoint": 9000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 7.919506722664946,
+      "final_command": -1.0,
+      "post_close_open_commands": 191,
+      "unconfirmed_reasons": [
+        "plate_support_not_confirmed"
+      ],
+      "plans": 53,
+      "one_or_two_step_plans": 31
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "checkpoint": 13000,
+      "complete": false,
+      "steps": 300,
+      "stage": "未确认放盘",
+      "final_gripper_cm": 7.997920251658225,
+      "final_command": -1.0,
+      "post_close_open_commands": 149,
+      "unconfirmed_reasons": [
+        "actual_opening_not_confirmed",
+        "bowl_stationarity_not_confirmed",
+        "not_enough_open_observations",
+        "plate_support_not_confirmed"
+      ],
+      "plans": 68,
+      "one_or_two_step_plans": 46
+    }
+  ],
+  "paired_initials": [
+    {
+      "task": 34,
+      "init": 10,
+      "physical_equal": true,
+      "image_mse": 0.0,
+      "max_pixel_difference": 0.0,
+      "differing_channels": 0
+    },
+    {
+      "task": 34,
+      "init": 11,
+      "physical_equal": true,
+      "image_mse": 0.0,
+      "max_pixel_difference": 0.0,
+      "differing_channels": 0
+    },
+    {
+      "task": 34,
+      "init": 13,
+      "physical_equal": true,
+      "image_mse": 6.103515625e-05,
+      "max_pixel_difference": 1.0,
+      "differing_channels": 12
+    },
+    {
+      "task": 34,
+      "init": 14,
+      "physical_equal": true,
+      "image_mse": 0.0012563069661458333,
+      "max_pixel_difference": 9.0,
+      "differing_channels": 7
+    },
+    {
+      "task": 34,
+      "init": 17,
+      "physical_equal": true,
+      "image_mse": 0.0,
+      "max_pixel_difference": 0.0,
+      "differing_channels": 0
+    },
+    {
+      "task": 38,
+      "init": 11,
+      "physical_equal": true,
+      "image_mse": 0.0,
+      "max_pixel_difference": 0.0,
+      "differing_channels": 0
+    },
+    {
+      "task": 38,
+      "init": 13,
+      "physical_equal": true,
+      "image_mse": 0.0,
+      "max_pixel_difference": 0.0,
+      "differing_channels": 0
+    },
+    {
+      "task": 38,
+      "init": 16,
+      "physical_equal": true,
+      "image_mse": 0.0,
+      "max_pixel_difference": 0.0,
+      "differing_channels": 0
+    },
+    {
+      "task": 38,
+      "init": 17,
+      "physical_equal": true,
+      "image_mse": 0.0,
+      "max_pixel_difference": 0.0,
+      "differing_channels": 0
+    },
+    {
+      "task": 38,
+      "init": 19,
+      "physical_equal": true,
+      "image_mse": 0.0,
+      "max_pixel_difference": 0.0,
+      "differing_channels": 0
+    }
+  ],
+  "checkpoint_hashes_unchanged": true,
+  "source_hashes_unchanged": true,
+  "video": {
+    "bytes": 31413709,
+    "frames": 2438,
+    "seconds": 243.8,
+    "fps": 10.0,
+    "size": [
+      1152,
+      864
+    ],
+    "full_decode_no_errors": true
+  },
+  "wall_seconds": 584.5202209949493
+}

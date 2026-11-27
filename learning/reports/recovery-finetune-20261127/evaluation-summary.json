@@ -1,0 +1,84 @@
+{
+  "status": "done",
+  "seconds": 3253.4075708660002,
+  "episodes": 44,
+  "selection": {
+    "selected": "additional-0",
+    "baseline": "additional-0",
+    "scores": {
+      "additional-0": {
+        "additional_step": 0,
+        "normal_successes": 7,
+        "normal_episodes": 10,
+        "recovery_successes": 0,
+        "recovery_episodes": 3,
+        "recovery_by_type": {
+          "no_prior_confirmed_hold": {
+            "successes": 0,
+            "episodes": 3
+          }
+        },
+        "recovery_macroaverage": 0.0,
+        "normal_development_flow": 0.6186316311359406
+      },
+      "additional-500": {
+        "additional_step": 500,
+        "normal_successes": 1,
+        "normal_episodes": 10,
+        "recovery_successes": 0,
+        "recovery_episodes": 3,
+        "recovery_by_type": {
+          "no_prior_confirmed_hold": {
+            "successes": 0,
+            "episodes": 3
+          }
+        },
+        "recovery_macroaverage": 0.0,
+        "normal_development_flow": 0.5981505215167999
+      },
+      "additional-5000": {
+        "additional_step": 5000,
+        "normal_successes": 0,
+        "normal_episodes": 10,
+        "recovery_successes": 0,
+        "recovery_episodes": 3,
+        "recovery_by_type": {
+          "no_prior_confirmed_hold": {
+            "successes": 0,
+            "episodes": 3
+          }
+        },
+        "recovery_macroaverage": 0.0,
+        "normal_development_flow": 0.6145646870136261
+      }
+    },
+    "normal_regression_minimum_successes": 7,
+    "test_results_used": false
+  },
+  "final_test": {
+    "additional-0": {
+      "test_recovery": {
+        "successes": 0,
+        "episodes": 1
+      },
+      "test_normal": {
+        "successes": 0,
+        "episodes": 4
+      }
+    }
+  },
+  "qualified_recovery_development": 3,
+  "qualified_recovery_test": 1,
+  "missing_recovery_types": {
+    "development": [
+      "held_lost_while_close_command"
+    ],
+    "test": [
+      "held_lost_while_close_command"
+    ]
+  },
+  "final_recovery_test_has_task38": false,
+  "video_directory": "/mnt/e/Research/Job/videos/2026-11-27_recovery_finetune_eval",
+  "new_training_updates": 0,
+  "shutdown_requested": false
+}

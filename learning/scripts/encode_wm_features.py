@@ -1,4 +1,5 @@
-"""WM 第一版的输入特征：把 D4 里我们自己渲染的画面（示教重放、BC 前缀、分支）编码成冻结 ResNet18 的空间特征，
+"""编码 D4 回放的空间视觉网格并拟合训练集 PCA，缓存当前模型复用的空间特征。
+
 再在训练分区上拟合一个固定的 PCA（每格 512 → 128），得到 WM 训练用的整合数据。
 
     cd ~/Job/wm-robot-lab
@@ -10,8 +11,7 @@ encode：每个 npz 的 images (L,256,256,3)（已旋转 180°，与闭环评估
         wm-robot-lab/data/wm_features/spatial/<任务>/ep<示教>/<名字>.npy（float16）。
 pca：只用训练分区的帧（示教重放、BC 前缀、分支）拟合：每个格子的 512 维向量都当一个样本（16 格共用一个投影），
      中心化后做特征分解取前 128 个方向。保存 pca.npz（均值、方向、各方向方差），并把全部帧投影成 (L,16,128)，
-     与状态、动作、成功标志一起整合成 wm_store.npz + wm_store_index.csv（每条轨迹一行）。
-"""
+     与状态、动作、成功标志一起整合成 wm_store.npz + wm_store_index.csv（每条轨迹一行）。"""
 import argparse
 import csv
 import json
@@ -43,17 +43,21 @@ def demo_list():
 
 class Files(torch.utils.data.Dataset):
     def __init__(self, paths):
+        """保存待编码回放文件列表。"""
         self.paths = paths
 
     def __len__(self):
+        """返回当前数据容器可读取的样本数量。"""
         return len(self.paths)
 
     def __getitem__(self, i):
+        """读取一个回放的原始相机帧并转换通道顺序，返回文件名和张量。"""
         z = np.load(self.paths[i])
         return str(self.paths[i]), torch.from_numpy(z["images"]).permute(0, 3, 1, 2).contiguous()
 
 
 def stage_encode(dev):
+    """去掉视觉编码器全局池化，分批缓存每帧的空间网格。"""
     net = ef.build_visual_encoder()
     net.avgpool = torch.nn.Identity()                       # 与 BC 闭环、run_spatial_bc.py 的空间特征一致
     net.to(dev)
@@ -84,6 +88,7 @@ def stage_encode(dev):
 
 
 def load_cells(task, e, name):
+    """读取指定任务、示教和分支对应的空间特征缓存。"""
     return np.load(OUT / "spatial" / str(task) / f"ep{e:04d}" / f"{name}.npy")
 
 
@@ -104,6 +109,7 @@ def trajectories():
 
 
 def stage_pca(dev):
+    """只从训练分区拟合逐格子 PCA，再转换各分区并保存特征与投影参数。"""
     trajs = trajectories()
     # 1. 拟合：训练分区全部帧的格向量
     t0 = time.perf_counter()
@@ -156,6 +162,7 @@ def stage_pca(dev):
 
 
 def main():
+    """组织本文件执行流程：编码 D4 回放的空间视觉网格并拟合训练集 PCA，缓存当前模型复用的空间特征。"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["encode", "pca"], required=True)
     a = ap.parse_args()

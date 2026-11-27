@@ -1,14 +1,13 @@
-"""示教里“动作对未来的影响有多大”“动作能不能从历史猜出来”——为 WM 候选回路的设计提供数字。
+"""分析 D4 真实分支中动作差异与后果差异的关系，检查动作信息能否解释后果。
 
-    cd ~/Job/wm-robot-lab
+cd ~/Job/wm-robot-lab
     bash scripts/run.sh python ~/Job/learning/scripts/analyze_action_effect.py
 
 只读训练和验证分区（测试分区不碰）。输出 learning/reports/action-effect.json。
   1. 末端每一步、每 8 步、每 16 步移动多远（状态前 3 维是末端位置，先打印取值范围核对）；
   2. 每个 episode 夹爪开合切换几次（动作第 7 维的符号变化）；
   3. 当前动作 a_t 能多大程度上从历史线性猜出来：用 [s_t, a_{t-1}] 做岭回归（训练分区拟合、验证分区评估 R²）。
-     如果很高，说明只用示教训练的动作条件 WM 可以“不看动作也能预测下一步”——它可能学会忽略动作输入。
-"""
+     如果很高，说明只用示教训练的动作条件 WM 可以“不看动作也能预测下一步”——它可能学会忽略动作输入。"""
 import json
 import sys
 from pathlib import Path
@@ -22,6 +21,7 @@ ROOT = Path("/home/denni/Job")
 
 
 def ridge_r2(Xtr, Ytr, Xva, Yva, lam=1.0):
+    """只用训练样本拟合标准化岭回归，计算留出后果的解释度。"""
     xm, xs, ym = Xtr.mean(0), Xtr.std(0) + 1e-8, Ytr.mean(0)
     A, B = (Xtr - xm) / xs, Ytr - ym
     W = np.linalg.solve(A.T @ A + lam * np.eye(A.shape[1]), A.T @ B)
@@ -31,6 +31,7 @@ def ridge_r2(Xtr, Ytr, Xva, Yva, lam=1.0):
 
 
 def main():
+    """组织本文件执行流程：分析 D4 真实分支中动作差异与后果差异的关系，检查动作信息能否解释后果。"""
     t = dw.load_table()
     sp = json.loads((ROOT / "learning/data/manifests/splits.json").read_text(encoding="utf-8"))["tasks"]
     parts = {k: sorted(e for v in sp.values() for e in v[k]) for k in ("train", "val")}
@@ -57,6 +58,7 @@ def main():
            "gripper_toggles_per_episode": {"min": int(min(toggles)), "median": float(np.median(toggles)), "max": int(max(toggles))}}
 
     def xy(eps):
+        """按回合提取当前状态、历史动作等不同输入及其下一步真实后果。"""
         X1, X2, X3, Y = [], [], [], []
         for e in eps:
             r = rows(e)

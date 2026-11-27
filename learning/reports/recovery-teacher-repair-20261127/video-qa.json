@@ -1,0 +1,30 @@
+{
+  "videos": {
+    "task34-ep1491-b1_0-repaired.mp4": {
+      "frames": 236,
+      "seconds": 23.6,
+      "sha256": "d5242e1d8c67f3817d16e8b64571d288f193c0de008e172de10b8ea4623a8aae",
+      "full_decode_ok": true
+    },
+    "task34-ep1617-b0_3-repaired.mp4": {
+      "frames": 209,
+      "seconds": 20.9,
+      "sha256": "229648a3bae1f585d66987d95e6c78ac79b72b7d59329e26a3ab25a9954c4cad",
+      "full_decode_ok": true
+    },
+    "task34-ep1617-b1_1-repaired.mp4": {
+      "frames": 215,
+      "seconds": 21.5,
+      "sha256": "8ffce9b620993b0744a5bbf6d46d746d14dd80d292ab7bfc3bafe7b1c2282b70",
+      "full_decode_ok": true
+    },
+    "review-selection.mp4": {
+      "frames": 660,
+      "seconds": 66,
+      "full_decode_ok": true,
+      "sha256": "cbbd1f70c5a78c2a6f7f9a65e2687b61e5efb69bb91a0524a76822bf21ac7ebe"
+    }
+  },
+  "all_new_videos_passed": true,
+  "old_comparisons_exact": true
+}

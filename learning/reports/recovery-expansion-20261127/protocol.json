@@ -1,0 +1,17 @@
+{
+  "authorization": "用户批准全部73候选核对，合格现场全部补充示教。",
+  "merged_at": "2026-11-27T00:31:29.735146+08:00",
+  "children": [
+    "/home/denni/Job/wm-robot-lab/outputs/recovery-teacher/expansion-20261127/task34/protocol.json",
+    "/home/denni/Job/wm-robot-lab/outputs/recovery-teacher/expansion-20261127/task38/protocol.json"
+  ],
+  "audit": "/home/denni/Job/wm-robot-lab/outputs/recovery-teacher/expansion-20261127-contact-audit",
+  "audit_sha256": "f959dec6507ddeb780bb2fbfa6b0ba4193c1f4b53524c81375491d8cb165eb24",
+  "frozen_weights_sha256": {
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8",
+    "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368"
+  },
+  "verifier_sha256": "2aae3ad922ec320afc9f67a5b8181382f1a7916e2ab4dc3aa0149687335d8947",
+  "training_started": false,
+  "shutdown_requested": false
+}

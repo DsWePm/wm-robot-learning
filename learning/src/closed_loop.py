@@ -1,12 +1,11 @@
-"""闭环评估的公共部分：在 LIBERO 仿真里让策略一步一步控制机械臂，统计成功率。以后 WM + 策略的评估也用这里。
+"""封装 LIBERO 环境创建、初始状态恢复、相机与机械臂观测转换和公共闭环执行。
 
 约定（来自 D1 实测，见 learning/reports/replay-alignment.md）：
 - 数据集的一帧 = 仿真的一个控制步：策略每一步输出一个动作，执行一次；
 - 每个回合先 env.reset() 再 set_init_state——这样仿真是逐位确定的（只设初始状态时不完全确定）；
 - 画面旋转 180°（[::-1, ::-1]）才和示教一致；
 - 状态 8 维 = 末端位置 3 + 末端姿态的轴角 3 + 夹爪两指位置 2（与数据集 observation.state 的约定一致，评估脚本的 --check-state 会核对）。
-策略的接口：一个对象，有 reset() 和 act(obs) -> 7 维动作（取值 [-1, 1]）。
-"""
+策略的接口：一个对象，有 reset() 和 act(obs) -> 7 维动作（取值 [-1, 1]）。"""
 import time
 
 import numpy as np
@@ -18,6 +17,7 @@ NOOP = np.array([0, 0, 0, 0, 0, 0, -1.0])         # 不动、夹爪张开
 
 
 def make_env(task, size=256):
+    """按任务创建离屏 LIBERO 环境和官方初始状态；使用末端位姿增量控制。"""
     from libero.libero import benchmark
     from libero.libero.envs import OffScreenRenderEnv
     suite = benchmark.get_benchmark_dict()["libero_spatial"](task_order_index=0)
@@ -53,14 +53,17 @@ def reset_to(env, init, layout_seed=None):
 
 
 def success(env):
+    """读取环境自身的任务成功判定，返回布尔值。"""
     return bool(env.env._check_success())
 
 
 def obs_image(obs):
+    """取出固定相机图像并翻转为与示教一致的方向，返回连续内存的像素数组。"""
     return np.ascontiguousarray(obs["agentview_image"][::-1, ::-1])
 
 
 def state_from_obs(obs):
+    """拼接末端位置三维、轴角姿态三维和两指位置，返回八维机械臂状态。"""
     from robosuite.utils.transform_utils import quat2axisangle
     return np.concatenate([obs["robot0_eef_pos"], quat2axisangle(obs["robot0_eef_quat"]), obs["robot0_gripper_qpos"]]).astype(np.float64)
 

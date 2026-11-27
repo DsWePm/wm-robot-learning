@@ -1,0 +1,9 @@
+# 用户于 2026-11-25 确认的离线松爪与撤离关键点判据。
+# 仅用于从已有示教选目标帧，不改变部署控制或训练损失。
+release:
+  confirmation_steps: 3
+  open_width_m: 0.06
+  stationary_bowl_m: 0.003
+  withdraw_gain_m: 0.02
+  # 后续若已知再次失稳，排除撤离完成目标，不删任何示教动作。
+  require_stable_tail: true

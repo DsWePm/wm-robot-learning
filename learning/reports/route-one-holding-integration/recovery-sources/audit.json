@@ -1,0 +1,2377 @@
+{
+  "description": "训练记录只读筛查；开合爪命令不是实际掉落证据；完整成功也不能证明每条BC动作正确。",
+  "counts": {
+    "historical_skipped_rows_without_trace": 12,
+    "scanned": 960,
+    "command_retry_candidates": 69,
+    "full_completion_candidates": 41,
+    "both_retry_and_completion": 1
+  },
+  "perturbed_prefix_action_count": 16,
+  "criteria": {
+    "confirmation_steps": 3,
+    "open_width_m": 0.06,
+    "stationary_bowl_m": 0.003,
+    "withdraw_gain_m": 0.02,
+    "require_stable_tail": true
+  },
+  "candidates": [
+    {
+      "task": 34,
+      "episode": 1273,
+      "initial_state": 16,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1273/b3_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 56,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 39,
+          "first_reopening_action": 40,
+          "reclose_action": 41,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "ab7947a7c9abc929edf7dc45e01752cbeddb5a43efa634006f4f4d8fe90702a8"
+    },
+    {
+      "task": 34,
+      "episode": 1395,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1395/b0_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 19,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 42,
+          "first_reopening_action": 43,
+          "reclose_action": 44,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "fcf769c2c7a29a898609b46bb6a4f9e7f60ce30b1eee8f3f134226f5c05b1b0b"
+    },
+    {
+      "task": 34,
+      "episode": 1395,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1395/b1_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 29,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 44,
+          "first_reopening_action": 45,
+          "reclose_action": 46,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "6fec7649c06da8ea2e3c6f46b6d389f5c94f4dba6235a1c862fdd8ac20e882c7"
+    },
+    {
+      "task": 34,
+      "episode": 1395,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1395/b1_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 29,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 45,
+          "first_reopening_action": 46,
+          "reclose_action": 47,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "4e42f76e1fd5d655bb94edff0628e38911c98b81e88b4fcd8e3e191de2bf2cde"
+    },
+    {
+      "task": 34,
+      "episode": 1395,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1395/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 71,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "2f75af4899dd207609c295b66b08d650295101b03d3ccf217d96f87895afd0fd"
+    },
+    {
+      "task": 34,
+      "episode": 1395,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1395/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 71,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "68d1101826488e428b4d005da70a0a0f6c9ee4ced6938fd2b34b085a0369138f"
+    },
+    {
+      "task": 34,
+      "episode": 1425,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1425/b1_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 27,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "fa046946ca7f3e550e452acf99a915fd2a2614176ec3d9f647db588151e4e4f1"
+    },
+    {
+      "task": 34,
+      "episode": 1425,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1425/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 70,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "17e0916d8328fe2d9384d0408a9052cbfda87d427f7ba39917e9f9c7eb3a84d8"
+    },
+    {
+      "task": 34,
+      "episode": 1425,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1425/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 70,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "ff39c3074476b0bf4d6bb8c4899a1b941f2e03a4221ded6023b9d86f57a5f51e"
+    },
+    {
+      "task": 34,
+      "episode": 1425,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1425/b3_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 25,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 19,
+          "first_reopening_action": 20,
+          "reclose_action": 21,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "ea35149d66d113c49f89e4a8618a3f536332873ab0737af9bceb752055fd36b4"
+    },
+    {
+      "task": 34,
+      "episode": 1504,
+      "initial_state": 19,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1504/b1_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 26,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 20,
+          "first_reopening_action": 21,
+          "reclose_action": 22,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "b551c09c429ab7a5d29e99d3d6bbb4392ae4fc081656bd8596c9a6a7acfa46fb"
+    },
+    {
+      "task": 34,
+      "episode": 1563,
+      "initial_state": 37,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1563/b0_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 23,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 34,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 34,
+          "first_reopening_action": 35,
+          "reclose_action": 36,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 36,
+          "first_reopening_action": 37,
+          "reclose_action": 38,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "68fe620636c9a10a26a4ccfd09d5a2659f0c893df39ae6a081d5ab1e529065e2"
+    },
+    {
+      "task": 34,
+      "episode": 1563,
+      "initial_state": 37,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1563/b3_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 82,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 29,
+          "first_reopening_action": 30,
+          "reclose_action": 31,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "97c7a3e7f909d06fbee7cc34678df5b4ec66d09d54399064384e55ec79fa1552"
+    },
+    {
+      "task": 34,
+      "episode": 1563,
+      "initial_state": 37,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1563/b3_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 82,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 17,
+          "first_reopening_action": 18,
+          "reclose_action": 20,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "8e12be9dd0cec2740f53d825188dab937ff2f3062d8b6117128d56ee2f37c254"
+    },
+    {
+      "task": 34,
+      "episode": 1583,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1583/b0_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 38,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 44,
+          "first_reopening_action": 45,
+          "reclose_action": 46,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "dc1ce2e1cf5d90a76a0b890a8be84a4ac667102f889401ad3ed97dfef7b939cc"
+    },
+    {
+      "task": 34,
+      "episode": 1583,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1583/b1_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 39,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "77d8197afba36ee89f10a73be24ceb43fe5cea25795a41a3c3b1e65646451fa0"
+    },
+    {
+      "task": 34,
+      "episode": 1583,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1583/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 75,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "54dc5dd2004eecac8cc01868029a05555a71534ab956dc140a9d438615068077"
+    },
+    {
+      "task": 34,
+      "episode": 1583,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1583/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 75,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "2761a7b2ed97b11b16cde8aaa7f5a83c7870f00aef82bd097a4afa2aaf8595be"
+    },
+    {
+      "task": 34,
+      "episode": 1583,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1583/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 75,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "a34df1da5b1c0b3f9468daa641cd7661a421f419b7016438b0f186e230d11d24"
+    },
+    {
+      "task": 38,
+      "episode": 1320,
+      "initial_state": 25,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1320/b1_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 19,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 16,
+          "first_reopening_action": 17,
+          "reclose_action": 34,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "fd9682964d4e22504da564ffd5ecb69de3ee691da7385e28571e6fa0bb741817"
+    },
+    {
+      "task": 38,
+      "episode": 1380,
+      "initial_state": 28,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1380/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 94,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "258a203becdb99de1b75f2159e5968a0b2190ea169fa4630f3dc1e6552dabd11"
+    },
+    {
+      "task": 38,
+      "episode": 1380,
+      "initial_state": 28,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1380/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 94,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "bd01980f522fee11161104442a02648971c3d50590279a3dbef2535bef85bbd6"
+    },
+    {
+      "task": 38,
+      "episode": 1380,
+      "initial_state": 28,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1380/b2_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 94,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "e3f917739b6acd25dc8534f9be4cd41670c94ff1bf5f3899d54340ce4bc28c59"
+    },
+    {
+      "task": 38,
+      "episode": 1380,
+      "initial_state": 28,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1380/b3_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 78,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "2fed8b099ac209c1b4011f0f38d1245f0c1a133916309ed2d81915f9e76cbd83"
+    },
+    {
+      "task": 38,
+      "episode": 1428,
+      "initial_state": 17,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1428/b1_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 19,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 25,
+          "first_reopening_action": 26,
+          "reclose_action": 27,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": true,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "791fca3b294bf452dd22d5ae275a93a5ec8551b97be748724052722ed5a8d52f"
+    },
+    {
+      "task": 38,
+      "episode": 1514,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1514/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 95,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "3b5c7beb19414010b5421bd492a16c43c83f4427707183ee3654c5f372cf430e"
+    },
+    {
+      "task": 38,
+      "episode": 1514,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1514/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 95,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "e6d4ab6c65482d2ae4758ebcdbb5879fb23c7eb373e5134eebc894f8c092cd1b"
+    },
+    {
+      "task": 38,
+      "episode": 1514,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1514/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 95,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "391ffc403f1874377302385907acf02cf9afe2832f89781b607c3e42d7aa60a8"
+    },
+    {
+      "task": 38,
+      "episode": 1514,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1514/b2_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 95,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "a69b8e7d4a1d52c1c1c23668370a644613adbcacf5f7540c0ba5b60e266be2b6"
+    },
+    {
+      "task": 38,
+      "episode": 1657,
+      "initial_state": 18,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1657/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 100,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 34,
+          "first_reopening_action": 35,
+          "reclose_action": 36,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 37,
+          "first_reopening_action": 38,
+          "reclose_action": 40,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "7e55156b95f3e68d3ab61dd5dff26fd9aea0a893585c585f2ee4bec86f2fa9c8"
+    },
+    {
+      "task": 38,
+      "episode": 1657,
+      "initial_state": 18,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1657/b2_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 100,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 27,
+          "first_reopening_action": 28,
+          "reclose_action": 29,
+          "first_environment_success_frame": 38
+        }
+      ],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "ddb73fc5450694a26365175d94f4eb412b446252f1eb45dbfd562bb7e71bb4cc"
+    },
+    {
+      "task": 38,
+      "episode": 1686,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1686/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 94,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "abc063eb100b5607845df591d739fc3590964dbfd341da229f5e3d07e0d40e77"
+    },
+    {
+      "task": 38,
+      "episode": 1686,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1686/b2_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 94,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "dab335f858faced793a1c78e8b2457047c79c99fe83abee69bc540e68aba2b2e"
+    },
+    {
+      "task": 38,
+      "episode": 1686,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1686/b3_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 39,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 21,
+          "first_reopening_action": 22,
+          "reclose_action": 40,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 41,
+          "first_reopening_action": 42,
+          "reclose_action": 43,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "819a2608d38cb1d26a7bee3e9e9ec13dceed2195050fbd95e04db5cb6485b9f0"
+    },
+    {
+      "task": 34,
+      "episode": 1275,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1275/b1_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 20,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 25,
+          "first_reopening_action": 26,
+          "reclose_action": 27,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "ad8000a583194b75660ec46c7db5a7266854a9e0d23f91f3037f1870156ad484"
+    },
+    {
+      "task": 34,
+      "episode": 1397,
+      "initial_state": 5,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1397/b0_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 41,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 18,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "21b0003d27cf6271f11c3916fafbc7cc83067352e2950d5bf5bab6cc73545746"
+    },
+    {
+      "task": 34,
+      "episode": 1449,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1449/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 68,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "ccb301aed3ebc424351ef2cb95b75edcf55b4613965e5057936055cee3eaf1c3"
+    },
+    {
+      "task": 34,
+      "episode": 1517,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1517/b0_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 17,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 18,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 18,
+          "first_reopening_action": 19,
+          "reclose_action": 25,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 26,
+          "first_reopening_action": 27,
+          "reclose_action": 28,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "4e594d4ddfda55c725abaf8469adcfb13c9b6aa8217bddb1a51cb27b00603b5c"
+    },
+    {
+      "task": 34,
+      "episode": 1517,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1517/b0_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 17,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 21,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "1b914443f1b59ede419564d4cfc225734c1df19372722c0da3b6c88d7cc61a30"
+    },
+    {
+      "task": 34,
+      "episode": 1517,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1517/b0_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 17,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 18,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 18,
+          "first_reopening_action": 19,
+          "reclose_action": 21,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 21,
+          "first_reopening_action": 22,
+          "reclose_action": 25,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 26,
+          "first_reopening_action": 27,
+          "reclose_action": 28,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "82a796fa31ba5fb00331b5b245efca13c5843eece07ff46a98477687a84f9f28"
+    },
+    {
+      "task": 34,
+      "episode": 1517,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1517/b0_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 17,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 17,
+          "first_reopening_action": 18,
+          "reclose_action": 24,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 24,
+          "first_reopening_action": 25,
+          "reclose_action": 30,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "c1ae751446b5602465ab60ec36f4970a71313708d661dc11cc789a2db54f56b8"
+    },
+    {
+      "task": 34,
+      "episode": 1517,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1517/b1_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 18,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 18,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "cea26540d653a0767d5f30550967fa7e918d948118b8a9aaaa17d78be2dda6a2"
+    },
+    {
+      "task": 34,
+      "episode": 1517,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1517/b1_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 18,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "7c86692d8fa8de6729636cea394c1539cb87ea2f7209fcfeb86af41908b340af"
+    },
+    {
+      "task": 34,
+      "episode": 1517,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1517/b1_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 18,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 18,
+          "first_reopening_action": 19,
+          "reclose_action": 21,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "1a223bfeb37d21587a16c5b6786e9d4e19d1f682f81becb7459ec14049d82124"
+    },
+    {
+      "task": 34,
+      "episode": 1567,
+      "initial_state": 9,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1567/b1_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 25,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 34,
+          "first_reopening_action": 35,
+          "reclose_action": 36,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "95d622ea3455a75f4f6534b2b9e82cd3b49386e622abab150df3748db66a28c7"
+    },
+    {
+      "task": 34,
+      "episode": 1567,
+      "initial_state": 9,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1567/b2_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 76,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 32,
+          "first_reopening_action": 33,
+          "reclose_action": 34,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "de1b2af667abee4de12f6de76af5c6dd5cb82aa93ccedacd45ef30e633dcead6"
+    },
+    {
+      "task": 34,
+      "episode": 1597,
+      "initial_state": 24,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1597/b1_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 38,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "f14c2564f99bdc53d1ae6a60ff9ce4ed3756b5f80fe951e69197b43ee7a58b44"
+    },
+    {
+      "task": 38,
+      "episode": 1283,
+      "initial_state": 38,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1283/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 101,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "75a581bcf29fc11ce855c33716614a8b115f07ab0ac3daa9d87d2d456b14a89d"
+    },
+    {
+      "task": 38,
+      "episode": 1283,
+      "initial_state": 38,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1283/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 101,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "cdf0729521a9567ff36e3169773c9ee11a2180e5bc4f6e2fea1de6a4e319b01d"
+    },
+    {
+      "task": 38,
+      "episode": 1345,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1345/b3_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 100,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "17a85c3d82a284c4065651581bf92cc32917aeb410308c5ced0cecefc486d896"
+    },
+    {
+      "task": 38,
+      "episode": 1383,
+      "initial_state": 10,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1383/b1_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 15,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 44,
+          "first_reopening_action": 45,
+          "reclose_action": 46,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "199458ff8e91149829ebf335f0f5043f02f2fe1c19226dcab01427feeb856895"
+    },
+    {
+      "task": 38,
+      "episode": 1383,
+      "initial_state": 10,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1383/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 78,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "41f912a9abadea5616eaf866d59cd8683b8e0f848e30afdf3417a20e0b2c8115"
+    },
+    {
+      "task": 38,
+      "episode": 1383,
+      "initial_state": 10,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1383/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 78,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 18,
+          "first_reopening_action": 19,
+          "reclose_action": 20,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 21,
+          "first_reopening_action": 22,
+          "reclose_action": 23,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "07bf5d28757c66eff9f588f059f5a1b2ff0020c0012b1cecb976d2f6ae9c843c"
+    },
+    {
+      "task": 38,
+      "episode": 1383,
+      "initial_state": 10,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1383/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 78,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "12137c77c349bf191428ea42b7e467138b17e0f67509de41b337b3edd96ccdeb"
+    },
+    {
+      "task": 38,
+      "episode": 1440,
+      "initial_state": 2,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1440/b0_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 24,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "3be4b0e08867ce2bb63c3f06eefe57349707e575e26634ec7b033d922a0e1a85"
+    },
+    {
+      "task": 38,
+      "episode": 1440,
+      "initial_state": 2,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1440/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 93,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 31,
+          "first_reopening_action": 32,
+          "reclose_action": 33,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "3a273ab92e71a1897388e71e957b081d2dc1665d6f2658f6c1fbd855eccd91c0"
+    },
+    {
+      "task": 38,
+      "episode": 1440,
+      "initial_state": 2,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1440/b2_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 93,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 25,
+          "first_reopening_action": 26,
+          "reclose_action": 27,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "187fde99beea3a3ab9c4a56260bc8062c63cb69db237aea476b3a6524d6e2c4a"
+    },
+    {
+      "task": 38,
+      "episode": 1479,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1479/b0_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 16,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 44,
+          "first_reopening_action": 45,
+          "reclose_action": 46,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "19e97731508b36d9d273c179dc56b1b42225642d510fefb4bbf3323823306269"
+    },
+    {
+      "task": 38,
+      "episode": 1479,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1479/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 93,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 17,
+          "first_reopening_action": 18,
+          "reclose_action": 19,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "6f09c648a12323322a66240c0d1b5a5790bb237d3d7e853a61dc0db45a3b2de7"
+    },
+    {
+      "task": 38,
+      "episode": 1549,
+      "initial_state": 1,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1549/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 92,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "265bea4477bc4f63695b9eb1deeb36013fe1c7b10600706f639b2f93e79a77ee"
+    },
+    {
+      "task": 38,
+      "episode": 1549,
+      "initial_state": 1,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1549/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 92,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "46917003e401f32130fea9698d71c9bc36cb4de44f1886aa37c95f5f0e21f3e3"
+    },
+    {
+      "task": 38,
+      "episode": 1603,
+      "initial_state": 14,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1603/b3_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 96,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "281ec2028e416d5d40ab2f3f25b357886b4624122584ade6f289a02b314380db"
+    },
+    {
+      "task": 34,
+      "episode": 1282,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1282/b1_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 22,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 39,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "1af00da3f1341e4dd9dac4e50551ecf335a856ed71bfc388f63b8206b97dd158"
+    },
+    {
+      "task": 34,
+      "episode": 1282,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1282/b3_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 69,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 34,
+          "first_reopening_action": 35,
+          "reclose_action": 36,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 38,
+          "first_reopening_action": 39,
+          "reclose_action": 40,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "cbbf60a9ac345ca3c58ce9a6d4672ede5115be5d07ea087da87434d7ec5af172"
+    },
+    {
+      "task": 34,
+      "episode": 1282,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1282/b3_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 69,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 26,
+          "first_reopening_action": 27,
+          "reclose_action": 28,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "136fdfaeb0f70759ea17857489649c5b4ffd643af75f72a9de873a34b6c5c9f7"
+    },
+    {
+      "task": 34,
+      "episode": 1282,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1282/b3_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 69,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 32,
+          "first_reopening_action": 33,
+          "reclose_action": 34,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 34,
+          "first_reopening_action": 35,
+          "reclose_action": 36,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "4ed275169c24ef9b336e4931f6feb4bb30c20e2ba0912c905995a7ca9c16b358"
+    },
+    {
+      "task": 34,
+      "episode": 1352,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1352/b0_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 27,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 19,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "505c52e4cf3123bc55d78d935824acf5915050293dd4c16a5ba9d2707747cea5"
+    },
+    {
+      "task": 34,
+      "episode": 1401,
+      "initial_state": 24,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1401/b1_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 20,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 16,
+          "first_reopening_action": 17,
+          "reclose_action": 18,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "4efccdb41106ea0cbc9eeed7fc2681e13642b39173c87e6cafa31f5f1c6682aa"
+    },
+    {
+      "task": 34,
+      "episode": 1491,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1491/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 73,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 17,
+          "first_reopening_action": 18,
+          "reclose_action": 20,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "b478f8433a3ec00df40df5ced06d7388286b44a1ea54eda47103488bf2d4e390"
+    },
+    {
+      "task": 34,
+      "episode": 1491,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1491/b3_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 61,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 42,
+          "first_reopening_action": 43,
+          "reclose_action": 44,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "d59b4f8d279ac6542cd930a4f38c40a4baabd479efad9e5517d06f4cf973d673"
+    },
+    {
+      "task": 34,
+      "episode": 1491,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1491/b3_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 61,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 30,
+          "first_reopening_action": 31,
+          "reclose_action": 33,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "dcab4fdaf01c3890f58a57409f8b00c887db6c7776133f5d96e321c38392649c"
+    },
+    {
+      "task": 34,
+      "episode": 1527,
+      "initial_state": 37,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1527/b0_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 25,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 16,
+          "first_reopening_action": 17,
+          "reclose_action": 19,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 19,
+          "first_reopening_action": 20,
+          "reclose_action": 21,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "91780849c4694f765723dae6326b779f4ba3d3d925d29fb0c03022221f8510ad"
+    },
+    {
+      "task": 34,
+      "episode": 1527,
+      "initial_state": 37,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1527/b3_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 68,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 18,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 18,
+          "first_reopening_action": 19,
+          "reclose_action": 20,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "f8309d9d5cb594c7218e1ddadc3ff4d5fe04bc9fde0b66d6066a106192651fa4"
+    },
+    {
+      "task": 34,
+      "episode": 1568,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1568/b0_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 18,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 25,
+          "first_reopening_action": 26,
+          "reclose_action": 38,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "9385ab7cfd90e9befa6f033925061f55f5db00d70722f961471a21775c7be032"
+    },
+    {
+      "task": 34,
+      "episode": 1568,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1568/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 68,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "20a32b2d716d89adb546fddc170848b765f17aa43bfe6098d4a4816aee2cfb5d"
+    },
+    {
+      "task": 34,
+      "episode": 1568,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1568/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 68,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "4d8d2960aa27faafd3956c359fe430b9b2ce98d98aee3315c61481aacc39937b"
+    },
+    {
+      "task": 34,
+      "episode": 1615,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1615/b3_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 74,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 29,
+          "first_reopening_action": 30,
+          "reclose_action": 31,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 41,
+          "first_reopening_action": 42,
+          "reclose_action": 43,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "191e1883c190bf0b14525cafd121cd92d9b0410b30f9118041298ebb5002f4ac"
+    },
+    {
+      "task": 34,
+      "episode": 1615,
+      "initial_state": 39,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1615/b3_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 74,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 21,
+          "first_reopening_action": 22,
+          "reclose_action": 23,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 24,
+          "first_reopening_action": 25,
+          "reclose_action": 26,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 36,
+          "first_reopening_action": 37,
+          "reclose_action": 39,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "5322c9a4b26053e4c87ce9a6b3171fdd6c192d355ba38719dc7f78145b13ca70"
+    },
+    {
+      "task": 38,
+      "episode": 1385,
+      "initial_state": 34,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1385/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 76,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "80332be64f56b6de9340d2d03cd887a3539384c3921342c243b7ab163b7d246c"
+    },
+    {
+      "task": 38,
+      "episode": 1442,
+      "initial_state": 25,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1442/b0_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 26,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "e2b06f12d682d47b1ff35b257bcca73b6c5bc4d902e803ef883604020a3fb62a"
+    },
+    {
+      "task": 38,
+      "episode": 1442,
+      "initial_state": 25,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1442/b0_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 26,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 25,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "ae3716b274951f9cea8d0c8bc64a6497625bac8de1600b10ca525d3a5c43f617"
+    },
+    {
+      "task": 38,
+      "episode": 1509,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1509/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 100,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 40,
+          "first_reopening_action": 41,
+          "reclose_action": 42,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "0e48af8fb1ebdf8e3efd9c8063c674ccaa9221ef2b92a26ae2d2c50ad9fd60bf"
+    },
+    {
+      "task": 38,
+      "episode": 1556,
+      "initial_state": 18,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1556/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 94,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "cd0c92f190b736a04a606c023975d65a2dcbee526aa547f340eebedd3bcdc4b3"
+    },
+    {
+      "task": 38,
+      "episode": 1556,
+      "initial_state": 18,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1556/b3_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 21,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 26,
+          "first_reopening_action": 27,
+          "reclose_action": 28,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 29,
+          "first_reopening_action": 30,
+          "reclose_action": 31,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "76aa300e70c64d635ec56d1bd947490c6ae1b9d845272bc49d2bfb799a9b3c73"
+    },
+    {
+      "task": 38,
+      "episode": 1668,
+      "initial_state": 35,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1668/b0_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 16,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "fb19897aba89c4c33ce2cff5a75472822e74cf7e05fdf2dd14e38f959f91879b"
+    },
+    {
+      "task": 38,
+      "episode": 1668,
+      "initial_state": 35,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1668/b1_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 29,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 19,
+          "first_reopening_action": 20,
+          "reclose_action": 22,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "7fefa9219620efcacbbfc5276553ff3886d847429fcb62d30eb53f996d1ea675"
+    },
+    {
+      "task": 38,
+      "episode": 1668,
+      "initial_state": 35,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1668/b3_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 36,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 20,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "feead79a10c7e1433bb6f2d6b466f8ec52308db17647cc8940ac74d93c137c47"
+    },
+    {
+      "task": 34,
+      "episode": 1327,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1327/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 86,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 21,
+          "first_reopening_action": 22,
+          "reclose_action": 24,
+          "first_environment_success_frame": 49
+        },
+        {
+          "earlier_close_action": 24,
+          "first_reopening_action": 25,
+          "reclose_action": 26,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "c229e59befd85a62072c87b2745d613e02340fa8cad035e409f73d1a0e7d38b3"
+    },
+    {
+      "task": 34,
+      "episode": 1327,
+      "initial_state": 41,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1327/b3_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 101,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 41,
+          "first_reopening_action": 42,
+          "reclose_action": 44,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "b9ef43d8e9e8aa6ef36bfe092771cc67ae6826198847a87a8aca6327226df119"
+    },
+    {
+      "task": 34,
+      "episode": 1410,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1410/b0_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 26,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 30,
+          "first_reopening_action": 31,
+          "reclose_action": 33,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "307da94205d61aaeda1751594ed64aa9be0e3c95c62075f1a5bd4448eae4a796"
+    },
+    {
+      "task": 34,
+      "episode": 1493,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1493/b3_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 27,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 17,
+          "first_reopening_action": 18,
+          "reclose_action": 19,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "e9b85d25171413b3e22a46ab967ec813080cf34cba824a46bd38997833af19b1"
+    },
+    {
+      "task": 34,
+      "episode": 1532,
+      "initial_state": 43,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1532/b0_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 20,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 17,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "0a49c689564720a0d8e5c104de3a9b13c7f86f9201903572526ef1077fa7a6dc"
+    },
+    {
+      "task": 34,
+      "episode": 1532,
+      "initial_state": 43,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1532/b0_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 20,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 32,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "e218ef886d3802de01bc79f87b4a22a40755b15fe7fdee87388863f95ab008e1"
+    },
+    {
+      "task": 34,
+      "episode": 1532,
+      "initial_state": 43,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1532/b1_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 17,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 16,
+          "first_reopening_action": 17,
+          "reclose_action": 18,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "e833e0c46c9c9acf8b0267da12176ef3409a851d2165773bc789cfcc1d5e753d"
+    },
+    {
+      "task": 34,
+      "episode": 1532,
+      "initial_state": 43,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1532/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 59,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "1a5d174f9181b1b666413a2480a496cd7cc84a8c015679b2eee156ff01174d5b"
+    },
+    {
+      "task": 34,
+      "episode": 1532,
+      "initial_state": 43,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/34/ep1532/b2_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 59,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "92570b71c07db694b2164ba1c364cba60bd90e90126fd8ef1303a38cabbff856"
+    },
+    {
+      "task": 38,
+      "episode": 1317,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1317/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 85,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "7cd8302de01734feb0b8ee7951f3c764e552e347fba8b97fa584bc2371413ead"
+    },
+    {
+      "task": 38,
+      "episode": 1317,
+      "initial_state": 6,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1317/b3_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 90,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 40,
+          "first_reopening_action": 41,
+          "reclose_action": 42,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "f00b60b610dcb0389906b08aa757ad9f01c6ce2322ef0f92797dea04d6be5cac"
+    },
+    {
+      "task": 38,
+      "episode": 1377,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1377/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 118,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "0fd2ae0aa70456d3cbd336edba6caab53522a6e98ffd9443030037144cf32721"
+    },
+    {
+      "task": 38,
+      "episode": 1426,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1426/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 86,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "99bb09b9a03fb156e2c2f3365f10dca4fec1d44022939a81c00ce1dd4528c0dd"
+    },
+    {
+      "task": 38,
+      "episode": 1426,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1426/b2_3.npz",
+      "split": "train",
+      "branch_kind": "bc",
+      "branch_start_in_origin": 86,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "09e94a6957cc2fdec1435077d21ae5abd47f1275388ae598619b239f0fca9478"
+    },
+    {
+      "task": 38,
+      "episode": 1445,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1445/b1_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 23,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 18,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "75f8a744310f353ad680c38b2ee67566009e1e79b3e5161211993e3c82f18fca"
+    },
+    {
+      "task": 38,
+      "episode": 1445,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1445/b1_3.npz",
+      "split": "train",
+      "branch_kind": "random",
+      "branch_start_in_origin": 23,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 15,
+          "first_reopening_action": 16,
+          "reclose_action": 29,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "22ca53b6eb74259e7f80ac7d445659357d85b66322a94f6f21aefec0b663e426"
+    },
+    {
+      "task": 38,
+      "episode": 1510,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1510/b2_0.npz",
+      "split": "train",
+      "branch_kind": "control",
+      "branch_start_in_origin": 98,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "a98eb359a027c2e3b18400f64983d42c140f0f092a34ed1416363cd8f0aa5961"
+    },
+    {
+      "task": 38,
+      "episode": 1510,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1510/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 98,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "a66cc5ef9facbde789dbb3dd6e51073830ebb7a4f19e76b86f85ae554e00b616"
+    },
+    {
+      "task": 38,
+      "episode": 1510,
+      "initial_state": 12,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1510/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 98,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "10e4f7e3448e028c57911eba4035b5355e12df8a54ca9f5fb4e28690b4e3a411"
+    },
+    {
+      "task": 38,
+      "episode": 1557,
+      "initial_state": 15,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1557/b2_2.npz",
+      "split": "train",
+      "branch_kind": "gripper",
+      "branch_start_in_origin": 77,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": true,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "d8b247084c0283ef3312e2957a1d537fb61dbfb08c8d9f1051b2ca95681e8016"
+    },
+    {
+      "task": 38,
+      "episode": 1641,
+      "initial_state": 47,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1641/b2_1.npz",
+      "split": "train",
+      "branch_kind": "translate",
+      "branch_start_in_origin": 60,
+      "command_retries_in_bc_suffix": [
+        {
+          "earlier_close_action": 37,
+          "first_reopening_action": 38,
+          "reclose_action": 39,
+          "first_environment_success_frame": 49
+        }
+      ],
+      "stable_withdrawal_recorded": false,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "86bff66c090e2c55e7fa3d127ec4f63c9f6403a50de32a58eea9869761ae55c9"
+    },
+    {
+      "task": 38,
+      "episode": 1682,
+      "initial_state": 47,
+      "file": "/home/denni/Job/wm-robot-lab/outputs/d4-branches/38/ep1682/b2_3.npz",
+      "split": "train",
+      "branch_kind": "corr_noise",
+      "branch_start_in_origin": 95,
+      "command_retries_in_bc_suffix": [],
+      "stable_withdrawal_recorded": true,
+      "current_challenge_initial_overlap": false,
+      "origin_in_current_43_train": false,
+      "holding_failure_confirmed": false,
+      "correct_recovery_actions_confirmed": false,
+      "source_sha256": "d84799500e5e108826dc56be1c122a6064d69b554aca4ae7ef74bad6236d751a"
+    }
+  ],
+  "new_training_labels_generated": false,
+  "new_collection_started": false,
+  "manifest_sha256": "e4a3e4771e6669fcd327ce7a8f7d4c84ffde88a2852eb0f79cf08627759678a9",
+  "test_trajectories_read": false
+}

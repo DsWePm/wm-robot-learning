@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# 作用：依次检查依赖、训练命令和 LIBERO 仿真工具链，把结果保存到 smoke 输出目录。
 set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/job-env.sh"
 mkdir -p outputs/smoke

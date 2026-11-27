@@ -1,0 +1,45 @@
+<!-- 架构总览的页面片段，提供路线切换、节点图画布、播放按钮和说明区域。 -->
+<section class="page-intro" id="architecture" aria-labelledby="architecture-title">
+  <p class="breadcrumb">项目架构</p>
+  <h1 id="architecture-title">架构与数据流</h1>
+  <p class="lede">指令、相机画面和机械臂状态各从哪里进入，两条路线又怎样把预测传到执行。</p>
+</section>
+
+<section class="diagram-panel" aria-label="交互架构图">
+  <div class="diagram-toolbar">
+    <div id="mode-controls" class="mode-controls" role="group" aria-label="选择架构链路">
+      <button type="button" data-mode="joint" aria-pressed="true">联合生成</button>
+      <button type="button" data-mode="loop" aria-pressed="false">RL 策略回填</button>
+    </div>
+    <span class="mode-status" id="mode-status"></span>
+  </div>
+  <div class="diagram-layout">
+    <div class="diagram-area">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="节点图，可横向滚动">
+        <div id="canvas" class="canvas"></div>
+      </div>
+      <div class="transport">
+        <div class="legend"><span><i></i> 已接通</span><span><i class="dashed"></i> 待接入</span><span><i class="feedback"></i> 真实观测反馈</span></div>
+        <div class="transport-actions" role="group" aria-label="数据流播放控制">
+          <button id="prev" type="button" aria-label="上一个节点">上一步</button>
+          <button id="play" type="button">播放</button>
+          <button id="next" type="button" aria-label="下一个节点">下一步</button>
+        </div>
+      </div>
+    </div>
+    <aside class="inspector" aria-labelledby="node-title">
+      <p id="node-step" class="step"></p>
+      <div id="node-description" aria-live="polite" aria-atomic="true">
+        <h2 id="node-title"></h2>
+        <p id="node-body"></p>
+        <dl class="node-fields"><div><dt>输入</dt><dd id="node-in"></dd></div><div><dt>输出</dt><dd id="node-out"></dd></div></dl>
+        <a id="node-topic">阅读完整说明</a>
+      </div>
+    </aside>
+  </div>
+  <div class="diagram-caption">
+    <p id="mode-note" aria-live="polite"></p>
+    <a id="mode-topic">阅读整条链路</a>
+  </div>
+  <noscript><p class="diagram-caption">开启 JavaScript 后可操作节点图。<a href="/learn/route-3/">阅读联合生成说明</a> · <a href="/learn/policy-loop/">阅读 RL 策略回填说明</a></p></noscript>
+</section>
