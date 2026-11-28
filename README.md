@@ -1,119 +1,137 @@
-# 具身智能学习工作区
+# 机械臂世界模型：视觉与动作联合生成
 
-整个项目放在 WSL 本地磁盘 `/home/denni/Job`（2026-10-31 起，此前在 E 盘）。训练工具链与 LIBERO 仿真共用一个独立的 **WSL2 Ubuntu-24.04** 环境。
-Windows 资源管理器里的入口：`\\wsl.localhost\Ubuntu-24.04\home\denni\Job`。
+在 LIBERO 仿真中研究**从任务指令和真实观测出发，同时生成未来视觉特征与可执行动作**。当前主线是目标条件下的联合 Flow Matching；另保留强化学习策略参与世界模型预演的第二条路线。
 
-**当前进度**（联合生成与 RL 策略回填）：[learning/progress.md](learning/progress.md)。每天的记录与决策：[learning/logbook.md](learning/logbook.md)。知识点与经验总结：[learning/exercises/notes/knowledge-summary.md](learning/exercises/notes/knowledge-summary.md)。
+当前参考模型为 **9,000 次更新的路线一权重**。已完成完整任务执行验证；失败后重新抓取和独立新摆放的稳定性仍是下一阶段研究问题。
 
-**学习网站**：[本机打开](http://127.0.0.1:8767) · [启动与维护](learning/site/readme.md)。交互节点图展示联合生成和 RL 策略回填，也可查阅历史实验、训练监视与学习笔记。
+## 9,000 次模型的实际执行
 
-代码用途与依赖见学习网站侧栏「代码导览」，也可直接看 [代码目录总览](learning/site/code/overview.md) 和 [本轮删除与保留](learning/site/code/cleanup.md)。
+以下四段均来自本机 **2026-11-25** 已录制的成功回合，展示从任务开始到**抓取、放盘、实际松爪、稳定撤离**的完整过程。模型自行预测目标、步数和动作；GIF 使用仿真中实际返回的固定相机画面。
 
-## 进入环境
-
-用 VS Code 的 WSL 模式打开项目（在 WSL 终端运行 `code ~/Job`，窗口左下角应显示"WSL: Ubuntu-24.04"），在它的终端里运行：
-
-```bash
-cd ~/Job/wm-robot-lab
-bash scripts/run.sh
-```
-
-这会进入项目目录并激活 Linux 虚拟环境，`exit` 退出。之后可直接运行：
-
-```bash
-uv run --frozen python scripts/check_training.py
-uv run --frozen python scripts/check_libero.py
-uv run --frozen lerobot-train --help
-uv run --frozen lerobot-eval --help
-```
-
-也可以不进入交互环境，直接执行一个命令：
-
-```bash
-bash scripts/run.sh python scripts/check_training.py
-bash scripts/run.sh python scripts/check_libero.py
-bash scripts/run.sh lerobot-train --help
-bash scripts/run.sh bash scripts/verify.sh
-```
-
-从 Windows PowerShell 调用同样可行，`start-wm-lab.ps1` 只是把命令转交给 WSL（2026-10-31 实测通过）：
-
-```powershell
-& "\\wsl.localhost\Ubuntu-24.04\home\denni\Job\start-wm-lab.ps1" python scripts/check_libero.py
-```
-
-训练和仿真命令请在此 Linux 环境运行。
-
-## 已验证结果（2026-10-12）
-
-| 检查 | 结果 |
+| 任务 34 · 起点 11 | 任务 34 · 起点 14 |
 | --- | --- |
-| 依赖兼容性与训练／评测 CLI | 通过 |
-| RTX 2080 CUDA 12.8 与 FP16 反向传播 | 通过 |
-| 精简 ACT 10 次优化、7 维动作输出 | 通过 |
-| ACT 本地 checkpoint 保存／加载，输出一致 | 通过 |
-| LIBERO-Spatial 重置、30 步动作与双相机图像 | 通过 |
-| LeRobot 的 Gymnasium 接口与官方初始状态 | 通过 |
-| MP4 编码、TorchCodec 解码 30 帧 | 通过 |
+| ![9,000 次模型：任务 34，起点 11，完整抓取放盘与松爪撤离](docs/assets/9000/task34-init11-9000.gif) | ![9,000 次模型：任务 34，起点 14，完整抓取放盘与松爪撤离](docs/assets/9000/task34-init14-9000.gif) |
+| 96 个实际动作 · 完整成功 | 99 个实际动作 · 完整成功 |
 
-**训练和 LIBERO 渲染现在都使用 GPU。** 2026-10-30 起，`scripts/job-env.sh` 默认设置 `GALLIUM_DRIVER=d3d12`，EGL 经 Mesa 的 d3d12 驱动用 NVIDIA GPU 渲染（实测渲染器为 `D3D12 (NVIDIA GeForce RTX 2080)`）。此前（2026-10-12 验证时）是 CPU 渲染，渲染器为 `llvmpipe (LLVM 20.1.2, 256 bits)`；需要退回 CPU 时运行 `GALLIUM_DRIVER=llvmpipe bash scripts/run.sh ...`。起步使用单个环境、128×128 图像；增加分辨率或并行环境数量前再测吞吐。
-
-RTX 2080 实测不支持原生 BF16。后续混合精度实验使用 FP16，并检查梯度是否有限；也可以使用 FP32。
-
-完整记录：`wm-robot-lab/outputs/smoke/training_check.json`、`libero_check.json`。图像为 `libero_agentview.png` 和 `libero_wrist.png`，预览视频为 `libero_preview.mp4`。
-
-## Git 同步与本地产物
-
-当前源码仓库是 WSL 中的 `/home/denni/Job`，远端为 [wm-robot-learning](https://github.com/DsWePm/wm-robot-learning)。每次完成一项工作后，检查改动、提交，再推送到 `origin`；本地提交与远端同步是两个步骤，完成后需要核对远端分支。
-
-代码、配置、学习网站、研究记录、报告图表和数据清单纳入版本管理。模型权重、原始训练数据、特征缓存、运行日志和新生成录像保留本机；从 Git 重新检出源码不会自动得到这些实验资产。已有历史文件不因新增忽略规则被删除。
-
-`E:/Research/Job` 保留旧源码及 Windows 审阅产物，不作为当前源码入口。用户手写的 `learning/ros2_ws/src` 可以原样备份到 Git；其中未完成的草稿不属于已验证的训练代码，不由 agent 代写。ROS2 的 build、install、log 目录不提交。
-
-## 目录和版本
-
-| 内容 | 位置／版本 |
+| 任务 38 · 起点 11 | 任务 38 · 起点 17 |
 | --- | --- |
-| 代码、依赖声明、锁文件 | `/home/denni/Job/wm-robot-lab` |
-| Python 虚拟环境 | Ubuntu-24.04 的 `/home/denni/.venvs/job-wm-robot-lab` |
-| Python | 3.12.15，由 uv 0.13.0 管理 |
-| LeRobot | 0.6.1，包含 training / libero / evaluation extras |
-| PyTorch / torchvision | 2.10.0 / 0.25.0，CUDA 12.8 wheel |
-| TorchCodec | 0.10.0 |
-| LIBERO | hf-libero 0.1.4 |
-| robosuite / MuJoCo | 1.4.0 / 3.8.1 |
-| NumPy | 2.2.6 |
-| 场景资源 | `wm-robot-lab/data/libero_assets` |
-| 示教数据预留目录 | `wm-robot-lab/data/libero_demonstrations` |
-| Hugging Face 缓存 | `wm-robot-lab/.cache/huggingface` |
-| LIBERO 配置和资源版本 | `wm-robot-lab/.cache/libero` |
-| 验证报告、图像、视频、合成 checkpoint | `wm-robot-lab/outputs/smoke` |
+| ![9,000 次模型：任务 38，起点 11，完整抓取放盘与松爪撤离](docs/assets/9000/task38-init11-9000.gif) | ![9,000 次模型：任务 38，起点 17，完整抓取放盘与松爪撤离](docs/assets/9000/task38-init17-9000.gif) |
+| 120 个实际动作 · 完整成功 | 116 个实际动作 · 完整成功 |
 
-`uv.lock` 固定实际依赖组合。项目启动脚本设置 `UV_PROJECT_ENVIRONMENT`、`HF_HOME`、`LIBERO_CONFIG_PATH`、渲染后端及离线 W&B 模式。下载公开资源无需 Hugging Face 登录；后续使用受限模型时另行配置。
+任务 34 把盘子与小碟之间的黑碗放到盘子上；任务 38 把桌子中央的黑碗放到盘子上。四个起点均未出现在该模型的训练示教中，但任务本身参与过训练。
 
-## 验证范围
+GIF 保留各回合的全部控制帧，以 10 fps 半速播放，末帧停留 1 秒；没有重新运行模型或跳过中间动作。原始帧、录像来源和文件摘要见[展示清单](docs/assets/9000/manifest.json)。这些是从成功回合中选出的展示样例；对应整批结果为 **8/10**，完整数据及失败案例见[原始验证报告](learning/reports/route-one-complete-tasks-validation.md)。
 
-`check_training.py` 检查 GPU FP16 反向传播、精简 ACT 的 10 次优化、7 维动作推理、safetensors checkpoint 保存和重新加载。输入为随机合成数据，用于确认工具链可用。
+## 路线一：目标条件下的视觉与动作联合生成
 
-`check_libero.py` 检查一个 LIBERO-Spatial 任务的重置、7 维连续动作、30 步运动、主视角和腕部相机、MP4 编码和 TorchCodec 解码，并验证 LeRobot 的 Gymnasium 接口与官方初始状态加载。输出实际 OpenGL 渲染器和耗时。
-
-这些验证不代表真实示教训练、任务成功率或完整评测。示教数据将在确定训练任务及划分后按需下载，安装阶段只下载仿真必需的场景资源。
-
-## 从 WSL 直接使用或重建
-
-```bash
-cd ~/Job/wm-robot-lab
-source scripts/job-env.sh
-uv run --frozen python scripts/check_training.py
+```mermaid
+flowchart LR
+    subgraph inputs[真实输入]
+        O["固定相机画面<br/>本体状态与已执行动作"]
+        V["冻结 ResNet18<br/>空间特征 + 逐格 PCA"]
+        H["最近 8 帧历史<br/>保留时间与空间位置"]
+        L["任务文字<br/>把指定的碗放到盘子上"]
+        E["冻结 MiniLM<br/>384 维文本词元"]
+        O --> V --> H
+        O -->|状态与前动作| H
+        L --> E
+    end
+    subgraph model[共享模型]
+        T["共享 Transformer<br/>文本交叉注意力"]
+        G["目标头<br/>预测下一目标画面特征"]
+        N["步数头<br/>估计到目标还需几步"]
+        J["联合 Flow Matching<br/>复用共享主干，10 次积分"]
+        T --> G --> N
+        T --> N
+        T --> J
+        G --> J
+        N -->|生成长度| J
+    end
+    subgraph execution[预测与执行]
+        F["未来视觉特征序列<br/>与动作在同次生成中对应"]
+        A["连续 7 维动作块<br/>一次最多生成 32 步"]
+        C["LIBERO 执行动作<br/>最多走 8 步再读新观测"]
+        J --> F
+        J --> A --> C
+    end
+    H --> T
+    E -->|交叉注意力条件| T
+    C -->|真实观测反馈，重新规划| O
+    classDef input fill:#f2f1ed,stroke:#8b948a,color:#202820;
+    classDef shared fill:#dfece3,stroke:#50745b,color:#17281c;
+    classDef output fill:#e6edf4,stroke:#627f99,color:#1c2b39;
+    class O,V,H,L,E input;
+    class T,G,N,J shared;
+    class F,A,C output;
 ```
 
-在同一 Ubuntu 发行版中重建 Python 依赖和仿真资源：
+一次规划包含三个步骤，使用的是同一个共享 Transformer：
 
-```bash
-bash scripts/setup.sh
-bash scripts/run.sh python scripts/prepare_libero.py
+1. **先想下一张目标画面。** 从最近的真实历史与任务文字预测下一目标的视觉特征。训练目标由示教轨迹离线标注；执行时由模型自己预测，不提前读取示教未来或物体真值。目标是画面表征，不是固定的三个阶段编号。
+2. **再估计走到目标需要多少步。** 步数头结合历史和目标，输出 1～32 步或“超过 32 步”。超过上限时仍生成前 32 步，执行中继续观察和重算。
+3. **联合生成未来画面与动作。** 在历史、目标、长度和任务文字条件下，从视觉与动作噪声出发，用 Flow Matching 同时生成一段对应的未来视觉特征和动作。控制器每次最多执行前 8 步，再用真实观测重新规划；确认走偏时丢弃旧计划尚未执行的动作。
+
+未来视觉输出目前是**特征序列**。上面的 GIF 展示的是生成动作在仿真里产生的真实画面；预测轨迹、目标、动作和实际执行记录另行保存，用于对齐与诊断。
+
+### 当前接口与模型规模
+
+| 项目 | 当前实现 |
+| --- | --- |
+| 图像表征 | 冻结 ResNet18，4×4 个空间格；每格由 512 维 PCA 压到 128 维，保留格子位置 |
+| 机器人状态 | 8 维：末端位置 3 + 旋转轴角 3 + 两指实际位置 2 |
+| 任务条件 | 冻结 MiniLM 的 384 维词元及有效掩码，通过交叉注意力进入主干 |
+| 真实历史 | 最近 8 帧观测，以及这些观测之间已经执行的 7 个动作 |
+| Transformer | 4 层，宽度 256，4 个注意力头 |
+| 动作接口 | 7 维 OSC_POSE：增量位姿 6 + 夹爪开合 1 |
+| 生成与执行 | 最多生成 32 步；最多执行 8 步后读取新观测；Flow Matching 采样积分 10 次 |
+
+训练使用目标特征 MSE、步数分类交叉熵，以及视觉／动作流速度 MSE：
+
+`L = 0.5 × L_goal + 0.5 × L_steps + L_visual_flow + L_action_flow`
+
+训练时联合生成使用示教目标和真实块长；执行时使用模型自产目标和估计长度。两种条件之间的差异仍是需要研究的问题。9,000 次参考模型来自 43 条训练、10 条开发验证示教，并保留松爪和撤离的完整动作尾段。见[本轮训练记录](learning/reports/route-one-release-training.md)。
+
+## 路线二：强化学习策略参与世界模型预演
+
+**状态：保留架构方向，尚未完成策略实现和训练。**
+
+```mermaid
+flowchart LR
+    O[真实观测或上一帧预测] --> T[共享 Transformer]
+    T --> I[意图条件] --> P[RL Policy]
+    L[任务文字] --> E[冻结 MiniLM 句向量] --> P
+    P -->|选出的动作回填| W[共享主干预测下一状态]
+    W --> T
+    P --> C[机械臂实际执行]
+    C -->|新观测| O
 ```
 
-系统已安装 FFmpeg、Mesa EGL、OSMesa、GLFW 等仿真与视频依赖。后续升级包时先修改 `pyproject.toml`，再在 WSL 中执行 `uv sync` 并重新验证。
+这条路线让**真实执行和模型预演采用同一个策略选动作**：共享主干形成意图条件，策略同时读取意图和任务句向量，选出动作；主干再根据这些动作预测下一状态。意图的具体表示、RL 算法、奖励和训练配方尚未定案。
 
-官方参考：[LeRobot 安装](https://huggingface.co/docs/lerobot/installation)、[LIBERO 接入](https://huggingface.co/docs/lerobot/libero)、[仿真资源](https://huggingface.co/datasets/lerobot/libero-assets)、[TorchCodec](https://github.com/pytorch/torchcodec)。
+另外，以现有 9,000 次联合生成模型为起点做 RL 后训练，也已列为后续研究方向；它与路线二的策略回填架构需要分别设计和验证。
+
+## 当前结果与研究边界
+
+| 实验批次 | 9,000 次参考模型结果 | 对应记录 |
+| --- | --- | --- |
+| 11 月 25 日完整任务验证：两项已训练任务的 10 个训练未见起点 | **8/10 完整成功**；包含放盘、实际松爪和稳定撤离 | [完整对照](learning/reports/route-one-complete-tasks-validation.md) |
+| 11 月 27 日普通开发回归：10 个起点 | **7/10 完整成功**；与上一批执行检查设置不同，分别报告 | [微调与实际执行验证](learning/reports/recovery-finetune-training-20261127.md) |
+| 11 月 27 日独立新摆放：4 个普通任务起点 | **0/4 完整成功**；其中 2 例已放盘松爪，但未通过稳定撤离 | [最终验证](learning/reports/recovery-finetune-training-20261127.md) |
+| 11 月 27 日最终空手恢复：1 个现场 | **0/1**；尚未验证可靠的失败后重抓能力 | [恢复结果](learning/reports/recovery-finetune-training-20261127.md) |
+
+独立腕部持物判断器已经实现，可从相机与机械臂历史判断持物证据；当前接入监督微调未改善主策略，新增权重没有替换 9,000 次基线。后续优先讨论失败恢复与 RL，不自动继续当前监督微调。已有两任务的结果也不足以证明语言泛化或未见任务泛化。
+
+## 代码入口
+
+| 内容 | 实现 |
+| --- | --- |
+| 文本词元与策略句向量 | [instruction.py](learning/src/instruction.py) |
+| 目标、步数和共享 Transformer | [joint_transformer.py](learning/src/joint_transformer.py) |
+| 联合 Flow Matching 损失与采样 | [route_one_flow.py](learning/src/route_one_flow.py) |
+| 示教窗口、历史与未来动作对齐 | [joint_data.py](learning/src/joint_data.py) |
+| 实际执行与新观测反馈 | [eval_route_one_closed_loop.py](learning/scripts/eval_route_one_closed_loop.py) |
+| 独立持物判断器 | [holding_judge.py](learning/src/holding_judge.py) |
+
+[开发环境与复现说明](docs/environment.md) · [当前进展](learning/progress.md) · [实验与决策日志](learning/logbook.md)
+
+源码、配置、图表和这里的展示 GIF 随仓库提供；模型权重、原始数据缓存与完整录像保存在本机。
