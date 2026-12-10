@@ -152,3 +152,11 @@
 - 模型权重、原始数据、训练缓存、运行日志和新生成的录像保留本机，遵守已有忽略规则；报告图表、指标、训练清单及用于复现的小型参考文件可以提交。忽略文件不等于删除文件。
 - 用户手写 ROS2 接入仍由用户负责；同步时可以原样备份其草稿，不能因为草稿未完成而擅自补写、改错或启动它。版本同步不构成新实验设计或开训授权。
 - 本机 WSL 的旧 Windows 凭据助手直接执行时报 Exec format error。2026-11-27 已验证可在 Windows PowerShell 用 Windows Git 访问 `\\wsl.localhost\Ubuntu-24.04\home\denni\Job`，单次指定 `safe.directory=//wsl.localhost/Ubuntu-24.04/home/denni/Job`、现有系统代理 `http.proxy=http://127.0.0.1:7890`、清空旧 credential.helper 后指定 manager 完成 fetch。这些是本机连接参数，不硬编码凭据，不为此改全局 Git 配置。暂存和本地提交在 WSL 执行，以保持 Linux 文件属性。
+
+## 2026-12-10 2D RoPE与Muon只实现验证，禁止开训
+
+- 用户只授权替换当前架构的2D旋转空间编码与Muon并验证，明确先别训练。不得运行train_update、probe_memory、旧--check-only试更新、SFT、RL、仿真或改写现有权重。本轮独立检查器只做无更新验证。
+- route-one.yaml已选rope2d与Muon；θ及Muon正式学习率尚在聊天选项中待用户决定，保留null，不把推荐值或旧AdamW学习率当定案。θ=100／10000均通过数学及接口验证；检查器lr=0仅用于构造，原生step被禁止。
+- 新编码覆盖历史、目标、未来视觉Q/K，新模型不创建cell_position。非视觉不旋转，时间与文本交叉注意力保留。旧快照默认learned路径，9000输出与改前源码逐值相同，不能把旧录像当新架构结果。
+- 使用本机torch2.10原生Muon处理Transformer层内二维矩阵，其余主模型参数用AdamW，协调AMP、调度与状态。未升级环境或修改历史实验、冻结判断器算法。报告learning/reports/rope2d-muon-20261210.md。
+- 旧权重如何用于新架构、Muon具体训练配方与开训均等后续明确决定；当前没有新训练。撤销关机与用户手写ROS2约定仍有效。

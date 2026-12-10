@@ -46,7 +46,7 @@ class HoldingConditionedJointTransformer(GoalConditionedJointTransformer):
         holding = holding_history.detach().masked_fill(~valid[..., None], 0)
         previous_actions = torch.cat((torch.zeros_like(executed_actions[:, :1]), executed_actions), dim=1)
         previous_valid = torch.cat((torch.zeros_like(valid[:, :1]), valid[:, :-1] & valid[:, 1:]), dim=1)
-        visual_tokens = self.image_projection(visual) + self.cell_position.weight
+        visual_tokens = self.visual_tokens(visual)
         # 保留原每帧16视觉＋1状态＋1前动作布局，使目标头位置与旧权重完全兼容。
         state_token = (self.state_projection(robot_state) + self.holding_projection(holding)).unsqueeze(2)
         action_token = self.action_projection(previous_actions).unsqueeze(2)
@@ -54,9 +54,7 @@ class HoldingConditionedJointTransformer(GoalConditionedJointTransformer):
         sequence = sequence + self.history_position.weight[None, :, None]
         token_valid = torch.cat(
             (valid[..., None].expand(-1, -1, N_CELLS+1), previous_valid[..., None]), dim=2).flatten(1)
-        history = self.transformer(sequence.flatten(1, 2), instruction, sequence_padding=~token_valid,
-                                   validate_values=validate_values)
-        return JointHistory(history, token_valid, instruction)
+        return self.finish_history(sequence, token_valid, instruction, validate_values=validate_values)
 
     def encode_observation_batch(self, batch, *, validate_values=True):
         """将训练批次中的因果持物历史接入同一入口；原目标、长度和联合流损失保持不变。"""

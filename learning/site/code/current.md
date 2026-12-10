@@ -522,15 +522,15 @@
 
 [查看代码原文](../../scripts/train_route_one.py)
 
-直接依赖：`learning/src/joint_data.py`、`learning/src/joint_transformer.py`、`learning/src/route_one_flow.py`、`learning/src/route_one_subgoals.py`、`learning/src/run_monitor.py`、`learning/src/wm_data.py`。
+直接依赖：`learning/src/joint_data.py`、`learning/src/joint_optimizer.py`、`learning/src/joint_transformer.py`、`learning/src/route_one_flow.py`、`learning/src/route_one_subgoals.py`、`learning/src/run_monitor.py`、`learning/src/wm_data.py`。
 
-被这些项目模块导入：`learning/scripts/check_holding_joint_data.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/prepare_route_one_recovery_review.py`。
+被这些项目模块导入：`learning/scripts/check_holding_joint_data.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/prepare_route_one_recovery_review.py`。
 
 函数入口：
 
 - `load_samplers`：仅加载白名单内训练与验证示教到设备，使用训练统计量构建目标条件采样器。
 - `build_model`：按网络配置及文本编码宽度创建路线一模型，并移到指定设备。
-- `optimizer_for`：建立 AdamW 优化器和可选的半精度梯度缩放器。
+- `optimizer_for`：按配置建立 Muon＋辅助 AdamW 或历史 AdamW，并创建统一半精度梯度缩放器。
 - `learning_rate_schedule`：创建预热与余弦衰减的学习率调度器，不改变配置中的训练总步数。
 - `sample_scales`：分别计算样本数权重与有效未来步数权重，保证微批累积的损失口径一致。
 - `train_update`：对一次已抽取的训练批次进行微批累积、梯度裁剪和优化更新，返回更新是否实际生效及分项指标。
@@ -596,7 +596,7 @@
 
 直接依赖：`learning/src/instruction.py`、`learning/src/joint_transformer.py`、`learning/src/route_one_subgoals.py`、`learning/src/world_model.py`。
 
-被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_recovery_training.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/preflight_route_one_holding.py`、`learning/scripts/route_one_holding_runner.py`。
+被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_recovery_training.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/preflight_route_one_holding.py`、`learning/scripts/route_one_holding_runner.py`。
 
 函数入口：
 
@@ -755,7 +755,7 @@
 
 [查看代码原文](../../src/instruction.py)
 
-被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_recovery_execution.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_placement_loop.py`、`learning/src/encode_features.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/joint_data.py`、`learning/src/joint_transformer.py`。
+被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_recovery_execution.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_placement_loop.py`、`learning/src/encode_features.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/joint_data.py`、`learning/src/joint_transformer.py`。
 
 函数入口：
 
@@ -782,6 +782,26 @@
 - `JointSubgoalSampler.__init__`：校验目标索引和已批准示教，建立起点、目标行号、真实剩余步数及截断长度。
 - `JointSubgoalSampler.batch`：按索引组装目标和联合生成监督，生成有效步掩码及一到三十二步／超过上限的类别标签。
 
+## joint_optimizer.py
+
+位置：`learning/src/joint_optimizer.py`。
+
+将原生 Muon 用于 Transformer 内部矩阵，其余参数用 AdamW，并协调 AMP、调度与续训状态。
+
+[查看代码原文](../../src/joint_optimizer.py)
+
+被这些项目模块导入：`learning/scripts/check_rope2d_muon.py`、`learning/scripts/train_route_one.py`。
+
+函数入口：
+
+- `validate_optimizer_settings`：校验优化器类型与待确认的 Muon 学习率；不构造模型、不分配优化器状态或更新参数。
+- `partition_parameters`：仅将 Transformer 层内二维矩阵分给 Muon；嵌入、输入输出层、偏置及归一化交给 AdamW。
+- `MuonWithAdamW.__init__`：按明确配置建立原生 Muon 和辅助 AdamW，保留参数名以核验保存与恢复的分组。
+- `MuonWithAdamW.step`：执行一次协调更新；GradScaler 在调用本方法前已对两组一起检查非有限梯度。
+- `MuonWithAdamW.state_dict`：保存两种算法各自的状态、格式版本及参数名，禁止误当作旧 AdamW 状态恢复。
+- `MuonWithAdamW.load_state_dict`：只恢复同模型同分组的联合优化器状态，并重新连接调度和 AMP 所用的参数组。
+- `build_joint_optimizer`：按配置选择联合 Muon 或历史 AdamW；历史配置缺少类型时保持原有算法。
+
 ## joint_transformer.py
 
 位置：`learning/src/joint_transformer.py`。
@@ -790,15 +810,19 @@
 
 [查看代码原文](../../src/joint_transformer.py)
 
-直接依赖：`learning/src/instruction.py`、`learning/src/route_one_subgoals.py`、`learning/src/world_model.py`。
+直接依赖：`learning/src/instruction.py`、`learning/src/rotary_spatial.py`、`learning/src/route_one_subgoals.py`、`learning/src/world_model.py`。
 
-被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/train_route_one.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/route_one_flow.py`。
+被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/train_route_one.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/route_one_flow.py`。
 
 函数入口：
 
-- `JointInstructionTransformer.__init__`：构造文本投影和共享注意力层，让视觉与动作序列通过交叉注意力读取指令。
+- `JointInstructionTransformer.__init__`：建立文本交叉注意力与可选空间旋转层；历史配置默认learned，新配置显式选择rope2d。
 - `JointInstructionTransformer.forward`：校验词掩码和批次对应关系，使用文本作为交叉注意力上下文处理输入序列。
 - `GoalConditionedJointTransformer.__init__`：建立视觉、状态、动作投影和位置编码，以及目标、步数、联合流的输出层。
+- `GoalConditionedJointTransformer.visual_tokens`：投影视觉格子；只有历史编码分支叠加旧位置表，RoPE 分支留待注意力旋转。
+- `GoalConditionedJointTransformer.spatial_positions`：按相机特征的行优先顺序给出(x,y)，每帧末尾的状态／动作／查询用(-1,-1)标记。
+- `GoalConditionedJointTransformer.join_spatial_positions`：拼接同次注意力的空间位置，禁止把缺失的 RoPE 位置静默当成普通令牌。
+- `GoalConditionedJointTransformer.finish_history`：在原时间编码之后用匹配的空间位置处理历史，供原模型和持物接入模型共用。
 - `GoalConditionedJointTransformer.encode_history`：编码八帧真实观测和此前已执行动作，保留时间与空间位置，并通过交叉注意力读取指令。
 - `GoalConditionedJointTransformer.predict_goal`：从当前观测对应的空间格子表示预测下一目标画面的特征，返回逐格子向量。
 - `GoalConditionedJointTransformer.predict_steps`：结合历史和传入目标预测剩余步数类别；最后一类表示超过三十二步。
@@ -877,6 +901,23 @@
 - `supervision_mask`：只有整条老师样片验收通过时才允许老师动作作标签；失败历史始终不监督。
 - `learner_arrays`：按白名单构造候选模型数据，不接受物体坐标、接触、阶段真值或成功标记。
 
+## rotary_spatial.py
+
+位置：`learning/src/rotary_spatial.py`。
+
+为视觉格子的自注意力 Q/K 实现横纵轴 2D RoPE，保留非视觉令牌与文本交叉注意力。
+
+[查看代码原文](../../src/rotary_spatial.py)
+
+被这些项目模块导入：`learning/scripts/check_rope2d_muon.py`、`learning/src/joint_transformer.py`。
+
+函数入口：
+
+- `rotate_spatial_2d`：旋转[B,头,令牌,头宽]的横纵通道；[令牌,2]中(-1,-1)表示不旋转的非视觉令牌。
+- `SpatialRoPEDecoderLayer.__init__`：构造与原层同名的注意力、归一化和前馈参数，要求 batch_first 与前置归一化。
+- `SpatialRoPEDecoderLayer.spatial_attention`：投影 Q/K/V、旋转视觉 Q/K，再以原掩码执行缩放点积注意力；V 不旋转。
+- `SpatialRoPEDecoderLayer.forward`：依次执行空间自注意力、原有文本交叉注意力与前馈层，保留原残差和丢弃率。
+
 ## route_one_flow.py
 
 位置：`learning/src/route_one_flow.py`。
@@ -887,7 +928,7 @@
 
 直接依赖：`learning/src/joint_transformer.py`、`learning/src/route_one_subgoals.py`、`learning/src/world_model.py`。
 
-被这些项目模块导入：`learning/scripts/check_recovery_training.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/preflight_route_one_holding.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`。
+被这些项目模块导入：`learning/scripts/check_recovery_training.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/preflight_route_one_holding.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`。
 
 函数入口：
 

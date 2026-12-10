@@ -19,6 +19,7 @@ sys.path.insert(0, str(LEARNING / "src"))
 
 from joint_data import JointSubgoalSampler, MANIFEST, replay_sequences
 from joint_transformer import GoalConditionedJointTransformer
+from joint_optimizer import build_joint_optimizer, validate_optimizer_settings
 from route_one_flow import supervised_losses
 from route_one_subgoals import MAX_CHUNK_STEPS
 from run_monitor import PAUSE_EXIT, RunLogger, pause_requested
@@ -56,10 +57,8 @@ def build_model(config, sampler, device):
 
 
 def optimizer_for(model, settings, amp):
-    """建立 AdamW 优化器和可选的半精度梯度缩放器。"""
-    optimizer = torch.optim.AdamW(
-        model.parameters(), lr=settings["lr"], weight_decay=settings["weight_decay"],
-    )
+    """按配置建立 Muon＋辅助 AdamW 或历史 AdamW，并创建统一半精度梯度缩放器。"""
+    optimizer = build_joint_optimizer(model, settings)
     return optimizer, torch.amp.GradScaler("cuda", enabled=amp)
 
 
@@ -388,6 +387,8 @@ def main():
         parser.error("--run-name must be one directory name.")
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     settings = config["train"]
+    # 未确认 Muon 学习率时，在加载数据、显存试更新和创建训练目录之前明确拦住。
+    validate_optimizer_settings(settings)
     args.microbatch = args.microbatch or settings["microbatch"]
     args.validation_batch = args.validation_batch or args.microbatch
     if not 0 <= args.inspect_at <= settings["max_steps"]:

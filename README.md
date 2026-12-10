@@ -4,6 +4,8 @@
 
 当前参考模型为 **9,000 次更新的路线一权重**。已完成完整任务执行验证；失败后重新抓取和独立新摆放的稳定性仍是下一阶段研究问题。
 
+**代码改版（2026-12-10，未开训）**：视觉空间编码已接入横纵轴2D RoPE，主干矩阵优化器改为Muon，其余参数配合AdamW。频率底数与Muon正式学习率待确认；CPU／GPU无更新检查已通过。下面9000录像来自原编码与原AdamW基线。[实现、公式与验证报告](learning/reports/rope2d-muon-20261210.md)
+
 ## 9,000 次模型的实际执行
 
 以下四段均来自本机 **2026-11-25** 已录制的成功回合，展示从任务开始到**抓取、放盘、实际松爪、稳定撤离**的完整过程。模型自行预测目标、步数和动作；GIF 使用仿真中实际返回的固定相机画面。
@@ -24,6 +26,8 @@ GIF 保留各回合的全部控制帧，以 10 fps 半速播放，末帧停留 1
 
 ## 路线一：目标条件下的视觉与动作联合生成
 
+以下展示当前代码改版。新空间编码作用于历史、目标及未来视觉格子的注意力Q/K，旧模型仍按原快照读取。
+
 ```mermaid
 flowchart LR
     subgraph inputs[真实输入]
@@ -37,7 +41,7 @@ flowchart LR
         L --> E
     end
     subgraph model[共享模型]
-        T["共享 Transformer<br/>文本交叉注意力"]
+        T["共享 Transformer<br/>2D RoPE + 文本交叉注意力"]
         G["目标头<br/>预测下一目标画面特征"]
         N["步数头<br/>估计到目标还需几步"]
         J["联合 Flow Matching<br/>复用共享主干，10 次积分"]
@@ -82,6 +86,8 @@ flowchart LR
 | 任务条件 | 冻结 MiniLM 的 384 维词元及有效掩码，通过交叉注意力进入主干 |
 | 真实历史 | 最近 8 帧观测，以及这些观测之间已经执行的 7 个动作 |
 | Transformer | 4 层，宽度 256，4 个注意力头 |
+| 空间位置 | 新代码为横纵轴2D RoPE，保留时间编码；旧9000模型使用原可学习格子表 |
+| 优化器 | 主干24个二维矩阵使用Muon，其余参数用AdamW；Muon正式学习率待确认 |
 | 动作接口 | 7 维 OSC_POSE：增量位姿 6 + 夹爪开合 1 |
 | 生成与执行 | 最多生成 32 步；最多执行 8 步后读取新观测；Flow Matching 采样积分 10 次 |
 
@@ -128,6 +134,8 @@ flowchart LR
 | 文本词元与策略句向量 | [instruction.py](learning/src/instruction.py) |
 | 目标、步数和共享 Transformer | [joint_transformer.py](learning/src/joint_transformer.py) |
 | 联合 Flow Matching 损失与采样 | [route_one_flow.py](learning/src/route_one_flow.py) |
+| 2D RoPE 与视觉注意力 | [rotary_spatial.py](learning/src/rotary_spatial.py) |
+| Muon 分组与AMP协调 | [joint_optimizer.py](learning/src/joint_optimizer.py) |
 | 示教窗口、历史与未来动作对齐 | [joint_data.py](learning/src/joint_data.py) |
 | 实际执行与新观测反馈 | [eval_route_one_closed_loop.py](learning/scripts/eval_route_one_closed_loop.py) |
 | 独立持物判断器 | [holding_judge.py](learning/src/holding_judge.py) |

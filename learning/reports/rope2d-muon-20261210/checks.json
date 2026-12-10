@@ -1,0 +1,172 @@
+{
+  "torch_version": "2.10.0+cu128",
+  "device": "cuda",
+  "native_optimizer_updates": 0,
+  "training_started": false,
+  "test_inputs": "synthetic_only",
+  "candidate_thetas_tested_not_selected": [
+    100.0,
+    10000.0
+  ],
+  "configured_spatial_encoding": "rope2d",
+  "configured_rope_theta": null,
+  "configured_training_muon_lr": null,
+  "configuration_pending": [
+    "model.rope_theta",
+    "train.optimizer.lr"
+  ],
+  "gpu": "NVIDIA GeForce RTX 2080",
+  "compute_capability": [
+    7,
+    5
+  ],
+  "pending_training_is_blocked": "Muon 代码已接入，但 train.optimizer.lr 尚未确认；当前只允许无更新验证，不得开训。",
+  "rotation_math": [
+    {
+      "theta": 100.0,
+      "relative_position_and_norm": true,
+      "axes_independent": true,
+      "nonvisual_identity": true
+    },
+    {
+      "theta": 10000.0,
+      "relative_position_and_norm": true,
+      "axes_independent": true,
+      "nonvisual_identity": true
+    }
+  ],
+  "attention_masks": {
+    "zero_rotation_matches_pytorch": true,
+    "padding_and_attention_mask": true
+  },
+  "model_paths": [
+    {
+      "device": "cpu",
+      "amp": false,
+      "theta": 100.0,
+      "future_slots": 2,
+      "all_heads_have_finite_gradients": true,
+      "spatial_token_counts": [
+        144,
+        161,
+        196
+      ],
+      "padded_history_is_not_read": true,
+      "weights_unchanged": true
+    },
+    {
+      "device": "cpu",
+      "amp": false,
+      "theta": 10000.0,
+      "future_slots": 2,
+      "all_heads_have_finite_gradients": true,
+      "spatial_token_counts": [
+        144,
+        161,
+        196
+      ],
+      "padded_history_is_not_read": true,
+      "weights_unchanged": true
+    },
+    {
+      "device": "cuda",
+      "amp": true,
+      "theta": 100.0,
+      "future_slots": 32,
+      "all_heads_have_finite_gradients": true,
+      "spatial_token_counts": [
+        144,
+        161,
+        706
+      ],
+      "padded_history_is_not_read": true,
+      "weights_unchanged": true
+    }
+  ],
+  "holding_path": {
+    "holding_path_uses_rope": true,
+    "zero_projection_equivalent": true,
+    "judge_input_detached": true
+  },
+  "legacy": {
+    "strict_9000_load": true,
+    "legacy_outputs_bitwise_equal": true
+  },
+  "optimizer": {
+    "muon_tensors": 24,
+    "adamw_tensors": 72,
+    "muon_parameters": 4194304,
+    "adamw_parameters": 251176,
+    "every_trainable_parameter_covered_once": true,
+    "scheduler_shares_native_groups": true,
+    "state_roundtrip_without_updates": true,
+    "amp_coordination_with_mocked_steps": [
+      {
+        "infinite_gradient_group": null,
+        "both_dispatched": true
+      },
+      {
+        "infinite_gradient_group": "muon",
+        "both_dispatched": false
+      },
+      {
+        "infinite_gradient_group": "adamw",
+        "both_dispatched": false
+      }
+    ],
+    "verification_muon_lr_only": 0.0,
+    "weights_unchanged": true,
+    "installed_muon_settings_excluding_verification_lr": {
+      "weight_decay": 0.05,
+      "momentum": 0.95,
+      "nesterov": true,
+      "ns_coefficients": [
+        3.4445,
+        -4.775,
+        2.0315
+      ],
+      "eps": 1e-07,
+      "ns_steps": 5,
+      "adjust_lr_fn": null
+    }
+  },
+  "muon_pure_kernel": [
+    {
+      "shape": [
+        256,
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "finite": true
+    },
+    {
+      "shape": [
+        768,
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "finite": true
+    },
+    {
+      "shape": [
+        1024,
+        256
+      ],
+      "dtype": "torch.bfloat16",
+      "finite": true
+    },
+    {
+      "shape": [
+        256,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "finite": true
+    }
+  ],
+  "protected_weights_unchanged": {
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8",
+    "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368"
+  },
+  "result": "passed"
+}

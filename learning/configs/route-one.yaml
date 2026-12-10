@@ -1,9 +1,13 @@
-# Route one supervised first run, as approved in the chat.
+# 路线一当前代码配置：2026-12-10 用户要求改用2D RoPE与Muon，仅做验证，不开训。
+# 原9000次权重的历史模型／优化器配置保存在其检查点快照中。
+# 新位置频率与Muon训练学习率未确认时保留null，不用库默认值代替用户选择。
 model:
   width: 256
   layers: 4
   heads: 4
   dropout: 0.1
+  spatial_encoding: rope2d
+  rope_theta: null  # 待用户确认；只读验证可显式测试候选底数。
 labels:
   comparison_steps: 8
   confirmation_steps: 3
@@ -13,6 +17,9 @@ labels:
   carried_bowl_drift_m: 0.015
   plate_gain_m: 0.03
 train:
+  optimizer:
+    name: muon
+    lr: null  # 正式训练学习率待确认；不会自动照搬AdamW的lr。
   seed: 7
   amp: true
   microbatch: 4

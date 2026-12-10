@@ -360,6 +360,11 @@
     "purpose": "核对补抓数据接入、掩码、因果持物输入与真实最大批次反向；不执行优化器更新或启动仿真。"
   },
   {
+    "path": "learning/scripts/check_rope2d_muon.py",
+    "group": "diagnostics",
+    "purpose": "在不执行原生优化器更新的前提下核验2D RoPE、Muon分组、AMP协调与旧9000模型兼容。"
+  },
+  {
     "path": "learning/scripts/check_route_one_complete_execution.py",
     "group": "diagnostics",
     "purpose": "核对完整任务验收接入真实闭环入口：环境放盘不截断、实际松爪撤离才结束、旧评估仍可复现。"
@@ -850,6 +855,11 @@
     "purpose": "从已批准的成功示教建立联合生成样本，对齐历史、未来动作、目标帧和剩余步数。"
   },
   {
+    "path": "learning/src/joint_optimizer.py",
+    "group": "current",
+    "purpose": "将原生 Muon 用于 Transformer 内部矩阵，其余参数用 AdamW，并协调 AMP、调度与续训状态。"
+  },
+  {
     "path": "learning/src/joint_transformer.py",
     "group": "current",
     "purpose": "实现当前路线一的共享 Transformer，通过文本交叉注意力预测目标、步数和视觉动作联合流。"
@@ -873,6 +883,11 @@
     "path": "learning/src/recovery_teacher.py",
     "group": "current",
     "purpose": "将完整成功示教的末端目标位姿移到补抓现场，严格分离老师动作标签与离线物体真值。"
+  },
+  {
+    "path": "learning/src/rotary_spatial.py",
+    "group": "current",
+    "purpose": "为视觉格子的自注意力 Q/K 实现横纵轴 2D RoPE，保留非视觉令牌与文本交叉注意力。"
   },
   {
     "path": "learning/src/route_one_flow.py",

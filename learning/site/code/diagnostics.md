@@ -553,6 +553,33 @@
 - `check`：准备配置可读但不可开训；检查真实输入、完整标签和无参数更新的反向计算。
 - `main`：把检查结果保存为报告，明确没有权重更新、正式训练或关机行为。
 
+## check_rope2d_muon.py
+
+位置：`learning/scripts/check_rope2d_muon.py`。
+
+在不执行原生优化器更新的前提下核验2D RoPE、Muon分组、AMP协调与旧9000模型兼容。
+
+[查看代码原文](../../scripts/check_rope2d_muon.py)
+
+保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
+
+直接依赖：`learning/src/holding_conditioned_transformer.py`、`learning/src/instruction.py`、`learning/src/joint_optimizer.py`、`learning/src/joint_transformer.py`、`learning/src/rotary_spatial.py`、`learning/src/route_one_flow.py`、`learning/scripts/train_route_one.py`。
+
+函数入口：
+
+- `file_hash`：读取已有文件的SHA-256，不保存或改写任何模型权重。
+- `model_hash`：为内存模型参数和缓冲计算摘要，确认前后向与接口检查没有修改权重。
+- `synthetic_batch`：生成仅供接口测试的合成历史、文本与未来标签；不读取训练／验证／测试轨迹。
+- `check_rotation_math`：验证空间相对位移、不改变范数、横纵轴独立及非视觉令牌恒等变换。
+- `check_attention_masks`：以零旋转对照原生注意力，验证QKV布局、布尔／浮点掩码及文本掩码方向。
+- `check_model_paths`：运行全部输出路径与反向，检查三处空间布局、变长补齐及主模型权重前后相同。
+- `check_holding_path`：确认持物接入也使用同一空间布局，零投影与原路线一等价且判断器输入梯度仍被截断。
+- `check_legacy_checkpoint`：按旧快照严格加载9000权重，并与改动前Git源码逐值比较历史、目标、步数和联合流。
+- `check_optimizer`：核对分组、真实工厂、调度、状态恢复和AMP整批跳过；原生step均被禁止或模拟。
+- `check_muon_kernel`：仅调用Muon内部正交化数学核检查本机dtype支持，不向任何参数施加更新。
+- `forbid_native_step`：一旦验证误入原生参数更新就立刻报错，防止把结构检查变成训练。
+- `main`：执行无训练验证并保存报告；全部现有基线与判断器文件前后摘要必须一致。
+
 ## check_route_one_complete_execution.py
 
 位置：`learning/scripts/check_route_one_complete_execution.py`。

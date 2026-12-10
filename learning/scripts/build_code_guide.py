@@ -22,6 +22,7 @@ GROUPS = {
     "environment": "启动与环境维护",
 }
 DIAGNOSTICS = {
+    "check_rope2d_muon",
     "qualify_recovery_evaluation", "check_recovery_execution",
     "check_recovery_training", "prepare_recovery_evaluation",
     "audit_recovery_expansion", "verify_recovery_expansion", "check_recovery_teacher", "analyze_action_effect", "analyze_branches", "analyze_closed_loop", "analyze_route_one_failures", "audit_episode",
@@ -33,6 +34,7 @@ DIAGNOSTICS = {
     "make_splits", "probe_object_position", "verify_episode_video", "view_live", "view_tasks",
 }
 CURRENT = {
+    "rotary_spatial", "joint_optimizer",
     "eval_recovery_finetune",
     "recovery_joint_data", "prepare_recovery_training",
     "reactive_recovery_teacher", "retest_recovery_teacher", "collect_recovery_expansion", "render_recovery_expansion", "recovery_teacher", "collect_recovery_teacher_pilot", "render_recovery_teacher_pilot",
