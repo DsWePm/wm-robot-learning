@@ -22,6 +22,7 @@ GROUPS = {
     "environment": "启动与环境维护",
 }
 DIAGNOSTICS = {
+    "prepare_fresh_stage_one",
     "check_rope2d_muon",
     "qualify_recovery_evaluation", "check_recovery_execution",
     "check_recovery_training", "prepare_recovery_evaluation",
@@ -34,6 +35,7 @@ DIAGNOSTICS = {
     "make_splits", "probe_object_position", "verify_episode_video", "view_live", "view_tasks",
 }
 CURRENT = {
+    "artifact_paths",
     "rotary_spatial", "joint_optimizer",
     "eval_recovery_finetune",
     "recovery_joint_data", "prepare_recovery_training",

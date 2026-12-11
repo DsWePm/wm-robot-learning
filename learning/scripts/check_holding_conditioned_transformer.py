@@ -8,11 +8,12 @@ import torch
 
 LEARNING = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LEARNING/"src"))
+from artifact_paths import historical_weight
 from holding_conditioned_transformer import HoldingConditionedJointTransformer
 from instruction import InstructionFeatures
 from joint_transformer import GoalConditionedJointTransformer
 
-BASELINE = LEARNING.parent/"wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt"
+BASELINE = historical_weight(LEARNING.parent/"wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt")
 
 
 class HoldingConditionedChecks(unittest.TestCase):

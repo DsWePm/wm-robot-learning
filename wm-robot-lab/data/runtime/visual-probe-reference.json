@@ -1,0 +1,6 @@
+{
+  "source_checkpoint": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed0.pt",
+  "source_sha256": "586d2f6c5f05857ac45f2ce20dc98c9ead77645909a05a11b10822dcf62d56d6",
+  "img_scale": 2.5773165225982666,
+  "purpose": "仅保留相机探针使用的历史归一化统计，不含模型权重。"
+}

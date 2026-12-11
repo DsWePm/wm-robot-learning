@@ -560,6 +560,11 @@
     "purpose": "对已确认的持物接入微调做一次最大长度批次的显存／反向检查，不执行优化器更新或改写模型。"
   },
   {
+    "path": "learning/scripts/prepare_fresh_stage_one.py",
+    "group": "diagnostics",
+    "purpose": "准备新架构第一阶段正常示教训练，核对随机初始化与真实批次；不执行优化器更新。"
+  },
+  {
     "path": "learning/scripts/prepare_holding_labels.py",
     "group": "current",
     "purpose": "按已批准因果规则为53条原示教制作独立判断器标签，核对摘要并保存覆盖统计，不删任何原动作。"
@@ -773,6 +778,11 @@
     "path": "learning/site/svg.js",
     "group": "website",
     "purpose": "创建带命名空间和属性的 SVG 元素，供架构图与训练曲线共用。"
+  },
+  {
+    "path": "learning/src/artifact_paths.py",
+    "group": "current",
+    "purpose": "在用户清理旧权重后，只为历史复现显式解析归档位置；新模型训练初始化不得使用本模块。"
   },
   {
     "path": "learning/src/bc_policy.py",

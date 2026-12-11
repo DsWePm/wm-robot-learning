@@ -1,0 +1,16 @@
+[
+  {
+    "validation_early_stopping_enabled": false,
+    "status": "done",
+    "simulated_success_counter": 10,
+    "actual_optimizer_updates": 0,
+    "whole_loop_mocked": true
+  },
+  {
+    "validation_early_stopping_enabled": true,
+    "status": "early_stopped",
+    "simulated_success_counter": 2,
+    "actual_optimizer_updates": 0,
+    "whole_loop_mocked": true
+  }
+]

@@ -18,6 +18,7 @@ import yaml
 LEARNING = Path(__file__).resolve().parents[1]
 ROOT = LEARNING.parent
 sys.path.insert(0, str(LEARNING / "src"))
+from artifact_paths import historical_weight
 from holding_conditioned_transformer import HoldingConditionedJointTransformer
 from instruction import InstructionFeatures
 from joint_optimizer import MuonWithAdamW, build_joint_optimizer, validate_optimizer_settings
@@ -194,7 +195,7 @@ def check_holding_path(config, theta):
 
 def check_legacy_checkpoint():
     """按旧快照严格加载9000权重，并与改动前Git源码逐值比较历史、目标、步数和联合流。"""
-    path = ROOT / "wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt"
+    path = historical_weight(ROOT / "wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt")
     checkpoint = torch.load(path, map_location="cpu", weights_only=False)
     previous = subprocess.check_output(["git", "-C", str(ROOT), "show", "d2a0b40:learning/src/joint_transformer.py"], text=True)
     module = types.ModuleType("read_only_legacy_joint_transformer")
@@ -327,7 +328,7 @@ def main():
     torch.manual_seed(7)
     config = yaml.safe_load((LEARNING / "configs/route-one.yaml").read_text())
     protected = [
-        ROOT / "wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt",
+        historical_weight(ROOT / "wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt"),
         ROOT / "wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt",
     ]
     before = {str(path): file_hash(path) for path in protected}

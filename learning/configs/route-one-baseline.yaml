@@ -1,3 +1,7 @@
+# 2026-12-11：旧9000已从活动工作区退役，以下主体保留历史记录；不得用于新模型初始化。
+active: false
+status: retired_from_active_workspace
+archived_checkpoint: /home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt
 # 用户于2026-11-25确认：后续路线一以9000次权重为唯一当前基线。
 # 这里只登记已选权重，不授权新训练、RL或新的失效判据。
 checkpoint: /home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt

@@ -21,6 +21,7 @@ from eval_route_one_paired_grasp import LIFT_HEIGHT_M, lift_progress
 from eval_wm import probe_z
 from instruction import InstructionFeatures, encode_instructions
 from joint_data import MANIFEST
+from artifact_paths import historical_weight
 from joint_transformer import GoalConditionedJointTransformer
 from route_one_flow import sample_joint_flow
 from route_one_subgoals import HISTORY_FRAMES, MAX_CHUNK_STEPS, select_release_subgoals
@@ -108,8 +109,19 @@ class RouteOneRunner:
         self.model.eval()
 
         # 相机读出使用同一份 PCA 特征，但沿用历史 WM 的视觉缩放系数。
-        old_checkpoint = torch.load(PROBE_REFERENCE, map_location="cpu", weights_only=False)
-        self.probe_scale_ratio = self.norm.img_scale / old_checkpoint["norm"]["img_scale"]
+        scale_file = LEARNING.parent / "wm-robot-lab/data/runtime/visual-probe-reference.json"
+        if scale_file.exists():
+            scale_record = json.loads(scale_file.read_text())
+            if scale_record["source_checkpoint"] != str(PROBE_REFERENCE):
+                raise ValueError("相机探针缩放统计对应的历史版本不一致。")
+            reference_scale = float(scale_record["img_scale"])
+        else:
+            # 旧机器首次复现可只读归档统计；清理后的当前机器使用上面的小型JSON，不载旧模型。
+            old_checkpoint = torch.load(historical_weight(PROBE_REFERENCE), map_location="cpu", weights_only=False)
+            reference_scale = float(old_checkpoint["norm"]["img_scale"])
+        if not np.isfinite(reference_scale) or reference_scale <= 0:
+            raise ValueError("相机探针历史缩放系数必须为正有限数。")
+        self.probe_scale_ratio = self.norm.img_scale / reference_scale
         with np.load(CAMERA_PROBE, allow_pickle=False) as data:
             self.camera_probe = {
                 name: torch.as_tensor(data[name], device=device, dtype=torch.float32) for name in ("W", "xm", "ym")

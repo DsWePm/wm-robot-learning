@@ -1,0 +1,662 @@
+{
+  "date": "2026-12-11",
+  "authorization": "用户要求旧权重移出当前工作区并清理无用临时文件，重新从零准备第一阶段；已选择正常监督→RL恢复。",
+  "archive_root": "/home/denni/Job-archive/2026-12-11",
+  "weights": [
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/bc-baseline/best.pt",
+      "relative_path": "wm-robot-lab/outputs/bc-baseline/best.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/bc-baseline/best.pt",
+      "bytes": 2425065,
+      "sha256": "c2250eefe4462c216a4e3b8bac7e3d2bd98333eb1b7ab3d852f24c67bb406fbc",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/bc-baseline/last.pt",
+      "relative_path": "wm-robot-lab/outputs/bc-baseline/last.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/bc-baseline/last.pt",
+      "bytes": 2425065,
+      "sha256": "34ea057907c38417350f1d50dbdb853bb882b1ea8968f8ed38f9fdfc0caf0b64",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/bc-overfit/ckpt.pt",
+      "relative_path": "wm-robot-lab/outputs/bc-overfit/ckpt.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/bc-overfit/ckpt.pt",
+      "bytes": 2424553,
+      "sha256": "f7eee346b8aa0d972359fd4e06191ed40c5d08e68e30ce8589633579078056d1",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/bc-smoke/ckpt.pt",
+      "relative_path": "wm-robot-lab/outputs/bc-smoke/ckpt.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/bc-smoke/ckpt.pt",
+      "bytes": 2424809,
+      "sha256": "c0ea4ed484da47cac8f244cda7aac647dd847c37ff5803c810316fb51fcdede2",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed7.pt",
+      "relative_path": "wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed7.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed7.pt",
+      "bytes": 939819,
+      "sha256": "d674fd68c0e94526413984d19ca1945d8492fa07e079d336f3b8aaf0969d69dc",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed8.pt",
+      "relative_path": "wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed8.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed8.pt",
+      "bytes": 939819,
+      "sha256": "67bd5882aa483543474fd11d4b453add563501f700bc6a6886b49a571d0f8146",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed9.pt",
+      "relative_path": "wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed9.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/closed-loop-bc/ckpt/conv1x1_seed9.pt",
+      "bytes": 939819,
+      "sha256": "5a6410df9db7c1a7cfd87761de52948cc17cd16001997de181e01c906e73bcd5",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed7.pt",
+      "relative_path": "wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed7.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed7.pt",
+      "bytes": 812117,
+      "sha256": "68dae9c37754e218afae45ec06062e30883fea15ebfc95ffb7ff68cae7edc7cf",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed8.pt",
+      "relative_path": "wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed8.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed8.pt",
+      "bytes": 812117,
+      "sha256": "80cf2f2089f98d15db90742202faf2af75efbf16543b699a9d697db0151a4040",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed9.pt",
+      "relative_path": "wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed9.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/closed-loop-bc/ckpt/pooled_seed9.pt",
+      "bytes": 812117,
+      "sha256": "a360c41a7c74fee086dcf2b5c77828ee6a26758c2a141eda95181bb78527e29c",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/dense-7.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/dense-7.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/dense-7.pt",
+      "bytes": 774457,
+      "sha256": "c15f9680303932f8359b4e5fdfe096777d9af0880492d4fe0f02e853a99d164d",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/dense-8.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/dense-8.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/dense-8.pt",
+      "bytes": 774457,
+      "sha256": "15ef04d24dabaa45cd100bafb02cf11e07d1797885389fd3ca85d89607a7f204",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/dense-9.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/dense-9.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/dense-9.pt",
+      "bytes": 774457,
+      "sha256": "ea524842f7177faea60b64d1846bbeefe11b5a5937c792ee7e84660617a10a4c",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/key-7.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/key-7.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/key-7.pt",
+      "bytes": 774161,
+      "sha256": "ac8cb006857e4ba6af447d1b78246780d4178acbb0a7d99c6f61ac2ce1dc2d07",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/key-8.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/key-8.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/key-8.pt",
+      "bytes": 774161,
+      "sha256": "ffe3725a27b571e9f1016e2c3392c169f88333b5d4c7b6702525b57bc974a0c2",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/key-9.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/key-9.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/key-9.pt",
+      "bytes": 774161,
+      "sha256": "b0801cf676c1432aac5b5205f7cba8648db38cbc0c42f17d685fe9a03c669ce9",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/none-7.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/none-7.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/none-7.pt",
+      "bytes": 774181,
+      "sha256": "506babf3f51d4a49fcd847a1f8f7094f9412542c23ba9498c7d608a09c52a982",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/none-8.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/none-8.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/none-8.pt",
+      "bytes": 774181,
+      "sha256": "628ebb92fdb9a34adc4d4b888d9e4c9c31db2bfe4b0dcfc60d73269f893de6e3",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot/none-9.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot/none-9.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot/none-9.pt",
+      "bytes": 774181,
+      "sha256": "d9de730e8a0cf3895c8a09413bbed0216601c7224bfb6c2cd738e01295bb6ff4",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/dense-7.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/dense-7.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/dense-7.pt",
+      "bytes": 774457,
+      "sha256": "d5fc80847d4868774e92191108ab33e00a142aa7338de5e5db43fcc0bf781e8b",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/key-7.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/key-7.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/key-7.pt",
+      "bytes": 774161,
+      "sha256": "8717f7e4f768ffcb912bdd68ee8d5e595d4666c943093347b89aad9b5a46a7f9",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/none-7.pt",
+      "relative_path": "wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/none-7.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/grasp-keypoints/pilot-smoke/none-7.pt",
+      "bytes": 774181,
+      "sha256": "9f07da687678560f176e4fe5ebe30fe8c66dd17c869fdf7c8368a78df795b160",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/holding-judge/seed7-20261126/best.pt",
+      "relative_path": "wm-robot-lab/outputs/holding-judge/seed7-20261126/best.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/holding-judge/seed7-20261126/best.pt",
+      "bytes": 1467905,
+      "sha256": "559c1b48da0c017efdcce2346b5df38b2079ca7bd50ef662e33dfd24a6cd63b0",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/holding-judge/seed7-20261126/latest.pt",
+      "relative_path": "wm-robot-lab/outputs/holding-judge/seed7-20261126/latest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/holding-judge/seed7-20261126/latest.pt",
+      "bytes": 1467905,
+      "sha256": "fe301dc50042a1a6337195d075f9dc62853dd2bd0228d2c6fb1df7194c864550",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/latest.pt",
+      "relative_path": "wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/latest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/latest.pt",
+      "bytes": 1468417,
+      "sha256": "0cd497810490e832556065f4f5553275fc32f5e3d77833584320b76d9a271066",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt",
+      "bytes": 17830155,
+      "sha256": "5a04a3fabeaf8c9fcae92411cb56de23c2702e92f2459960ed63c4a097b1ffe8",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one/supervised-seed7/best.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one/supervised-seed7/best.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one/supervised-seed7/best.pt",
+      "bytes": 17830155,
+      "sha256": "ef3bc28d64490658d7d75abfebdbd001ec8bcc6f4db1b6278e616256173a99c6",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one/supervised-seed7/latest.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one/supervised-seed7/latest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one/supervised-seed7/latest.pt",
+      "bytes": 53514727,
+      "sha256": "5401af4945e9631f76d5478b281df5b265616fe7f456b809c5748f6f2321a0db",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-holding/holding-conditioned-seed7-20261126/best.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-holding/holding-conditioned-seed7-20261126/best.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-holding/holding-conditioned-seed7-20261126/best.pt",
+      "bytes": 17844852,
+      "sha256": "24a58fbb8e7c40feedf2010792a892b430fb1ef9c481b9edf673427c95934577",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-holding/holding-conditioned-seed7-20261126/latest.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-holding/holding-conditioned-seed7-20261126/latest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-holding/holding-conditioned-seed7-20261126/latest.pt",
+      "bytes": 53530447,
+      "sha256": "460dbf2b87580c78553ec190f0c6d3664088b02c0655b4b7067d51abca9d6721",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/best.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/best.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/best.pt",
+      "bytes": 53522983,
+      "sha256": "934f0d4a13a8a7fcbca992176d3cc1472c7abe485b11da3b133526b20dec9046",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/latest.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/latest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/latest.pt",
+      "bytes": 53536271,
+      "sha256": "afbb27f5048cd60979a9d400eae95a851b776c7b54c3e1ba6a5b72606861e425",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-000000.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-000000.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-000000.pt",
+      "bytes": 17857697,
+      "sha256": "dc95292f64dac964a9f7a595f0a2d6c4abde8d745ec0227a02a1f20a67ae5f28",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-000500.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-000500.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-000500.pt",
+      "bytes": 53544499,
+      "sha256": "abc57786f71c36721dec825b1da595634bdaef028f442e3c9bbc880506806f5c",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-001000.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-001000.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-001000.pt",
+      "bytes": 53544499,
+      "sha256": "67c18262f46e5f27bb31f1de40360405cab885bc97225b64ebe1fccbe159bc89",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-001500.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-001500.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-001500.pt",
+      "bytes": 53544499,
+      "sha256": "054b24eec862a31f3d135eaf2c360cba9530655147482298f61ca87120e447fd",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-002000.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-002000.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-002000.pt",
+      "bytes": 53544499,
+      "sha256": "95242193173ab07898995dd0238d0e228fb34003d3cb16d9f53a7c108bfe8288",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-002500.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-002500.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-002500.pt",
+      "bytes": 53544499,
+      "sha256": "191dd140a87bb8b79f350307a7df5c4d7b65ab335581d7e69a01278ed9004a63",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-003000.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-003000.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-003000.pt",
+      "bytes": 53544499,
+      "sha256": "f302e302f3b2670b0f5a4b9ce284997dab9b68604fcaf061abdf8bdb8d9cb7e8",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-003500.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-003500.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-003500.pt",
+      "bytes": 53544499,
+      "sha256": "b77b0a2dc31f8ab9560a00c9dfd3a8a0f6749be6b4789c6637eb03c3b0538475",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-004000.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-004000.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-004000.pt",
+      "bytes": 53544499,
+      "sha256": "c5543da2938f5730ef583f88beff30e0466d2c1d92c65542c1952026e3521212",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-004500.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-004500.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-004500.pt",
+      "bytes": 53544499,
+      "sha256": "d1f7b769df4e1135182c44c8e3aaeb9c055c1122c0b7aab3ffa3dcbe7aaa6f19",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-005000.pt",
+      "relative_path": "wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-005000.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one-recovery/recovery-conditioned-seed7-20261127/step-005000.pt",
+      "bytes": 53544499,
+      "sha256": "87c4f4470200198c5952def60cd719b9a99b0245adb23979b3ad08240dd26578",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/smoke/act_synthetic_checkpoint/model.safetensors",
+      "relative_path": "wm-robot-lab/outputs/smoke/act_synthetic_checkpoint/model.safetensors",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/smoke/act_synthetic_checkpoint/model.safetensors",
+      "bytes": 47744236,
+      "sha256": "a085ac85390deb1fb2d76591ddb066f8417119c91bec8f5e30a3a2728fb0e725",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed0.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/delta_seed0.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed0.pt",
+      "bytes": 14319876,
+      "sha256": "51330b63082913d36be71ab9695f0fcf95037573bb19906e938764f52d55443f",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed0_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/delta_seed0_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed0_intentbest.pt",
+      "bytes": 14320809,
+      "sha256": "21c3e7b0d4c52d29f4d575c20eff9183584a82580f7cc2e8c94dc0d82d4fa667",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed1.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/delta_seed1.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed1.pt",
+      "bytes": 14319876,
+      "sha256": "4d692d4039888de6da77963bee552edcb2c2abd458967eb2fbc27f9cc23be8f1",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed1_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/delta_seed1_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed1_intentbest.pt",
+      "bytes": 14320809,
+      "sha256": "0f4639736100daf3a62866c4a6928642774dc7861e387c2899468a1ebb517e54",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed2.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/delta_seed2.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed2.pt",
+      "bytes": 14319876,
+      "sha256": "d7f2814f18b6a4a87a7df5794390912cc8c3c3080c04bf20c9b56b019c0d1285",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed2_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/delta_seed2_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/delta_seed2_intentbest.pt",
+      "bytes": 14320809,
+      "sha256": "f8418df11b531d6b6c023a6ed4b611c87b7677b3015118f41411c606ba14ddd5",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed0.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed0.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed0.pt",
+      "bytes": 14320128,
+      "sha256": "99dd6854e97aec2b92cf0e3ee4df1a4e6ec5e694e2034bf5dfbd43b40acb7ec7",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed0_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed0_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed0_intentbest.pt",
+      "bytes": 14321061,
+      "sha256": "632d01a0858282bcbfb6a9ed4388a92f5900acb16ba7d3253e4500650ac68ebb",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed1.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed1.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed1.pt",
+      "bytes": 14320128,
+      "sha256": "a0d54f0783b5d43087b58702d639083d1b2d544873c2c14e5c7424df7b881d53",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed1_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed1_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed1_intentbest.pt",
+      "bytes": 14321061,
+      "sha256": "13ab8ed41fa85839eb1433b285857b121745e10cbee5e2226b119f4bf02bbd47",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed2.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed2.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed2.pt",
+      "bytes": 14320128,
+      "sha256": "662d175d44d7745289fd52c5d2129c93fc7f3ef9bed35bfe5610bd0fc61985bd",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed2_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed2_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/demo_only_seed2_intentbest.pt",
+      "bytes": 14321061,
+      "sha256": "28f2bf5a3bb597a7b9c2dfd96f97c03cdf2eb56aa4dadb81ec74ff5292ee1e92",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed0.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed0.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed0.pt",
+      "bytes": 21326059,
+      "sha256": "970e894f7d09b77d643e8ceba4de4c4cbcfd2ca5319266e829d5c18c98a3a0d6",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed0_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed0_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed0_intentbest.pt",
+      "bytes": 21327355,
+      "sha256": "9dc43fb309df5925e22d9187652fee39de8d94044a7099597015b87533b363ef",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed1.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed1.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed1.pt",
+      "bytes": 21326059,
+      "sha256": "3009c7519c67bf1040a577c055de2db3507ec19e2f2cd36cd9c26f31bb0199d9",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed1_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed1_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed1_intentbest.pt",
+      "bytes": 21327355,
+      "sha256": "f5bdeec5646eec3d97c73d7f2f3d7d2a4b09db110cee011562ddeb630b33c89b",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed2.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed2.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed2.pt",
+      "bytes": 21326059,
+      "sha256": "651ce27e962d528c6fbab70c6c7d0a0cd16024e464fbb9223aaf70412199f5d5",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed2_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed2_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/diffusion_seed2_intentbest.pt",
+      "bytes": 21327355,
+      "sha256": "3d5589761338f3ec17effdf3b1d87f1acaabae7a57779a481bd471b855272cd1",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed0.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/mse_seed0.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed0.pt",
+      "bytes": 14319654,
+      "sha256": "586d2f6c5f05857ac45f2ce20dc98c9ead77645909a05a11b10822dcf62d56d6",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed0_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/mse_seed0_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed0_intentbest.pt",
+      "bytes": 14320587,
+      "sha256": "b074e4fd167b618db185d7cd56abb658d4da1f2ff47df20dcdf25345ce61d515",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed1.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/mse_seed1.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed1.pt",
+      "bytes": 14319654,
+      "sha256": "5010ea16415dec6f1716cb2a1bab84cbedb055c041ef4207e265dbe5b7efd910",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed1_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/mse_seed1_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed1_intentbest.pt",
+      "bytes": 14320587,
+      "sha256": "c9ab37a65aabebdfd957e957014816dd7415ffa887bb773c86fa64a85b84ae43",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed2.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/mse_seed2.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed2.pt",
+      "bytes": 14319654,
+      "sha256": "91531bae336e7bbabd60930ce85a189a37d434e6ac4de17596e16f72e87381a7",
+      "status": "archived_verified"
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed2_intentbest.pt",
+      "relative_path": "wm-robot-lab/outputs/wm-v1/ckpt/mse_seed2_intentbest.pt",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/wm-v1/ckpt/mse_seed2_intentbest.pt",
+      "bytes": 14320587,
+      "sha256": "28b49ef686cf31ab8a1069d37749c3f95d9b03bcb62c4c8cdc876a4972f2139a",
+      "status": "archived_verified"
+    }
+  ],
+  "deleted_regenerable_caches": [
+    {
+      "path": "/home/denni/Job/wm-robot-lab/scripts/__pycache__",
+      "files": 3,
+      "bytes": 18641
+    },
+    {
+      "path": "/home/denni/Job/learning/exercises/__pycache__",
+      "files": 35,
+      "bytes": 427122
+    },
+    {
+      "path": "/home/denni/Job/learning/scripts/__pycache__",
+      "files": 49,
+      "bytes": 1081574
+    },
+    {
+      "path": "/home/denni/Job/learning/src/__pycache__",
+      "files": 30,
+      "bytes": 344881
+    },
+    {
+      "path": "/home/denni/Job/learning/site/__pycache__",
+      "files": 1,
+      "bytes": 23248
+    }
+  ],
+  "kept_frozen_judge": {
+    "path": "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt",
+    "sha256": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368"
+  },
+  "training_data_unchanged": true,
+  "training_started": false,
+  "status": "complete",
+  "archived_weight_files": 68,
+  "archived_weight_bytes": 1283033823,
+  "deleted_cache_files": 118,
+  "deleted_cache_bytes": 1895466,
+  "archived_monitor_runs": [
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/grasp-keypoints",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/grasp-keypoints",
+      "files": 0
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/grasp-keypoints-smoke",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/grasp-keypoints-smoke",
+      "files": 0
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/holding-camera",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/holding-camera",
+      "files": 2
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/holding-contact",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/holding-contact",
+      "files": 4
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/holding-judge",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/holding-judge",
+      "files": 8
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/recovery-expansion",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/recovery-expansion",
+      "files": 6
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/recovery-teacher",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/recovery-teacher",
+      "files": 6
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/route-one",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/route-one",
+      "files": 23
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/route-one-holding",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/route-one-holding",
+      "files": 4
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/route-one-recovery",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/route-one-recovery",
+      "files": 2
+    },
+    {
+      "original_path": "/home/denni/Job/wm-robot-lab/outputs/monitor/wm-v1",
+      "archive_path": "/home/denni/Job-archive/2026-12-11/monitor/wm-v1",
+      "files": 0
+    }
+  ],
+  "retained_scalar_reference": {
+    "path": "/home/denni/Job/wm-robot-lab/data/runtime/visual-probe-reference.json",
+    "bytes": 304,
+    "sha256": "03e5be2d0f13f274b033f65d1815cc252b71e782573e48cd758fea79202a1411",
+    "contains_model_parameters": false
+  },
+  "post_verification_cache_cleanup": [
+    {
+      "path": "/home/denni/Job/learning/scripts/__pycache__",
+      "files": 11
+    },
+    {
+      "path": "/home/denni/Job/learning/src/__pycache__",
+      "files": 23
+    }
+  ]
+}

@@ -203,7 +203,7 @@
 
 [查看代码原文](../../scripts/eval_route_one_closed_loop.py)
 
-直接依赖：`learning/src/closed_loop.py`、`learning/scripts/collect_branches.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/eval_wm.py`、`learning/src/instruction.py`、`learning/src/joint_data.py`、`learning/src/joint_transformer.py`、`learning/src/route_one_flow.py`、`learning/src/route_one_subgoals.py`、`learning/scripts/run_grasp_policy_pilot.py`、`learning/src/run_monitor.py`、`learning/scripts/train_route_one.py`、`learning/src/wm_data.py`、`learning/src/world_model.py`。
+直接依赖：`learning/src/artifact_paths.py`、`learning/src/closed_loop.py`、`learning/scripts/collect_branches.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/eval_wm.py`、`learning/src/instruction.py`、`learning/src/joint_data.py`、`learning/src/joint_transformer.py`、`learning/src/route_one_flow.py`、`learning/src/route_one_subgoals.py`、`learning/scripts/run_grasp_policy_pilot.py`、`learning/src/run_monitor.py`、`learning/scripts/train_route_one.py`、`learning/src/wm_data.py`、`learning/src/world_model.py`。
 
 被这些项目模块导入：`learning/scripts/audit_recovery_expansion.py`、`learning/scripts/check_recovery_execution.py`、`learning/scripts/check_route_one_complete_execution.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_placement_loop.py`、`learning/scripts/prepare_route_one_recovery_review.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/route_one_holding_runner.py`。
 
@@ -463,7 +463,7 @@
 
 直接依赖：`learning/src/closed_loop.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/holding_runtime.py`、`learning/src/route_one_flow.py`、`learning/src/route_one_subgoals.py`。
 
-被这些项目模块导入：`learning/scripts/check_recovery_execution.py`、`learning/scripts/collect_recovery_expansion.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/retest_recovery_teacher.py`。
+被这些项目模块导入：`learning/scripts/check_recovery_execution.py`、`learning/scripts/collect_recovery_expansion.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/prepare_fresh_stage_one.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/retest_recovery_teacher.py`。
 
 函数入口：
 
@@ -522,14 +522,17 @@
 
 [查看代码原文](../../scripts/train_route_one.py)
 
-直接依赖：`learning/src/joint_data.py`、`learning/src/joint_optimizer.py`、`learning/src/joint_transformer.py`、`learning/src/route_one_flow.py`、`learning/src/route_one_subgoals.py`、`learning/src/run_monitor.py`、`learning/src/wm_data.py`。
+直接依赖：`learning/src/holding_conditioned_transformer.py`、`learning/src/holding_joint_data.py`、`learning/src/joint_data.py`、`learning/src/joint_optimizer.py`、`learning/src/joint_transformer.py`、`learning/src/route_one_flow.py`、`learning/src/route_one_subgoals.py`、`learning/src/run_monitor.py`、`learning/src/wm_data.py`。
 
-被这些项目模块导入：`learning/scripts/check_holding_joint_data.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/prepare_route_one_recovery_review.py`。
+被这些项目模块导入：`learning/scripts/check_holding_joint_data.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/prepare_fresh_stage_one.py`、`learning/scripts/prepare_route_one_recovery_review.py`。
 
 函数入口：
 
 - `load_samplers`：仅加载白名单内训练与验证示教到设备，使用训练统计量构建目标条件采样器。
-- `build_model`：按网络配置及文本编码宽度创建路线一模型，并移到指定设备。
+- `validate_fresh_run`：校验第一阶段只从随机主模型开始、只用正常示教；不检查用户确认，以便先准备输入。
+- `require_training_confirmation`：在任何数据加载或显存试更新之前校验本轮完整配方确认，历史配置维持原入口约定。
+- `load_configured_samplers`：仅按正常白名单加载43／10示教，可附加冻结判断器预测；不读取任何旧主模型权重。
+- `build_model`：随机建立主干与输出头；可选零初始化持物输入，不加载旧模型或旧优化器状态。
 - `optimizer_for`：按配置建立 Muon＋辅助 AdamW 或历史 AdamW，并创建统一半精度梯度缩放器。
 - `learning_rate_schedule`：创建预热与余弦衰减的学习率调度器，不改变配置中的训练总步数。
 - `sample_scales`：分别计算样本数权重与有效未来步数权重，保证微批累积的损失口径一致。
@@ -541,6 +544,20 @@
 - `file_digest`：计算文件的 SHA-256 摘要，跟踪标签和白名单版本。
 - `run_training`：执行目标／步数预热及联合训练，记录验证、早停和续训状态。
 - `main`：解析训练或续训参数，检查数据与显存，取得运行锁后进入正式训练。
+
+## artifact_paths.py
+
+位置：`learning/src/artifact_paths.py`。
+
+在用户清理旧权重后，只为历史复现显式解析归档位置；新模型训练初始化不得使用本模块。
+
+[查看代码原文](../../src/artifact_paths.py)
+
+被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_route_one_closed_loop.py`。
+
+函数入口：
+
+- `historical_weight`：返回原文件或校验通过的归档文件；只读解析，不复制回工作区，也不初始化模型。
 
 ## closed_loop.py
 
@@ -596,7 +613,7 @@
 
 直接依赖：`learning/src/instruction.py`、`learning/src/joint_transformer.py`、`learning/src/route_one_subgoals.py`、`learning/src/world_model.py`。
 
-被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_recovery_training.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/preflight_route_one_holding.py`、`learning/scripts/route_one_holding_runner.py`。
+被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_recovery_training.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/preflight_route_one_holding.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`。
 
 函数入口：
 
@@ -651,7 +668,7 @@
 
 直接依赖：`learning/src/holding_data.py`。
 
-被这些项目模块导入：`learning/scripts/check_holding_joint_data.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/src/recovery_joint_data.py`。
+被这些项目模块导入：`learning/scripts/check_holding_joint_data.py`、`learning/scripts/finetune_route_one_holding.py`、`learning/scripts/train_route_one.py`、`learning/src/recovery_joint_data.py`。
 
 函数入口：
 
@@ -790,7 +807,7 @@
 
 [查看代码原文](../../src/joint_optimizer.py)
 
-被这些项目模块导入：`learning/scripts/check_rope2d_muon.py`、`learning/scripts/train_route_one.py`。
+被这些项目模块导入：`learning/scripts/check_rope2d_muon.py`、`learning/scripts/prepare_fresh_stage_one.py`、`learning/scripts/train_route_one.py`。
 
 函数入口：
 
@@ -928,7 +945,7 @@
 
 直接依赖：`learning/src/joint_transformer.py`、`learning/src/route_one_subgoals.py`、`learning/src/world_model.py`。
 
-被这些项目模块导入：`learning/scripts/check_recovery_training.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/preflight_route_one_holding.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`。
+被这些项目模块导入：`learning/scripts/check_recovery_training.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/preflight_route_one_holding.py`、`learning/scripts/prepare_fresh_stage_one.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`。
 
 函数入口：
 

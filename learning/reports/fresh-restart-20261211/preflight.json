@@ -1,0 +1,348 @@
+{
+  "date": "2026-12-11",
+  "training_started": false,
+  "optimizer_updates": 0,
+  "proposal_sha256": "c5c1d0f51fd1f414a6417c79fa643482fac76014940423c702f4d1a2c2fa1fe4",
+  "configuration_status": "pending_user_confirmation",
+  "stage": "normal_supervised",
+  "initialization": "random",
+  "old_main_checkpoints_read": [],
+  "guardrails": {
+    "pending_training_rejected": "第一阶段配方尚待用户确认；当前只能准备输入和进行无更新检查。",
+    "invalid_inputs_rejected": [
+      "old_weights",
+      "recovery_data"
+    ]
+  },
+  "data": {
+    "train_episodes": 43,
+    "development_episodes": 10,
+    "train_windows": 4627,
+    "development_windows": 1188,
+    "recovery_windows": 0,
+    "train_keys": [
+      [
+        34,
+        1273
+      ],
+      [
+        34,
+        1275
+      ],
+      [
+        34,
+        1282
+      ],
+      [
+        34,
+        1347
+      ],
+      [
+        34,
+        1352
+      ],
+      [
+        34,
+        1395
+      ],
+      [
+        34,
+        1410
+      ],
+      [
+        34,
+        1425
+      ],
+      [
+        34,
+        1449
+      ],
+      [
+        34,
+        1493
+      ],
+      [
+        34,
+        1504
+      ],
+      [
+        34,
+        1527
+      ],
+      [
+        34,
+        1532
+      ],
+      [
+        34,
+        1563
+      ],
+      [
+        34,
+        1579
+      ],
+      [
+        34,
+        1583
+      ],
+      [
+        34,
+        1617
+      ],
+      [
+        34,
+        1642
+      ],
+      [
+        34,
+        1660
+      ],
+      [
+        34,
+        1679
+      ],
+      [
+        38,
+        1283
+      ],
+      [
+        38,
+        1316
+      ],
+      [
+        38,
+        1317
+      ],
+      [
+        38,
+        1345
+      ],
+      [
+        38,
+        1358
+      ],
+      [
+        38,
+        1377
+      ],
+      [
+        38,
+        1380
+      ],
+      [
+        38,
+        1383
+      ],
+      [
+        38,
+        1385
+      ],
+      [
+        38,
+        1440
+      ],
+      [
+        38,
+        1442
+      ],
+      [
+        38,
+        1445
+      ],
+      [
+        38,
+        1510
+      ],
+      [
+        38,
+        1514
+      ],
+      [
+        38,
+        1549
+      ],
+      [
+        38,
+        1556
+      ],
+      [
+        38,
+        1557
+      ],
+      [
+        38,
+        1573
+      ],
+      [
+        38,
+        1603
+      ],
+      [
+        38,
+        1622
+      ],
+      [
+        38,
+        1665
+      ],
+      [
+        38,
+        1668
+      ],
+      [
+        38,
+        1686
+      ]
+    ],
+    "development_keys": [
+      [
+        34,
+        1300
+      ],
+      [
+        34,
+        1330
+      ],
+      [
+        34,
+        1589
+      ],
+      [
+        38,
+        1287
+      ],
+      [
+        38,
+        1289
+      ],
+      [
+        38,
+        1353
+      ],
+      [
+        38,
+        1354
+      ],
+      [
+        38,
+        1432
+      ],
+      [
+        38,
+        1460
+      ],
+      [
+        38,
+        1652
+      ]
+    ],
+    "normalizer": {
+      "img_scale": 2.6820249557495117,
+      "delta_scale": 0.2335890382528305,
+      "s_mean": [
+        -0.03020782768726349,
+        0.11744456738233566,
+        1.0248621702194214,
+        3.092538833618164,
+        -0.18865559995174408,
+        0.0281134694814682,
+        0.01984473317861557,
+        -0.0199882872402668
+      ],
+      "s_std": [
+        0.08379862457513809,
+        0.07663287967443466,
+        0.08533042669296265,
+        0.08097593486309052,
+        0.28030264377593994,
+        0.147669717669487,
+        0.01655222848057747,
+        0.016449550166726112
+      ],
+      "a_mean": [
+        0.18084610998630524,
+        0.14005042612552643,
+        -0.16743691265583038,
+        0.0008729803375899792,
+        -0.008104139007627964,
+        -0.026781106367707253,
+        0.0
+      ],
+      "a_std": [
+        0.4144875407218933,
+        0.22808687388896942,
+        0.5463207960128784,
+        0.037421952933073044,
+        0.06988810002803802,
+        0.0481884591281414,
+        1.0
+      ]
+    },
+    "holding": {
+      "holding_source_sha256": {
+        "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368",
+        "/home/denni/Job/wm-robot-lab/outputs/holding-judge/20261126-labels/manifest.json": "c9e0c19403fc6d8a2b37f1eaf79466c399ca7ea24d9e61b40464b7fda227ad55",
+        "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/train-predictions.npz": "74228d21c831aa899f611c74a60523ef859887df6d335286cbbdb9c512a0a68e",
+        "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/val-predictions.npz": "29d1906e1d576d37b2b2e0242fcf3006ea3227163deb607c33ff3059f41a1b4b"
+      },
+      "counts": {
+        "train": {
+          "episodes": 43,
+          "windows": 4627
+        },
+        "val": {
+          "episodes": 10,
+          "windows": 1188
+        }
+      },
+      "lower": 0.1,
+      "upper": 0.9,
+      "holding_labels_or_object_truth_in_history": false,
+      "new_action_labels": 0
+    },
+    "manifest_sha256": "eb023a3b733317c03d9947592746ce0dc275c88b8a8c0ebb47420e88c5701ff2",
+    "subgoals_sha256": "0866eecce9a012a1f7dabe77696e9a8344029fd5e65e09b5f36f67c85b7e3c02"
+  },
+  "preflight": {
+    "microbatch": 32,
+    "future_steps": 32,
+    "history_frames": 8,
+    "holding_input_shape": [
+      32,
+      8,
+      2
+    ],
+    "finite_gradients": true,
+    "initial_gradient_scales_checked": [
+      65536.0,
+      32768.0
+    ],
+    "joint_loss_from_random_initialization_not_a_score": {
+      "goal": 1.1618938446044922,
+      "steps": 3.8632149696350098,
+      "visual": 2.3120827674865723,
+      "actions": 2.4558959007263184
+    },
+    "forward_backward_and_pure_kernel_seconds": 1.742158891999999,
+    "peak_allocated_mib_without_optimizer_state": 2164.73779296875,
+    "estimated_optimizer_state_mib_not_allocated": 17.92218017578125,
+    "muon_tensors": 24,
+    "adamw_tensors": 74,
+    "model_parameters": 4446248,
+    "model_initial_sha256": "6aca8b216931ae1ad93c0f7e2b037c4e3d5498426b4e4a5928683d554ae98aa8",
+    "model_after_sha256": "6aca8b216931ae1ad93c0f7e2b037c4e3d5498426b4e4a5928683d554ae98aa8",
+    "native_optimizer_step_called": false
+  },
+  "execution_interface_without_simulation": {
+    "new_checkpoint_loaded": true,
+    "old_main_checkpoint_required": false,
+    "camera_probe_scale_from_small_asset": true
+  },
+  "weight_reads": [
+    "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt",
+    "/home/denni/Job/wm-robot-lab/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth",
+    "/home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt"
+  ],
+  "frozen_holding_unchanged": true,
+  "result": "passed"
+}

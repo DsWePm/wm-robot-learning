@@ -18,6 +18,8 @@ LAB = LEARNING.parent / "wm-robot-lab"
 sys.path.insert(0, str(LEARNING / "src"))
 
 from joint_data import JointSubgoalSampler, MANIFEST, replay_sequences
+from holding_conditioned_transformer import HoldingConditionedJointTransformer
+from holding_joint_data import connect_holding_predictions
 from joint_transformer import GoalConditionedJointTransformer
 from joint_optimizer import build_joint_optimizer, validate_optimizer_settings
 from route_one_flow import supervised_losses
@@ -49,11 +51,64 @@ def load_samplers(subgoals, device):
     return train, val, normalizer, train_metadata
 
 
+def validate_fresh_run(config):
+    """校验第一阶段只从随机主模型开始、只用正常示教；不检查用户确认，以便先准备输入。"""
+    run = config.get("run", {})
+    if run.get("stage") != "normal_supervised":
+        return
+    if run.get("initialization") != "random" or run.get("initial_checkpoint") is not None:
+        raise ValueError("第一阶段必须随机初始化主模型，不得接续旧权重。")
+    if config.get("baseline") or config["data"].get("include_recovery") is not False:
+        raise ValueError("本阶段不加载旧主模型，也不混入恢复示教。")
+    if config["model"].get("spatial_encoding") != "rope2d" or config["train"]["optimizer"].get("name") != "muon":
+        raise ValueError("本次从零训练要求使用新的2D RoPE和Muon配置。")
+
+
+def require_training_confirmation(config):
+    """在任何数据加载或显存试更新之前校验本轮完整配方确认，历史配置维持原入口约定。"""
+    validate_fresh_run(config)
+    approval = config.get("approval")
+    if approval is not None and (
+        approval.get("status") != "confirmed_by_user" or approval.get("stage_one_recipe") is not True
+    ):
+        raise ValueError("第一阶段配方尚待用户确认；当前只能准备输入和进行无更新检查。")
+
+
+def load_configured_samplers(config, subgoals, device):
+    """仅按正常白名单加载43／10示教，可附加冻结判断器预测；不读取任何旧主模型权重。"""
+    validate_fresh_run(config)
+    train, development, normalizer, metadata = load_samplers(subgoals, device)
+    expected = config.get("data", {})
+    if config.get("run", {}).get("stage") == "normal_supervised":
+        if Path(expected["replays"]).resolve() != MANIFEST.resolve() or Path(expected["subgoals"]).resolve() != Path(subgoals).resolve():
+            raise ValueError("第一阶段必须使用已列明的正常示教清单和完整目标标签。")
+    actual = {"expected_train_episodes": len(train.seqs),
+              "expected_development_episodes": len(development.seqs),
+              "expected_train_windows": len(train),
+              "expected_development_windows": len(development)}
+    for name, count in actual.items():
+        if name in expected and expected[name] != count:
+            raise ValueError(f"正常示教数量与候选配方不同：{name}，实际{count}")
+    holding = config.get("holding", {})
+    if holding.get("enabled", False):
+        if holding.get("frozen") is not True or file_digest(Path(holding["checkpoint"])) != holding["sha256"]:
+            raise ValueError("持物输入只接受已核对的冻结腕部判断器。")
+        train, development, snapshot = connect_holding_predictions(
+            train, development, normalizer=normalizer, holding_checkpoint=holding["checkpoint"],
+            lower=holding["lower"], upper=holding["upper"],
+        )
+        train.holding_snapshot = snapshot
+        development.holding_snapshot = snapshot
+    return train, development, normalizer, metadata
+
+
 def build_model(config, sampler, device):
-    """按网络配置及文本编码宽度创建路线一模型，并移到指定设备。"""
-    return GoalConditionedJointTransformer(
-        **config["model"], text_width=sampler.instruction.tokens.shape[-1],
-    ).to(device)
+    """随机建立主干与输出头；可选零初始化持物输入，不加载旧模型或旧优化器状态。"""
+    holding = config.get("holding", {}).get("enabled", False)
+    if holding and not hasattr(sampler, "holding_snapshot"):
+        raise ValueError("启用持物输入时，采样器必须已接入冻结判断器的真实历史。")
+    model_class = HoldingConditionedJointTransformer if holding else GoalConditionedJointTransformer
+    return model_class(**config["model"], text_width=sampler.instruction.tokens.shape[-1]).to(device)
 
 
 def optimizer_for(model, settings, amp):
@@ -199,11 +254,12 @@ def save_atomic(path, state):
 
 def file_digest(path):
     """计算文件的 SHA-256 摘要，跟踪标签和白名单版本。"""
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
     """执行目标／步数预热及联合训练，记录验证、早停和续训状态。"""
+    require_training_confirmation(config)
     settings = config["train"]
     snapshot = {
         "config": config,
@@ -211,6 +267,14 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
         "replay_manifest_sha256": file_digest(MANIFEST),
         "training_tasks": sorted({meta["task"] for meta in train_metadata}),
     }
+    if config.get("run", {}).get("stage") == "normal_supervised":
+        snapshot["initialization"] = "random"
+        snapshot["initial_checkpoint"] = None
+        snapshot["recovery_actions_in_training"] = 0
+    if hasattr(train, "holding_snapshot"):
+        snapshot["holding"] = train.holding_snapshot
+        snapshot["architecture"] = "holding_conditioned_joint_transformer"
+    early_stopping = settings.get("early_stopping", True)
     latest = run_dir / "latest.pt"
     if latest.exists() != args.resume:
         raise SystemExit("Use --resume with an existing run checkpoint, or a fresh run name for a new run.")
@@ -267,6 +331,8 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
     }
     monitor = RunLogger(run_id, settings["max_steps"], unit="次参数更新", group="路线一",
                         meta=metadata, resume=args.resume, current=step, elapsed=elapsed)
+    monitor.update_meta(early_stopping_enabled=early_stopping,
+                        initialization=config.get("run", {}).get("initialization", "historical_configuration"))
 
     def checkpoint(keep_best=False, inspection_metrics=None):
         """保存模型、优化器、随机流和调度状态；按现有联合验证规则可另存最佳权重。"""
@@ -295,7 +361,7 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
     sums, interval_count, skipped = {}, 0, 0
     interval_started, interval_start_step = time.perf_counter(), step
     try:
-        while step < settings["max_steps"] and bad < settings["patience"]:
+        while step < settings["max_steps"] and (not early_stopping or bad < settings["patience"]):
             joint = step >= settings["goal_only_steps"]
             indices = rng.integers(0, len(train), settings["effective_batch"])
             applied, metrics = train_update(
@@ -359,7 +425,7 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
                 return PAUSE_EXIT
 
         checkpoint()
-        status = "early_stopped" if bad >= settings["patience"] else "done"
+        status = "early_stopped" if early_stopping and bad >= settings["patience"] else "done"
         monitor.finish(status, summary={"steps_run": step, "best_step": best_step})
         return 0
     except BaseException as error:
@@ -372,7 +438,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=LEARNING / "configs/route-one.yaml")
     parser.add_argument("--subgoals", type=Path, required=True)
-    parser.add_argument("--run-name", default="supervised-seed7")
+    parser.add_argument("--run-name")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--microbatch", type=int, choices=(1, 2, 4, 16, 32))
     parser.add_argument("--group-by-length", action="store_true",
@@ -383,14 +449,17 @@ def main():
     parser.add_argument("--check-only", action="store_true", help="Disposable forward/backward memory check.")
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
+    config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    args.run_name = args.run_name or config.get("run", {}).get("name", "supervised-seed7")
     if Path(args.run_name).name != args.run_name or args.run_name in {"", ".", ".."}:
         parser.error("--run-name must be one directory name.")
-    config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    require_training_confirmation(config)
     settings = config["train"]
     # 未确认 Muon 学习率时，在加载数据、显存试更新和创建训练目录之前明确拦住。
     validate_optimizer_settings(settings)
     args.microbatch = args.microbatch or settings["microbatch"]
-    args.validation_batch = args.validation_batch or args.microbatch
+    args.validation_batch = args.validation_batch or settings.get("validation_batch", args.microbatch)
+    args.group_by_length = args.group_by_length or settings.get("group_by_length", False)
     if not 0 <= args.inspect_at <= settings["max_steps"]:
         parser.error("Inspection update is outside the training budget.")
     if settings["effective_batch"] % args.microbatch:
@@ -398,7 +467,7 @@ def main():
     if args.device == "cuda" and not torch.cuda.is_available():
         raise SystemExit("The approved GPU training device is unavailable.")
     torch.manual_seed(settings["seed"])
-    train, val, normalizer, metadata = load_samplers(args.subgoals, args.device)
+    train, val, normalizer, metadata = load_configured_samplers(config, args.subgoals, args.device)
 
     if args.check_only:
         size = check_microbatch(config, train, args.device, args.microbatch)

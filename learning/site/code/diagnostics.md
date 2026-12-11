@@ -354,7 +354,7 @@
 
 保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
 
-直接依赖：`learning/src/holding_conditioned_transformer.py`、`learning/src/instruction.py`、`learning/src/joint_transformer.py`。
+直接依赖：`learning/src/artifact_paths.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/instruction.py`、`learning/src/joint_transformer.py`。
 
 函数入口：
 
@@ -563,7 +563,7 @@
 
 保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
 
-直接依赖：`learning/src/holding_conditioned_transformer.py`、`learning/src/instruction.py`、`learning/src/joint_optimizer.py`、`learning/src/joint_transformer.py`、`learning/src/rotary_spatial.py`、`learning/src/route_one_flow.py`、`learning/scripts/train_route_one.py`。
+直接依赖：`learning/src/artifact_paths.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/instruction.py`、`learning/src/joint_optimizer.py`、`learning/src/joint_transformer.py`、`learning/src/rotary_spatial.py`、`learning/src/route_one_flow.py`、`learning/scripts/train_route_one.py`。
 
 函数入口：
 
@@ -823,6 +823,26 @@
 
 - `check`：使用真实训练窗口中最长的32个样本检查显存、损失和新增投影梯度，保持所有权重文件不变。
 - `main`：读取正式配置，完成一次检查并退出，不启动正式训练或关机。
+
+## prepare_fresh_stage_one.py
+
+位置：`learning/scripts/prepare_fresh_stage_one.py`。
+
+准备新架构第一阶段正常示教训练，核对随机初始化与真实批次；不执行优化器更新。
+
+[查看代码原文](../../scripts/prepare_fresh_stage_one.py)
+
+保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
+
+直接依赖：`learning/src/joint_optimizer.py`、`learning/src/route_one_flow.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`。
+
+函数入口：
+
+- `model_digest`：计算随机主模型的参数摘要，证明预检前后没有发生权重更新。
+- `forbidden_update`：任何误入训练参数更新或主模型旧状态加载的调用均立即中止。
+- `check_guardrails`：确认待审配方不能开训，且第一阶段拒绝旧权重和恢复数据混入。
+- `prepare`：加载43／10正常示教、创建随机主模型、检查最大候选批次反向和Muon数学核。
+- `main`：仅执行待审配方的无更新输入准备，输出报告而不创建正式训练运行。
 
 ## prepare_recovery_evaluation.py
 
