@@ -1,4 +1,4 @@
-# 待审对照：只准备，不执行。实际预算5000次，学习率日程仍按30000次，需显式--inspect-at 5000。
+# 用户已选择先看排查报告，暂不新增训练；保留候选参数作记录，未经新的确认不可运行。
 model:
   width: 256
   layers: 4
@@ -42,10 +42,11 @@ eval:
   control_steps_per_check: 8
   max_steps_per_episode: 300
 approval:
-  status: pending_user_confirmation
+  status: deferred_by_user
   stage_one_recipe: false
   optimizer_diagnostic: false
-  instruction: 用户授权查原因；本文件只是一个待确认的优化器诊断对照，不属于已批准的新训练。
+  instruction: 先看排查报告，暂不新增训练
+  decision_at: '2026-12-11T18:01:02+08:00'
 run:
   stage: normal_supervised_optimizer_diagnostic
   initialization: random
