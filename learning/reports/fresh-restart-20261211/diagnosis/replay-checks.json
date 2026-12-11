@@ -1,0 +1,1096 @@
+{
+  "action_audit": [
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 10,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        37,
+        64,
+        73,
+        91,
+        107,
+        109,
+        113,
+        115,
+        117,
+        119,
+        148,
+        153,
+        157,
+        160,
+        167,
+        172,
+        174,
+        176,
+        188,
+        190,
+        197,
+        199,
+        205,
+        215,
+        219,
+        230,
+        232,
+        234,
+        249,
+        254
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 10,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        36,
+        67,
+        89,
+        98,
+        103,
+        112,
+        126,
+        140,
+        147,
+        168,
+        176,
+        194,
+        203,
+        217,
+        219,
+        221,
+        228,
+        236,
+        246,
+        256,
+        277,
+        293
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 11,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        61,
+        64,
+        67,
+        73,
+        91
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 11,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        37,
+        72,
+        95,
+        97,
+        114,
+        121,
+        124,
+        141,
+        144,
+        146,
+        149,
+        172,
+        175,
+        178,
+        187,
+        190,
+        194,
+        196,
+        212,
+        261,
+        264,
+        289,
+        292,
+        295
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 13,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        32,
+        37,
+        39,
+        77,
+        94,
+        115,
+        118,
+        123,
+        153,
+        158,
+        182,
+        184,
+        211,
+        234,
+        238,
+        253,
+        263,
+        268
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 13,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        40,
+        42,
+        67,
+        72,
+        75,
+        77,
+        96,
+        124,
+        127,
+        144,
+        146,
+        150,
+        164,
+        167,
+        174,
+        180,
+        183,
+        187,
+        209,
+        214,
+        218,
+        228,
+        258,
+        277
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 14,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        40,
+        42,
+        70,
+        90,
+        119,
+        155,
+        158,
+        167,
+        173,
+        191,
+        193,
+        236,
+        238,
+        240,
+        272,
+        278,
+        285,
+        287,
+        289,
+        296,
+        300
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 14,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        36,
+        63,
+        88,
+        103,
+        106,
+        121,
+        125,
+        130,
+        133,
+        139,
+        143,
+        167,
+        174,
+        203,
+        205,
+        212,
+        216,
+        220,
+        234,
+        237,
+        246,
+        248,
+        257,
+        259,
+        262,
+        267,
+        274,
+        289
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 17,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        29,
+        36,
+        38,
+        82,
+        87,
+        128,
+        154,
+        157,
+        159,
+        161,
+        180,
+        183,
+        194,
+        208,
+        211,
+        218,
+        226,
+        231,
+        242,
+        244,
+        246,
+        248,
+        256,
+        259,
+        269,
+        274,
+        278,
+        284,
+        290,
+        299
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 17,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        36,
+        69,
+        90,
+        126,
+        168,
+        173,
+        179,
+        184,
+        202,
+        204,
+        222,
+        224,
+        238,
+        255,
+        258,
+        260
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 11,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        38,
+        43,
+        77,
+        119,
+        128,
+        130,
+        135,
+        139,
+        159,
+        162,
+        214,
+        218,
+        221,
+        230,
+        254,
+        256,
+        271,
+        274,
+        295
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 11,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        77,
+        106,
+        112,
+        125,
+        129,
+        141,
+        144,
+        151,
+        153,
+        164,
+        169,
+        174,
+        178,
+        208,
+        222,
+        224,
+        229,
+        238,
+        270,
+        276,
+        279,
+        281,
+        284,
+        291,
+        295
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 13,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        39,
+        98,
+        100,
+        195,
+        210,
+        271
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 13,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        101,
+        103,
+        108,
+        115,
+        117,
+        119,
+        121
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 16,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        37,
+        111,
+        113,
+        127,
+        129,
+        131,
+        255
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 16,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        36,
+        39,
+        101,
+        104,
+        106,
+        124,
+        127,
+        130,
+        150,
+        153,
+        156,
+        158,
+        175
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 17,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        39,
+        42,
+        101,
+        103
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 17,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        41,
+        101,
+        103
+      ]
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 19,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        36,
+        106,
+        123,
+        132,
+        173,
+        186,
+        211,
+        214,
+        218,
+        246,
+        251,
+        255,
+        258,
+        296
+      ]
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 19,
+      "actual_plan_prefix_exact_match": true,
+      "close_to_open_steps": [
+        36,
+        98,
+        132,
+        140,
+        149,
+        153,
+        161,
+        165,
+        169,
+        175,
+        197,
+        201,
+        203,
+        216,
+        227,
+        241,
+        244,
+        248,
+        251,
+        257,
+        278,
+        285,
+        287
+      ]
+    }
+  ],
+  "training_evidence": {
+    "identity": {
+      "normalizer_identical": true,
+      "labels_identical": true,
+      "normal_manifest_identical": true
+    },
+    "old_checkpoint": "/home/denni/Job-archive/2026-12-11/weights/wm-robot-lab/outputs/route-one/release-withdraw-seed7-20261125/best.pt",
+    "old_step": 9000,
+    "gripper_threshold_zero_matches_unnormalized_action": true,
+    "optimizer_tensors": {
+      "muon": 24,
+      "adamw": 74
+    },
+    "adam_effective_update_counts": {
+      "duration_query": 30000,
+      "transformer.text_projection.weight": 30000,
+      "transformer.text_projection.bias": 30000,
+      "transformer.blocks.layers.0.self_attn.in_proj_bias": 30000,
+      "transformer.blocks.layers.0.self_attn.out_proj.bias": 30000,
+      "transformer.blocks.layers.0.multihead_attn.in_proj_bias": 30000,
+      "transformer.blocks.layers.0.multihead_attn.out_proj.bias": 30000,
+      "transformer.blocks.layers.0.linear1.bias": 30000,
+      "transformer.blocks.layers.0.linear2.bias": 30000,
+      "transformer.blocks.layers.0.norm1.weight": 30000,
+      "transformer.blocks.layers.0.norm1.bias": 30000,
+      "transformer.blocks.layers.0.norm2.weight": 30000,
+      "transformer.blocks.layers.0.norm2.bias": 30000,
+      "transformer.blocks.layers.0.norm3.weight": 30000,
+      "transformer.blocks.layers.0.norm3.bias": 30000,
+      "transformer.blocks.layers.1.self_attn.in_proj_bias": 30000,
+      "transformer.blocks.layers.1.self_attn.out_proj.bias": 30000,
+      "transformer.blocks.layers.1.multihead_attn.in_proj_bias": 30000,
+      "transformer.blocks.layers.1.multihead_attn.out_proj.bias": 30000,
+      "transformer.blocks.layers.1.linear1.bias": 30000,
+      "transformer.blocks.layers.1.linear2.bias": 30000,
+      "transformer.blocks.layers.1.norm1.weight": 30000,
+      "transformer.blocks.layers.1.norm1.bias": 30000,
+      "transformer.blocks.layers.1.norm2.weight": 30000,
+      "transformer.blocks.layers.1.norm2.bias": 30000,
+      "transformer.blocks.layers.1.norm3.weight": 30000,
+      "transformer.blocks.layers.1.norm3.bias": 30000,
+      "transformer.blocks.layers.2.self_attn.in_proj_bias": 30000,
+      "transformer.blocks.layers.2.self_attn.out_proj.bias": 30000,
+      "transformer.blocks.layers.2.multihead_attn.in_proj_bias": 30000,
+      "transformer.blocks.layers.2.multihead_attn.out_proj.bias": 30000,
+      "transformer.blocks.layers.2.linear1.bias": 30000,
+      "transformer.blocks.layers.2.linear2.bias": 30000,
+      "transformer.blocks.layers.2.norm1.weight": 30000,
+      "transformer.blocks.layers.2.norm1.bias": 30000,
+      "transformer.blocks.layers.2.norm2.weight": 30000,
+      "transformer.blocks.layers.2.norm2.bias": 30000,
+      "transformer.blocks.layers.2.norm3.weight": 30000,
+      "transformer.blocks.layers.2.norm3.bias": 30000,
+      "transformer.blocks.layers.3.self_attn.in_proj_bias": 30000,
+      "transformer.blocks.layers.3.self_attn.out_proj.bias": 30000,
+      "transformer.blocks.layers.3.multihead_attn.in_proj_bias": 30000,
+      "transformer.blocks.layers.3.multihead_attn.out_proj.bias": 30000,
+      "transformer.blocks.layers.3.linear1.bias": 30000,
+      "transformer.blocks.layers.3.linear2.bias": 30000,
+      "transformer.blocks.layers.3.norm1.weight": 30000,
+      "transformer.blocks.layers.3.norm1.bias": 30000,
+      "transformer.blocks.layers.3.norm2.weight": 30000,
+      "transformer.blocks.layers.3.norm2.bias": 30000,
+      "transformer.blocks.layers.3.norm3.weight": 30000,
+      "transformer.blocks.layers.3.norm3.bias": 30000,
+      "transformer.blocks.norm.weight": 30000,
+      "transformer.blocks.norm.bias": 30000,
+      "image_projection.weight": 30000,
+      "image_projection.bias": 30000,
+      "state_projection.weight": 30000,
+      "state_projection.bias": 30000,
+      "action_projection.weight": 30000,
+      "action_projection.bias": 30000,
+      "history_position.weight": 30000,
+      "future_position.weight": 28000,
+      "goal_head.weight": 30000,
+      "goal_head.bias": 30000,
+      "step_head.weight": 30000,
+      "step_head.bias": 30000,
+      "chunk_length.weight": 28000,
+      "flow_time.weight": 28000,
+      "flow_time.bias": 28000,
+      "visual_velocity.weight": 28000,
+      "visual_velocity.bias": 28000,
+      "action_velocity.weight": 28000,
+      "action_velocity.bias": 28000,
+      "holding_projection.weight": 30000,
+      "holding_projection.bias": 30000
+    },
+    "final_learning_rates": [
+      0.002,
+      2.9999999999999997e-05
+    ],
+    "schedule_update": 30000,
+    "weight_magnitudes": [
+      {
+        "parameter": "transformer.blocks.layers.0.self_attn.in_proj_weight",
+        "old_rms": 0.04682733863592148,
+        "new_rms": 0.16140075027942657,
+        "ratio": 3.4467205478898446
+      },
+      {
+        "parameter": "transformer.blocks.layers.0.self_attn.out_proj.weight",
+        "old_rms": 0.03755422309041023,
+        "new_rms": 0.14492766559123993,
+        "ratio": 3.8591576037222923
+      },
+      {
+        "parameter": "transformer.blocks.layers.0.multihead_attn.in_proj_weight",
+        "old_rms": 0.04197460785508156,
+        "new_rms": 0.048749685287475586,
+        "ratio": 1.1614089512351173
+      },
+      {
+        "parameter": "transformer.blocks.layers.0.multihead_attn.out_proj.weight",
+        "old_rms": 0.029425613582134247,
+        "new_rms": 0.025341637432575226,
+        "ratio": 0.8612101617470228
+      },
+      {
+        "parameter": "transformer.blocks.layers.0.linear1.weight",
+        "old_rms": 0.03901107981801033,
+        "new_rms": 0.1822328418493271,
+        "ratio": 4.671309861184495
+      },
+      {
+        "parameter": "transformer.blocks.layers.0.linear2.weight",
+        "old_rms": 0.022727908566594124,
+        "new_rms": 0.08907695859670639,
+        "ratio": 3.9192765289294265
+      },
+      {
+        "parameter": "transformer.blocks.layers.1.self_attn.in_proj_weight",
+        "old_rms": 0.04771824926137924,
+        "new_rms": 0.1668107509613037,
+        "ratio": 3.495743317144537
+      },
+      {
+        "parameter": "transformer.blocks.layers.1.self_attn.out_proj.weight",
+        "old_rms": 0.03761608526110649,
+        "new_rms": 0.1414339244365692,
+        "ratio": 3.759932046485607
+      },
+      {
+        "parameter": "transformer.blocks.layers.1.multihead_attn.in_proj_weight",
+        "old_rms": 0.04453960061073303,
+        "new_rms": 0.05417367070913315,
+        "ratio": 1.216303468515578
+      },
+      {
+        "parameter": "transformer.blocks.layers.1.multihead_attn.out_proj.weight",
+        "old_rms": 0.03072744607925415,
+        "new_rms": 0.03096029721200466,
+        "ratio": 1.0075779526925188
+      },
+      {
+        "parameter": "transformer.blocks.layers.1.linear1.weight",
+        "old_rms": 0.04092584550380707,
+        "new_rms": 0.18796400725841522,
+        "ratio": 4.592794722858692
+      },
+      {
+        "parameter": "transformer.blocks.layers.1.linear2.weight",
+        "old_rms": 0.02425971068441868,
+        "new_rms": 0.09363966435194016,
+        "ratio": 3.859883803646605
+      },
+      {
+        "parameter": "transformer.blocks.layers.2.self_attn.in_proj_weight",
+        "old_rms": 0.049099624156951904,
+        "new_rms": 0.17232215404510498,
+        "ratio": 3.5096430370680602
+      },
+      {
+        "parameter": "transformer.blocks.layers.2.self_attn.out_proj.weight",
+        "old_rms": 0.03854167088866234,
+        "new_rms": 0.15762737393379211,
+        "ratio": 4.089790875676871
+      },
+      {
+        "parameter": "transformer.blocks.layers.2.multihead_attn.in_proj_weight",
+        "old_rms": 0.04607807844877243,
+        "new_rms": 0.05513344705104828,
+        "ratio": 1.1965222706138496
+      },
+      {
+        "parameter": "transformer.blocks.layers.2.multihead_attn.out_proj.weight",
+        "old_rms": 0.03164495527744293,
+        "new_rms": 0.03486781567335129,
+        "ratio": 1.101844365639084
+      },
+      {
+        "parameter": "transformer.blocks.layers.2.linear1.weight",
+        "old_rms": 0.04330437257885933,
+        "new_rms": 0.19847576320171356,
+        "ratio": 4.583273036464845
+      },
+      {
+        "parameter": "transformer.blocks.layers.2.linear2.weight",
+        "old_rms": 0.026573022827506065,
+        "new_rms": 0.1022615134716034,
+        "ratio": 3.84832068731568
+      },
+      {
+        "parameter": "transformer.blocks.layers.3.self_attn.in_proj_weight",
+        "old_rms": 0.049853045493364334,
+        "new_rms": 0.17468252778053284,
+        "ratio": 3.503948977475887
+      },
+      {
+        "parameter": "transformer.blocks.layers.3.self_attn.out_proj.weight",
+        "old_rms": 0.03870575875043869,
+        "new_rms": 0.179963156580925,
+        "ratio": 4.649518893073896
+      },
+      {
+        "parameter": "transformer.blocks.layers.3.multihead_attn.in_proj_weight",
+        "old_rms": 0.04773903265595436,
+        "new_rms": 0.0714196264743805,
+        "ratio": 1.4960425987071717
+      },
+      {
+        "parameter": "transformer.blocks.layers.3.multihead_attn.out_proj.weight",
+        "old_rms": 0.03281492739915848,
+        "new_rms": 0.06396245956420898,
+        "ratio": 1.9491879042173126
+      },
+      {
+        "parameter": "transformer.blocks.layers.3.linear1.weight",
+        "old_rms": 0.04664162918925285,
+        "new_rms": 0.22457416355609894,
+        "ratio": 4.814886775178197
+      },
+      {
+        "parameter": "transformer.blocks.layers.3.linear2.weight",
+        "old_rms": 0.0303210336714983,
+        "new_rms": 0.12937867641448975,
+        "ratio": 4.266961272369333
+      }
+    ],
+    "old_best_metrics": {
+      "train/goal": 0.1501338928937912,
+      "train/steps": 0.5364342331886292,
+      "train/visual": 0.5273469090461731,
+      "train/actions": 0.34373781085014343,
+      "val/goal": 0.20475879311561584,
+      "val/steps": 5.803445339202881,
+      "val/visual": 0.5375978946685791,
+      "val/actions": 0.699665367603302,
+      "val/steps_within_2": 0.6033630069238378,
+      "val/over_32_accuracy": 0.4519774011299435,
+      "val/joint_selection": 0.6186316311359406,
+      "lr": 0.0002994008652214158,
+      "steps_per_sec": 7.490882309557719
+    },
+    "new_last_metrics": {
+      "train/goal": 0.23778317868709564,
+      "train/steps": 1.0506775379180908,
+      "train/visual": 1.1780756711959839,
+      "train/actions": 0.6815916299819946,
+      "val/goal": 0.24309678375720978,
+      "val/steps": 4.868853569030762,
+      "val/visual": 1.2023948431015015,
+      "val/actions": 1.4138022661209106,
+      "val/steps_within_2": 0.5875370919881305,
+      "val/over_32_accuracy": 0.4067796610169492,
+      "val/joint_selection": 1.308098554611206,
+      "lr": 0.002,
+      "steps_per_sec": 4.110199355217905
+    },
+    "same_update_comparisons": {
+      "500": {
+        "old": {
+          "train/goal": 0.5978034138679504,
+          "train/steps": 2.871615171432495,
+          "val/goal": 0.28886622190475464,
+          "val/steps": 2.946894884109497,
+          "val/steps_within_2": 0.4629080118694362,
+          "val/over_32_accuracy": 0.559322033898305,
+          "lr": 0.00029999814945340256,
+          "steps_per_sec": 12.068376321173927
+        },
+        "new": {
+          "train/goal": 0.4187476634979248,
+          "train/steps": 2.574152708053589,
+          "val/goal": 0.2662147879600525,
+          "val/steps": 3.115917205810547,
+          "val/steps_within_2": 0.49653808110781406,
+          "val/over_32_accuracy": 0.3785310734463277,
+          "lr": 0.019987665812791166,
+          "steps_per_sec": 7.048952299644586
+        }
+      },
+      "2000": {
+        "old": {
+          "train/goal": 0.20008571445941925,
+          "train/steps": 1.6893442869186401,
+          "val/goal": 0.23242062330245972,
+          "val/steps": 3.6547651290893555,
+          "val/steps_within_2": 0.5548961424332344,
+          "val/over_32_accuracy": 0.4971751412429379,
+          "lr": 0.0002999703922691041,
+          "steps_per_sec": 11.470556105901883
+        },
+        "new": {
+          "train/goal": 0.6770137548446655,
+          "train/steps": 2.4658658504486084,
+          "val/goal": 0.6902639269828796,
+          "val/steps": 3.0235581398010254,
+          "val/steps_within_2": 0.35113748763600394,
+          "val/over_32_accuracy": 0.7175141242937854,
+          "lr": 0.019803328406604252,
+          "steps_per_sec": 7.381920895832066
+        }
+      },
+      "2500": {
+        "old": {
+          "train/goal": 0.19774344563484192,
+          "train/steps": 1.4160399436950684,
+          "train/visual": 1.3333210945129395,
+          "train/actions": 1.054001808166504,
+          "val/goal": 0.2232043594121933,
+          "val/steps": 3.698629140853882,
+          "val/visual": 1.1653616428375244,
+          "val/actions": 0.8352134227752686,
+          "val/steps_within_2": 0.5835806132542037,
+          "val/over_32_accuracy": 0.4350282485875706,
+          "val/joint_selection": 1.0002875328063965,
+          "lr": 0.0002999537388717002,
+          "steps_per_sec": 7.077913671344445
+        },
+        "new": {
+          "train/goal": 0.7840485572814941,
+          "train/steps": 2.6102731227874756,
+          "train/visual": 1.8257237672805786,
+          "train/actions": 1.7706574201583862,
+          "val/goal": 0.7707270979881287,
+          "val/steps": 3.045300245285034,
+          "val/visual": 1.7263867855072021,
+          "val/actions": 1.6729929447174072,
+          "val/steps_within_2": 0.32443125618199803,
+          "val/over_32_accuracy": 0.7457627118644068,
+          "val/joint_selection": 1.6996898651123047,
+          "lr": 0.019693332436601613,
+          "steps_per_sec": 4.910978523610402
+        }
+      },
+      "4500": {
+        "old": {
+          "train/goal": 0.17297375202178955,
+          "train/steps": 0.9130682945251465,
+          "train/visual": 0.7651375532150269,
+          "train/actions": 0.49173200130462646,
+          "val/goal": 0.21229027211666107,
+          "val/steps": 4.622640609741211,
+          "val/visual": 0.7419982552528381,
+          "val/actions": 0.6601685881614685,
+          "val/steps_within_2": 0.5964391691394659,
+          "val/over_32_accuracy": 0.4180790960451977,
+          "val/joint_selection": 0.7010834217071533,
+          "lr": 0.00029985013311986593,
+          "steps_per_sec": 7.121338016806997
+        },
+        "new": {
+          "train/goal": 0.7207995653152466,
+          "train/steps": 2.748349905014038,
+          "train/visual": 1.4707850217819214,
+          "train/actions": 1.6294621229171753,
+          "val/goal": 0.7262678146362305,
+          "val/steps": 3.159398317337036,
+          "val/visual": 1.4710404872894287,
+          "val/actions": 1.629623532295227,
+          "val/steps_within_2": 0.3363006923837784,
+          "val/over_32_accuracy": 0.6384180790960452,
+          "val/joint_selection": 1.5503320097923279,
+          "lr": 0.01901905871769531,
+          "steps_per_sec": 4.888554699802516
+        }
+      },
+      "5000": {
+        "old": {
+          "train/goal": 0.17005464434623718,
+          "train/steps": 0.8499810099601746,
+          "train/visual": 0.7090984582901001,
+          "train/actions": 0.4624658226966858,
+          "val/goal": 0.2140447348356247,
+          "val/steps": 4.8686137199401855,
+          "val/visual": 0.6978855729103088,
+          "val/actions": 0.6384560465812683,
+          "val/steps_within_2": 0.6063303659742829,
+          "val/over_32_accuracy": 0.5084745762711864,
+          "val/joint_selection": 0.6681708097457886,
+          "lr": 0.00029981498719186745,
+          "steps_per_sec": 6.913402568275328
+        },
+        "new": {
+          "train/goal": 0.7788678407669067,
+          "train/steps": 2.809157133102417,
+          "train/visual": 1.4896782636642456,
+          "train/actions": 1.6729977130889893,
+          "val/goal": 0.7758170962333679,
+          "val/steps": 3.298564910888672,
+          "val/visual": 1.4455538988113403,
+          "val/actions": 1.7152674198150635,
+          "val/steps_within_2": 0.32047477744807124,
+          "val/over_32_accuracy": 0.3107344632768362,
+          "val/joint_selection": 1.580410659313202,
+          "lr": 0.01879422863405995,
+          "steps_per_sec": 5.027095241226897
+        }
+      },
+      "9000": {
+        "old": {
+          "train/goal": 0.1501338928937912,
+          "train/steps": 0.5364342331886292,
+          "train/visual": 0.5273469090461731,
+          "train/actions": 0.34373781085014343,
+          "val/goal": 0.20475879311561584,
+          "val/steps": 5.803445339202881,
+          "val/visual": 0.5375978946685791,
+          "val/actions": 0.699665367603302,
+          "val/steps_within_2": 0.6033630069238378,
+          "val/over_32_accuracy": 0.4519774011299435,
+          "val/joint_selection": 0.6186316311359406,
+          "lr": 0.0002994008652214158,
+          "steps_per_sec": 7.490882309557719
+        },
+        "new": {
+          "train/goal": 0.8159283399581909,
+          "train/steps": 3.0871684551239014,
+          "train/visual": 1.8349287509918213,
+          "train/actions": 1.8002252578735352,
+          "val/goal": 0.7577676773071289,
+          "val/steps": 3.196366548538208,
+          "val/visual": 1.83588707447052,
+          "val/actions": 1.740722894668579,
+          "val/steps_within_2": 0.152324431256182,
+          "val/over_32_accuracy": 0.8135593220338984,
+          "val/joint_selection": 1.7883049845695496,
+          "lr": 0.016290067270632258,
+          "steps_per_sec": 5.183317132887209
+        }
+      }
+    },
+    "note": "权重幅度差异是线索，不是Muon学习率导致退步的因果证明。"
+  },
+  "grasp_contacts": [
+    {
+      "step": 29000,
+      "first_close_command": 38,
+      "full_task_success": 1,
+      "first_any_gripper_contact_frame": 43,
+      "first_both_pads_contact_frame": 49,
+      "first_confirmed_hold_frame": 53
+    },
+    {
+      "step": 30000,
+      "first_close_command": 36,
+      "full_task_success": 0,
+      "first_any_gripper_contact_frame": null,
+      "first_both_pads_contact_frame": null,
+      "first_confirmed_hold_frame": null
+    }
+  ],
+  "replayed": [
+    {
+      "role": "best",
+      "step": 29000,
+      "task": 34,
+      "init": 11,
+      "plans": [
+        {
+          "start_step": 0,
+          "planned_steps": 12,
+          "estimated_steps": 12,
+          "goal_max_abs_error": 0.0,
+          "probability_max_abs_error": 0.0,
+          "actions_max_abs_error": 0.0,
+          "visual_max_abs_error": 0.0,
+          "holding_probability_at_start": 0.03659345582127571,
+          "holding_certain_at_start": true
+        },
+        {
+          "start_step": 12,
+          "planned_steps": 3,
+          "estimated_steps": 3,
+          "goal_max_abs_error": 0.0,
+          "probability_max_abs_error": 0.0,
+          "actions_max_abs_error": 0.0,
+          "visual_max_abs_error": 0.0,
+          "holding_probability_at_start": 0.012918210588395596,
+          "holding_certain_at_start": true
+        },
+        {
+          "start_step": 15,
+          "planned_steps": 32,
+          "estimated_steps": 33,
+          "goal_max_abs_error": 0.0,
+          "probability_max_abs_error": 0.0,
+          "actions_max_abs_error": 0.0,
+          "visual_max_abs_error": 0.0,
+          "holding_probability_at_start": 0.012541997246444225,
+          "holding_certain_at_start": true
+        },
+        {
+          "start_step": 47,
+          "planned_steps": 8,
+          "estimated_steps": 8,
+          "goal_max_abs_error": 0.0,
+          "probability_max_abs_error": 0.0,
+          "actions_max_abs_error": 0.0,
+          "visual_max_abs_error": 0.0,
+          "holding_probability_at_start": 0.9707220196723938,
+          "holding_certain_at_start": true
+        }
+      ],
+      "wrist_prefix_replay": {
+        "frames": 54,
+        "probability_max_abs_error": 0.0,
+        "passed": true
+      },
+      "complete_layer_zero_rotation_check": {
+        "passed": true,
+        "maximum_absolute_difference": 0.0,
+        "rms_difference": 0.0
+      }
+    },
+    {
+      "role": "latest",
+      "step": 30000,
+      "task": 34,
+      "init": 11,
+      "plans": [
+        {
+          "start_step": 0,
+          "planned_steps": 12,
+          "estimated_steps": 12,
+          "goal_max_abs_error": 0.0,
+          "probability_max_abs_error": 0.0,
+          "actions_max_abs_error": 0.0,
+          "visual_max_abs_error": 0.0,
+          "holding_probability_at_start": 0.03659345582127571,
+          "holding_certain_at_start": true
+        },
+        {
+          "start_step": 12,
+          "planned_steps": 32,
+          "estimated_steps": 33,
+          "goal_max_abs_error": 0.0,
+          "probability_max_abs_error": 0.0,
+          "actions_max_abs_error": 0.0,
+          "visual_max_abs_error": 0.0,
+          "holding_probability_at_start": 0.012847748585045338,
+          "holding_certain_at_start": true
+        },
+        {
+          "start_step": 44,
+          "planned_steps": 15,
+          "estimated_steps": 15,
+          "goal_max_abs_error": 0.0,
+          "probability_max_abs_error": 0.0,
+          "actions_max_abs_error": 0.0,
+          "visual_max_abs_error": 0.0,
+          "holding_probability_at_start": 0.016108814626932144,
+          "holding_certain_at_start": true
+        }
+      ],
+      "wrist_prefix_replay": {
+        "frames": 54,
+        "probability_max_abs_error": 0.0,
+        "passed": true
+      },
+      "complete_layer_zero_rotation_check": {
+        "passed": true,
+        "maximum_absolute_difference": 0.0,
+        "rms_difference": 0.0
+      }
+    }
+  ],
+  "new_parameter_updates": 0,
+  "new_simulation_episodes": 0,
+  "protected_before": {
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/fresh-rope2d-muon-stage1-seed7-20261211/best.pt": "cb12f91368129fcbe291e8dbcc13966d16c0c5a849c62950f8b4ea0f287a0a36",
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/fresh-rope2d-muon-stage1-seed7-20261211/latest.pt": "52a0279bb2d5b54c9f6b4d96d28485e1dc04f7b04b7ed2128ffe802f4e5435d1",
+    "/home/denni/Job/learning/configs/stage-one-fresh-20261211.yaml": "434315d9e09e725f0de6029875737af35fa11b251e5d1dffaf669dd643e8991b"
+  },
+  "replay_through_existing_hold_frame": 53,
+  "passed": true,
+  "protected_after": {
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/fresh-rope2d-muon-stage1-seed7-20261211/best.pt": "cb12f91368129fcbe291e8dbcc13966d16c0c5a849c62950f8b4ea0f287a0a36",
+    "/home/denni/Job/wm-robot-lab/outputs/route-one/fresh-rope2d-muon-stage1-seed7-20261211/latest.pt": "52a0279bb2d5b54c9f6b4d96d28485e1dc04f7b04b7ed2128ffe802f4e5435d1",
+    "/home/denni/Job/learning/configs/stage-one-fresh-20261211.yaml": "434315d9e09e725f0de6029875737af35fa11b251e5d1dffaf669dd643e8991b"
+  }
+}

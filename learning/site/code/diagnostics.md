@@ -761,6 +761,30 @@
 - `classify`：根据碗、手和其他物体的真实轨迹，为既有 BC 回合标注失败阶段。
 - `main`：组织本文件执行流程：为历史 BC 闭环失败分类，记录接近、抓取和搬运阶段的真实位置与接触证据。
 
+## diagnose_fresh_stage_one.py
+
+位置：`learning/scripts/diagnose_fresh_stage_one.py`。
+
+只读核验首轮新架构退步：检查已执行动作、保存状态，并从原观测重放抓取前计划；禁止更新权重或新建仿真。
+
+[查看代码原文](../../scripts/diagnose_fresh_stage_one.py)
+
+保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
+
+直接依赖：`learning/src/closed_loop.py`、`learning/src/instruction.py`、`learning/scripts/route_one_holding_runner.py`、`learning/src/route_one_subgoals.py`。
+
+函数入口：
+
+- `digest`：计算原文件摘要，用于证明排查前后没有改写权重和正式配方。
+- `forbidden_action`：拦截优化器更新和仿真环境创建，避免诊断意外变成训练或新回合。
+- `audit_actions`：逐个核对已有回合实际动作等于该计划已执行前缀，统计合爪到松爪的实际切换。
+- `inspect_saved_training`：比较既有新旧快照与曲线，核验数据身份、原生优化器实际状态及动作生成的拟合差距。
+- `grasp_contact_evidence`：读取已保存的同起点接触证据，指出具体没抓到与已抓到的过程，不定义新控制阈值。
+- `compare_zero_position_layer`：用抓取前真实层输入，把旋转置零，与同权重原生解码层比较完整残差和归一化路径。
+- `verify_recorded_wrist_prefix`：只从保存的真实腕部图像和机械臂历史重算小判断器，核对当时传给主模型的分数。
+- `replay_through_grasp_evidence`：重放至同起点成功轨迹首次持物的既有时刻，两份候选使用原输入和原seed7随机流。
+- `main`：只运行固定既有证据的确定性核验；任一计划不一致则报错，保留不通过结果供排查。
+
 ## download_assets.py
 
 位置：`learning/scripts/download_assets.py`。

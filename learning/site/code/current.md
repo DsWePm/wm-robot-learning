@@ -485,7 +485,7 @@
 
 直接依赖：`learning/src/closed_loop.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/holding_runtime.py`、`learning/src/route_one_flow.py`、`learning/src/route_one_subgoals.py`。
 
-被这些项目模块导入：`learning/scripts/check_recovery_execution.py`、`learning/scripts/collect_recovery_expansion.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/eval_fresh_stage_one.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/prepare_fresh_stage_one.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/retest_recovery_teacher.py`。
+被这些项目模块导入：`learning/scripts/check_recovery_execution.py`、`learning/scripts/collect_recovery_expansion.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/diagnose_fresh_stage_one.py`、`learning/scripts/eval_fresh_stage_one.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/prepare_fresh_stage_one.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/retest_recovery_teacher.py`。
 
 函数入口：
 
@@ -589,7 +589,7 @@
 
 [查看代码原文](../../src/closed_loop.py)
 
-被这些项目模块导入：`learning/scripts/analyze_branches.py`、`learning/scripts/audit_recovery_expansion.py`、`learning/scripts/collect_branches.py`、`learning/scripts/collect_holding_challenge.py`、`learning/scripts/collect_holding_contacts.py`、`learning/scripts/collect_holding_wrist_views.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/diagnose_closed_loop_failures.py`、`learning/scripts/eval_bc_closed_loop.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/run_grasp_policy_pilot.py`。
+被这些项目模块导入：`learning/scripts/analyze_branches.py`、`learning/scripts/audit_recovery_expansion.py`、`learning/scripts/collect_branches.py`、`learning/scripts/collect_holding_challenge.py`、`learning/scripts/collect_holding_contacts.py`、`learning/scripts/collect_holding_wrist_views.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/diagnose_closed_loop_failures.py`、`learning/scripts/diagnose_fresh_stage_one.py`、`learning/scripts/eval_bc_closed_loop.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/run_grasp_policy_pilot.py`。
 
 函数入口：
 
@@ -794,7 +794,7 @@
 
 [查看代码原文](../../src/instruction.py)
 
-被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_recovery_execution.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/eval_fresh_stage_one.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_placement_loop.py`、`learning/src/encode_features.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/joint_data.py`、`learning/src/joint_transformer.py`。
+被这些项目模块导入：`learning/scripts/check_holding_conditioned_transformer.py`、`learning/scripts/check_recovery_execution.py`、`learning/scripts/check_rope2d_muon.py`、`learning/scripts/diagnose_fresh_stage_one.py`、`learning/scripts/eval_fresh_stage_one.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_complete_tasks.py`、`learning/scripts/eval_route_one_placement_loop.py`、`learning/src/encode_features.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/joint_data.py`、`learning/src/joint_transformer.py`。
 
 函数入口：
 
@@ -983,7 +983,7 @@
 
 [查看代码原文](../../src/route_one_subgoals.py)
 
-被这些项目模块导入：`learning/scripts/audit_recovery_sources.py`、`learning/scripts/check_route_one_complete_execution.py`、`learning/scripts/check_route_one_release_subgoals.py`、`learning/scripts/check_route_one_subgoal_coverage.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/eval_fresh_stage_one.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/eval_route_one_placement_duration.py`、`learning/scripts/eval_route_one_placement_goals.py`、`learning/scripts/eval_route_one_placement_loop.py`、`learning/scripts/prepare_recovery_training.py`、`learning/scripts/prepare_route_one_recovery_review.py`、`learning/scripts/prepare_route_one_subgoals.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`、`learning/scripts/verify_recovery_expansion.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/holding_observation.py`、`learning/src/joint_data.py`、`learning/src/joint_transformer.py`、`learning/src/reactive_recovery_teacher.py`、`learning/src/route_one_flow.py`。
+被这些项目模块导入：`learning/scripts/audit_recovery_sources.py`、`learning/scripts/check_route_one_complete_execution.py`、`learning/scripts/check_route_one_release_subgoals.py`、`learning/scripts/check_route_one_subgoal_coverage.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/diagnose_fresh_stage_one.py`、`learning/scripts/eval_fresh_stage_one.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/eval_route_one_closed_loop.py`、`learning/scripts/eval_route_one_paired_grasp.py`、`learning/scripts/eval_route_one_placement_duration.py`、`learning/scripts/eval_route_one_placement_goals.py`、`learning/scripts/eval_route_one_placement_loop.py`、`learning/scripts/prepare_recovery_training.py`、`learning/scripts/prepare_route_one_recovery_review.py`、`learning/scripts/prepare_route_one_subgoals.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`、`learning/scripts/verify_recovery_expansion.py`、`learning/src/holding_conditioned_transformer.py`、`learning/src/holding_observation.py`、`learning/src/joint_data.py`、`learning/src/joint_transformer.py`、`learning/src/reactive_recovery_teacher.py`、`learning/src/route_one_flow.py`。
 
 函数入口：
 

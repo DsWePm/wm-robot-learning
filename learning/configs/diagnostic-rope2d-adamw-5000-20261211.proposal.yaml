@@ -1,0 +1,95 @@
+# 待审对照：只准备，不执行。实际预算5000次，学习率日程仍按30000次，需显式--inspect-at 5000。
+model:
+  width: 256
+  layers: 4
+  heads: 4
+  dropout: 0.1
+  spatial_encoding: rope2d
+  rope_theta: 100.0
+labels:
+  comparison_steps: 8
+  confirmation_steps: 3
+  approach_gain_m: 0.02
+  stationary_bowl_m: 0.003
+  lift_gain_m: 0.02
+  carried_bowl_drift_m: 0.015
+  plate_gain_m: 0.03
+train:
+  optimizer:
+    name: adamw
+  seed: 7
+  amp: true
+  microbatch: 32
+  effective_batch: 32
+  lr: 0.0003
+  weight_decay: 0.05
+  lr_warmup: 500
+  grad_clip: 1.0
+  goal_only_steps: 2000
+  max_steps: 30000
+  eval_every: 500
+  patience: 8
+  joint_weights:
+    goal: 0.5
+    steps: 0.5
+    visual: 1.0
+    actions: 1.0
+  validation_batch: 16
+  group_by_length: true
+  early_stopping: false
+eval:
+  flow_iterations: 10
+  control_steps_per_check: 8
+  max_steps_per_episode: 300
+approval:
+  status: pending_user_confirmation
+  stage_one_recipe: false
+  optimizer_diagnostic: false
+  instruction: 用户授权查原因；本文件只是一个待确认的优化器诊断对照，不属于已批准的新训练。
+run:
+  stage: normal_supervised_optimizer_diagnostic
+  initialization: random
+  initial_checkpoint: null
+  name: diagnostic-rope2d-adamw-5000-seed7-20261211
+holding:
+  enabled: true
+  frozen: true
+  checkpoint: /home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt
+  sha256: 6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368
+  lower: 0.1
+  upper: 0.9
+data:
+  replays: /home/denni/Job/learning/data/manifests/route-three-replays.csv
+  subgoals: /home/denni/Job/learning/data/manifests/route-one-subgoals-release-withdraw.csv
+  expected_train_episodes: 43
+  expected_development_episodes: 10
+  expected_train_windows: 4627
+  expected_development_windows: 1188
+  include_recovery: false
+  sampling: uniform_over_normal_windows
+selection:
+  score: mean_development_visual_action_flow_loss
+  save_best_and_latest: true
+  keep_periodic_weight_files: false
+  evaluate_initial_baseline: false
+evaluation:
+  phase: none_for_optimizer_diagnostic
+  simulation_episodes: 0
+  final_test: not_opened
+  claim_recovery_skill: false
+completion:
+  shutdown_windows_after_success: false
+  require_windows_videos_for_actual_evaluation: true
+  start_rl_automatically: false
+diagnosis:
+  reference_config_sha256: 434315d9e09e725f0de6029875737af35fa11b251e5d1dffaf669dd643e8991b
+  reference_run: fresh-rope2d-muon-stage1-seed7-20261211
+  actual_update_budget: 5000
+  inspect_at_update: 5000
+  learning_rate_schedule_horizon: 30000
+  purpose: 仅改变优化器配方，观察相同2D RoPE模型早期联合生成能否正常下降；不测闭环成功率。
+  stop_mechanism: --inspect-at 5000：按计划保存检查点并暂停，不自动续训。
+  checkpoint_files:
+  - best.pt
+  - latest.pt
+  - inspection_5000.pt

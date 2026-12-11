@@ -440,6 +440,11 @@
     "purpose": "为历史 BC 闭环失败分类，记录接近、抓取和搬运阶段的真实位置与接触证据。"
   },
   {
+    "path": "learning/scripts/diagnose_fresh_stage_one.py",
+    "group": "diagnostics",
+    "purpose": "只读核验首轮新架构退步：检查已执行动作、保存状态，并从原观测重放抓取前计划；禁止更新权重或新建仿真。"
+  },
+  {
     "path": "learning/scripts/download_assets.py",
     "group": "diagnostics",
     "purpose": "按固定数据版本下载目标任务所需的示教表和视频，并校验下载内容。"
