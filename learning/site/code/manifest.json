@@ -455,6 +455,11 @@
     "purpose": "在 LIBERO 中运行历史 BC 策略，记录动作、成功率、轨迹和可选录像。"
   },
   {
+    "path": "learning/scripts/eval_fresh_stage_one.py",
+    "group": "current",
+    "purpose": "等待已批准的从零训练正常完成，再对best/latest执行同十个普通开发起点；不训练、不打开最终测试。"
+  },
+  {
     "path": "learning/scripts/eval_grasp_keypoints.py",
     "group": "history",
     "purpose": "评估历史 WM 在抓取关键时刻的视觉预测与后果读出，检查关键摘要是否有预测价值。"

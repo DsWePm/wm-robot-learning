@@ -1,0 +1,41 @@
+{
+  "verified_at": "2026-12-11T14:05:37+08:00",
+  "status": "running",
+  "current_at_check": 2911,
+  "checkpoint_step": 2500,
+  "phase": "joint_flow",
+  "initialization": "random",
+  "initial_checkpoint": null,
+  "recovery_actions_in_training": 0,
+  "optimizer_parameter_tensors": {
+    "muon": 24,
+    "adamw": 74
+  },
+  "all_saved_parameters_finite": true,
+  "early_stopping_enabled": false,
+  "last_metrics": {
+    "step": 2500,
+    "time": 384.2155225276947,
+    "metrics": {
+      "train/goal": 0.7840485572814941,
+      "train/steps": 2.6102731227874756,
+      "train/visual": 1.8257237672805786,
+      "train/actions": 1.7706574201583862,
+      "val/goal": 0.7707270979881287,
+      "val/steps": 3.045300245285034,
+      "val/visual": 1.7263867855072021,
+      "val/actions": 1.6729929447174072,
+      "val/steps_within_2": 0.32443125618199803,
+      "val/over_32_accuracy": 0.7457627118644068,
+      "val/joint_selection": 1.6996898651123047,
+      "lr": 0.019693332436601613,
+      "steps_per_sec": 4.910978523610402
+    },
+    "note": ""
+  },
+  "frozen_judge_sha256": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368",
+  "maximum_updates": 30000,
+  "shutdown_requested": false,
+  "rl_started": false,
+  "run_directory": "/home/denni/Job/wm-robot-lab/outputs/route-one/fresh-rope2d-muon-stage1-seed7-20261211"
+}

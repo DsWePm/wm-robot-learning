@@ -35,6 +35,7 @@ DIAGNOSTICS = {
     "make_splits", "probe_object_position", "verify_episode_video", "view_live", "view_tasks",
 }
 CURRENT = {
+    "eval_fresh_stage_one",
     "artifact_paths",
     "rotary_spatial", "joint_optimizer",
     "eval_recovery_finetune",

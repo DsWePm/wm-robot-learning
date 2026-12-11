@@ -57,6 +57,8 @@ TOPIC_SECTIONS = {
     for slug, _, _ in topics
 }
 LIBRARY = (
+    ("notes/training-experience.md", "训练经验与设计取舍"),
+    ("reports/stage-one-fresh-20261211.md", "当前从零训练：完整已确认配方"),
     ("reports/recovery-finetune-training-20261127.md", "补抓微调训练与实际执行结果"),
     ("reports/route-one-recovery-training-proposal.md", "补抓微调：已确认配方与评估范围"),
     ("reports/recovery-teacher-repair-20261127.md", "修复老师：原三例旧新对照"),

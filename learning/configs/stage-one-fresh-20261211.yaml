@@ -1,0 +1,112 @@
+# 正式配方：用户已确认整份第一阶段方案；随机初始化，只学正常操作，结束保持开机。
+model:
+  width: 256
+  layers: 4
+  heads: 4
+  dropout: 0.1
+  spatial_encoding: rope2d
+  rope_theta: 100.0
+labels:
+  comparison_steps: 8
+  confirmation_steps: 3
+  approach_gain_m: 0.02
+  stationary_bowl_m: 0.003
+  lift_gain_m: 0.02
+  carried_bowl_drift_m: 0.015
+  plate_gain_m: 0.03
+train:
+  optimizer:
+    name: muon
+    lr: 0.02
+    momentum: 0.95
+    nesterov: true
+    ns_coefficients:
+    - 3.4445
+    - -4.775
+    - 2.0315
+    ns_steps: 5
+    eps: 1.0e-07
+    adjust_lr_fn: original
+    weight_decay: 0.01
+  seed: 7
+  amp: true
+  microbatch: 32
+  effective_batch: 32
+  lr: 0.0003
+  weight_decay: 0.05
+  lr_warmup: 500
+  grad_clip: 1.0
+  goal_only_steps: 2000
+  max_steps: 30000
+  eval_every: 500
+  patience: 8
+  joint_weights:
+    goal: 0.5
+    steps: 0.5
+    visual: 1.0
+    actions: 1.0
+  validation_batch: 16
+  group_by_length: true
+  early_stopping: false
+eval:
+  flow_iterations: 10
+  control_steps_per_check: 8
+  max_steps_per_episode: 300
+approval:
+  status: confirmed_by_user
+  stage_one_recipe: true
+  instruction: 按完整配方确认，开始第一阶段训练（建议）
+  confirmed_at: '2026-12-11T13:56:38+08:00'
+  proposal_sha256: c5c1d0f51fd1f414a6417c79fa643482fac76014940423c702f4d1a2c2fa1fe4
+run:
+  stage: normal_supervised
+  initialization: random
+  initial_checkpoint: null
+  name: fresh-rope2d-muon-stage1-seed7-20261211
+holding:
+  enabled: true
+  frozen: true
+  checkpoint: /home/denni/Job/wm-robot-lab/outputs/holding-judge/wrist-seed7-20261126/best.pt
+  sha256: 6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368
+  lower: 0.1
+  upper: 0.9
+data:
+  replays: /home/denni/Job/learning/data/manifests/route-three-replays.csv
+  subgoals: /home/denni/Job/learning/data/manifests/route-one-subgoals-release-withdraw.csv
+  expected_train_episodes: 43
+  expected_development_episodes: 10
+  expected_train_windows: 4627
+  expected_development_windows: 1188
+  include_recovery: false
+  sampling: uniform_over_normal_windows
+selection:
+  score: mean_development_visual_action_flow_loss
+  save_best_and_latest: true
+  keep_periodic_weight_files: false
+  evaluate_initial_baseline: false
+evaluation:
+  phase: after_stage_one_training
+  automatic_before_recipe_confirmation: false
+  checkpoints:
+  - best
+  - latest
+  deduplicate_identical_weights: true
+  normal_development_inits:
+    '34':
+    - 10
+    - 11
+    - 13
+    - 14
+    - 17
+    '38':
+    - 11
+    - 13
+    - 16
+    - 17
+    - 19
+  final_test: not_opened_in_this_proposal
+  claim_recovery_skill: false
+completion:
+  shutdown_windows_after_success: false
+  require_windows_videos_for_actual_evaluation: true
+  start_rl_automatically: false

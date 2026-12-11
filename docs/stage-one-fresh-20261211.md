@@ -1,9 +1,10 @@
 # 当前工作：新架构第一阶段
 
-当前只准备从零学正常操作，随后再设计RL掉落恢复；尚未开训。
+用户已确认完整配方，正在训练新架构从零正常操作训练；之后再设计RL掉落恢复。
 
 - [完整候选配方与确认项](../learning/reports/stage-one-fresh-20261211.md)
-- [候选配置](../learning/configs/stage-one-fresh-20261211.proposal.yaml)
+- [已确认正式配置](../learning/configs/stage-one-fresh-20261211.yaml)
+- [原始候选配置](../learning/configs/stage-one-fresh-20261211.proposal.yaml)
 - [真实输入与无更新检查](../learning/reports/fresh-restart-20261211/preflight.json)
 - [清理与外部归档清单](../learning/reports/fresh-restart-20261211/cleanup.json)
 

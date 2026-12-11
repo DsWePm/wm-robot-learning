@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "only_approved_ten_normal_starts": true,
+  "maximum_episodes": 20,
+  "same_model_roles_deduplicated": true,
+  "different_models_separated": true,
+  "incomplete_failed_or_paused_training_rejected": [
+    "failed",
+    "paused",
+    "early_stopped",
+    "running"
+  ],
+  "short_done_run_rejected": true,
+  "all_functions_have_chinese_docstrings": true,
+  "simulation_episodes_run": 0,
+  "parameter_updates": 0
+}
