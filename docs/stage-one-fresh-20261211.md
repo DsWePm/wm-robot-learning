@@ -1,8 +1,9 @@
 # 当前工作：新架构第一阶段
 
-用户已确认完整配方，正在训练新架构从零正常操作训练；之后再设计RL掉落恢复。
+本轮已正常完成30000次训练和20回合验收：29,000次best为2/10，30,000次latest为3/10；当前没有正在运行的训练或评估，RL仍待设计。
 
-- [完整候选配方与确认项](../learning/reports/stage-one-fresh-20261211.md)
+- [训练完成、失败与20回合结果](../learning/reports/stage-one-fresh-results-20261211.md)
+- [完整已确认配方](../learning/reports/stage-one-fresh-20261211.md)
 - [已确认正式配置](../learning/configs/stage-one-fresh-20261211.yaml)
 - [原始候选配置](../learning/configs/stage-one-fresh-20261211.proposal.yaml)
 - [真实输入与无更新检查](../learning/reports/fresh-restart-20261211/preflight.json)

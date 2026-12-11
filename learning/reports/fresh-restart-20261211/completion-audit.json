@@ -1,0 +1,222 @@
+{
+  "verified_at": "2026-12-11T16:23:59+08:00",
+  "passed": true,
+  "episodes": 20,
+  "paired_start_states": 10,
+  "source_archive_matches": {
+    "eval_fresh_stage_one.py": true,
+    "eval_recovery_finetune.py": true,
+    "eval_route_one_closed_loop.py": true,
+    "route_one_holding_runner.py": true
+  },
+  "approved_config_and_checkpoint_hashes_match": true,
+  "all_inputs_unseen_in_normal_training": true,
+  "actual_actions": 5185,
+  "decoded_video_frames": 5205,
+  "all_failed_episodes_reached_300": true,
+  "all_windows_evidence_matches": true,
+  "new_training_updates": 0,
+  "new_simulation_episodes": 0,
+  "episode_checks": [
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 10,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 10,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 11,
+      "actions": 101,
+      "video_frames": 102,
+      "full_task_success": 1,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 11,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 13,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 13,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 14,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 14,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 34,
+      "init": 17,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 34,
+      "init": 17,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 11,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 11,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 13,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 13,
+      "actions": 134,
+      "video_frames": 135,
+      "full_task_success": 1,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 16,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 16,
+      "actions": 220,
+      "video_frames": 221,
+      "full_task_success": 1,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 17,
+      "actions": 114,
+      "video_frames": 115,
+      "full_task_success": 1,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 17,
+      "actions": 116,
+      "video_frames": 117,
+      "full_task_success": 1,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-29000",
+      "task": 38,
+      "init": 19,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    },
+    {
+      "candidate": "update-30000",
+      "task": 38,
+      "init": 19,
+      "actions": 300,
+      "video_frames": 301,
+      "full_task_success": 0,
+      "trace_and_windows_copy_match": true,
+      "video_decoded": true
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "verified_at": "2026-12-11T16:26:10+08:00",
+  "training_status": "done",
+  "training_updates": 30000,
+  "goal_and_steps_updates": 2000,
+  "joint_flow_updates": 28000,
+  "training_started_at": "2026-12-11T13:57:50+08:00",
+  "training_finished_at": "2026-12-11T15:51:01+08:00",
+  "training_seconds": 6791.549318313599,
+  "early_stopped": false,
+  "best_step": 29000,
+  "best_joint_validation": 1.287907898426056,
+  "last_metrics": {
+    "train/goal": 0.23778317868709564,
+    "train/steps": 1.0506775379180908,
+    "train/visual": 1.1780756711959839,
+    "train/actions": 0.6815916299819946,
+    "val/goal": 0.24309678375720978,
+    "val/steps": 4.868853569030762,
+    "val/visual": 1.2023948431015015,
+    "val/actions": 1.4138022661209106,
+    "val/steps_within_2": 0.5875370919881305,
+    "val/over_32_accuracy": 0.4067796610169492,
+    "val/joint_selection": 1.308098554611206,
+    "lr": 0.002,
+    "steps_per_sec": 4.110199355217905
+  },
+  "best_metrics": {
+    "train/goal": 0.24719370901584625,
+    "train/steps": 1.1240283250808716,
+    "train/visual": 1.1868537664413452,
+    "train/actions": 0.7649521827697754,
+    "val/goal": 0.25083041191101074,
+    "val/steps": 4.830721378326416,
+    "val/visual": 1.206943392753601,
+    "val/actions": 1.3688724040985107,
+    "val/steps_within_2": 0.5687438180019783,
+    "val/over_32_accuracy": 0.4689265536723164,
+    "val/joint_selection": 1.287907898426056,
+    "lr": 0.0020493029416855406,
+    "steps_per_sec": 4.12635813435198
+  },
+  "evaluation": {
+    "status": "done",
+    "seconds": 1537.0310254139995,
+    "episodes": 20,
+    "scores": {
+      "update-29000": {
+        "roles": [
+          "best"
+        ],
+        "step": 29000,
+        "successes": 2,
+        "episodes": 10
+      },
+      "update-30000": {
+        "roles": [
+          "latest"
+        ],
+        "step": 30000,
+        "successes": 3,
+        "episodes": 10
+      }
+    },
+    "video_directory": "/mnt/e/Research/Job/videos/2026-12-11_fresh_stage_one",
+    "windows_evidence": "/mnt/e/Research/Job/training-results/2026-12-11_fresh_stage_one/evaluation",
+    "new_training_updates": 0,
+    "final_test_opened": false,
+    "recovery_tested": false,
+    "shutdown_requested": false
+  },
+  "aggregates": {
+    "update-29000": {
+      "step": 29000,
+      "episodes": 10,
+      "full_successes": 2,
+      "confirmed_holding": 7,
+      "environment_ever": 4,
+      "actual_release": 4,
+      "safe_withdrawal": 2,
+      "by_task": {
+        "34": {
+          "full_successes": 1,
+          "episodes": 5
+        },
+        "38": {
+          "full_successes": 1,
+          "episodes": 5
+        }
+      },
+      "failures_without_confirmed_hold": 3,
+      "failures_after_confirmed_hold": 5,
+      "released_without_safe_withdrawal": 2
+    },
+    "update-30000": {
+      "step": 30000,
+      "episodes": 10,
+      "full_successes": 3,
+      "confirmed_holding": 4,
+      "environment_ever": 3,
+      "actual_release": 3,
+      "safe_withdrawal": 3,
+      "by_task": {
+        "34": {
+          "full_successes": 0,
+          "episodes": 5
+        },
+        "38": {
+          "full_successes": 3,
+          "episodes": 5
+        }
+      },
+      "failures_without_confirmed_hold": 6,
+      "failures_after_confirmed_hold": 1,
+      "released_without_safe_withdrawal": 0
+    }
+  },
+  "artifact_audit": {
+    "verified_at": "2026-12-11T16:23:59+08:00",
+    "passed": true,
+    "episodes": 20,
+    "paired_start_states": 10,
+    "source_archive_matches": {
+      "eval_fresh_stage_one.py": true,
+      "eval_recovery_finetune.py": true,
+      "eval_route_one_closed_loop.py": true,
+      "route_one_holding_runner.py": true
+    },
+    "approved_config_and_checkpoint_hashes_match": true,
+    "all_inputs_unseen_in_normal_training": true,
+    "actual_actions": 5185,
+    "decoded_video_frames": 5205,
+    "all_failed_episodes_reached_300": true,
+    "all_windows_evidence_matches": true,
+    "new_training_updates": 0,
+    "new_simulation_episodes": 0
+  },
+  "new_training_updates_during_review": 0,
+  "new_simulation_episodes_during_review": 0,
+  "rl_started": false,
+  "shutdown_requested": false
+}

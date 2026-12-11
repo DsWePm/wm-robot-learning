@@ -185,3 +185,11 @@
 - 已启动fresh-rope2d-muon-stage1-seed7-20261211；13:57:41发起，14:05核验到2911有效更新，已进入joint_flow。接手先看outputs/monitor/route-one同名meta.json和训练目录train.log，不重复开新训练。实际检查点确认随机主模型、恢复0、Muon24／AdamW74参数张量，具体启动证据learning/reports/fresh-restart-20261211/startup.json。
 - eval_fresh_stage_one.py的后台等待进程也已启动，只在本轮正常达到30000次后运行已批准best/latest十起点验收，最多20回合；暂停、失败、未满预算不运行。视频保存E:/Research/Job/videos/2026-12-11_fresh_stage_one/，逐回合证据保存E:/Research/Job/training-results/2026-12-11_fresh_stage_one/evaluation/。不能并发手工重复启动同一验收。
 - Muon／AdamW分工已按用户要求写入learning/notes/training-experience.md、知识点总结及学习网站侧栏。未做全AdamW或扩大Muon范围的新对照，不能声称本项目收益已证实。训练结束不关机、不自动RL，ROS2仍由用户手写。
+
+## 2026-12-11 最新：30000训练与20回合已完成，不能重复启动
+
+- fresh-rope2d-muon-stage1-seed7-20261211在15:51:01正常跑满30000，用时6791.55秒，前2000目标步数、后28000联合；没有早停或异常。best第29000次，latest第30000次，两份均保存且参数有限。
+- 后续同十起点20回合已全完成：best 2/10（34为1/5、38为1/5），latest 3/10（34为0/5、38为3/5）。当前无训练／评估进程。不能把仍存在的launch/waiter.json当成还在运行，不重复启动验收或续训。
+- latest六例未确认拿稳，一例曾拿稳但未完整，三例完整；best另两例实际松爪后没稳撤离。全部失败到300动作，非旧32步上限截断；动作与步数有过拟合迹象，尚未定位单一根因。离线best不等于闭环成功最多，不能把当前结果归因单独Muon或RoPE。
+- 20视频5205帧／5185动作、10对初始物理状态、源码／配置／权重与Windows证据均只读核验通过。本次复查没有新仿真或参数更新。完整报告learning/reports/stage-one-fresh-results-20261211.md，原视频及证据保留Windows原位置。
+- 下一轮实验、学习率或结构改动、恢复旧模型或RL均等用户决定，不把这次“回去看看”当作新开训授权。保持开机，ROS2仍由用户手写。
