@@ -96,7 +96,10 @@
 "use strict";
 const COLORS = ["#0072B2", "#D55E00", "#009E73", "#E69F00", "#56B4E9", "#CC79A7", "#000000"];
 const SERIES_STYLE = { train: { c: "#0072B2" }, val: { c: "#D55E00" }, copy: { c: "#000000", dash: "4 3" } };
-const DESC = { total: "总损失", dyn: "动力学（画面 + 状态）", img: "画面特征一步误差", state: "机器人状态一步误差",
+const DESC = {
+  goal_fixed: "固定相机的目标特征误差", goal_wrist: "腕部相机的目标特征误差",
+  visual_fixed: "固定相机的未来视觉流误差", visual_wrist: "腕部相机的未来视觉流误差",
+  total: "总损失", dyn: "动力学（画面 + 状态）", img: "画面特征一步误差", state: "机器人状态一步误差",
   intent: "意图（动作）误差", lr: "学习率", steps_per_sec: "训练速度（步/秒）", success_rate: "成功率" };
 const ORDER = ["total", "dyn", "img", "state", "intent", "success_rate", "lr", "steps_per_sec"];
 const STATUS = { running: "运行中", done: "完成", early_stopped: "早停", failed: "失败", interrupted: "中断", pending: "排队", paused: "已暂停" };

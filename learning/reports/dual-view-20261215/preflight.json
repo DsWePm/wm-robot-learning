@@ -1,0 +1,97 @@
+{
+  "training_started": false,
+  "optimizer_updates": 0,
+  "simulation_episodes": 0,
+  "config_sha256": {
+    "dual-view-adamw-5000-20261215.yaml": "a30715cf78134a80c374f9a910f6d0b362c4ba878688a966bb5ba16e4ea64065",
+    "dual-view-muon-5000-20261215.yaml": "997c20cd60338aebac9ac9aec31447fce3a6fb352fd40cbb193755c7b244f926"
+  },
+  "data": {
+    "episodes": [
+      43,
+      10
+    ],
+    "windows": [
+      4627,
+      1188
+    ],
+    "matched_frames": 5868,
+    "holding": {
+      "train": {
+        "episodes": 43,
+        "windows": 4627
+      },
+      "val": {
+        "episodes": 10,
+        "windows": 1188
+      }
+    }
+  },
+  "parameters": 4446760,
+  "optimizer_plan": {
+    "adamw_group_tensors": 99,
+    "unscaled_muon_shapes": [
+      [
+        256,
+        256
+      ],
+      [
+        256,
+        1024
+      ],
+      [
+        768,
+        256
+      ],
+      [
+        1024,
+        256
+      ]
+    ],
+    "muon_group_tensors": {
+      "muon": 24,
+      "adamw": 75
+    },
+    "equal_lr_steps": 5000,
+    "first_lr": 6e-07,
+    "last_lr": 0.00028192049745330724,
+    "matrix_lr_multiplier": 1.0
+  },
+  "wiring_only_random_model_max_abs_difference": {
+    "fixed": {
+      "goal": 0.842028796672821,
+      "steps": 0.2972312271595001,
+      "actions": 0.06500959396362305
+    },
+    "wrist": {
+      "goal": 0.7239359021186829,
+      "steps": 0.3553140163421631,
+      "actions": 0.07803162932395935
+    }
+  },
+  "backward_only": {
+    "maximum_batch": 32,
+    "future_steps": 32,
+    "finite_gradients": true,
+    "peak_mib_before_optimizer_state": 4105.24072265625,
+    "action_to_input_gradient_norms": [
+      0.001193601987324655,
+      0.0011452826438471675
+    ]
+  },
+  "in_memory_execution_path": {
+    "camera_order_verified": true,
+    "goal_shape": [
+      32,
+      128
+    ],
+    "future_visual_per_step": [
+      32,
+      128
+    ],
+    "single_action_width": 7
+  },
+  "initial_sha256": "a52501f5d1bf7fcc3dab84483bfdfd72ec419c56adceab46871b70199b73a2b6",
+  "final_sha256": "a52501f5d1bf7fcc3dab84483bfdfd72ec419c56adceab46871b70199b73a2b6",
+  "result": "passed"
+}

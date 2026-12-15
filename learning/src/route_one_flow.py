@@ -14,7 +14,24 @@ def masked_step_mse(prediction, target, valid):
     return error.masked_fill(~valid, 0).sum() / valid.sum()
 
 
-def supervised_losses(model, batch, *, joint: bool, generator=None, measure_steps=False, packed=False):
+def visual_losses(estimate, target, valid=None):
+    """计算固定和腕部的等权均值，单视角沿用原公式。分项只供日志使用。"""
+    def score(x, y):
+        """目标按样本平均，未来流速度仅按有效控制步平均。"""
+        return F.mse_loss(x.float(), y.float()) if valid is None else masked_step_mse(x, y, valid)
+
+    if estimate.shape != target.shape:
+        raise ValueError("相机预测与监督的形状不一致。")
+    if estimate.size(-2) == N_CELLS:
+        return score(estimate, target), {}
+    if estimate.size(-2) != 2 * N_CELLS:
+        raise ValueError("视觉标签须为单视角或固定、腕部两个完整视角。")
+    fixed = score(estimate[..., :N_CELLS, :], target[..., :N_CELLS, :])
+    wrist = score(estimate[..., N_CELLS:, :], target[..., N_CELLS:, :])
+    return (fixed + wrist) / 2, {"fixed": fixed.detach(), "wrist": wrist.detach()}
+
+
+def supervised_losses(model, batch, *, joint: bool, generator=None, measure_steps=False, packed=False, view_metrics=None):
     # 按长度裁剪的训练采样器已在 CPU 端检查动作、历史与长度是否合法。
     """计算目标特征 MSE 和步数交叉熵；联合阶段增加视觉与动作流速度的掩码 MSE。
     
@@ -23,8 +40,11 @@ def supervised_losses(model, batch, *, joint: bool, generator=None, measure_step
     history = model.encode_observation_batch(batch, validate_values=not packed)
     goal = batch["goal_features"]
     logits = model.predict_steps(history, goal, validate_values=not packed)
+    goal_loss, parts = visual_losses(model.predict_goal(history), goal)
+    if view_metrics is not None:
+        view_metrics.update({"goal_" + name: value for name, value in parts.items()})
     losses = {
-        "goal": F.mse_loss(model.predict_goal(history).float(), goal),
+        "goal": goal_loss,
         "steps": F.cross_entropy(logits.float(), batch["step_targets"]),
     }
     step_counts = None
@@ -54,7 +74,9 @@ def supervised_losses(model, batch, *, joint: bool, generator=None, measure_step
         flow_time=time,
         validate_values=not packed,
     )
-    losses["visual"] = masked_step_mse(velocity.visual, visual - visual_noise, velocity.valid_steps)
+    losses["visual"], parts = visual_losses(velocity.visual, visual - visual_noise, velocity.valid_steps)
+    if view_metrics is not None:
+        view_metrics.update({"visual_" + name: value for name, value in parts.items()})
     losses["actions"] = masked_step_mse(velocity.actions, actions - action_noise, velocity.valid_steps)
     return losses, step_counts
 
@@ -70,7 +92,8 @@ def sample_joint_flow(model, history, *, goal_features, chunk_steps, iterations,
     batch_size = chunk_steps.size(0)
     slots = int(chunk_steps.max().item())
     device = goal_features.device
-    visual_shape = (batch_size, slots, N_CELLS, F_DIM)
+    # 视觉有两路时每步生成两组格子，动作始终只有一组七维控制量。
+    visual_shape = (batch_size, slots, goal_features.size(-2), F_DIM)
     action_shape = (batch_size, slots, A_DIM)
     if noise is None:
         visual = torch.randn(visual_shape, device=device, generator=generator)

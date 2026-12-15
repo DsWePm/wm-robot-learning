@@ -99,7 +99,7 @@ class GoalConditionedJointTransformer(nn.Module):
     """当前路线一模型：由观测和指令预测目标、长度及视觉动作联合流。"""
 
     def __init__(self, *, width: int, layers: int, heads: int, text_width: int, dropout: float,
-                 spatial_encoding: str = "learned", rope_theta: float | None = None):
+                 spatial_encoding: str = "learned", rope_theta: float | None = None, dual_view: bool = False):
         """建立视觉、状态、动作投影和位置编码，以及目标、步数、联合流的输出层。"""
         super().__init__()
         self.transformer = JointInstructionTransformer(
@@ -115,6 +115,12 @@ class GoalConditionedJointTransformer(nn.Module):
         self.cell_position = nn.Embedding(N_CELLS, width) if spatial_encoding == "learned" else None
         self.history_position = nn.Embedding(HISTORY_FRAMES, width)
         self.future_position = nn.Embedding(MAX_CHUNK_STEPS, width)
+        if dual_view and spatial_encoding != "rope2d":
+            raise ValueError("双相机配方只批准了 2D RoPE。")
+        # 先固定、后腕部。每个视角有自己的身份向量，使用相同的 4×4 局部坐标。
+        self.dual_view = dual_view
+        self.visual_cells = N_CELLS * (2 if dual_view else 1)
+        self.camera_embedding = nn.Embedding(2, width) if dual_view else None
         self.goal_head = nn.Linear(width, F_DIM)
         self.duration_query = nn.Parameter(torch.zeros(1, 1, width))
         self.step_head = nn.Linear(width, MAX_CHUNK_STEPS + 1)
@@ -125,7 +131,12 @@ class GoalConditionedJointTransformer(nn.Module):
 
     def visual_tokens(self, features: Tensor) -> Tensor:
         """投影视觉格子；只有历史编码分支叠加旧位置表，RoPE 分支留待注意力旋转。"""
+        if features.shape[-2:] != (self.visual_cells, F_DIM):
+            raise ValueError(f"视觉输入需要 {self.visual_cells} 个空间格，收到 {features.shape[-2:]}。")
         projected = self.image_projection(features)
+        if self.camera_embedding is not None:
+            identity = self.camera_embedding.weight.repeat_interleave(N_CELLS, dim=0)
+            projected = projected + identity.to(projected.dtype)
         return projected + self.cell_position.weight if self.cell_position is not None else projected
 
     def spatial_positions(self, frames: int, extra_per_frame: int, device) -> Tensor | None:
@@ -137,6 +148,8 @@ class GoalConditionedJointTransformer(nn.Module):
             raise ValueError("二维视觉格子必须为正方形，帧数须为正且附加令牌数非负。")
         cells = torch.arange(N_CELLS, device=device)
         grid = torch.stack((cells % side, cells // side), dim=-1)
+        if self.dual_view:
+            grid = grid.repeat(2, 1)
         neutral = torch.full((extra_per_frame, 2), -1, dtype=torch.long, device=device)
         return torch.cat((grid, neutral), dim=0).repeat(frames, 1)
 
@@ -180,14 +193,14 @@ class GoalConditionedJointTransformer(nn.Module):
         sequence = torch.cat((visual_tokens, state_token, action_token), dim=2)
         sequence = sequence + self.history_position.weight[None, :, None]
         token_valid = torch.cat(
-            (valid[..., None].expand(-1, -1, N_CELLS + 1), previous_valid[..., None]), dim=2,
+            (valid[..., None].expand(-1, -1, self.visual_cells + 1), previous_valid[..., None]), dim=2,
         ).flatten(1)
         return self.finish_history(sequence, token_valid, instruction, validate_values=validate_values)
 
     def predict_goal(self, history: JointHistory) -> Tensor:
         """从当前观测对应的空间格子表示预测下一目标画面的特征，返回逐格子向量。"""
-        current_observation = history.tokens[:, -(N_CELLS + 2):]
-        return self.goal_head(current_observation[:, :N_CELLS])
+        current_observation = history.tokens[:, -(self.visual_cells + 2):]
+        return self.goal_head(current_observation[:, :self.visual_cells])
 
     def predict_steps(self, history: JointHistory, goal_features: Tensor, *, validate_values: bool = True) -> Tensor:
         """结合历史和传入目标预测剩余步数类别；最后一类表示超过三十二步。"""
@@ -235,7 +248,7 @@ class GoalConditionedJointTransformer(nn.Module):
         sequence = torch.cat((history.tokens, condition, future.flatten(1, 2)), dim=1)
         valid = torch.cat(
             (history.valid, history.valid.new_ones(condition.shape[:2]),
-             step_valid.repeat_interleave(N_CELLS + 1, dim=1)), dim=1,
+             step_valid.repeat_interleave(self.visual_cells + 1, dim=1)), dim=1,
         )
 
         positions = self.join_spatial_positions(
@@ -244,10 +257,10 @@ class GoalConditionedJointTransformer(nn.Module):
         )
         hidden = self.transformer(sequence, history.instruction, sequence_padding=~valid,
                                   spatial_positions=positions, validate_values=validate_values)
-        future_hidden = hidden[:, -slots * (N_CELLS + 1):].reshape(batch_size, slots, N_CELLS + 1, -1)
+        future_hidden = hidden[:, -slots * (self.visual_cells + 1):].reshape(batch_size, slots, self.visual_cells + 1, -1)
         return JointVelocity(
-            self.visual_velocity(future_hidden[:, :, :N_CELLS]).masked_fill(~step_valid[..., None, None], 0),
-            self.action_velocity(future_hidden[:, :, N_CELLS]).masked_fill(~step_valid[..., None], 0),
+            self.visual_velocity(future_hidden[:, :, :self.visual_cells]).masked_fill(~step_valid[..., None, None], 0),
+            self.action_velocity(future_hidden[:, :, self.visual_cells]).masked_fill(~step_valid[..., None], 0),
             step_valid,
         )
 

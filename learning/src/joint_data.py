@@ -1,6 +1,8 @@
 """从已批准的成功示教建立联合生成样本，对齐历史、未来动作、目标帧和剩余步数。"""
 
 import csv
+import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +11,7 @@ import yaml
 
 from instruction import InstructionFeatures, encode_instructions
 from route_one_subgoals import HISTORY_FRAMES, MAX_CHUNK_STEPS
-from wm_data import TASK_INDEX, WindowSampler, build_sequences
+from wm_data import STORE, TASK_INDEX, WindowSampler, build_sequences
 
 
 LEARNING = Path(__file__).resolve().parents[1]
@@ -44,6 +46,45 @@ def replay_sequences(index, split, manifest=MANIFEST):
     if not selected:
         raise ValueError(f"No approved demonstration replays in {split}.")
     return build_sequences(selected, {split}, {"replay"})
+
+
+def dual_view_store(recorded, sequences, normalizer, directory):
+    """只为已批准的示教接上同帧腕部特征，校验两路来源、物理状态、动作和末帧。"""
+    def digest(path):
+        """核对相机特征、固定 PCA 和原示教清单的字节摘要。"""
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
+    root = Path(directory)
+    protocol = json.loads((root / "protocol.json").read_text())
+    checks = {"original_manifest_sha256": MANIFEST, "pca_sha256": STORE / "pca.npz",
+              "compact_store_sha256": root / "wm_store.npz"}
+    if (protocol["camera"] != "robot0_eye_in_hand" or protocol["normalizer"] != normalizer.state_dict()
+            or any(protocol[key] != digest(file) for key, file in checks.items())):
+        raise ValueError("腕部特征的相机、归一化、示教清单、PCA 或缓存摘要与本轮不符。")
+    with (root / "wm_store_index.csv").open(encoding="utf-8-sig") as stream:
+        index = list(csv.DictReader(stream))
+    rows = []
+    for sequence, wrist in zip(sequences, index, strict=True):
+        meta = sequence["meta"]
+        if (any(wrist[k] != str(meta[k]) for k in REPLAY_FIELDS if k != "row")
+                or int(wrist["control_steps"]) != meta["length"] - 1):
+            raise ValueError("腕部与固定视角的分区、轨迹或长度不同。")
+        first = int(wrist["row"])
+        rows.append(np.arange(first, first + meta["length"]))
+    aligned = np.concatenate(rows)
+    if (len(index) != protocol["episodes"] or not np.array_equal(aligned, np.arange(protocol["frames"]))):
+        raise ValueError("腕部缓存存在缺帧、重复或乱序。")
+    with np.load(root / "wm_store.npz", allow_pickle=False) as data:
+        for key in ("states", "actions"):
+            if not np.array_equal(recorded[key], data[key][aligned], equal_nan=True):
+                raise ValueError(f"两路示教的 {key} 没有逐帧对齐。")
+        wrist = data["feats"][aligned]
+    fixed = recorded["feats"]
+    if (wrist.shape != fixed.shape or not np.isfinite(wrist).all() or np.array_equal(fixed, wrist)):
+        raise ValueError("腕部视觉特征缺失、无效或与固定相机重复。")
+    # 同一行的前 16 格固定、后 16 格腕部。后续历史、目标、未来标签使用同一个索引。
+    return dict(recorded, feats=np.concatenate((fixed, wrist), axis=1))
 
 
 class JointWindowSampler(WindowSampler):

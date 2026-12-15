@@ -6,7 +6,6 @@ from torch import nn
 from instruction import InstructionFeatures
 from joint_transformer import GoalConditionedJointTransformer, JointHistory
 from route_one_subgoals import HISTORY_FRAMES
-from world_model import N_CELLS
 
 
 class HoldingConditionedJointTransformer(GoalConditionedJointTransformer):
@@ -47,13 +46,13 @@ class HoldingConditionedJointTransformer(GoalConditionedJointTransformer):
         previous_actions = torch.cat((torch.zeros_like(executed_actions[:, :1]), executed_actions), dim=1)
         previous_valid = torch.cat((torch.zeros_like(valid[:, :1]), valid[:, :-1] & valid[:, 1:]), dim=1)
         visual_tokens = self.visual_tokens(visual)
-        # 保留原每帧16视觉＋1状态＋1前动作布局，使目标头位置与旧权重完全兼容。
+        # 每帧有单路 16 或两路 32 格视觉，状态和已执行的前动作各只保留一份。
         state_token = (self.state_projection(robot_state) + self.holding_projection(holding)).unsqueeze(2)
         action_token = self.action_projection(previous_actions).unsqueeze(2)
         sequence = torch.cat((visual_tokens, state_token, action_token), dim=2)
         sequence = sequence + self.history_position.weight[None, :, None]
         token_valid = torch.cat(
-            (valid[..., None].expand(-1, -1, N_CELLS+1), previous_valid[..., None]), dim=2).flatten(1)
+            (valid[..., None].expand(-1, -1, self.visual_cells + 1), previous_valid[..., None]), dim=2).flatten(1)
         return self.finish_history(sequence, token_valid, instruction, validate_values=validate_values)
 
     def encode_observation_batch(self, batch, *, validate_values=True):

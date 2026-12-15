@@ -315,6 +315,11 @@
     "purpose": "检查历史扩散采样器在不同噪声起点的重建误差，定位接近纯噪声时的采样退化。"
   },
   {
+    "path": "learning/scripts/check_dual_view.py",
+    "group": "diagnostics",
+    "purpose": "检查双视角的真实示教、相机接线、联合损失与等学习率配方。禁止参数更新或启动仿真。"
+  },
+  {
     "path": "learning/scripts/check_features.py",
     "group": "diagnostics",
     "purpose": "验证冻结视觉编码器、图像预处理、分批编码及真实特征缓存的一致性。"

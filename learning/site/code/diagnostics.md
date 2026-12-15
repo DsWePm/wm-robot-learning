@@ -352,6 +352,28 @@
 - `one_step_err`：在指定扩散噪声起点下计算单步重建与复制基线误差。
 - `main`：组织本文件执行流程：检查历史扩散采样器在不同噪声起点的重建误差，定位接近纯噪声时的采样退化。
 
+## check_dual_view.py
+
+位置：`learning/scripts/check_dual_view.py`。
+
+检查双视角的真实示教、相机接线、联合损失与等学习率配方。禁止参数更新或启动仿真。
+
+[查看代码原文](../../scripts/check_dual_view.py)
+
+保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
+
+直接依赖：`learning/src/instruction.py`、`learning/src/joint_optimizer.py`、`learning/scripts/prepare_fresh_stage_one.py`、`learning/src/route_one_flow.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`。
+
+函数入口：
+
+- `forbid`：任何正式训练、优化器更新、训练目录创建尝试都应让检查立即失败。
+- `check_configs`：检查两个独立目录、共同训练条件与开训锁，拒绝不同学习率或默认 Muon 形状系数。
+- `check_schedule`：仅计算调度器在 5000 个更新时刻的倍率，检查参数既不漏分也不重复。
+- `check_camera_paths`：在相同任务、持物分数、目标和噪声下单独改变一路真实视觉，检验三个输出分支的依赖。
+- `check_gradient`：在真实最长批次上仅求导，检查两路历史到动作的梯度、两路目标和视觉流的等权平均。
+- `check_online`：用内存里的随机模型和两帧不同的测试图走过在线编码及规划，不连接仿真环境。
+- `main`：阻止优化器更新，核对 53 条示教和两种配方，只在全部通过后写入无更新报告。
+
 ## check_features.py
 
 位置：`learning/scripts/check_features.py`。
@@ -888,6 +910,8 @@
 保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
 
 直接依赖：`learning/src/joint_optimizer.py`、`learning/src/route_one_flow.py`、`learning/scripts/route_one_holding_runner.py`、`learning/scripts/train_route_one.py`。
+
+被这些项目模块导入：`learning/scripts/check_dual_view.py`。
 
 函数入口：
 

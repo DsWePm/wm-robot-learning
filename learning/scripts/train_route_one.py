@@ -17,7 +17,7 @@ LEARNING = Path(__file__).resolve().parents[1]
 LAB = LEARNING.parent / "wm-robot-lab"
 sys.path.insert(0, str(LEARNING / "src"))
 
-from joint_data import JointSubgoalSampler, MANIFEST, replay_sequences
+from joint_data import JointSubgoalSampler, MANIFEST, dual_view_store, replay_sequences
 from holding_conditioned_transformer import HoldingConditionedJointTransformer
 from holding_joint_data import connect_holding_predictions
 from joint_transformer import GoalConditionedJointTransformer
@@ -28,7 +28,7 @@ from run_monitor import PAUSE_EXIT, RunLogger, pause_requested
 from wm_data import load_store, make_normalizer
 
 
-def load_samplers(subgoals, device):
+def load_samplers(subgoals, device, *, wrist_features=None):
     """仅加载白名单内训练与验证示教到设备，使用训练统计量构建目标条件采样器。"""
     store, index = load_store()
     train_sequences = replay_sequences(index, "train")
@@ -46,24 +46,67 @@ def load_samplers(subgoals, device):
         sequence["rows"] = np.arange(offset, offset + length)
         offset += length
 
+    if wrist_features is not None:
+        recorded = dual_view_store(recorded, sequences, normalizer, wrist_features)
     train = JointSubgoalSampler(recorded, train_sequences, normalizer, subgoals=subgoals, device=device)
     val = JointSubgoalSampler(recorded, val_sequences, normalizer, subgoals=subgoals, device=device)
     return train, val, normalizer, train_metadata
 
 
 DIAGNOSTIC_STAGE = "normal_supervised_optimizer_diagnostic"
-FRESH_STAGES = ("normal_supervised", DIAGNOSTIC_STAGE)
+DUAL_STAGE = "dual_view_optimizer_control"
+FRESH_STAGES = ("normal_supervised", DIAGNOSTIC_STAGE, DUAL_STAGE)
+
+
+def validate_dual_recipe(config):
+    """核实双相机顺序、预算与两种优化器的可比条件，不授予训练许可。"""
+    settings = config["train"]
+    control = config["control"]
+    opt = settings["optimizer"]
+    if (not config["model"].get("dual_view") or not config["holding"]["enabled"]
+            or not config["data"].get("wrist_features")
+            or control["camera_order"] != ["agentview", "robot0_eye_in_hand"]
+            or control["per_view_loss"] != "mean"
+            or config["model"]["spatial_encoding"] != "rope2d" or config["model"]["rope_theta"] != 100):
+        raise ValueError("双视角对照需要同一对相机、2D RoPE、持物条件和等权视觉损失。")
+    if (settings["max_steps"] != control["learning_rate_schedule_horizon"] or settings["max_steps"] != 30000
+            or control["actual_update_budget"] != 5000 or control["snapshot_steps"] != [4000, 5000]
+            or settings["goal_only_steps"] != 2000 or settings["early_stopping"]
+            or settings["eval_every"] != 500 or settings["lr_warmup"] != 500):
+        raise ValueError("实际 5000 步和学习率曲线的 30000 步不可互换，必须按确认的里程碑保存。")
+    if (settings["seed"] != 7 or settings["effective_batch"] != 32 or settings["microbatch"] != 32
+            or settings["validation_batch"] != 16 or settings["grad_clip"] != 1
+            or not settings["amp"] or not settings["group_by_length"]
+            or settings["joint_weights"] != {"goal": 0.5, "steps": 0.5, "visual": 1.0, "actions": 1.0}):
+        raise ValueError("双视角对照要求同一批量、随机种子、精度和损失权重。")
+    if (settings["lr"] != 0.0003 or settings["weight_decay"] != 0.05
+            or opt["name"] not in {"adamw", "muon"}
+            or (opt["name"] == "muon" and (opt.get("adjust_lr_fn") != "identity"
+                or opt.get("lr") != settings["lr"] or opt.get("weight_decay") != settings["weight_decay"]))):
+        raise ValueError("本次必须同学习率和衰减，Muon 禁用按矩阵形状调整。")
+
+
+def training_budget(config):
+    """将实际更新上限与学习率曲线分开，原长训与检查点暂停规则保持兼容。"""
+    if config.get("run", {}).get("stage") == DUAL_STAGE:
+        return config["control"]["actual_update_budget"]
+    return config["train"]["max_steps"]
 
 
 def validate_fresh_run(config):
     """校验第一阶段只从随机主模型开始、只用正常示教；不检查用户确认，以便先准备输入。"""
     run = config.get("run", {})
+    if config.get("model", {}).get("dual_view") and run.get("stage") != DUAL_STAGE:
+        raise ValueError("双视角必须使用单独对照配置和开训确认。")
     if run.get("stage") not in FRESH_STAGES:
         return
     if run.get("initialization") != "random" or run.get("initial_checkpoint") is not None:
         raise ValueError("第一阶段必须随机初始化主模型，不得接续旧权重。")
     if config.get("baseline") or config["data"].get("include_recovery") is not False:
         raise ValueError("本阶段不加载旧主模型，也不混入恢复示教。")
+    if run["stage"] == DUAL_STAGE:
+        validate_dual_recipe(config)
+        return
     expected_optimizer = "adamw" if run["stage"] == DIAGNOSTIC_STAGE else "muon"
     if (config["model"].get("spatial_encoding") != "rope2d"
             or config["train"]["optimizer"].get("name") != expected_optimizer):
@@ -74,6 +117,9 @@ def require_training_confirmation(config):
     """在任何数据加载或显存试更新之前校验本轮完整配方确认，历史配置维持原入口约定。"""
     validate_fresh_run(config)
     approval = config.get("approval")
+    if config.get("run", {}).get("stage") == DUAL_STAGE:
+        if not approval or approval.get("dual_view_start") is not True:
+            raise ValueError("双视角配方已确认，用户要求等待新的开训指令。")
     if config.get("run", {}).get("stage") == DIAGNOSTIC_STAGE:
         if not approval or approval.get("optimizer_diagnostic") is not True:
             raise ValueError("全 AdamW 对照需要单独确认。")
@@ -86,8 +132,9 @@ def require_training_confirmation(config):
 def load_configured_samplers(config, subgoals, device):
     """仅按正常白名单加载43／10示教，可附加冻结判断器预测；不读取任何旧主模型权重。"""
     validate_fresh_run(config)
-    train, development, normalizer, metadata = load_samplers(subgoals, device)
     expected = config.get("data", {})
+    wrist = expected["wrist_features"] if config["model"].get("dual_view") else None
+    train, development, normalizer, metadata = load_samplers(subgoals, device, wrist_features=wrist)
     if config.get("run", {}).get("stage") in FRESH_STAGES:
         if Path(expected["replays"]).resolve() != MANIFEST.resolve() or Path(expected["subgoals"]).resolve() != Path(subgoals).resolve():
             raise ValueError("第一阶段必须使用已列明的正常示教清单和完整目标标签。")
@@ -159,13 +206,17 @@ def train_update(
         example_scale, flow_scale = sample_scales(sampler, positions, len(indices), total_steps)
         batch = sampler.batch(positions, packed=packed)
         with torch.autocast("cuda", dtype=torch.float16, enabled=scaler.is_enabled()):
-            losses, _ = supervised_losses(model, batch, joint=joint, packed=packed)
+            view_metrics = {}
+            losses, _ = supervised_losses(model, batch, joint=joint, packed=packed, view_metrics=view_metrics)
             weights = settings["joint_weights"] if joint else {"goal": 1.0, "steps": 1.0}
             scaled = {
                 name: term * (flow_scale if name in {"visual", "actions"} else example_scale)
                 for name, term in losses.items()
             }
             total = sum(weights[name] * term for name, term in scaled.items())
+        # 相机分项仅作诊断，绝不能作为额外损失再加到 total 上。
+        for name, term in view_metrics.items():
+            scaled[name] = term * (flow_scale if name.startswith("visual_") else example_scale)
         scaler.scale(total).backward()
         for name, term in scaled.items():
             metrics[name] = metrics.get(name, 0) + term.detach()
@@ -194,11 +245,12 @@ def evaluate(model, sampler, microbatch, joint, *, seed, amp):
         example_scale, flow_scale = sample_scales(sampler, positions, len(sampler), total_steps)
         batch = sampler.batch(positions)
         with torch.autocast("cuda", dtype=torch.float16, enabled=amp):
+            view_metrics = {}
             losses, step_counts = supervised_losses(
-                model, batch, joint=joint, generator=generator, measure_steps=True,
+                model, batch, joint=joint, generator=generator, measure_steps=True, view_metrics=view_metrics,
             )
-        for name, term in losses.items():
-            scale = flow_scale if name in {"visual", "actions"} else example_scale
+        for name, term in {**losses, **view_metrics}.items():
+            scale = flow_scale if name.startswith("visual") or name == "actions" else example_scale
             values[name] = values.get(name, 0) + term * scale
         counts += step_counts
 
@@ -283,12 +335,28 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
     if hasattr(train, "holding_snapshot"):
         snapshot["holding"] = train.holding_snapshot
         snapshot["architecture"] = "holding_conditioned_joint_transformer"
+    dual = config.get("run", {}).get("stage") == DUAL_STAGE
+    budget = training_budget(config)
+    milestones = config["control"]["snapshot_steps"] if dual else ()
+    if dual:
+        folder = Path(config["data"]["wrist_features"])
+        snapshot["dual_view"] = {
+            "camera_order": config["control"]["camera_order"],
+            "wrist_sha256": {key: file_digest(folder / key)
+                             for key in ("wm_store.npz", "wm_store_index.csv", "protocol.json")},
+        }
     early_stopping = settings.get("early_stopping", True)
     latest = run_dir / "latest.pt"
     if latest.exists() != args.resume:
         raise SystemExit("Use --resume with an existing run checkpoint, or a fresh run name for a new run.")
 
     model = build_model(config, train, args.device)
+    if dual:
+        initial_hash = hashlib.sha256()
+        for name, value in model.state_dict().items():
+            initial_hash.update(name.encode())
+            initial_hash.update(value.detach().cpu().contiguous().numpy().tobytes())
+        snapshot["dual_view"]["initial_model_sha256"] = initial_hash.hexdigest()
     optimizer, scaler = optimizer_for(model, settings, args.device == "cuda" and settings["amp"])
     schedule = learning_rate_schedule(optimizer, settings)
     rng = np.random.default_rng(settings["seed"])
@@ -308,6 +376,8 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
         step, bad, best_step, best, elapsed = (state[key] for key in ("step", "bad", "best_step", "best", "elapsed"))
         del state
 
+    if dual and step >= budget:
+        raise SystemExit("双视角训练已达到本轮上限，不允许在原目录追加训练。")
     if args.inspect_at and step >= args.inspect_at:
         raise SystemExit("The requested inspection update has already been reached.")
 
@@ -339,7 +409,11 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
         "output": str(run_dir),
     }
     # 对照在检查点结束，学习率仍按完整日程计算，监视器只显示本次批准的更新数。
-    total = config["diagnosis"]["actual_update_budget"] if config.get("run", {}).get("stage") == DIAGNOSTIC_STAGE else settings["max_steps"]
+    total = (config["diagnosis"]["actual_update_budget"]
+             if config.get("run", {}).get("stage") == DIAGNOSTIC_STAGE else budget)
+    if dual:
+        metadata["camera_order"] = config["control"]["camera_order"]
+        metadata["optimizer"] = settings["optimizer"]["name"]
     monitor = RunLogger(run_id, total, unit="次参数更新", group="路线一",
                         meta=metadata, resume=args.resume, current=step, elapsed=elapsed)
     monitor.update_meta(early_stopping_enabled=early_stopping,
@@ -372,8 +446,16 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
     sums, interval_count, skipped = {}, 0, 0
     interval_started, interval_start_step = time.perf_counter(), step
     try:
-        while step < settings["max_steps"] and (not early_stopping or bad < settings["patience"]):
+        while step < budget and (not early_stopping or bad < settings["patience"]):
             joint = step >= settings["goal_only_steps"]
+            if dual:
+                # AMP 遇到溢出时重试同一个窗口和噪声，防止两组从此错开一批样本。
+                sample_state = rng.bit_generator.state
+                noise_state = torch.cuda.get_rng_state() if args.device == "cuda" else torch.get_rng_state()
+                used_lr = optimizer.param_groups[0]["lr"]
+                if any(group["lr"] != used_lr or group["weight_decay"] != settings["weight_decay"]
+                       for group in optimizer.param_groups):
+                    raise ValueError("主干和辅助优化器超参数不同步。")
             indices = rng.integers(0, len(train), settings["effective_batch"])
             applied, metrics = train_update(
                 model, train, indices, args.microbatch, settings, optimizer, scaler, joint,
@@ -393,7 +475,7 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
                 if joint and step == settings["goal_only_steps"] + 1:
                     monitor.update_meta(phase="joint_flow")
                 inspect_now = step == args.inspect_at
-                if step % settings["eval_every"] == 0 or step == settings["max_steps"] or inspect_now:
+                if step % settings["eval_every"] == 0 or step == budget or inspect_now:
                     val_metrics = evaluate(model, val, args.validation_batch, joint, seed=settings["seed"],
                                            amp=scaler.is_enabled())
                     improvement = False
@@ -405,7 +487,8 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
                             best, best_step, bad = score, step, 0
                         else:
                             bad += 1
-                    checkpoint(keep_best=improvement, inspection_metrics=val_metrics if inspect_now else None)
+                    save_inspection = inspect_now or step in milestones
+                    checkpoint(keep_best=improvement, inspection_metrics=val_metrics if save_inspection else None)
                     interval_finished = time.perf_counter()
                     steps_per_sec = (step - interval_start_step) / (interval_finished - interval_started)
                     monitor.update_meta(phase="joint_flow" if joint else "goal_and_steps",
@@ -413,7 +496,8 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
                     monitor.log(step, {
                         **{f"train/{key}": float(value / interval_count) for key, value in sums.items()},
                         **{f"val/{key}": value for key, value in val_metrics.items()},
-                        "lr": schedule.get_last_lr()[0],
+                        # 调度器此时已指向下一步。新对照记录本次用于更新的学习率。
+                        "lr": used_lr if dual else schedule.get_last_lr()[0],
                         "steps_per_sec": steps_per_sec,
                     })
                     print(f"Update {step}: { {key: round(value, 5) for key, value in val_metrics.items()} }", flush=True)
@@ -427,6 +511,12 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
                         print(f"Inspection checkpoint saved: {artifact}.", flush=True)
                         return PAUSE_EXIT
             else:
+                if dual:
+                    rng.bit_generator.state = sample_state
+                    if args.device == "cuda":
+                        torch.cuda.set_rng_state(noise_state)
+                    else:
+                        torch.set_rng_state(noise_state)
                 skipped += 1
                 if skipped > 32:
                     raise FloatingPointError("Too many consecutive FP16 updates skipped.")
@@ -477,6 +567,10 @@ def main():
                 and settings["max_steps"] == diagnostic["learning_rate_schedule_horizon"] == 30000
                 and args.run_name == config["run"]["name"] and not args.check_only):
             parser.error("本对照仅允许独立目录、原30000次日程及 --inspect-at 5000，不做额外显存试更新。")
+    if config.get("run", {}).get("stage") == DUAL_STAGE:
+        if (args.run_name != config["run"]["name"] or args.inspect_at or args.check_only
+                or args.microbatch != settings["microbatch"] or args.validation_batch != settings["validation_batch"]):
+            parser.error("使用双视角专用目录和预算。无更新检查请用 check_dual_view.py。")
     if not 0 <= args.inspect_at <= settings["max_steps"]:
         parser.error("Inspection update is outside the training budget.")
     if settings["effective_batch"] % args.microbatch:

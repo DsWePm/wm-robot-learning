@@ -363,14 +363,17 @@ def save_episode(directory, task, init, layout_seed, seen, simulation, *, stem=N
     stem = stem or f"task{task}-init{init}"
     action_arrays = [plan.actions for plan in plans if plan.actions is not None]
     visual_arrays = [plan.visual for plan in plans if plan.visual is not None]
+    cells = plans[0].goal.shape[-2] if plans else N_CELLS
+    if cells == N_CELLS * 2:
+        extra["planned_visual_camera_order"] = np.asarray(["agentview", "robot0_eye_in_hand"])
     recorder.save(
         directory / f"{stem}.npz", camera_bowl_height_m=np.asarray(heights, dtype=np.float32),
-        planned_goal_features=np.asarray([plan.goal for plan in plans], dtype=np.float32).reshape(-1, N_CELLS, F_DIM),
+        planned_goal_features=np.asarray([plan.goal for plan in plans], dtype=np.float32).reshape(-1, cells, F_DIM),
         duration_probabilities=np.asarray([plan.probabilities for plan in plans], dtype=np.float32).reshape(-1, MAX_CHUNK_STEPS + 1),
         plan_lengths=np.asarray([0 if plan.actions is None else len(plan.actions) for plan in plans], dtype=np.int64),
         planned_actions=np.concatenate(action_arrays) if action_arrays else np.empty((0, A_DIM), dtype=np.float32),
         planned_visual_features=np.concatenate(visual_arrays) if visual_arrays else np.empty(
-            (0, N_CELLS, F_DIM), dtype=np.float32,
+            (0, cells, F_DIM), dtype=np.float32,
         ),
         **extra,
     )

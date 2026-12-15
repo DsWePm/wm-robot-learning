@@ -36,7 +36,7 @@ def make_holding_env(task, size=256):
 
 
 class RouteOneHoldingRunner(RouteOneRunner):
-    """两个视角共用冻结编码器：固定画面给主模型，腕部画面给持物判断器。"""
+    """两个视角共用冻结编码器：双视角模型另将腕部特征直接传给主干，旧模型只接收持物分数。"""
 
     def __init__(self, checkpoint, instruction_width, device, over_32="cap"):
         """加载接入版主权重及冻结腕部best，沿用原标准化、采样和控制设置。"""
@@ -96,6 +96,13 @@ class RouteOneHoldingRunner(RouteOneRunner):
         count=len(self.holding_history)
         if int(valid.sum())!=count:
             raise ValueError("持物观测与主模型当前历史没有对齐。")
+        if self.model.dual_view:
+            # 复用判断器已经编码过的同一帧，不能另取下一帧或用固定画面代替腕部。
+            wrist = self.holding.observation()
+            if (not torch.equal(wrist.history_valid, valid)
+                    or not torch.allclose(wrist.robot_history, robot, atol=1e-6, rtol=1e-5)):
+                raise ValueError("固定与腕部观测没有按同一段真实机械臂历史对齐。")
+            images = torch.cat((images, wrist.visual_history), dim=2)
         holding=states.new_zeros((1,HISTORY_FRAMES,2))
         holding[0,-count:]=torch.as_tensor(list(self.holding_history),device=self.device,dtype=torch.float32)
         with torch.autocast("cuda",dtype=torch.float16,enabled=self.device=="cuda"):

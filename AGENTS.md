@@ -215,3 +215,9 @@
 ## 5,000 步全 AdamW 对照已按计划结束
 
 运行 diagnostic-rope2d-adamw-5000-seed7-20261211 在第 5,000 步写入 best、latest 和 inspection_5000，退出码 75 是预设检查点暂停。实际已完成本次全部预算。保留 2D RoPE 后全 AdamW 与前一轮同一步数相比，联合开发损失 1.5804 → 0.6947，但动作开发损失从第 4,000 步开始回升。第 4,000 步没有单独保存权重。尚未用 5,000 步权重跑任何仿真。四次单指接触是此前 30,000 步原模型的历史回合，已与旧 9,000 步对照。见 learning/reports/adamw-5000-and-grasp.md。等待用户新的实验决定，不能自动续训、启动仿真、改控制规则、启动 RL 或关机。
+
+## 2026-12-15 双视角已准备，必须等待新的开训指令
+
+用户确认两路视觉都直接进入主干、目标和未来都生成两路、两路视觉损失取平均。只做 θ=100 的 2D RoPE 全 AdamW 与主干 Muon 配辅助 AdamW 两组。两者全部张量基准学习率 0.0003、衰减 0.05，Muon 取消矩阵学习率倍率。43／10 条正常示教，不含恢复，seed 7，batch 32 验证 16，前 2000 目标步数、后 3000 联合，学习率预热 500 沿用 30000 日程。每 500 步验证，第 4000、5000 另存，5000 正常结束，不自动仿真、RL 或关机。
+
+用户最后明确只准备、先不开训练。两份 learning/configs/dual-view-{adamw,muon}-5000-20261215.yaml 的 approval.status 为 awaiting_start 且 dual_view_start 为 false。必须等用户明确开始训练后再把该两组状态改为 confirmed_by_user、dual_view_start 为 true 并更新说明。不要误启动原单视角配置、八组消融或其他学习率。此项新配置按自身预算保存，无需旧 --inspect-at。预检 learning/scripts/check_dual_view.py 禁用优化器更新。详情 learning/reports/dual-view-20261215.md。单份最长批次峰值约 4105 MiB，未计优化器，建议两组顺序运行。

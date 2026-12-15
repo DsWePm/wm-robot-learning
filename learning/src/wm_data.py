@@ -60,13 +60,14 @@ class Normalizer:
 
 def load_store(store=STORE):
     """加载空间特征、状态、动作缓存与序列索引，返回数组及元数据。"""
-    z = np.load(store / "wm_store.npz")
-    idx = list(csv.DictReader(open(store / "wm_store_index.csv", encoding="utf-8")))
+    with (store / "wm_store_index.csv").open(encoding="utf-8", newline="") as stream:
+        idx = list(csv.DictReader(stream))
     for r in idx:
         r["row"], r["length"], r["task"], r["episode"] = int(r["row"]), int(r["length"]), int(r["task"]), int(r["episode"])
         if r["kind"] == "branch":
             r["t"], r["point"] = int(r["t"]), int(r["point"])
-    return {k: z[k] for k in z.files}, idx
+    with np.load(store / "wm_store.npz", allow_pickle=False) as z:
+        return {k: z[k] for k in z.files}, idx
 
 
 def build_sequences(idx, splits, kinds):

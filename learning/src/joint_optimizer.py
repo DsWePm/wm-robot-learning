@@ -39,6 +39,51 @@ def partition_parameters(model):
     return muon, auxiliary
 
 
+class EqualRateMuon(torch.optim.Optimizer):
+    """保留 PyTorch Muon 的动量和正交化，只取消矩阵形状对学习率的额外乘数。"""
+
+    def __init__(self, params, **options):
+        """借助原生构造器检查二维矩阵和选项，显式保存本次更新不按长宽比缩放。"""
+        native = torch.optim.Muon(list(params), **options)
+        super().__init__(native.param_groups, dict(native.defaults))
+        for group in self.param_groups:
+            group["adjust_lr_fn"] = "identity"
+
+    @staticmethod
+    def direction(grad, momentum_buffer, group):
+        """读取梯度与已累计的动量，计算方向和等值学习率，不改动模型、缓冲或调度。"""
+        from torch.optim._muon import _zeropower_via_newtonschulz
+
+        if group["adjust_lr_fn"] != "identity":
+            raise ValueError("等学习率对照不能恢复带矩阵缩放的优化器状态。")
+        update = grad.lerp(momentum_buffer, group["momentum"]) if group["nesterov"] else momentum_buffer
+        direction = _zeropower_via_newtonschulz(
+            update, group["ns_coefficients"], group["ns_steps"], group["eps"])
+        return direction, group["lr"]
+
+    @torch.no_grad()
+    def step(self, closure=None):
+        """对所有二维形状使用同一步调度值做衰减和更新，动量公式沿用 PyTorch Muon。"""
+        loss = None
+        if closure is not None:
+            with torch.enable_grad():
+                loss = closure()
+        for group in self.param_groups:
+            for parameter in group["params"]:
+                grad = parameter.grad
+                if grad is None:
+                    continue
+                state = self.state[parameter]
+                if "momentum_buffer" not in state:
+                    state["momentum_buffer"] = torch.zeros_like(parameter)
+                buf = state["momentum_buffer"]
+                buf.lerp_(grad, 1 - group["momentum"])
+                direction, lr = self.direction(grad, buf, group)
+                parameter.mul_(1 - lr * group["weight_decay"])
+                parameter.add_(direction, alpha=-lr)
+        return loss
+
+
 class MuonWithAdamW(torch.optim.Optimizer):
     """以一个外层优化器协调两组原生算法，让 AMP 对全部参数一起判定是否跳过更新。"""
 
@@ -49,7 +94,11 @@ class MuonWithAdamW(torch.optim.Optimizer):
         self.parameter_names = {"muon": [name for name, _ in muon], "adamw": [name for name, _ in auxiliary]}
         options = {key: value for key, value in specification.items() if key != "name"}
         options.setdefault("weight_decay", settings["weight_decay"])
-        self.muon = torch.optim.Muon([parameter for _, parameter in muon], **options)
+        implementation = torch.optim.Muon
+        if options.get("adjust_lr_fn") == "identity":
+            options.pop("adjust_lr_fn")
+            implementation = EqualRateMuon
+        self.muon = implementation([parameter for _, parameter in muon], **options)
         self.adamw = torch.optim.AdamW([parameter for _, parameter in auxiliary],
                                        lr=settings["lr"], weight_decay=settings["weight_decay"])
         super().__init__(self.muon.param_groups + self.adamw.param_groups, {})

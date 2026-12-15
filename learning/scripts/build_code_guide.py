@@ -24,7 +24,7 @@ GROUPS = {
 DIAGNOSTICS = {
     "diagnose_fresh_stage_one", "audit_right_finger", "right_finger_review", "summarize_optimizer_control",
     "prepare_fresh_stage_one",
-    "check_rope2d_muon",
+    "check_rope2d_muon", "check_dual_view",
     "qualify_recovery_evaluation", "check_recovery_execution",
     "check_recovery_training", "prepare_recovery_evaluation",
     "audit_recovery_expansion", "verify_recovery_expansion", "check_recovery_teacher", "analyze_action_effect", "analyze_branches", "analyze_closed_loop", "analyze_route_one_failures", "audit_episode",
