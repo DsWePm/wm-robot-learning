@@ -1,0 +1,43 @@
+{
+  "paired_layouts": 10,
+  "initial_states_exact": true,
+  "episode_contact_flags_exact": true,
+  "pairs": [
+    [
+      34,
+      10
+    ],
+    [
+      34,
+      14
+    ],
+    [
+      34,
+      17
+    ],
+    [
+      38,
+      19
+    ]
+  ],
+  "old_pad_contact_points": 2492,
+  "max_axis_outside_pad_box_mm": 0.48995754329288554,
+  "pad_offsets_m": [
+    [
+      0.0,
+      0.0035000000000000005,
+      -0.003600000000000013
+    ],
+    [
+      0.0,
+      -0.0035000000000000005,
+      -0.003600000000000013
+    ]
+  ],
+  "pad_half_extents_m": [
+    0.008,
+    0.004,
+    0.008
+  ],
+  "new_simulation_episodes": 0
+}

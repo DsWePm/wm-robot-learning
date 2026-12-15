@@ -51,23 +51,32 @@ def load_samplers(subgoals, device):
     return train, val, normalizer, train_metadata
 
 
+DIAGNOSTIC_STAGE = "normal_supervised_optimizer_diagnostic"
+FRESH_STAGES = ("normal_supervised", DIAGNOSTIC_STAGE)
+
+
 def validate_fresh_run(config):
     """校验第一阶段只从随机主模型开始、只用正常示教；不检查用户确认，以便先准备输入。"""
     run = config.get("run", {})
-    if run.get("stage") != "normal_supervised":
+    if run.get("stage") not in FRESH_STAGES:
         return
     if run.get("initialization") != "random" or run.get("initial_checkpoint") is not None:
         raise ValueError("第一阶段必须随机初始化主模型，不得接续旧权重。")
     if config.get("baseline") or config["data"].get("include_recovery") is not False:
         raise ValueError("本阶段不加载旧主模型，也不混入恢复示教。")
-    if config["model"].get("spatial_encoding") != "rope2d" or config["train"]["optimizer"].get("name") != "muon":
-        raise ValueError("本次从零训练要求使用新的2D RoPE和Muon配置。")
+    expected_optimizer = "adamw" if run["stage"] == DIAGNOSTIC_STAGE else "muon"
+    if (config["model"].get("spatial_encoding") != "rope2d"
+            or config["train"]["optimizer"].get("name") != expected_optimizer):
+        raise ValueError(f"本次从零训练要求使用2D RoPE和{expected_optimizer}。")
 
 
 def require_training_confirmation(config):
     """在任何数据加载或显存试更新之前校验本轮完整配方确认，历史配置维持原入口约定。"""
     validate_fresh_run(config)
     approval = config.get("approval")
+    if config.get("run", {}).get("stage") == DIAGNOSTIC_STAGE:
+        if not approval or approval.get("optimizer_diagnostic") is not True:
+            raise ValueError("全 AdamW 对照需要单独确认。")
     if approval is not None and (
         approval.get("status") != "confirmed_by_user" or approval.get("stage_one_recipe") is not True
     ):
@@ -79,7 +88,7 @@ def load_configured_samplers(config, subgoals, device):
     validate_fresh_run(config)
     train, development, normalizer, metadata = load_samplers(subgoals, device)
     expected = config.get("data", {})
-    if config.get("run", {}).get("stage") == "normal_supervised":
+    if config.get("run", {}).get("stage") in FRESH_STAGES:
         if Path(expected["replays"]).resolve() != MANIFEST.resolve() or Path(expected["subgoals"]).resolve() != Path(subgoals).resolve():
             raise ValueError("第一阶段必须使用已列明的正常示教清单和完整目标标签。")
     actual = {"expected_train_episodes": len(train.seqs),
@@ -267,7 +276,7 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
         "replay_manifest_sha256": file_digest(MANIFEST),
         "training_tasks": sorted({meta["task"] for meta in train_metadata}),
     }
-    if config.get("run", {}).get("stage") == "normal_supervised":
+    if config.get("run", {}).get("stage") in FRESH_STAGES:
         snapshot["initialization"] = "random"
         snapshot["initial_checkpoint"] = None
         snapshot["recovery_actions_in_training"] = 0
@@ -329,7 +338,9 @@ def run_training(args, config, train, val, normalizer, train_metadata, run_dir):
         "weights": settings["joint_weights"],
         "output": str(run_dir),
     }
-    monitor = RunLogger(run_id, settings["max_steps"], unit="次参数更新", group="路线一",
+    # 对照在检查点结束，学习率仍按完整日程计算，监视器只显示本次批准的更新数。
+    total = config["diagnosis"]["actual_update_budget"] if config.get("run", {}).get("stage") == DIAGNOSTIC_STAGE else settings["max_steps"]
+    monitor = RunLogger(run_id, total, unit="次参数更新", group="路线一",
                         meta=metadata, resume=args.resume, current=step, elapsed=elapsed)
     monitor.update_meta(early_stopping_enabled=early_stopping,
                         initialization=config.get("run", {}).get("initialization", "historical_configuration"))
@@ -460,6 +471,12 @@ def main():
     args.microbatch = args.microbatch or settings["microbatch"]
     args.validation_batch = args.validation_batch or settings.get("validation_batch", args.microbatch)
     args.group_by_length = args.group_by_length or settings.get("group_by_length", False)
+    if config.get("run", {}).get("stage") == DIAGNOSTIC_STAGE:
+        diagnostic = config["diagnosis"]
+        if not (args.inspect_at == diagnostic["actual_update_budget"] == diagnostic["inspect_at_update"] == 5000
+                and settings["max_steps"] == diagnostic["learning_rate_schedule_horizon"] == 30000
+                and args.run_name == config["run"]["name"] and not args.check_only):
+            parser.error("本对照仅允许独立目录、原30000次日程及 --inspect-at 5000，不做额外显存试更新。")
     if not 0 <= args.inspect_at <= settings["max_steps"]:
         parser.error("Inspection update is outside the training budget.")
     if settings["effective_batch"] % args.microbatch:

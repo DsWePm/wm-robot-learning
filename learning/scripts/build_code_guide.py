@@ -22,7 +22,7 @@ GROUPS = {
     "environment": "启动与环境维护",
 }
 DIAGNOSTICS = {
-    "diagnose_fresh_stage_one",
+    "diagnose_fresh_stage_one", "audit_right_finger", "right_finger_review", "summarize_optimizer_control",
     "prepare_fresh_stage_one",
     "check_rope2d_muon",
     "qualify_recovery_evaluation", "check_recovery_execution",

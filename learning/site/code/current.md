@@ -725,7 +725,7 @@
 
 [查看代码原文](../../src/holding_labels.py)
 
-被这些项目模块导入：`learning/scripts/audit_recovery_expansion.py`、`learning/scripts/check_holding_judge.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/eval_holding_judge.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/prepare_holding_labels.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/verify_recovery_expansion.py`。
+被这些项目模块导入：`learning/scripts/audit_recovery_expansion.py`、`learning/scripts/audit_right_finger.py`、`learning/scripts/check_holding_judge.py`、`learning/scripts/collect_recovery_teacher_pilot.py`、`learning/scripts/eval_holding_judge.py`、`learning/scripts/eval_recovery_finetune.py`、`learning/scripts/prepare_holding_labels.py`、`learning/scripts/qualify_recovery_evaluation.py`、`learning/scripts/verify_recovery_expansion.py`。
 
 函数入口：
 

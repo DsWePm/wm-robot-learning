@@ -265,6 +265,11 @@
     "purpose": "逐步重放示教并比较状态、图像及时间对齐，验证一个数据帧对应一个控制步。"
   },
   {
+    "path": "learning/scripts/audit_right_finger.py",
+    "group": "diagnostics",
+    "purpose": "从旧 9000 与新 30000 回合复核左右指接触、手部位置和历史画面，不启动模型、仿真或训练。"
+  },
+  {
     "path": "learning/scripts/bench_render.py",
     "group": "diagnostics",
     "purpose": "测量真实 LIBERO 场景在不同分辨率下的控制与双相机渲染耗时，用于排查仿真性能。"
@@ -645,6 +650,11 @@
     "purpose": "只在原三条失物现场复验修复后的离线老师，保留旧版对照并导出Windows审阅；不训练或扩量。"
   },
   {
+    "path": "learning/scripts/right_finger_review.html",
+    "group": "diagnostics",
+    "purpose": "本地抓取取证模板。由 audit_right_finger.py 嵌入已核对的固定相机、腕部相机和接触证据。"
+  },
+  {
     "path": "learning/scripts/route_one_holding_runner.py",
     "group": "current",
     "purpose": "把冻结腕部持物判断与新增持物输入的联合主模型接进现有闭环，保留原控制与完整松爪撤离规则。"
@@ -693,6 +703,11 @@
     "path": "learning/scripts/summarize_holding_finetune.py",
     "group": "current",
     "purpose": "核对已结束的持物接入微调，导出真实损失曲线与Windows报告，更新学习记录；不追加训练或仿真。"
+  },
+  {
+    "path": "learning/scripts/summarize_optimizer_control.py",
+    "group": "diagnostics",
+    "purpose": "只读对照 2D RoPE 下两套优化器前 5000 次的训练和留出曲线，核实配方、终点和权重身份。"
   },
   {
     "path": "learning/scripts/summarize_wm_v1.py",

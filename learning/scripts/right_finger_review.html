@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- 本地抓取取证模板。由 audit_right_finger.py 嵌入已核对的固定相机、腕部相机和接触证据。 -->
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四次单侧接触 · 抓取现场对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f7;color:#162a37;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:30px 25px 50px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,32px);letter-spacing:.02em}h2{font-size:18px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:#426377;font-weight:bold}
+.head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:end}
+p,small{color:#4c6472}p{margin:.6rem 0}
+.controls{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px}
+label{font-size:13px;display:grid;gap:4px;color:#405868}
+select,button{font:inherit;color:inherit;background:white;border:1px solid #c6d2d7;border-radius:7px;padding:9px 13px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:#193d4b;border-color:#193d4b;color:white}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 18px}
+#cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:white;border-radius:12px;border:1px solid #d5dfe2;border-top:4px solid var(--tone);padding:14px;min-width:0}
+article:first-child{--tone:#1b7567}article:last-child{--tone:#b95b21}
+.heading,.line{display:flex;align-items:center;flex-wrap:wrap;gap:7px;justify-content:space-between}
+.heading strong{color:var(--tone);font-size:14px}
+.cameras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+figure{margin:0}figcaption{font-size:12px;color:#455b66;margin-bottom:4px}
+img{width:100%;aspect-ratio:1;display:block;border-radius:5px}
+.on{color:#006456;background:#dff3e9}.off{color:#54626b;background:#edf0f2}
+.contact{display:flex;gap:6px}.contact span{font-size:13px;padding:4px 8px;border-radius:5px}
+#explain{background:#e5eef0;padding:13px 16px;border-radius:8px;margin:18px 0}
+.line{padding-top:8px}.foot{font-size:13px;max-width:88ch}
+@media(max-width:790px){#cases{grid-template-columns:1fr}main{padding:20px 12px}button{font-size:13px}label{max-width:100%}}
+</style>
+<main>
+<div class="head"><div><div class="eyebrow">路线一　 /　原始执行记录</div><h1>为什么只有右手指碰到了碗？</h1></div><small>旧模型 9,000 次　·　2D RoPE + Muon 30,000 次</small></div>
+<p>选择一次失败，按相同帧号或相同事件对照。事件发生的时间可能不同。没有发生的事件会明确标注。</p>
+<div class="controls">
+<label>失败现场<select id="case">
+<option value="0">任务 34 · 起点 10</option><option value="1">任务 34 · 起点 14</option><option value="2">任务 34 · 起点 17</option><option value="3">任务 38 · 起点 19</option>
+</select></label>
+<label id="refLabel" style="display:none">任务 38 的旧模型参照<select id="ref">
+<option value="6">同起点 19 · 也未完成</option><option value="8">起点 11 · 成功</option><option value="9">起点 13 · 成功</option><option value="10">起点 16 · 成功</option><option value="11">起点 17 · 成功</option>
+</select></label>
+</div>
+<nav id="events" aria-label="对照时刻"></nav>
+<div id="cases" aria-live="polite"></div>
+<div id="explain"></div>
+<p class="foot">两根手指的名称来自仿真器，和画面左右未必一致。接触按每帧记录统计。指垫位置由实际关节和末端位姿还原，平距为左指垫中心到碗参考点的水平距离，高度以碗参考点为零。两项都不能单独用作成功门槛。</p>
+<p class="foot">左侧的腕部画面来自历史动作逐帧对齐的补录，旧策略当时没有读取腕部画面。两列都只展示已保存的观测。新的全 AdamW 对照未进行仿真。</p>
+</main>
+<script id="evidence" type="application/json">__EVIDENCE__</script>
+<script>
+const all=JSON.parse(document.getElementById("evidence").textContent);
+const names=["统一第 34 帧","首次合爪指令前","右指初次接触","首次双指接触","首次确认拿稳"];
+let eventIndex=2;
+const selected=document.getElementById("case");
+const compare=document.getElementById("ref");
+const nav=document.getElementById("events");
+// 对未观测到的接触保留缺失状态。
+function tag(name,contact){
+  return '<span class="'+(contact?'on':'off')+'">'+name+(contact?'有接触':'无接触')+'</span>';
+}
+// 生成单侧画面和时间信息；缺失事件不替换为其他视频帧。
+function card(record){
+  const r=record.summary,frame=record.events[eventIndex];
+  let html='<article><div class="heading"><h2>'+(r.version===9000?'旧 9,000 次':'新 30,000 次')+' · 起点 '+r.init+'</h2><strong>'+(r.full_success?'最终完成':'最终未完成')+'</strong></div>';
+  html+='<p>全回合　左指接触 '+r.left_frames+' 帧 · 右指接触 '+r.right_frames+' 帧</p>';
+  if(frame===null)return html+'<p>这一回合没有发生“'+names[eventIndex]+'”。</p></article>';
+  const f=record.frames[frame];
+  html+='<div class="line"><b>第 '+frame+' 帧</b><div class="contact">'+tag("左指",f.left)+tag("右指",f.right)+'</div></div>';
+  html+='<div class="cameras">'+f.images.map((im,i)=>'<figure><figcaption>'+['固定相机','腕部相机'][i]+'</figcaption><img alt="起点 '+r.init+' 第 '+frame+' 帧 '+['固定相机','腕部相机'][i]+'" src="data:image/png;base64,'+im+'"></figure>').join('')+'</div>';
+  return html+'<div class="line"><small>左指垫相对碗</small><span>平距 '+f.radius.toFixed(1)+' mm　高度 '+f.height.toFixed(1)+' mm</span></div></article>';
+}
+// 切换起点或时刻时同步刷新两列，跨起点比较另加说明。
+function render(){
+  const j=Number(selected.value),a=all[j===3?Number(compare.value):2*j],b=all[2*j+1];
+  document.getElementById("refLabel").style.display=j===3?"grid":"none";
+  Array.from(nav.children).forEach((el,i)=>el.setAttribute("aria-pressed",String(i===eventIndex)));
+  document.getElementById("cases").innerHTML=card(a)+card(b);
+  const dy=(a.summary.hand_y_mm_34-b.summary.hand_y_mm_34)/10;
+  document.getElementById("explain").textContent=j<3?
+    "两边从相同位置出发。第 34 帧，新模型沿桌面 Y 轴少前进了 "+dy.toFixed(1)+" 厘米，而且手已降得更低。旧模型第 "+a.summary.first_both+" 帧两指都碰到碗，新模型只有右指接触。":
+    (a.summary.init===19?"同一起点两份模型都没有完成任务。旧模型两指短暂接触过碗，但未确认拿稳。可在上方选择同任务的成功起点。":"这里比较的是同任务的不同起点，只能说明成功时的抓法。")+"新模型右指碰到碗时，左指垫在碗口上方，随后碗在桌面上发生横移。";
+}
+names.forEach((name,i)=>{
+  const button=document.createElement("button");button.type="button";button.textContent=name;
+  button.addEventListener("click",()=>{eventIndex=i;render()});nav.append(button);
+});
+selected.addEventListener("change",render);compare.addEventListener("change",render);render();
+</script>
+</html>

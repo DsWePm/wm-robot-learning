@@ -216,6 +216,35 @@
 - `replay`：执行指定动作展开方式，收集位置、夹爪、画面及首次成功步。
 - `main`：组织本文件执行流程：逐步重放示教并比较状态、图像及时间对齐，验证一个数据帧对应一个控制步。
 
+## audit_right_finger.py
+
+位置：`learning/scripts/audit_right_finger.py`。
+
+从旧 9000 与新 30000 回合复核左右指接触、手部位置和历史画面，不启动模型、仿真或训练。
+
+[查看代码原文](../../scripts/audit_right_finger.py)
+
+保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
+
+直接依赖：`learning/src/holding_labels.py`。
+
+函数入口：
+
+- `sha`：对已经保存的文件计算摘要，避免误用其他回合的接触记录。
+- `first`：返回最早成立的观测帧，整段没有发生时留空。
+- `load_arrays`：按需读取已有数组，不为几何计算加载整段图像。
+- `read_pair_member`：核对原执行、接触组和真值标注；只在旧模型中使用当时另存的接触补采结果。
+- `pad_geometry`：读取随实验环境安装的 Panda 夹爪几何，使用机器人末端坐标轴和 grip_site 的记录原点。
+- `geometry`：从末端位姿和实际两指位置重建指垫中心，用旧回合真实接触点核验坐标变换。
+- `contact_plan`：按控制步查找产生右指首次接触的已执行动作和所属计划，附上接触后的第一次控制检查。
+- `describe`：逐事件给出指垫与目标碗的相对位置；第 34 帧是四例新模型首次合爪前的共同观测。
+- `load_all`：同起点对齐所有记录。先按接触记录确定四个单侧回合，再读取完整的两个历史开发组。
+- `save_evidence`：保存逐局接触与位置数据，保留没有发生的事件为空值。
+- `frame_payload`：按已有事件导出两路未标画的 RGB 观测，接触与时间文字在网页中单独显示。
+- `export_review`：把四个失败现场和任务 38 的旧成功参照放进一份本机可打开的网页，不上传录像。
+- `draw_comparison`：分别画出右指初触时左指的平距和高度。任务 38 的成功参照逐一起点标明。
+- `main`：只读执行取证，输出对照数据、检查证据和可选的 Windows 画面对照。
+
 ## bench_render.py
 
 位置：`learning/scripts/bench_render.py`。
@@ -929,6 +958,37 @@
 - `capture_histories`：只执行原前缀到已锁定失败帧，保存完整两路真实历史；不执行任何待测策略动作。
 - `qualify`：依据已确认配方核验全部候选并锁定现场；某任务缺开发案例时不伪造通过。
 - `main`：只执行获准的旧动作核验与历史录制，不启动模型训练或策略恢复测试。
+
+## right_finger_review.html
+
+位置：`learning/scripts/right_finger_review.html`。
+
+本地抓取取证模板。由 audit_right_finger.py 嵌入已核对的固定相机、腕部相机和接触证据。
+
+[查看代码原文](../../scripts/right_finger_review.html)
+
+保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
+
+## summarize_optimizer_control.py
+
+位置：`learning/scripts/summarize_optimizer_control.py`。
+
+只读对照 2D RoPE 下两套优化器前 5000 次的训练和留出曲线，核实配方、终点和权重身份。
+
+[查看代码原文](../../scripts/summarize_optimizer_control.py)
+
+保留原因：仍可用于上述专项检查；按需运行，未加入当前训练队列。
+
+函数入口：
+
+- `digest`：按文件内容校验权重和配置，仅读取本地已有产物。
+- `read_json`：解析监视器和启动器生成的单份本地记录。
+- `load_log`：读取前十个相同更新时刻，排除多记、漏记或验证日程错位。
+- `read_checkpoint`：在 CPU 上打开本机已知训练入口保存的快照，不构造模型或优化器。
+- `verify`：校验独立运行的更新数、学习率、输入清单、参数更新、暂停原因及原主模型完整性。
+- `style`：选择可用中文字体和报告图面配色，数值全部读取本次保存的文件。
+- `draw_losses`：分别画训练与留出误差，横轴只画联合阶段实际存在的六个验证点。
+- `main`：在检查点已按计划暂停后导出曲线和核验摘要，绝不触发续训或仿真。
 
 ## verify_episode_video.py
 

@@ -1,0 +1,74 @@
+{
+  "effective_updates": 5000,
+  "goal_and_steps_only": 2000,
+  "joint_flow": 3000,
+  "reference_config": "434315d9e09e725f0de6029875737af35fa11b251e5d1dffaf669dd643e8991b",
+  "control_config": "4a491a414b588555012822f50633493a5b7ca87e6aaa3eccc7535d748b3fb16e",
+  "unchanged_reference": {
+    "best.pt": "cb12f91368129fcbe291e8dbcc13966d16c0c5a849c62950f8b4ea0f287a0a36",
+    "latest.pt": "52a0279bb2d5b54c9f6b4d96d28485e1dc04f7b04b7ed2128ffe802f4e5435d1"
+  },
+  "seed": 7,
+  "matched_data_labels_normalizer_holding": true,
+  "parameter_tensors_by_AdamW_step": {
+    "3000": 8,
+    "5000": 90
+  },
+  "frozen_holding_checkpoint": "6cd57c0d7f9e00146a6e4ea1f12784f2266283ab1fd20fe35aed71d88d773368",
+  "lr_after_5000": 0.0002819134295108992,
+  "elapsed_seconds": 928.4477574825287,
+  "best_update": 5000,
+  "best_joint": 0.6947020590305328,
+  "end_reason": "checkpoint_inspection",
+  "simulations": 0,
+  "weights": {
+    "best.pt": "2952a2b59f7c60751bc79c1f2a9c3f08f52f0180e16f02bb5cca06eca9bdb2b7",
+    "inspection_5000.pt": "6a3c61256fcaf8ad98230566371056ec7b9ebcf5b608fe097ad5205f8a7c9215",
+    "latest.pt": "37b2b4c9b8d9acdf239183055c94a1230fce54d25e3c74a37b1c59ef10cb5498"
+  },
+  "train/actions": {
+    "muon": 1.6729977130889893,
+    "adamw": 0.4246762990951538,
+    "relative_change": -0.7461584700489279
+  },
+  "val/actions": {
+    "muon": 1.7152674198150635,
+    "adamw": 0.7305057644844055,
+    "relative_change": -0.5741155250513841
+  },
+  "train/visual": {
+    "muon": 1.4896782636642456,
+    "adamw": 0.6893652081489563,
+    "relative_change": -0.5372388622672887
+  },
+  "val/visual": {
+    "muon": 1.4455538988113403,
+    "adamw": 0.6588983535766602,
+    "relative_change": -0.5441897018724355
+  },
+  "val/goal": {
+    "muon": 0.7758170962333679,
+    "adamw": 0.21408288180828094,
+    "relative_change": -0.7240549572216642
+  },
+  "val/steps_within_2": {
+    "muon": 0.32047477744807124,
+    "adamw": 0.6597428288822947,
+    "relative_change": 1.0586419753086418
+  },
+  "val/over_32_accuracy": {
+    "muon": 0.3107344632768362,
+    "adamw": 0.5423728813559322,
+    "relative_change": 0.7454545454545454
+  },
+  "val/steps": {
+    "muon": 3.298564910888672,
+    "adamw": 4.241179943084717,
+    "relative_change": 0.2857651911243103
+  },
+  "val/joint_selection": {
+    "muon": 1.580410659313202,
+    "adamw": 0.6947020590305328,
+    "relative_change": -0.5604294017275048
+  }
+}
